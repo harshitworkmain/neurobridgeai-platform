@@ -183,7 +183,7 @@ function Running({ game, mode, childId, accountId, level, levelReason, onAgain, 
             catchUp(clock - l.start);
             if (game.moving) setNow(clock - l.start);
             // Games with a fixed length end by themselves
-            if (!game.moving && clock - l.lastTouch > IDLE) return finish('idle');
+            if ((!game.moving || game.waits) && clock - l.lastTouch > IDLE) return finish('idle');
             frame = requestAnimationFrame(loop);
         });
         // Timings mean nothing once the game was out of sight

@@ -56,7 +56,7 @@ const visitBody = z.strictObject({
 
 const gameBody = z.strictObject({
     id: z.uuid(),
-    gameKey: z.enum(['memory', 'day', 'bubbles', 'stars', 'listen']),
+    gameKey: z.enum(['memory', 'day', 'bubbles', 'stars', 'listen', 'story', 'look', 'copy', 'switch', 'rhyme', 'names', 'trace']),
     gameVersion: z.int().min(1).max(1000),
     mode: z.enum(s.gameMode.enumValues),
     level: z.int().min(1).max(5),

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Browser, type Page } from '@playwright/test';
 import { accessible, addChild, newPerson } from './helpers.ts';
 
 async function toGames(page: Page) {
@@ -142,4 +142,124 @@ test('listen: works by keyboard, without sound', async ({ browser }) => {
     await page.getByRole('link', { name: 'Back to the games' }).click();
     await page.getByRole('link', { name: /Watch: Listen and Find/ }).click();
     await expect(number(page, 'Right')).toHaveText('8');
+});
+
+/** Opens the saved round of a game from its last page. */
+async function watch(page: Page, name: string) {
+    await finish(page);
+    await page.getByRole('link', { name: 'Back to the games' }).click();
+    await page.getByRole('link', { name: new RegExp(`Watch: ${name}`) }).click();
+    await expect(page.getByText('Finished')).toBeVisible();
+    await page.getByRole('slider').press('Home');
+    await accessible(page);
+}
+async function open(browser: Browser, name: string, mode = 'Measure') {
+    const { page } = await newPerson(browser, name.replaceAll(/[^A-Za-z]/g, ''));
+    await toGames(page);
+    await page.getByRole('link', { name: `${mode}: ${name}` }).click();
+    await start(page);
+    await expect(page.getByRole('button', { name: 'Stop' })).toBeVisible();
+    await accessible(page);
+    return page;
+}
+const shot = (page: Page, name: string) => page.screenshot({ path: test.info().outputPath(`${name}.png`) });
+
+test('look: touching what the eyes point at', async ({ browser }) => {
+    const page = await open(browser, 'Look Where?');
+    await shot(page, 'look');
+    for (let i = 0; i < 8; i++) {
+        const board = page.locator('[data-looks-at]');
+        await board.locator('button').nth(Number(await board.getAttribute('data-looks-at'))).click();
+        await page.waitForTimeout(50);
+    }
+    await watch(page, 'Look Where\\?');
+    await expect(number(page, 'Right')).toHaveText('8');
+});
+
+test('switch: following the rule on screen', async ({ browser }) => {
+    const page = await open(browser, 'Switch It');
+    await shot(page, 'switch');
+    for (let i = 0; i < 16; i++) {
+        const rule = await page.locator('[data-rule]').getAttribute('data-rule');
+        const [color, shape] = (await page.locator('[data-card]').getAttribute('data-card'))!.split(' ');
+        await page.locator(rule === 'color' ? `[data-box^="${color} "]` : `[data-box$=" ${shape}"]`).click();
+        await page.waitForTimeout(50);
+    }
+    await watch(page, 'Switch It');
+    await expect(number(page, 'Right')).toHaveText('16');
+    await expect(number(page, 'Rule changes')).toHaveText('1');
+});
+
+test('trace: drawing along three shapes', async ({ browser }) => {
+    const page = await open(browser, 'Trace Trail');
+    for (let i = 0; i < 3; i++) {
+        const board = page.locator(`[data-shape="${i}"]`);
+        const path = JSON.parse((await board.getAttribute('data-path'))!) as [number, number][];
+        const box = (await board.boundingBox())!;
+        const to = ([x, y]: [number, number]) => [box.x + x * box.width, box.y + y * box.height] as const;
+        await page.mouse.move(...to(path[0]));
+        await page.mouse.down();
+        for (const point of path.filter((_, n) => n % 2 || n === path.length - 1)) {
+            await page.mouse.move(...to(point));
+            await page.waitForTimeout(45);
+        }
+        if (i === 1) await shot(page, 'trace');
+        await page.mouse.up();
+    }
+    await watch(page, 'Trace Trail');
+    await expect(number(page, 'Shapes followed to the end')).toHaveText('3');
+    expect(Number(await number(page, 'Distance from the path').innerText())).toBeLessThan(20);
+});
+
+test('names: one wrong picture is marked', async ({ browser }) => {
+    const page = await open(browser, 'Quick Names');
+    await page.getByRole('button', { name: 'Go', exact: true }).click();
+    await page.getByRole('button', { name: /^3: / }).click();
+    await accessible(page);
+    await shot(page, 'names');
+    await page.getByRole('button', { name: 'All named' }).click();
+    await watch(page, 'Quick Names');
+    await expect(number(page, 'Named wrong')).toHaveText('1');
+});
+
+test('copy: a grown-up marks each move', async ({ browser }) => {
+    test.slow();
+    const page = await open(browser, 'Copy Cat');
+    await expect(page.locator('[data-move]:not([data-move=none])')).toBeVisible();
+    await shot(page, 'copy');
+    for (let i = 0; i < 6; i++) {
+        await page.getByRole('button', { name: 'Child has started' }).click();
+        if (i === 0) await accessible(page);
+        await page.getByRole('button', { name: i ? 'Copied' : 'Partly', exact: true }).click();
+    }
+    await watch(page, 'Copy Cat');
+    await expect(number(page, 'Copied')).toHaveText('5');
+});
+
+test('rhyme and story: a replay stays in the language the child played', async ({ browser }) => {
+    const page = await open(browser, 'Rhyme Train', 'Play');
+    await shot(page, 'rhyme');
+    for (let i = 0; i < 8; i++) {
+        await page.locator(`[data-word="${await page.locator('[data-asked]').getAttribute('data-asked')}"]`).click();
+        await page.waitForTimeout(50);
+    }
+    await watch(page, 'Rhyme Train');
+    await expect(number(page, 'Right')).toHaveText('8');
+    await page.getByRole('button', { name: 'Back to the games' }).click();
+    await page.getByRole('link', { name: 'Measure: Story Time' }).click();
+    await start(page);
+    await shot(page, 'story');
+    for (let i = 0; i < 4; i++) await page.getByRole('button', { name: 'Next', exact: true }).click();
+    await page.getByRole('button', { name: 'Now you tell it' }).click();
+    await page.getByRole('group').getByRole('button').first().click();
+    await page.getByRole('group').getByRole('button').nth(1).click();
+    await accessible(page);
+    await shot(page, 'tell');
+    await page.getByRole('button', { name: 'Story finished' }).click();
+    await watch(page, 'Story Time');
+    await expect(number(page, 'Parts told')).toHaveText('2');
+    await page.getByRole('button', { name: 'हिन्दी' }).click();
+    await page.getByRole('slider').press('End');
+    await expect(page.locator('[inert] [lang=en]')).toBeVisible();
+    await accessible(page);
 });

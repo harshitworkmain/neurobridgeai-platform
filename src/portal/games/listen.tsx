@@ -2,10 +2,11 @@ import { Volume2 } from 'lucide-react';
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { mean, press, randomFrom, shuffled, type Game, type ViewProps } from './engine.ts';
+import { hush, languageOf, speak } from './speak.ts';
 
 export const COLORS = { red: '#b91c1c', blue: '#1d4ed8', green: '#15803d', yellow: '#eab308' };
 export const SHAPES = ['circle', 'square', 'triangle', 'star'] as const;
-type Color = keyof typeof COLORS;
+export type Color = keyof typeof COLORS;
 export type Item = { color: Color; shape: typeof SHAPES[number] };
 /** Pictures on the screen, and how many to touch in order */
 const LEVELS = [[2, 1], [4, 1], [6, 1], [4, 2], [6, 3]];
@@ -45,7 +46,7 @@ export const listen: Game<State> = {
     View: ListenView
 };
 
-function Shape({ color, shape }: Item) {
+export function Shape({ color, shape }: Item) {
     const fill = COLORS[color];
     return (
         <svg viewBox="0 0 100 100" aria-hidden className="size-24">
@@ -66,21 +67,11 @@ function ListenView({ state: s, act, replay }: ViewProps<State>) {
     };
     const text = round && t('games.touch', { things: round.targets.map(name).join(t('games.then')) });
 
-    const say = (words: string) => {
-        const language = i18n.language === 'hi' ? 'hi' : 'en';
-        const speech = window.speechSynthesis;
-        const voice = speech?.getVoices().find(v => v.lang.toLowerCase().startsWith(language));
-        if (!voice) return false;
-        speech.cancel();
-        const line = new SpeechSynthesisUtterance(words);
-        Object.assign(line, { voice, lang: voice.lang, rate: 0.85, onend: () => act('heard', { by: 'device' }) });
-        speech.speak(line);
-        return true;
-    };
+    const say = (words: string) => speak(words, languageOf(i18n.language), () => act('heard', { by: 'device' }));
     useEffect(() => {
         if (!text || replay) return;
         say(text);
-        return () => window.speechSynthesis?.cancel();
+        return hush;
         // eslint-disable-next-line react-hooks/exhaustive-deps -- speak once per instruction
     }, [s.at]);
     if (!round) return null;

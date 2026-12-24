@@ -80,10 +80,12 @@ export const en = {
     },
     games: {
         title: 'Games', choose: 'Choose a game', history: 'Past rounds', noHistory: 'No rounds yet.', notScore: 'These numbers describe one round. They are not a test result and cannot show a condition.',
-        names: { memory: 'Memory Match', day: 'Day Builder', bubbles: 'Bubble Pop', stars: 'Star Catcher', listen: 'Listen and Find' },
+        names: { memory: 'Memory Match', day: 'Day Builder', bubbles: 'Bubble Pop', stars: 'Star Catcher', listen: 'Listen and Find', story: 'Story Time', look: 'Look Where?', copy: 'Copy Cat', switch: 'Switch It', rhyme: 'Rhyme Train', names: 'Quick Names', trace: 'Trace Trail' },
         how: {
             memory: 'Look at the pictures. When they hide, find the two that are the same.', day: 'Touch what happens first in the day, then what comes next.',
-            bubbles: 'Touch the bubbles to pop them.', stars: 'Touch when you see a star. Do not touch the cloud.', listen: 'Listen, then touch the right shape.'
+            bubbles: 'Touch the bubbles to pop them.', stars: 'Touch when you see a star. Do not touch the cloud.', listen: 'Listen, then touch the right shape.',
+            story: 'Listen to the story, then tell it yourself. A grown-up marks the parts.', look: 'What is the face looking at? Touch it.', copy: 'Watch the move, then do the same. A grown-up marks it.',
+            switch: 'Put each shape in the right box. Watch out, the rule changes!', rhyme: 'Find the word that sounds like the one you hear.', names: 'Say the name of every picture, as fast as you can. A grown-up marks it.', trace: 'Start at the green dot and follow the path with your finger.'
         },
         play: 'Play', measure: 'Measure', playText: 'Gets easier or harder to suit the child.', measureText: 'The same short round for every child, so rounds can be compared.',
         start: 'Start', stop: 'Stop', stopTitle: 'Stop the game?', stopText: 'Grown-ups: type the answer to stop.', sum: 'What is {{a}} + {{b}}?', goOn: 'Keep playing',
@@ -98,13 +100,25 @@ export const en = {
         colors: { red: 'red', blue: 'blue', green: 'green', yellow: 'yellow' }, shapes: { circle: 'circle', square: 'square', triangle: 'triangle', star: 'star' },
         pictures: { apple: 'Apple', car: 'Car', sun: 'Sun', fish: 'Fish', flower: 'Flower', house: 'House', cat: 'Cat', moon: 'Moon', bird: 'Bird', umbrella: 'Umbrella', star: 'Star' },
         steps: { wake: 'Wake up', breakfast: 'Breakfast', school: 'School', home: 'Come home', play: 'Play', dinner: 'Dinner', story: 'Story', sleep: 'Sleep' },
+        face: 'A face looking at one of the pictures', rules: { color: 'Same colour', shape: 'Same shape' }, sortThis: 'Sort this: {{thing}}', box: 'Box with {{thing}}',
+        traceBoard: 'A path to follow with a finger', nextShape: 'Next shape',
+        namesFirst: 'First say these names together.', go: 'Go', namesHow: 'Grown-ups: touch a picture that was named wrong or missed.', namesDone: 'All named',
+        moves: { clap: 'Clap', wave: 'Wave', up: 'Hands up', head: 'Hands on head', wide: 'Arms out wide' }, standing: 'Standing still', watchMe: 'Watch me!', yourTurn: 'Your turn!', copyAdult: 'Grown-ups: the move was', went: 'Child has started',
+        copyResults: { copied: 'Copied', partly: 'Partly', not: 'Not copied' }, showAgain: 'Show again',
+        sounds: { rhyme: 'Which word rhymes with {{word}}?', first: 'Which word starts with the same sound as {{word}}?' },
+        storyNext: 'Next', storyTell: 'Now you tell it', storyYourTurn: 'Now you tell the story!', storyAdult: 'Grown-ups: touch each part when the child tells it. Other words with the same meaning are fine.', storyDone: 'Story finished',
         measures: {
             pairsFound: 'Pairs found', pairs: 'Pairs', turns: 'Turns', avoidableMistakes: 'Missed a pair already seen', firstTapMs: 'Time to first touch (ms)',
             steps: 'Steps', rightFirstTry: 'Right at first try', wrongTaps: 'Wrong touches', hints: 'Hints shown', longestStepMs: 'Longest step (ms)',
             popped: 'Bubbles popped', bubbles: 'Bubbles shown', missedTaps: 'Touches that missed', meanPopMs: 'Average time to pop (ms)', offCenterPercent: 'Distance from centre (% of radius)',
             stars: 'Stars shown', starsMissed: 'Stars missed', clouds: 'Clouds shown', cloudsTapped: 'Clouds touched', meanReactionMs: 'Average reaction time (ms)', reactionSpreadMs: 'Reaction time spread (ms)',
             tooFast: 'Touches too fast to be a reaction', extraTaps: 'Touches when nothing was shown', instructions: 'Instructions answered', right: 'Right', thingsPerInstruction: 'Shapes per instruction', repeats: 'Repeats asked for',
-            meanAnswerMs: 'Average answer time (ms)', readByAdult: 'Read by an adult (1 = yes)'
+            meanAnswerMs: 'Average answer time (ms)', readByAdult: 'Read by an adult (1 = yes)',
+            faces: 'Faces answered', choices: 'Choices each time', cards: 'Cards sorted', ruleChanges: 'Rule changes', wrongAfterChange: 'Wrong just after a change', meanAfterChangeMs: 'Average time just after a change (ms)', slowingMs: 'Slower after a change by (ms)',
+            shapesTraced: 'Shapes followed to the end', shapes: 'Shapes', offPathThousandths: 'Distance from the path (thousandths of the board)', lifts: 'Finger lifted', speedPercent: 'Speed (% of the board a second)', speedUnevenPercent: 'Unevenness of speed (%)',
+            pictures: 'Pictures', namedWrong: 'Named wrong or missed', namingMs: 'Time to name all (ms)', picturesAMinute: 'Pictures a minute',
+            movesShown: 'Turns', copied: 'Copied', partly: 'Partly copied', movesInARow: 'Moves in a row', meanStartMs: 'Average time to start (ms)', words: 'Words answered',
+            storyParts: 'Parts of the story', partsTold: 'Parts told', partsInOrder: 'Parts told in order', tellingMs: 'Time spent telling (ms)'
         }
     },
     speech: {

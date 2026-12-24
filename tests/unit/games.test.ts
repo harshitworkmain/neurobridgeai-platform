@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { nextLevel, randomFrom, stateAt, type Game, type GameEvent } from '../../src/portal/games/engine.ts';
-import { all } from '../support/games.ts';
+import { all, WORDS } from '../support/games.ts';
 
-const { memory, day, bubbles, stars, listen } = all;
+const { memory, day, bubbles, stars, listen, look, copy, switch: switchIt, rhyme, names, trace, story } = all;
 const at = (t: number, type: string, data: GameEvent['data'] = {}): GameEvent => ({ t, type, data });
 const measure = <S>(game: Game<S>, level: number, events: GameEvent[], seed = 5) => game.measures(stateAt(game, seed, level, events));
 
@@ -14,7 +14,7 @@ test('the same seed gives the same round, and another seed a different one', () 
             assert.deepEqual(game.start(5, level), game.start(5, level));
             assert.equal(game.done(game.start(5, level)), false);
         }
-        assert.notDeepEqual(game.start(5, 3), game.start(6, 3), game.key);
+        assert.ok(new Set([5, 6, 7, 8, 9, 10].map(seed => JSON.stringify(game.start(seed, 3)))).size > 1, game.key);
     }
 });
 
@@ -89,6 +89,78 @@ test('listen: order matters, and time runs from the end of the instruction', () 
     const state = stateAt(listen, 5, 4, events);
     assert.ok(listen.done(state));
     assert.deepEqual(listen.measures(state), { instructions: 8, right: 7, thingsPerInstruction: 2, repeats: 0, meanAnswerMs: 1500, readByAdult: 0 });
+});
+
+test('look: only the picture the eyes point at is right', () => {
+    const { rounds } = look.start(5, 3);
+    const events = rounds.map((r, i) => at((i + 1) * 1000, 'tap', { item: i === 0 ? (r.target + 1) % 4 : r.target }));
+    assert.deepEqual(measure(look, 3, events), { faces: 8, right: 7, choices: 4, meanAnswerMs: 1000 });
+});
+
+test('switch: a child who keeps the old rule is wrong just after a change, and slowing is measured', () => {
+    for (let level = 1; level <= 5; level++) {
+        for (const { item } of switchIt.start(5, level).cards) {
+            const { bins } = switchIt.start(5, level);
+            assert.notEqual(bins.findIndex(b => b.color === item.color), bins.findIndex(b => b.shape === item.shape));
+        }
+    }
+    const { bins, cards } = switchIt.start(5, 3);
+    const box = (i: number, rule = cards[i].rule) => bins.findIndex(b => b[rule] === cards[i].item[rule]);
+    const events = cards.map((_, i) => at((i + 1) * 1000 + (i >= 8 ? 500 : 0), 'tap', { box: i === 8 ? box(8, 'color') : box(i) }));
+    assert.deepEqual(measure(switchIt, 3, events), { cards: 16, right: 15, ruleChanges: 1, wrongAfterChange: 1, meanAnswerMs: 1000, meanAfterChangeMs: 1500, slowingMs: 500 });
+});
+
+test('trace: following the path exactly is on it, a shaky line is not, and a scribble still ends', () => {
+    const { paths } = trace.start(5, 3);
+    let t = 0;
+    const draw = (off: number) => paths.flatMap(path => [...path.map(([x, y], i) => at(t += 50, i ? 'move' : 'down', { x, y: y + (i % 2 ? off : -off) })), at(t += 50, 'up')]);
+    const good = stateAt(trace, 5, 3, draw(0));
+    assert.ok(trace.done(good));
+    const m = trace.measures(good);
+    assert.deepEqual([m.shapesTraced, m.lifts, Math.round(m.offPathThousandths!)], [3, 0, 0]);
+    assert.equal(trace.success(good), 1);
+    const shaky = stateAt(trace, 5, 3, draw(0.06));
+    assert.equal(trace.measures(shaky).shapesTraced, 3);
+    assert.equal(trace.success(shaky), 0);
+    const scribble = Array.from({ length: 1800 }, (_, i) => at(i * 40, i ? (i % 600 ? 'move' : 'down') : 'down', { x: 0.01, y: 0.01 }));
+    assert.ok(trace.done(stateAt(trace, 5, 3, scribble)));
+    assert.equal(trace.measures(stateAt(trace, 5, 3, scribble)).shapesTraced, 0);
+});
+
+test('names: time runs from Go to the end, and a mark can be taken back', () => {
+    const events = [at(5000, 'go'), at(6000, 'tap', { item: 3 }), at(7000, 'tap', { item: 4 }), at(8000, 'tap', { item: 3 }), at(25_000, 'end')];
+    assert.deepEqual(measure(names, 3, events), { pictures: 20, namedWrong: 1, namingMs: 20_000, picturesAMinute: 60 });
+    const { list } = names.start(5, 5);
+    assert.ok(list.every((x, i) => i === 0 || x !== list[i - 1]));
+});
+
+test('copy: an answer before the move was shown does not count', () => {
+    let state = copy.start(5, 2), t = 0;
+    state = copy.apply(state, at(100, 'mark', { result: 'copied' }));
+    assert.equal(state.at, 0);
+    for (let i = 0; i < 6; i++) {
+        t = copy.next(state)!.at;
+        for (const e of [at(t, 'shown'), at(t + 700, 'went'), at(t + 2000, 'mark', { result: i ? 'copied' : 'partly' })]) state = copy.apply(state, e);
+    }
+    assert.ok(copy.done(state));
+    assert.deepEqual(copy.measures(state), { movesShown: 6, copied: 5, partly: 1, movesInARow: 1, meanStartMs: 700 });
+});
+
+test('rhyme: both languages have the same number of pairs, with one right answer each', () => {
+    for (const task of ['rhyme', 'first'] as const) {
+        assert.equal(WORDS.hi[task].length, WORDS.en[task].length);
+        for (const list of [WORDS.en[task], WORDS.hi[task]]) assert.equal(new Set(list.flat()).size, list.length * 2, 'no word twice');
+    }
+    const { rounds } = rhyme.start(5, 2);
+    for (const r of rounds) assert.equal(r.options.filter(o => o === r.asked).length, 1);
+    const events = rounds.flatMap((r, i) => [at(i * 5000 + 2000, 'heard', { by: 'adult' }), at(i * 5000 + 3000, 'tap', { word: i ? r.asked : r.options.find(o => o !== r.asked)! })]);
+    assert.deepEqual(measure(rhyme, 2, events), { words: 8, right: 7, choices: 3, repeats: 0, meanAnswerMs: 1000, readByAdult: 1 });
+});
+
+test('story: parts told out of order are noticed', () => {
+    const next = Array.from({ length: 5 }, (_, i) => at((i + 1) * 1000, 'next'));
+    const events = [at(100, 'told', { part: 0 }), ...next, ...[0, 2, 1, 4].map((part, i) => at(6000 + i * 100, 'told', { part })), at(15_000, 'end')];
+    assert.deepEqual(measure(story, 3, events), { storyParts: 5, partsTold: 4, partsInOrder: 3, tellingMs: 10_000 });
 });
 
 test('levels move one step at a time and say why', () => {

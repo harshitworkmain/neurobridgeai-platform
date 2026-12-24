@@ -83,10 +83,12 @@ export const hi: Texts = {
     },
     games: {
         title: 'खेल', choose: 'एक खेल चुनें', history: 'पिछले खेल', noHistory: 'अभी कोई खेल नहीं खेला गया।', notScore: 'ये संख्याएँ सिर्फ़ एक खेल के बारे में हैं। यह जाँच का नतीजा नहीं है और इनसे किसी स्थिति का पता नहीं चलता।',
-        names: { memory: 'जोड़ी मिलाओ', day: 'मेरा दिन', bubbles: 'बुलबुले फोड़ो', stars: 'तारा पकड़ो', listen: 'सुनो और ढूँढो' },
+        names: { memory: 'जोड़ी मिलाओ', day: 'मेरा दिन', bubbles: 'बुलबुले फोड़ो', stars: 'तारा पकड़ो', listen: 'सुनो और ढूँढो', story: 'कहानी का समय', look: 'कहाँ देख रहा है?', copy: 'मेरी नकल करो', switch: 'नियम बदलो', rhyme: 'तुक की रेल', names: 'जल्दी नाम बोलो', trace: 'रास्ते पर चलो' },
         how: {
             memory: 'चित्र देखो। जब वे छिप जाएँ, तो एक जैसे दो चित्र ढूँढो।', day: 'दिन में जो पहले होता है उसे छुओ, फिर जो उसके बाद होता है।',
-            bubbles: 'बुलबुलों को छूकर फोड़ो।', stars: 'तारा दिखे तो छुओ। बादल को मत छुओ।', listen: 'सुनो, फिर सही आकार को छुओ।'
+            bubbles: 'बुलबुलों को छूकर फोड़ो।', stars: 'तारा दिखे तो छुओ। बादल को मत छुओ।', listen: 'सुनो, फिर सही आकार को छुओ।',
+            story: 'कहानी सुनो, फिर खुद सुनाओ। कोई बड़ा निशान लगाएगा।', look: 'चेहरा किसे देख रहा है? उसे छुओ।', copy: 'देखो, फिर वैसा ही करो। कोई बड़ा निशान लगाएगा।',
+            switch: 'हर आकार को सही डिब्बे में डालो। ध्यान दो, नियम बदलता है!', rhyme: 'जो शब्द सुनो, उससे मिलता-जुलता शब्द ढूँढो।', names: 'हर चित्र का नाम जल्दी-जल्दी बोलो। कोई बड़ा निशान लगाएगा।', trace: 'हरे बिंदु से शुरू करो और उँगली से रास्ते पर चलो।'
         },
         play: 'खेल', measure: 'माप', playText: 'बच्चे के हिसाब से आसान या कठिन होता है।', measureText: 'हर बच्चे के लिए एक जैसा छोटा खेल, ताकि तुलना हो सके।',
         start: 'शुरू करें', stop: 'रोकें', stopTitle: 'खेल रोकें?', stopText: 'बड़ों के लिए: रोकने के लिए उत्तर लिखें।', sum: '{{a}} + {{b}} कितना होता है?', goOn: 'खेलते रहें',
@@ -101,13 +103,25 @@ export const hi: Texts = {
         colors: { red: 'लाल', blue: 'नीला', green: 'हरा', yellow: 'पीला' }, shapes: { circle: 'गोला', square: 'चौकोर', triangle: 'तिकोना', star: 'तारा' },
         pictures: { apple: 'सेब', car: 'गाड़ी', sun: 'सूरज', fish: 'मछली', flower: 'फूल', house: 'घर', cat: 'बिल्ली', moon: 'चाँद', bird: 'चिड़िया', umbrella: 'छाता', star: 'तारा' },
         steps: { wake: 'जागना', breakfast: 'नाश्ता', school: 'स्कूल', home: 'घर आना', play: 'खेलना', dinner: 'रात का खाना', story: 'कहानी', sleep: 'सोना' },
+        face: 'चेहरा एक चित्र को देख रहा है', rules: { color: 'एक जैसा रंग', shape: 'एक जैसा आकार' }, sortThis: 'इसे डालो: {{thing}}', box: 'डिब्बा: {{thing}}',
+        traceBoard: 'उँगली से चलने का रास्ता', nextShape: 'अगला आकार',
+        namesFirst: 'पहले ये नाम साथ में बोलो।', go: 'चलो', namesHow: 'बड़ों के लिए: जिस चित्र का नाम गलत बोला या छूटा, उसे छुएँ।', namesDone: 'सब नाम हो गए',
+        moves: { clap: 'ताली बजाओ', wave: 'हाथ हिलाओ', up: 'हाथ ऊपर', head: 'हाथ सिर पर', wide: 'बाहें फैलाओ' }, standing: 'सीधा खड़ा है', watchMe: 'मुझे देखो!', yourTurn: 'अब तुम करो!', copyAdult: 'बड़ों के लिए: यह करना था:', went: 'बच्चे ने शुरू किया',
+        copyResults: { copied: 'वैसा ही किया', partly: 'थोड़ा किया', not: 'नहीं किया' }, showAgain: 'फिर दिखाओ',
+        sounds: { rhyme: '{{word}} से किस शब्द की तुक मिलती है?', first: '{{word}} जैसी आवाज़ से कौन सा शब्द शुरू होता है?' },
+        storyNext: 'आगे', storyTell: 'अब तुम सुनाओ', storyYourTurn: 'अब तुम कहानी सुनाओ!', storyAdult: 'बड़ों के लिए: बच्चा जो हिस्सा सुनाए, उसे छुएँ। उसी मतलब के दूसरे शब्द भी ठीक हैं।', storyDone: 'कहानी पूरी हुई',
         measures: {
             pairsFound: 'मिली हुई जोड़ियाँ', pairs: 'कुल जोड़ियाँ', turns: 'बारियाँ', avoidableMistakes: 'देखी हुई जोड़ी छूटी', firstTapMs: 'पहली बार छूने का समय (ms)',
             steps: 'कदम', rightFirstTry: 'पहली बार में सही', wrongTaps: 'गलत स्पर्श', hints: 'दिखाए गए संकेत', longestStepMs: 'सबसे लंबा कदम (ms)',
             popped: 'फोड़े गए बुलबुले', bubbles: 'दिखाए गए बुलबुले', missedTaps: 'चूके हुए स्पर्श', meanPopMs: 'फोड़ने का औसत समय (ms)', offCenterPercent: 'केंद्र से दूरी (त्रिज्या का %)',
             stars: 'दिखाए गए तारे', starsMissed: 'छूटे हुए तारे', clouds: 'दिखाए गए बादल', cloudsTapped: 'छुए गए बादल', meanReactionMs: 'औसत प्रतिक्रिया समय (ms)', reactionSpreadMs: 'प्रतिक्रिया समय का फैलाव (ms)',
             tooFast: 'प्रतिक्रिया से भी तेज़ स्पर्श', extraTaps: 'खाली समय में स्पर्श', instructions: 'पूरे किए गए निर्देश', right: 'सही', thingsPerInstruction: 'हर निर्देश में आकार', repeats: 'फिर से सुना',
-            meanAnswerMs: 'जवाब का औसत समय (ms)', readByAdult: 'किसी बड़े ने पढ़ा (1 = हाँ)'
+            meanAnswerMs: 'जवाब का औसत समय (ms)', readByAdult: 'किसी बड़े ने पढ़ा (1 = हाँ)',
+            faces: 'जवाब दिए गए चेहरे', choices: 'हर बार विकल्प', cards: 'छाँटे गए आकार', ruleChanges: 'नियम कितनी बार बदला', wrongAfterChange: 'नियम बदलते ही गलत', meanAfterChangeMs: 'नियम बदलने पर औसत समय (ms)', slowingMs: 'नियम बदलने पर इतना धीमा (ms)',
+            shapesTraced: 'अंत तक पूरे किए आकार', shapes: 'आकार', offPathThousandths: 'रास्ते से दूरी (बोर्ड का हज़ारवाँ भाग)', lifts: 'उँगली उठाई', speedPercent: 'गति (हर सेकंड बोर्ड का %)', speedUnevenPercent: 'गति का उतार-चढ़ाव (%)',
+            pictures: 'चित्र', namedWrong: 'गलत बोले या छूटे', namingMs: 'सब नाम बोलने का समय (ms)', picturesAMinute: 'हर मिनट चित्र',
+            movesShown: 'बारियाँ', copied: 'वैसा ही किया', partly: 'थोड़ा किया', movesInARow: 'एक साथ कितनी हरकतें', meanStartMs: 'शुरू करने का औसत समय (ms)', words: 'जवाब दिए गए शब्द',
+            storyParts: 'कहानी के हिस्से', partsTold: 'सुनाए गए हिस्से', partsInOrder: 'सही क्रम में सुनाए', tellingMs: 'सुनाने का समय (ms)'
         }
     },
     speech: {

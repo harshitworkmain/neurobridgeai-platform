@@ -19,7 +19,7 @@ export const press = (answer: (event: Touch) => void) => ({
 export type ViewProps<S> = { state: S; now: number; act: Act; replay: boolean };
 
 export type Game<S> = {
-    key: 'memory' | 'day' | 'bubbles' | 'stars' | 'listen';
+    key: 'memory' | 'day' | 'bubbles' | 'stars' | 'listen' | 'story' | 'look' | 'copy' | 'switch' | 'rhyme' | 'names' | 'trace';
     /** Raise this whenever a change could alter a result */
     version: number;
     /** The level every child gets in Measure mode */
@@ -37,6 +37,8 @@ export type Game<S> = {
     View: (props: ViewProps<S>) => ReactNode;
     /** Whether the picture moves, so it needs drawing on every frame */
     moving: boolean;
+    /** A moving game that waits for an answer, so a long pause must end it */
+    waits?: boolean;
 };
 
 /** The same seed always gives the same numbers (mulberry32). */
