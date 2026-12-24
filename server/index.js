@@ -17,6 +17,9 @@ import communityRoutes from './routes/community.js';
 import notificationRoutes from './routes/notifications.js';
 import extrasRoutes from './routes/extras.js';
 import pushRoutes from './routes/push.js';
+import { createApi } from './api/index.ts';
+import { supabaseTokens } from './api/auth.ts';
+import { connect } from './database/connect.ts';
 
 // Engine Imports
 import { THERAPY_MODULES } from './engines/therapyEngine.js';
@@ -66,6 +69,15 @@ import rateLimit from 'express-rate-limit';
 const generalLimiter = rateLimit({ windowMs: 60000, max: 100, standardHeaders: true, legacyHeaders: false, message: { error: true, message: 'Too many requests, please slow down.' } });
 const postLimiter = rateLimit({ windowMs: 60000, max: 20, standardHeaders: true, legacyHeaders: false, message: { error: true, message: 'Too many write requests.' } });
 app.use(generalLimiter);
+
+// The new signed-in API. It needs the Postgres database and its login service; without them
+// only the shared demo below runs.
+const { DATABASE_URL, SUPABASE_URL } = process.env;
+if (DATABASE_URL && SUPABASE_URL) {
+    app.use('/api/v2', createApi(connect(DATABASE_URL).db, supabaseTokens(SUPABASE_URL)));
+} else {
+    console.warn('DATABASE_URL or SUPABASE_URL is not set: the signed-in API (/api/v2) is off.');
+}
 
 // ============================================
 // MIDDLEWARE & AUTH

@@ -142,7 +142,15 @@ This project is built with a modern, decoupled architecture capable of seamless 
 1. **Backend settings:** add `JWT_SECRET` and `CLINICIAN_ACCESS_CODE`. Add the VAPID and TURN settings from `.env.example` if you use them.
 2. **Frontend page refresh:** in the static site's **Redirects/Rewrites** tab, add a **Rewrite** from `/*` to `/index.html`. Without it, opening or refreshing a page such as `/screening` gives a 404 ([Render docs](https://render.com/docs/redirects-rewrites)).
 
-Run the scoring tests with `npm test`.
+Run all tests with `npm test`. They need no database: the access tests start Postgres in memory.
+
+## 🔐 The new database and API
+
+The demo still uses SQLite. Its replacement is being built beside it:
+
+- `server/database/schema.ts` holds the tables. `migrations/0001_access_rules.sql` holds the rules for who may see what. Postgres enforces them on every query.
+- `server/api/routes.ts` lists every signed-in route under `/api/v2`. A new route must also work in `tests/api/routes.test.ts`, which calls each one as every role.
+- `npm run db:generate` writes a migration after a table change, and `npm run db:migrate` applies new ones.
 
 ---
 

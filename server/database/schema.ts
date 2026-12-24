@@ -1,0 +1,179 @@
+/**
+ * Database tables. The access rules live in the hand-written migration
+ * `0001_access_rules.sql`, because they are the part a reviewer must read closely.
+ *
+ * Everything is in the schema `app`, not `public`: Supabase publishes `public` through
+ * its web API, and the browser must never reach these tables directly.
+ */
+import { sql } from 'drizzle-orm';
+import {
+    bigint, boolean, check, date, index, integer, jsonb, pgSchema, primaryKey, real,
+    text, timestamp, unique, uniqueIndex, uuid
+} from 'drizzle-orm/pg-core';
+
+export const app = pgSchema('app');
+
+const id = () => uuid().primaryKey().defaultRandom();
+const at = () => timestamp({ withTimezone: true });
+const createdAt = () => at().notNull().defaultNow();
+
+export const clinicRole = app.enum('clinic_role', ['clinician', 'therapist', 'clinic_admin']);
+export const consentPurpose = app.enum('consent_purpose', ['care', 'research', 'camera', 'voice']);
+export const packStatus = app.enum('pack_status', ['draft', 'active', 'retired']);
+
+// ---------- People ----------
+
+/** One row per login. The id is the login provider's user id. */
+export const accounts = app.table('accounts', {
+    id: uuid().primaryKey(),
+    displayName: text().notNull(),
+    locale: text().notNull().default('en'),
+    createdAt: createdAt(),
+    disabledAt: at()
+});
+
+export const clinics = app.table('clinics', {
+    id: id(),
+    name: text().notNull(),
+    createdAt: createdAt()
+});
+
+/** What a person may do in a clinic. Parents have no row here. */
+export const clinicMembers = app.table('clinic_members', {
+    clinicId: uuid().notNull().references(() => clinics.id),
+    accountId: uuid().notNull().references(() => accounts.id),
+    role: clinicRole().notNull(),
+    registrationNumber: text(),
+    createdAt: createdAt(),
+    endedAt: at()
+}, t => [primaryKey({ columns: [t.clinicId, t.accountId, t.role] }), index().on(t.accountId)]);
+
+/** Holds no name or contact details, so research exports can leave them out by design. */
+export const children = app.table('children', {
+    id: id(),
+    birthMonth: date().notNull(),
+    homeLanguages: text().array().notNull().default(sql`'{}'::text[]`),
+    createdAt: createdAt(),
+    archivedAt: at()
+}, t => [check('birth_month_is_first_day', sql`extract(day from ${t.birthMonth}) = 1`)]);
+
+export const childIdentities = app.table('child_identities', {
+    childId: uuid().primaryKey().references(() => children.id),
+    name: text().notNull(),
+    updatedAt: createdAt()
+});
+
+export const guardians = app.table('guardians', {
+    childId: uuid().notNull().references(() => children.id),
+    accountId: uuid().notNull().references(() => accounts.id),
+    relationship: text().notNull(),
+    createdAt: createdAt(),
+    endedAt: at()
+}, t => [primaryKey({ columns: [t.childId, t.accountId] }), index().on(t.accountId)]);
+
+/** A guardian lets one clinic member see one child. Ending the link ends the access. */
+export const careLinks = app.table('care_links', {
+    id: id(),
+    childId: uuid().notNull().references(() => children.id),
+    clinicId: uuid().notNull().references(() => clinics.id),
+    accountId: uuid().notNull().references(() => accounts.id),
+    grantedBy: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt(),
+    endedAt: at()
+}, t => [
+    uniqueIndex('one_open_link').on(t.childId, t.clinicId, t.accountId).where(sql`${t.endedAt} is null`),
+    index().on(t.accountId)
+]);
+
+// ---------- Consent ----------
+
+export const consentDocuments = app.table('consent_documents', {
+    id: id(),
+    purpose: consentPurpose().notNull(),
+    version: integer().notNull(),
+    locale: text().notNull(),
+    body: text().notNull(),
+    publishedAt: createdAt()
+}, t => [unique().on(t.purpose, t.version, t.locale)]);
+
+/** Every yes and every withdrawal is a new row. The latest row per purpose counts. */
+export const consents = app.table('consents', {
+    id: bigint({ mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    childId: uuid().notNull().references(() => children.id),
+    documentId: uuid().notNull().references(() => consentDocuments.id),
+    purpose: consentPurpose().notNull(),
+    granted: boolean().notNull(),
+    givenBy: uuid().notNull().references(() => accounts.id),
+    givenAt: createdAt()
+}, t => [index().on(t.childId, t.purpose, t.id)]);
+
+// ---------- Condition packs ----------
+
+/** A pack adds one area (autism, speech, ...) to the shared child profile. */
+export const conditionPacks = app.table('condition_packs', {
+    key: text().primaryKey(),
+    name: text().notNull(),
+    status: packStatus().notNull().default('draft')
+});
+
+export const childPacks = app.table('child_packs', {
+    childId: uuid().notNull().references(() => children.id),
+    packKey: text().notNull().references(() => conditionPacks.key),
+    addedBy: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt(),
+    endedAt: at()
+}, t => [primaryKey({ columns: [t.childId, t.packKey] })]);
+
+/** A list, because a child can have several. Only linked professionals add to it. */
+export const diagnoses = app.table('diagnoses', {
+    id: id(),
+    childId: uuid().notNull().references(() => children.id),
+    codeSystem: text().notNull(),
+    code: text().notNull(),
+    label: text().notNull(),
+    diagnosedOn: date(),
+    recordedBy: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt()
+}, t => [index().on(t.childId)]);
+
+// ---------- Assessments ----------
+
+/** The browser makes the id, so sending the same visit twice cannot create two records. */
+export const assessments = app.table('assessments', {
+    id: uuid().primaryKey(),
+    childId: uuid().notNull().references(() => children.id),
+    packKey: text().notNull().references(() => conditionPacks.key),
+    instrument: text().notNull(),
+    instrumentVersion: text().notNull(),
+    answers: jsonb().notNull(),
+    camera: jsonb(),
+    appVersion: text().notNull(),
+    recordedBy: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt()
+}, t => [index().on(t.childId, t.createdAt)]);
+
+/** Never overwritten: a new scorer version adds a row beside the old one. */
+export const assessmentResults = app.table('assessment_results', {
+    id: id(),
+    assessmentId: uuid().notNull().references(() => assessments.id),
+    childId: uuid().notNull().references(() => children.id),
+    scorer: text().notNull(),
+    scorerVersion: text().notNull(),
+    advice: text().notNull(),
+    concernShare: real(),
+    detail: jsonb().notNull(),
+    createdAt: createdAt()
+}, t => [unique().on(t.assessmentId, t.scorer, t.scorerVersion), index().on(t.childId)]);
+
+// ---------- Audit ----------
+
+/** Append-only. The server's database role has no right to change or delete rows. */
+export const auditLog = app.table('audit_log', {
+    id: bigint({ mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    at: createdAt(),
+    actorId: uuid(),
+    action: text().notNull(),
+    entity: text().notNull(),
+    entityId: text(),
+    childId: uuid()
+}, t => [index().on(t.childId, t.at)]);
