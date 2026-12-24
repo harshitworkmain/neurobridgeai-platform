@@ -30,8 +30,9 @@ test.describe('Therapy Games', () => {
         await page.goto('/games');
         await page.waitForTimeout(2000);
 
-        // First-time visitors see a tour on top of the page
-        await page.getByRole('button', { name: 'Skip tour' }).click();
+        // The server remembers whether this visitor has seen the tour that covers the page
+        const skip = page.getByRole('button', { name: 'Skip tour' });
+        if (await skip.isVisible()) await skip.click();
 
         // Find Memory Match's Play button
         const memoryCard = page.locator('text=Memory Match').first();
@@ -49,7 +50,7 @@ test.describe('Therapy Games', () => {
         await expect(overlay).toBeVisible();
 
         // Close button should exist
-        const closeBtn = page.locator('text=✕ Close');
+        const closeBtn = page.getByRole('button', { name: 'Close' });
         await expect(closeBtn).toBeVisible();
         await closeBtn.click();
 

@@ -507,6 +507,7 @@ const PhaserDayBuilder = ({ level = 1, onComplete, onClose }) => {
         <div className="bg-slate-900 rounded-2xl overflow-hidden relative">
             <div ref={containerRef} className="w-full" />
             <button
+                aria-label="Close"
                 onClick={onClose}
                 className="absolute top-2 right-2 z-10 bg-slate-800/80 hover:bg-slate-700 text-white px-3 py-1 rounded-lg text-xs font-medium transition-colors"
             >

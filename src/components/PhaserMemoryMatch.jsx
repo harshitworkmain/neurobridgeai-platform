@@ -521,6 +521,7 @@ const PhaserMemoryMatch = ({ level = 1, onComplete, onClose }) => {
                         </span>
                     )}
                     <button
+                        aria-label="Close"
                         onClick={onClose}
                         className="text-slate-400 hover:text-white transition-colors text-sm"
                     >
