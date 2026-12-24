@@ -151,6 +151,8 @@ The demo still uses SQLite. Its replacement is being built beside it:
 - `server/database/schema.ts` holds the tables. `migrations/0001_access_rules.sql` holds the rules for who may see what. Postgres enforces them on every query.
 - `server/api/routes.ts` lists every signed-in route under `/api/v2`. A new route must also work in `tests/api/routes.test.ts`, which calls each one as every role.
 - `src/portal/` is the signed-in app for families and clinics, at `/app`. Its texts are in `en.ts` and `hi.ts`. The Hindi, the consent texts and the questions are drafts that experts must review.
+- Community posts stay hidden until a moderator approves them. Choose a moderator with `npm run moderator:add -- THEIRCODE`; they must turn on two-step sign-in.
+- The attention, learning and movement areas are drafts (`src/portal/pages/Areas.tsx`). A family can follow one only after its row in `condition_packs` is set to `active`, which needs a specialist's approval first.
 - Voice recordings go to private file storage (`server/files.ts`), only while the family agrees, and are deleted after 180 days.
 - `src/portal/games/` holds the games. Each one is worked out only from a seed, a level and a list of events, so a saved round can be replayed exactly. Raise a game's `version` when a change could alter a result.
 - `npm run test:browser` tests that app in a real browser, with a pretend login service. Set `PLAYWRIGHT_CHANNEL=msedge` to use Edge.

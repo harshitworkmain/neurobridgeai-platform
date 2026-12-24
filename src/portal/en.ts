@@ -28,7 +28,7 @@ export const en = {
     },
     home: {
         greeting: 'Hello, {{name}}', children: 'My children', none: 'Add your child to begin.', add: 'Add a child', patients: 'Patients',
-        noPatients: 'No family has given you access yet. Tell them your code: {{code}}.', born: 'Born {{month}}'
+        noPatients: 'No family has given you access yet. Tell them your code: {{code}}.', born: 'Born {{month}}', toReview: '{{n}} recordings to review', lastAnswers: 'Last answers: {{date}}', lastPractice: 'Last practice: {{date}}'
     },
     addChild: {
         title: 'Add a child', name: 'Child’s first name', birthDate: 'Date of birth', birthHint: 'We keep only the month and year.', relationship: 'I am the child’s',
@@ -71,6 +71,7 @@ export const en = {
         entities: {
             'child profile': 'the profile', consents: 'permissions', 'care team': 'the care team', assessments: 'answers', assessment_results: 'a result', children: 'the child', child_identities: 'the name',
             'speech therapy': 'speech therapy', 'a voice recording': 'a voice recording', speech_histories: 'the speech background', speech_targets: 'a practice list', speech_recordings: 'a voice recording', speech_marks: 'a mark',
+            'therapy plan': 'the therapy plan', appointments: 'visits', goals: 'a goal', activities: 'an activity', activity_logs: 'home practice', visit_notes: 'a visit note',
             games: 'game rounds', game_sessions: 'a game round', guardians: 'the family', care_links: 'access', child_packs: 'an area', diagnoses: 'a diagnosis'
         }
     },
@@ -134,6 +135,53 @@ export const en = {
         erase: 'Delete', sure: 'Delete this sound for good?', count: '{{n}} of {{total}}', model: 'Hear it', record: 'Speak', stop: 'Stop', recording: 'Recording…', retry: 'Try again', listenBack: 'Your recording',
         helped: 'Keep this one?', keepAlone: 'Yes, said alone', keepHelped: 'Yes, with help', sent: 'The therapist can listen to these now.',
         noMicrophone: 'We cannot use the microphone. Allow it in your browser, then try again.', noVoice: 'This device has no voice for this language. Say it to your child yourself.'
+    },
+    plan: {
+        title: 'Therapy plan', open: 'Open the plan', none: 'No goals yet. A linked professional can add them.', noneYet: 'No goals yet.', addGoal: 'Add a goal', goal: 'Goal', goalHint: 'Something you can see happen, such as “Asks for help with words”.',
+        detail: 'How you will know it is reached (optional)', activity: 'Something to do at home', times: 'Times a week', addActivity: 'Add this activity', noActivities: 'No activities yet.', stopActivity: 'End activity',
+        week: '{{done}} of {{wanted}} times in the last 7 days', log: 'We did this', when: 'Day', note: 'Note (optional)', how: 'How was it?', feelings: { easy: 'Easy', right: 'Just right', hard: 'Hard' }, logs: 'Past practice ({{n}})',
+        endGoal: 'End this goal:', ends: { reached: 'Reached', changed: 'Changed', stopped: 'Stopped' }, past: 'Past goals'
+    },
+    visits: {
+        title: 'Visits', open: 'See visits', coming: 'Coming visits', noneComing: 'No visits planned.', past: 'Past visits', add: 'Plan a visit', nobody: 'First give a professional access under “Permissions and sharing”.', with: 'With', day: 'Day', time: 'Time',
+        minutes: 'Minutes', place: 'Where', places: { clinic: 'At the clinic', home: 'At home', phone: 'By phone' }, length: '{{n}} minutes', cancel: 'Cancel visit', noReminder: 'Neurobridge does not send reminders yet. Agree on the time with each other first.',
+        addNote: 'Write a note', note: 'Note', whoReads: 'Who can read it', readers: { professionals: 'Linked professionals only', family: 'The family too' }, shared: 'shared with the family', private: 'professionals only'
+    },
+    community: {
+        title: 'Community', open: 'Open the community', questions: 'Questions', topic: 'Topic', all: 'All topics', none: 'No questions here yet.', ask: 'Ask a question', question: 'Your question', more: 'Tell us more', send: 'Send',
+        topics: { daily_life: 'Daily life', speech: 'Speech and language', school: 'School', services: 'Doctors and services', parents: 'Looking after yourself' },
+        rules: 'Nobody sees your name. Do not write a child’s name, school or phone number. A moderator reads every post before others can see it. Answers here are not medical advice.',
+        emergency: 'In an emergency in India, call 112. If you feel you cannot cope, Tele-MANAS listens day and night on 14416.',
+        sent: 'Thank you. A moderator will read it first.', waiting: 'waiting for a moderator', you: 'You', parent: 'A member', professional: 'A clinic professional', replies: '{{n}} answers', back: 'Back to the community',
+        answers: 'Answers', noAnswers: 'No answers yet.', answer: 'Answer', yourAnswer: 'Your answer', takeBack: 'Take back', report: 'Report', reason: 'What is wrong with it?', reported: 'Thank you. A moderator will look at it.',
+        moderate: 'Posts to check', moderatorRules: 'Hide anything that names or shows a child, sells something, promises a cure, tells people to stop a treatment, or attacks someone.', queueEmpty: 'Nothing to check.', isAnswer: 'An answer', reportedFor: 'Reported:', approve: 'Approve', hide: 'Hide'
+    },
+    report: {
+        title: 'Summary for {{name}}', open: 'Make a summary', print: 'Print or save as PDF', made: 'Made on {{date}}', notes: 'Notes from visits',
+        limits: 'This page repeats what was saved in Neurobridge. It is not a diagnosis or a medical report. The questions and games have not been tested as screening tools.'
+    },
+    drafts: {
+        title: 'Areas in preparation', open: 'See draft areas', notice: 'These are drafts for specialists to correct. Families cannot use them, and nothing here has been approved by a clinician.', approver: 'Must be approved by:', games: 'Games that could fit', home: 'Ideas for home', safety: 'Safety rules', missing: 'Still missing',
+        areas: {
+            attention: {
+                approver: 'a child psychiatrist, paediatrician or psychologist',
+                home: ['One short task at a time, with a clear end.', 'A picture list for the morning and for bedtime.', 'Praise at once for the thing that went well.'],
+                safety: ['Never show a game result as a sign of ADHD.', 'Ask about sleep, hearing, vision and worries first, because they can look the same.', 'Never suggest starting, stopping or changing a medicine.', 'Look for the same difficulty in two places, such as home and school.'],
+                missing: ['A parent scale and a teacher scale, with permission to use them in an app.', 'A way for a teacher to answer, with the family’s consent.', 'A specialist’s approval.']
+            },
+            learning: {
+                approver: 'a psychologist or special educator',
+                home: ['Read aloud together for ten minutes a day.', 'Play with rhymes and first sounds while cooking or travelling.', 'Let the child tell the answer instead of writing it, when writing is the hard part.'],
+                safety: ['Compare a child only with children who learned in the same language and script.', 'Ask how long the child has been at school before worrying about reading.', 'Check hearing and vision first.', 'Never use a game result to decide a school place.'],
+                missing: ['A tested reading and writing assessment in the child’s language, with its owners’ permission.', 'A school report form.', 'Rhyme and sound lists checked by a language expert.', 'A specialist’s approval.']
+            },
+            movement: {
+                approver: 'a paediatrician together with an occupational therapist',
+                home: ['Buttons, zips and lacing, starting with big ones.', 'Drawing large shapes in sand or on a wall with water.', 'Throwing and catching something soft.'],
+                safety: ['A child who loses a skill they had must see a doctor soon.', 'Stop when something hurts.', 'Never leave a child alone while they copy big movements.', 'A finger on a phone is not a pencil, so tracing says little about handwriting.'],
+                missing: ['A tested parent questionnaire, with permission to use it.', 'Exercises chosen by an occupational therapist.', 'A specialist’s approval.']
+            }
+        }
     },
     account: { title: 'Account', yourCode: 'Your code', codeText: 'Give this to a family or clinic that wants to add you.' }
 };

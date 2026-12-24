@@ -64,6 +64,9 @@ const SOUND = Buffer.alloc(200, 7).toString('base64');
 const target = () => ({ title: 'K at the start', stage: 'practise', kind: 'word', language: 'en', items: ['cat', 'key'] });
 const recording = (targetId: string, extra = {}) => ({ id: randomUUID(), targetId, item: 'cat', mimeType: 'audio/webm', durationMs: 900, helped: false, sound: SOUND, ...extra });
 
+const day = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+const soon = () => new Date(Date.now() + 3 * 86_400_000).toISOString();
+
 /** A valid body for every route that takes one, so a refusal can only come from the access rules. */
 const bodies: Record<string, () => unknown> = {
     'post /me': () => ({ displayName: 'X' }),
@@ -79,6 +82,15 @@ const bodies: Record<string, () => unknown> = {
     'post /children/:childId/speech/targets': target,
     'post /children/:childId/speech/recordings': () => recording(randomUUID()),
     'post /children/:childId/speech/recordings/:id/marks': () => ({ mark: 'right', note: '' }),
+    'post /children/:childId/goals': () => ({ title: 'Say two words together', detail: '' }),
+    'post /children/:childId/goals/:id/end': () => ({ reason: 'reached' }),
+    'post /children/:childId/activities': () => ({ goalId: randomUUID(), title: 'Name things at dinner', timesAWeek: 3 }),
+    'post /children/:childId/activity-logs': () => ({ id: randomUUID(), activityId: randomUUID(), doneOn: day(0), feeling: 'right', note: '' }),
+    'post /children/:childId/appointments': () => ({ accountId: people.clinician.id, startsAt: soon(), minutes: 30, place: 'clinic' }),
+    'post /children/:childId/appointments/:id/notes': () => ({ body: 'x', forFamily: true }),
+    'post /community': () => ({ topic: 'speech', title: 'Bilingual homes', body: 'Which language do you use?' }),
+    'post /community/:id/replies': () => ({ body: 'Both.' }),
+    'post /community/:id/flags': () => ({ reason: 'Names a child' }),
     'patch /me': () => ({ locale: 'hi' }),
     'post /find-practitioner': () => ({ code: people.clinician.code }),
     'post /children/:childId/guardians': () => ({ code: people.unlinked.code, relationship: 'aunt' }),
@@ -317,6 +329,98 @@ test('one full cycle of speech therapy, and consent stops it at once', async () 
     await ok(parentA, 'delete', one);
     assert.equal(files.all.size, 0);
     assert.equal((await call(parentA, 'get', one)).status, 404);
+});
+
+/** A fresh child of parent A that the clinician may see, because earlier tests end the access to child A. */
+async function sharedChild() {
+    const { id } = await ok(people.parentA, 'post', '/children', bodies['post /children']());
+    await ok(people.parentA, 'post', `/children/${id}/consents`, { purpose: 'care', documentId: docs.care, granted: true });
+    await ok(people.parentA, 'post', `/children/${id}/care-links`, { clinicId, accountId: people.clinician.id });
+    return id as string;
+}
+
+test('a therapy plan: only a professional sets it, and the family logs practice', async () => {
+    const { parentA, clinician } = people;
+    const at = `/children/${await sharedChild()}`;
+    assert.equal((await call(parentA, 'post', `${at}/goals`, bodies['post /children/:childId/goals']())).status, 403);
+    const { id: goalId } = await ok(clinician, 'post', `${at}/goals`, bodies['post /children/:childId/goals']());
+    const activity = { goalId, title: 'Name things at dinner', timesAWeek: 3 };
+    assert.equal((await call(parentA, 'post', `${at}/activities`, activity)).status, 403);
+    const { id: activityId } = await ok(clinician, 'post', `${at}/activities`, activity);
+
+    const log = { id: randomUUID(), activityId, doneOn: day(0), feeling: 'hard', note: 'Tired' };
+    assert.deepEqual(await ok(parentA, 'post', `${at}/activity-logs`, log), { saved: true });
+    assert.deepEqual(await ok(parentA, 'post', `${at}/activity-logs`, log), { saved: false });
+    for (const doneOn of [day(-30), day(5)]) assert.equal((await call(parentA, 'post', `${at}/activity-logs`, { ...log, id: randomUUID(), doneOn })).status, 403);
+
+    assert.equal((await call(parentA, 'post', `${at}/goals/${goalId}/end`, { reason: 'stopped' })).status, 403);
+    await ok(clinician, 'post', `${at}/goals/${goalId}/end`, { reason: 'reached' });
+    const plan = await ok(parentA, 'get', `${at}/plan`);
+    assert.deepEqual([plan.goals[0].endReason, plan.activities[0].endedAt !== null, plan.logs.length], ['reached', true, 1]);
+    assert.equal((await call(parentA, 'post', `${at}/activity-logs`, { ...log, id: randomUUID() })).status, 403, 'an ended activity takes no more practice');
+});
+
+test('appointments: only with someone the family linked, and private notes stay private', async () => {
+    const { parentA, parentB, clinician, unlinked } = people;
+    const at = `/children/${await sharedChild()}/appointments`;
+    const body = bodies['post /children/:childId/appointments']() as object;
+    assert.equal((await call(parentA, 'post', at, { ...body, accountId: unlinked.id })).status, 403);
+    assert.equal((await call(parentA, 'post', at, { ...body, startsAt: '2020-01-01T00:00:00Z' })).status, 400);
+    const { id } = await ok(parentA, 'post', at, body);
+    for (const who of [parentA, clinician]) assert.equal((await ok(who, 'get', '/appointments')).find((a: { id: string }) => a.id === id)?.childName !== undefined, true);
+    assert.deepEqual(await ok(parentB, 'get', '/appointments'), []);
+
+    await ok(clinician, 'post', `${at}/${id}/notes`, { body: 'Think about a hearing test', forFamily: false });
+    await ok(clinician, 'post', `${at}/${id}/notes`, { body: 'Read together daily', forFamily: true });
+    assert.equal((await call(parentA, 'post', `${at}/${id}/notes`, { body: 'x', forFamily: true })).status, 403);
+    const notes = async (who: Person) => (await ok(who, 'get', at)).find((a: { id: string }) => a.id === id).notes.map((n: { body: string }) => n.body);
+    assert.deepEqual(await notes(parentA), ['Read together daily']);
+    assert.deepEqual(await notes(clinician), ['Think about a hearing test', 'Read together daily']);
+    await ok(parentA, 'delete', `${at}/${id}`);
+    assert.equal((await ok(clinician, 'get', '/appointments')).length, 0);
+});
+
+test('the worklist lists only linked children', async () => {
+    const child = await sharedChild();
+    const listed = (await ok(people.clinician, 'get', '/worklist')).map((r: { childId: string }) => r.childId);
+    assert.deepEqual([listed.includes(child), listed.includes(childB)], [true, false]);
+    for (const who of [people.parentA, people.parentB, people.clinicianNoMfa]) assert.deepEqual(await ok(who, 'get', '/worklist'), []);
+});
+
+test('community: nothing shows before a moderator approves it, and nobody learns who wrote it', async () => {
+    const { parentA, parentB, clinician, admin } = people;
+    const { id } = await ok(parentA, 'post', '/community', bodies['post /community']());
+    assert.equal((await call(parentB, 'get', `/community/${id}`)).status, 404);
+    assert.equal((await call(parentB, 'post', `/community/${id}/replies`, { body: 'x' })).status, 404);
+    for (const who of [parentA, parentB, admin]) {
+        assert.equal((await call(who, 'get', '/moderation')).status, 403);
+        assert.equal((await call(who, 'post', `/moderation/${id}/approve`)).status, 403);
+    }
+    await db.insert(s.moderators).values({ accountId: admin.id });
+    assert.equal((await ok(admin, 'get', '/moderation'))[0].id, id);
+    assert.equal((await call({ ...admin, token: await sign(admin.id) }, 'get', '/moderation')).status, 403, 'needs the second step');
+    await ok(admin, 'post', `/moderation/${id}/approve`);
+
+    const seen = await ok(parentB, 'get', `/community/${id}`);
+    assert.equal(seen.mine, false);
+    assert.ok(!JSON.stringify([seen, await ok(admin, 'get', '/moderation')]).includes(parentA.id));
+    await ok(clinician, 'post', `/community/${id}/replies`, { body: 'Use the one you speak best.' });
+    assert.equal((await ok(parentB, 'get', `/community/${id}`)).replies.length, 0);
+    const [reply] = await ok(admin, 'get', '/moderation');
+    assert.equal(reply.byProfessional, true);
+    await ok(admin, 'post', `/moderation/${reply.id}/approve`);
+    assert.equal((await ok(parentB, 'get', '/community'))[0].replies, 1);
+
+    // A report brings it back to the moderator, and approving again settles it
+    await ok(parentB, 'post', `/community/${id}/flags`, { reason: 'Names a child' });
+    assert.deepEqual((await ok(admin, 'get', '/moderation')).map((p: { reports: string[] }) => p.reports), [['Names a child']]);
+    await ok(admin, 'post', `/moderation/${id}/approve`);
+    assert.deepEqual(await ok(admin, 'get', '/moderation'), []);
+
+    assert.equal((await call(parentB, 'delete', `/community/${id}`)).status, 403);
+    await ok(parentA, 'delete', `/community/${id}`);
+    assert.equal((await call(parentB, 'get', `/community/${id}`)).status, 404);
+    await db.delete(s.moderators);
 });
 
 test('sounds past their date are deleted, and newer ones stay', async () => {

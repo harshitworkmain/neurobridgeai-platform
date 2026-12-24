@@ -17,6 +17,7 @@
     "db:migrate": "node server/database/migrate.ts",
     "preview": "vite preview",
     "clinic:create": "node server/database/create-clinic.ts",
+    "moderator:add": "node server/database/add-moderator.ts",
     "test:browser": "playwright test -c playwright.portal.config.ts"
   },
   "dependencies": {

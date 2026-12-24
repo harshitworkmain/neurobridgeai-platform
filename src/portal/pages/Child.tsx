@@ -63,6 +63,13 @@ export function ChildPage() {
             </Section>
             {allowed && <Section title={t('games.title')}><ButtonLink look="secondary" to="games">{t('games.choose')}</ButtonLink></Section>}
             {allowed && child.data.packs.some(p => p.key === 'speech') && <Section title={t('speech.title')}><ButtonLink look="secondary" to="speech">{t('speech.open')}</ButtonLink></Section>}
+            {allowed && (
+                <div className="flex flex-wrap gap-3">
+                    <ButtonLink look="secondary" to="plan">{t('plan.open')}</ButtonLink>
+                    <ButtonLink look="secondary" to="visits">{t('visits.open')}</ButtonLink>
+                    <ButtonLink look="secondary" to="report">{t('report.open')}</ButtonLink>
+                </div>
+            )}
             <Section title={t('child.results')}>
                 {checkIns.data.length === 0 && <p>{t('child.noResults')}</p>}
                 {checkIns.data[0] && <><p className="text-slate-600">{formatDate(checkIns.data[0].createdAt)}</p><Advice level={checkIns.data[0].advice} /></>}

@@ -36,6 +36,7 @@ export type Purpose = 'care' | 'camera' | 'voice' | 'research';
 export type Me = {
     account: { id: string; displayName: string; locale: string; code: string } | null;
     roles: { clinicId: string; clinicName: string; role: Role }[];
+    moderator: boolean;
     needsSecondStep: boolean;
 };
 export type ChildSummary = { id: string; name: string; birthMonth: string; mine: boolean };

@@ -14,6 +14,11 @@ import { SharingPage } from './pages/Sharing.tsx';
 import { GamesPage, PlayPage, ReplayPage } from './pages/Games.tsx';
 import { sendWaiting } from './games/queue.ts';
 import { PractisePage, SpeechPage } from './pages/Speech.tsx';
+import { PlanPage } from './pages/Plan.tsx';
+import { VisitsPage } from './pages/Visits.tsx';
+import { ReportPage } from './pages/Report.tsx';
+import { CommunityPage, ModerationPage, QuestionPage } from './pages/Community.tsx';
+import { DraftAreasPage } from './pages/Areas.tsx';
 import { AccountPage, ClinicPage, SignOut } from './pages/Settings.tsx';
 
 const queries = new QueryClient({
@@ -36,8 +41,8 @@ function Frame({ children }: { children: ReactNode }) {
     return (
         <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
             <a href="#main" className="sr-only focus:not-sr-only focus:p-3">{t('app.skip')}</a>
-            <p className="bg-amber-100 px-4 py-2 text-center text-sm font-medium text-amber-950">{t('app.testNotice')}</p>
-            <header className="border-b border-slate-300 bg-white">
+            <p className="print:hidden bg-amber-100 px-4 py-2 text-center text-sm font-medium text-amber-950">{t('app.testNotice')}</p>
+            <header className="print:hidden border-b border-slate-300 bg-white">
                 <nav aria-label={t('app.name')} className="mx-auto flex max-w-4xl flex-wrap items-center gap-2 px-4 py-2">
                     <Link to="/app" className="mr-auto text-xl font-bold text-primary-800">{t('app.name')}</Link>
                     <Button look="secondary" lang={other} onClick={switchLanguage}>{other === 'hi' ? 'हिन्दी' : 'English'}</Button>
@@ -72,7 +77,7 @@ function Gate() {
     if (!me.data) return <Waiting error={me.error} retry={me.refetch} />;
     if (!me.data.account) return <Narrow><SetUpAccount /></Narrow>;
     if (me.data.needsSecondStep) {
-        return <Narrow><div className="space-y-4">{me.data.roles.length > 0 && <Notice>{t('mfa.required')}</Notice>}<SecondStep onDone={() => queries.invalidateQueries()} /></div></Narrow>;
+        return <Narrow><div className="space-y-4">{(me.data.roles.length > 0 || me.data.moderator) && <Notice>{t('mfa.required')}</Notice>}<SecondStep onDone={() => queries.invalidateQueries()} /></div></Narrow>;
     }
     return (
         <Routes>
@@ -86,6 +91,13 @@ function Gate() {
             <Route path="/app/children/:childId/games/rounds/:roundId" element={<ReplayPage />} />
             <Route path="/app/children/:childId/speech" element={<SpeechPage />} />
             <Route path="/app/children/:childId/speech/practise/:targetId" element={<PractisePage />} />
+            <Route path="/app/children/:childId/plan" element={<PlanPage />} />
+            <Route path="/app/children/:childId/visits" element={<VisitsPage />} />
+            <Route path="/app/children/:childId/report" element={<ReportPage />} />
+            <Route path="/app/community" element={<CommunityPage />} />
+            <Route path="/app/community/:postId" element={<QuestionPage />} />
+            <Route path="/app/moderation" element={<ModerationPage />} />
+            <Route path="/app/drafts" element={<DraftAreasPage />} />
             <Route path="/app/clinics/:clinicId" element={<ClinicPage />} />
             <Route path="/app/account" element={<AccountPage />} />
             <Route path="*" element={<Navigate to="/app" replace />} />

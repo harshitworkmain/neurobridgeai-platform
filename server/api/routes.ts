@@ -2,7 +2,7 @@
  * The signed-in API. Every route runs as the caller inside `asCaller`, so the database rules decide
  * what exists for them. A child the caller may not see answers 404, exactly like one that does not exist.
  */
-import { and, desc, eq, isNull, ne, or, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, isNotNull, isNull, ne, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { BEHAVIORAL_QUESTIONNAIRE, runFullAnalysis } from '../engines/metricsEngine.js';
 import { demoQuestionsHindi } from '../engines/demoQuestions.hi.ts';
@@ -80,17 +80,33 @@ async function accountFor(tx: Transaction, theirCode: string) {
     return found.id;
 }
 
+/** Never the author's id: families must not be able to find each other out. */
+const post = (caller: Caller) => ({
+    id: s.communityPosts.id, parentId: s.communityPosts.parentId, topic: s.communityPosts.topic, title: s.communityPosts.title, body: s.communityPosts.body,
+    byProfessional: s.communityPosts.byProfessional, createdAt: s.communityPosts.createdAt, approved: sql<boolean>`${s.communityPosts.approvedAt} is not null`,
+    mine: sql<boolean>`${s.communityPosts.authorId} = ${caller.accountId}`
+});
+async function addPost(tx: Transaction, caller: Caller, values: Pick<typeof s.communityPosts.$inferInsert, 'topic' | 'title' | 'body' | 'parentId'>) {
+    const [row] = await tx.insert(s.communityPosts).values({ ...values, authorId: caller.accountId, byProfessional: sql`app.is_professional()` }).returning({ id: s.communityPosts.id });
+    return row;
+}
+async function mustModerate(tx: Transaction) {
+    const [found] = rowsOf<{ yes: boolean }>(await tx.execute(sql`select app.is_moderator() as yes`));
+    if (!found.yes) throw new ApiError(403, 'You are not allowed to do this');
+}
+
 export const routes: Route[] = [
     // ---------- The signed-in person ----------
     get('/me', undefined, async ({ tx, caller }) => {
         const [account] = await tx.select().from(s.accounts).where(eq(s.accounts.id, caller.accountId));
-        if (!account) return { account: null, roles: [], needsSecondStep: false };
+        if (!account) return { account: null, roles: [], moderator: false, needsSecondStep: false };
         if (account.disabledAt) throw new ApiError(403, 'This account is switched off');
         const roles = await tx.select({ clinicId: s.clinicMembers.clinicId, clinicName: s.clinics.name, role: s.clinicMembers.role }).from(s.clinicMembers)
             .innerJoin(s.clinics, eq(s.clinics.id, s.clinicMembers.clinicId))
             .where(and(eq(s.clinicMembers.accountId, caller.accountId), isNull(s.clinicMembers.endedAt)));
+        const moderator = (await tx.select().from(s.moderators).where(and(eq(s.moderators.accountId, caller.accountId), isNull(s.moderators.endedAt)))).length > 0;
         // Clinic staff see no records until they finish the second sign-in step
-        return { account, roles, needsSecondStep: (roles.length > 0 || account.requiresSecondStep) && caller.aal !== 'aal2' };
+        return { account, roles, moderator, needsSecondStep: (roles.length > 0 || moderator || account.requiresSecondStep) && caller.aal !== 'aal2' };
     }),
     send('post', '/me', z.strictObject({ displayName: name, locale: z.enum(['en', 'hi']).default('en') }), async ({ tx, caller, body }) => {
         await tx.insert(s.accounts).values({ id: caller.accountId, ...body });
@@ -309,6 +325,144 @@ export const routes: Route[] = [
             await tx.insert(s.speechMarks).values({ childId, recordingId: id, markedBy: caller.accountId, ...body });
             return { ok: true };
         }),
+
+    // ---------- Therapy plan ----------
+    get('/children/:childId/plan', 'therapy plan', async ({ tx, childId }) => ({
+        goals: await tx.select().from(s.goals).where(eq(s.goals.childId, childId)).orderBy(desc(s.goals.createdAt)),
+        activities: await tx.select().from(s.activities).where(eq(s.activities.childId, childId)).orderBy(s.activities.createdAt),
+        logs: await tx.select().from(s.activityLogs).where(eq(s.activityLogs.childId, childId)).orderBy(desc(s.activityLogs.doneOn), desc(s.activityLogs.createdAt)).limit(500)
+    })),
+    send('post', '/children/:childId/goals', z.strictObject({ title: z.string().trim().min(1).max(200), detail: z.string().trim().max(2000) }),
+        async ({ tx, caller, childId, body }) => {
+            const [row] = await tx.insert(s.goals).values({ childId, createdBy: caller.accountId, ...body }).returning({ id: s.goals.id });
+            return row;
+        }),
+    send('post', '/children/:childId/goals/:id/end', z.strictObject({ reason: z.enum(s.goalEnd.enumValues) }), async ({ tx, childId, id, body }) => {
+        const endedAt = new Date();
+        const rows = await tx.update(s.goals).set({ endedAt, endReason: body.reason })
+            .where(and(eq(s.goals.id, id), eq(s.goals.childId, childId), isNull(s.goals.endedAt))).returning();
+        if (!rows.length) throw new ApiError(403, 'Only a linked professional can end this');
+        await tx.update(s.activities).set({ endedAt }).where(and(eq(s.activities.goalId, id), isNull(s.activities.endedAt)));
+        return { ok: true };
+    }),
+    send('post', '/children/:childId/activities', z.strictObject({ goalId: z.uuid(), title: z.string().trim().min(1).max(300), timesAWeek: z.int().min(1).max(21) }),
+        async ({ tx, caller, childId, body }) => {
+            const [row] = await tx.insert(s.activities).values({ childId, createdBy: caller.accountId, ...body }).returning({ id: s.activities.id });
+            return row;
+        }),
+    {
+        method: 'delete', path: '/children/:childId/activities/:id', run: async ({ tx, childId, id }) => {
+            const rows = await tx.update(s.activities).set({ endedAt: new Date() })
+                .where(and(eq(s.activities.id, id), eq(s.activities.childId, childId), isNull(s.activities.endedAt))).returning();
+            if (!rows.length) throw new ApiError(403, 'Only a linked professional can end this');
+            return { ok: true };
+        }
+    },
+    send('post', '/children/:childId/activity-logs', z.strictObject({
+        id: z.uuid(), activityId: z.uuid(), doneOn: z.iso.date(), feeling: z.enum(s.activityFeeling.enumValues), note: z.string().trim().max(1000)
+    }), async ({ tx, caller, childId, body }) => {
+        const added = await tx.insert(s.activityLogs).values({ childId, loggedBy: caller.accountId, ...body }).onConflictDoNothing().returning({ id: s.activityLogs.id });
+        return { saved: added.length > 0 };
+    }),
+
+    // ---------- Appointments ----------
+    /** The signed-in person's own coming visits, for the first page */
+    get('/appointments', undefined, ({ tx, caller }) => tx
+        .select({ id: s.appointments.id, childId: s.appointments.childId, childName: s.childIdentities.name, startsAt: s.appointments.startsAt, minutes: s.appointments.minutes, place: s.appointments.place })
+        .from(s.appointments).innerJoin(s.childIdentities, eq(s.childIdentities.childId, s.appointments.childId))
+        .where(and(isNull(s.appointments.cancelledAt), sql`${s.appointments.startsAt} > now() - interval '2 hours'`,
+            or(eq(s.appointments.accountId, caller.accountId), sql`app.is_guardian(${s.appointments.childId})`)))
+        .orderBy(s.appointments.startsAt).limit(50)),
+    get('/children/:childId/appointments', 'appointments', async ({ tx, childId }) => {
+        const list = await tx.select({
+            id: s.appointments.id, startsAt: s.appointments.startsAt, minutes: s.appointments.minutes, place: s.appointments.place,
+            cancelledAt: s.appointments.cancelledAt, accountId: s.appointments.accountId, withName: s.accounts.displayName
+        }).from(s.appointments).leftJoin(s.accounts, eq(s.accounts.id, s.appointments.accountId))
+            .where(eq(s.appointments.childId, childId)).orderBy(desc(s.appointments.startsAt)).limit(200);
+        const notes = await tx.select({
+            id: s.visitNotes.id, appointmentId: s.visitNotes.appointmentId, body: s.visitNotes.body, forFamily: s.visitNotes.forFamily, createdAt: s.visitNotes.createdAt, by: s.accounts.displayName
+        }).from(s.visitNotes).leftJoin(s.accounts, eq(s.accounts.id, s.visitNotes.writtenBy)).where(eq(s.visitNotes.childId, childId)).orderBy(s.visitNotes.id);
+        return list.map(a => ({ ...a, notes: notes.filter(n => n.appointmentId === a.id) }));
+    }),
+    send('post', '/children/:childId/appointments', z.strictObject({
+        accountId: z.uuid(), startsAt: z.iso.datetime().refine(d => new Date(d) > new Date(), 'must be in the future'),
+        minutes: z.int().min(5).max(240), place: z.enum(s.appointmentPlace.enumValues)
+    }), async ({ tx, caller, childId, body }) => {
+        const [row] = await tx.insert(s.appointments).values({ childId, createdBy: caller.accountId, ...body, startsAt: new Date(body.startsAt) }).returning({ id: s.appointments.id });
+        return row;
+    }),
+    {
+        method: 'delete', path: '/children/:childId/appointments/:id', run: async ({ tx, childId, id }) => {
+            const rows = await tx.update(s.appointments).set({ cancelledAt: new Date() })
+                .where(and(eq(s.appointments.id, id), eq(s.appointments.childId, childId), isNull(s.appointments.cancelledAt))).returning();
+            if (!rows.length) throw new ApiError(404, 'Not found');
+            return { ok: true };
+        }
+    },
+    send('post', '/children/:childId/appointments/:id/notes', z.strictObject({ body: z.string().trim().min(1).max(5000), forFamily: z.boolean() }),
+        async ({ tx, caller, childId, id, body }) => {
+            await tx.insert(s.visitNotes).values({ childId, appointmentId: id, writtenBy: caller.accountId, ...body });
+            return { ok: true };
+        }),
+    /** Only counts and dates, never what was answered, so it is not a visit to the record */
+    get('/worklist', undefined, async ({ tx }) => rowsOf<Record<string, unknown>>(await tx.execute(sql`
+        select c.id as "childId", i.name,
+            (select count(*)::int from app.speech_recordings r where r.child_id = c.id and r.deleted_at is null
+                and not exists (select 1 from app.speech_marks m where m.recording_id = r.id)) as "toReview",
+            (select max(a.created_at) from app.assessments a where a.child_id = c.id) as "lastAnswers",
+            (select max(l.done_on)::text from app.activity_logs l where l.child_id = c.id) as "lastPractice"
+        from app.children c join app.child_identities i on i.child_id = c.id
+        where c.archived_at is null and not app.is_guardian(c.id)
+        order by 3 desc, i.name`))),
+
+    // ---------- Community ----------
+    get('/community', undefined, ({ tx, caller }) => tx.select({
+        ...post(caller), replies: sql<number>`(select count(*)::int from app.community_posts r where r.parent_id = ${s.communityPosts}.id and r.approved_at is not null and r.hidden_at is null)`
+    }).from(s.communityPosts).where(and(isNull(s.communityPosts.parentId), isNull(s.communityPosts.hiddenAt),
+        // A moderator meets the waiting ones on the moderation page
+        or(isNotNull(s.communityPosts.approvedAt), eq(s.communityPosts.authorId, caller.accountId)))).orderBy(desc(s.communityPosts.createdAt)).limit(100)),
+    get('/community/:id', undefined, async ({ tx, caller, id }) => {
+        const [question] = await tx.select(post(caller)).from(s.communityPosts).where(and(eq(s.communityPosts.id, id), isNull(s.communityPosts.parentId), isNull(s.communityPosts.hiddenAt)));
+        if (!question) throw new ApiError(404, 'Not found');
+        const replies = await tx.select(post(caller)).from(s.communityPosts).where(and(eq(s.communityPosts.parentId, id), isNull(s.communityPosts.hiddenAt),
+            or(isNotNull(s.communityPosts.approvedAt), eq(s.communityPosts.authorId, caller.accountId)))).orderBy(s.communityPosts.createdAt).limit(300);
+        return { ...question, replies };
+    }),
+    send('post', '/community', z.strictObject({ topic: z.enum(s.communityTopic.enumValues), title: z.string().trim().min(3).max(200), body: z.string().trim().min(3).max(4000) }),
+        ({ tx, caller, body }) => addPost(tx, caller, { ...body, parentId: null })),
+    send('post', '/community/:id/replies', z.strictObject({ body: z.string().trim().min(1).max(4000) }), async ({ tx, caller, id, body }) => {
+        const [question] = await tx.select({ topic: s.communityPosts.topic }).from(s.communityPosts).where(eq(s.communityPosts.id, id));
+        if (!question) throw new ApiError(404, 'Not found');
+        return addPost(tx, caller, { ...body, title: '', topic: question.topic, parentId: id });
+    }),
+    send('post', '/community/:id/flags', z.strictObject({ reason: z.string().trim().min(1).max(500) }), async ({ tx, caller, id, body }) => {
+        await tx.insert(s.communityFlags).values({ postId: id, accountId: caller.accountId, reason: body.reason });
+        return { ok: true };
+    }),
+    {
+        method: 'delete', path: '/community/:id', run: async ({ tx, id }) => {
+            const [done] = rowsOf<{ ok: boolean }>(await tx.execute(sql`select app.hide_post(${id}) as ok`));
+            if (!done.ok) throw new ApiError(403, 'You are not allowed to do this');
+            return { ok: true };
+        }
+    },
+    get('/moderation', undefined, async ({ tx, caller }) => {
+        await mustModerate(tx);
+        const flags = await tx.select({ postId: s.communityFlags.postId, reason: s.communityFlags.reason }).from(s.communityFlags)
+            .innerJoin(s.communityPosts, eq(s.communityPosts.id, s.communityFlags.postId))
+            // Approving again settles the reports made before it
+            .where(and(isNull(s.communityPosts.hiddenAt), sql`${s.communityFlags.createdAt} > coalesce(${s.communityPosts.approvedAt}, '-infinity')`));
+        const posts = await tx.select(post(caller)).from(s.communityPosts).where(and(isNull(s.communityPosts.hiddenAt),
+            or(isNull(s.communityPosts.approvedAt), inArray(s.communityPosts.id, flags.map(f => f.postId))))).orderBy(s.communityPosts.createdAt).limit(200);
+        return posts.map(p => ({ ...p, reports: flags.filter(f => f.postId === p.id).map(f => f.reason) }));
+    }),
+    {
+        method: 'post', path: '/moderation/:id/approve', run: async ({ tx, id }) => {
+            const [done] = rowsOf<{ ok: boolean }>(await tx.execute(sql`select app.approve_post(${id}) as ok`));
+            if (!done.ok) throw new ApiError(403, 'You are not allowed to do this');
+            return { ok: true };
+        }
+    },
 
     // ---------- Clinic staff ----------
     get('/clinics/:id/staff', undefined, ({ tx, id }) => tx

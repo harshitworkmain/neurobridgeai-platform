@@ -36,6 +36,13 @@
       "when": 1798135634244,
       "tag": "0004_speech",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798136537101,
+      "tag": "0005_plan_visits_community",
+      "breakpoints": true
     }
   ]
 }

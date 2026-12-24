@@ -262,6 +262,106 @@ export const speechMarks = app.table('speech_marks', {
     createdAt: createdAt()
 }, t => [index().on(t.recordingId, t.id), index().on(t.childId)]);
 
+// ---------- Therapy plan ----------
+
+export const goalEnd = app.enum('goal_end', ['reached', 'changed', 'stopped']);
+export const activityFeeling = app.enum('activity_feeling', ['easy', 'right', 'hard']);
+
+export const goals = app.table('goals', {
+    id: id(),
+    childId: uuid().notNull().references(() => children.id),
+    title: text().notNull(),
+    detail: text().notNull().default(''),
+    createdBy: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt(),
+    endedAt: at(),
+    endReason: goalEnd()
+}, t => [index().on(t.childId)]);
+
+/** Something the family does at home towards a goal. */
+export const activities = app.table('activities', {
+    id: id(),
+    childId: uuid().notNull().references(() => children.id),
+    goalId: uuid().notNull().references(() => goals.id),
+    title: text().notNull(),
+    timesAWeek: integer().notNull(),
+    createdBy: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt(),
+    endedAt: at()
+}, t => [index().on(t.childId), check('times_a_week', sql`${t.timesAWeek} between 1 and 21`)]);
+
+export const activityLogs = app.table('activity_logs', {
+    /** Made by the browser, so sending twice adds nothing */
+    id: uuid().primaryKey(),
+    childId: uuid().notNull().references(() => children.id),
+    activityId: uuid().notNull().references(() => activities.id),
+    doneOn: date().notNull(),
+    feeling: activityFeeling().notNull(),
+    note: text().notNull().default(''),
+    loggedBy: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt()
+}, t => [index().on(t.childId, t.doneOn)]);
+
+// ---------- Appointments ----------
+
+export const appointmentPlace = app.enum('appointment_place', ['clinic', 'home', 'phone']);
+
+export const appointments = app.table('appointments', {
+    id: id(),
+    childId: uuid().notNull().references(() => children.id),
+    /** The professional the family will meet */
+    accountId: uuid().notNull().references(() => accounts.id),
+    startsAt: at().notNull(),
+    minutes: integer().notNull(),
+    place: appointmentPlace().notNull(),
+    createdBy: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt(),
+    cancelledAt: at()
+}, t => [index().on(t.childId, t.startsAt), index().on(t.accountId, t.startsAt), check('minutes', sql`${t.minutes} between 5 and 240`)]);
+
+export const visitNotes = app.table('visit_notes', {
+    id: bigint({ mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    childId: uuid().notNull().references(() => children.id),
+    appointmentId: uuid().notNull().references(() => appointments.id),
+    body: text().notNull(),
+    /** False keeps the note between the linked professionals */
+    forFamily: boolean().notNull(),
+    writtenBy: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt()
+}, t => [index().on(t.childId), index().on(t.appointmentId)]);
+
+// ---------- Community ----------
+
+export const communityTopic = app.enum('community_topic', ['daily_life', 'speech', 'school', 'services', 'parents']);
+
+/** Chosen by the platform owner with `npm run moderator:add`. */
+export const moderators = app.table('moderators', {
+    accountId: uuid().primaryKey().references(() => accounts.id),
+    createdAt: createdAt(),
+    endedAt: at()
+});
+
+/** Questions and replies. Nobody else sees one until a moderator approves it, and nobody ever sees who wrote it. */
+export const communityPosts = app.table('community_posts', {
+    id: id(),
+    parentId: uuid(),
+    topic: communityTopic().notNull(),
+    title: text().notNull().default(''),
+    body: text().notNull(),
+    byProfessional: boolean().notNull(),
+    authorId: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt(),
+    approvedAt: at(),
+    hiddenAt: at()
+}, t => [index().on(t.parentId), index().on(t.authorId, t.createdAt)]);
+
+export const communityFlags = app.table('community_flags', {
+    postId: uuid().notNull().references(() => communityPosts.id),
+    accountId: uuid().notNull().references(() => accounts.id),
+    reason: text().notNull(),
+    createdAt: createdAt()
+}, t => [primaryKey({ columns: [t.postId, t.accountId] })]);
+
 // ---------- Audit ----------
 
 /** Append-only. The server's database role has no right to change or delete rows. */

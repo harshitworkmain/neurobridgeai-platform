@@ -82,5 +82,11 @@ app.post('/test/clinic/:code', async (req, res) => {
     await db.insert(s.clinicMembers).values({ clinicId: clinic.id, accountId: admin.id, role: 'clinic_admin' });
     res.json(clinic);
 });
+// What the platform owner does with `npm run moderator:add`
+app.post('/test/moderator/:code', async (req, res) => {
+    const [person] = await db.select().from(s.accounts).where(eq(s.accounts.code, req.params.code));
+    await db.insert(s.moderators).values({ accountId: person.id });
+    res.end();
+});
 app.get('/ready', (_req, res) => void res.end());
 app.listen(PORT, '127.0.0.1');

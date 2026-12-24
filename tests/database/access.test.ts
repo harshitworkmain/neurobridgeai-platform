@@ -32,7 +32,8 @@ const outsiders = {
 
 const childTables = [
     s.childIdentities, s.guardians, s.careLinks, s.consents, s.childPacks, s.diagnoses, s.assessments, s.assessmentResults, s.gameSessions, s.gameEvents,
-    s.speechHistories, s.speechTargets, s.speechRecordings, s.speechMarks, s.auditLog
+    s.speechHistories, s.speechTargets, s.speechRecordings, s.speechMarks,
+    s.goals, s.activities, s.activityLogs, s.appointments, s.visitNotes, s.auditLog
 ];
 
 const clinicId = randomUUID();
@@ -70,6 +71,9 @@ const play = (who: Caller, childId: string, sessionId: string = randomUUID()) =>
 const roundA = randomUUID();
 const soundA = randomUUID();
 let targetA: string;
+let goalA: string, activityA: string, visitA: string;
+const meeting = (by: Caller) => ({ childId: childA, accountId: clinician.accountId, startsAt: new Date(Date.now() + 86_400_000), minutes: 30, place: 'clinic' as const, createdBy: by.accountId });
+const practice = (who: Caller, activityId: string) => ({ id: randomUUID(), childId: childA, activityId, doneOn: new Date().toISOString().slice(0, 10), feeling: 'right' as const, loggedBy: who.accountId });
 const speechTarget = (who: Caller) => ({ childId: childA, title: 'x', stage: 'practise' as const, kind: 'word' as const, language: 'en', items: ['cat'], createdBy: who.accountId });
 const sound = (who: Caller, targetId: string, id: string = soundA) => ({
     id, childId: childA, targetId, item: 'cat', mimeType: 'audio/webm', durationMs: 1, helped: false, recordedBy: who.accountId
@@ -119,6 +123,14 @@ before(async () => {
     await as(parentA, tx => tx.insert(s.speechRecordings).values(sound(parentA, target.id)));
     await as(clinician, tx => tx.insert(s.speechMarks).values({ childId: childA, recordingId: soundA, mark: 'right', markedBy: clinician.accountId }));
     targetA = target.id;
+    await as(clinician, async tx => {
+        const [goal] = await tx.insert(s.goals).values({ childId: childA, title: 'x', createdBy: clinician.accountId }).returning();
+        const [activity] = await tx.insert(s.activities).values({ childId: childA, goalId: goal.id, title: 'x', timesAWeek: 1, createdBy: clinician.accountId }).returning();
+        const [visit] = await tx.insert(s.appointments).values(meeting(clinician)).returning();
+        await tx.insert(s.activityLogs).values(practice(clinician, activity.id));
+        await tx.insert(s.visitNotes).values({ childId: childA, appointmentId: visit.id, body: 'x', forFamily: true, writtenBy: clinician.accountId });
+        [goalA, activityA, visitA] = [goal.id, activity.id, visit.id];
+    });
 });
 
 test('a saved game round cannot be added to later, even by its owner', async () => {
@@ -172,6 +184,13 @@ for (const [name, who] of Object.entries(outsiders)) {
         await refused(as(who, tx => tx.insert(s.speechRecordings).values(sound(who, targetA, randomUUID()))));
         await refused(as(who, tx => tx.insert(s.speechMarks).values({ childId: childA, recordingId: soundA, mark: 'right', markedBy: me })));
         assert.equal(await changed(who, tx => tx.update(s.speechRecordings).set({ deletedAt: new Date() }).where(eq(s.speechRecordings.id, soundA)).returning()), 0);
+        await refused(as(who, tx => tx.insert(s.goals).values({ childId: childA, title: 'x', createdBy: me })));
+        await refused(as(who, tx => tx.insert(s.activities).values({ childId: childA, goalId: goalA, title: 'x', timesAWeek: 1, createdBy: me })));
+        await refused(as(who, tx => tx.insert(s.activityLogs).values(practice(who, activityA))));
+        await refused(as(who, tx => tx.insert(s.appointments).values(meeting(who))));
+        await refused(as(who, tx => tx.insert(s.visitNotes).values({ childId: childA, appointmentId: visitA, body: 'x', forFamily: true, writtenBy: me })));
+        assert.equal(await changed(who, tx => tx.update(s.goals).set({ endedAt: new Date(), endReason: 'stopped' }).where(eq(s.goals.id, goalA)).returning()), 0);
+        assert.equal(await changed(who, tx => tx.update(s.appointments).set({ cancelledAt: new Date() }).where(eq(s.appointments.id, visitA)).returning()), 0);
         await refused(decide(who, childA, 'research', true));
         assert.equal(await changed(who, tx => tx.update(s.childIdentities).set({ name: 'x' }).where(eq(s.childIdentities.childId, childA)).returning()), 0);
         assert.equal(await changed(who, tx => tx.update(s.children).set({ archivedAt: new Date() }).where(eq(s.children.id, childA)).returning()), 0);
@@ -280,4 +299,17 @@ test('without the sign-in step the server role sees nothing', async () => {
         return [await tx.select().from(s.children), await tx.select().from(s.accounts), await tx.select().from(s.clinics)].flat();
     });
     assert.equal(rows.length, 0);
+});
+
+test('community posts cannot approve themselves, hide their author’s job or be changed directly', async () => {
+    const post = (who: Caller, extra = {}) => as(who, tx => tx.insert(s.communityPosts).values({ topic: 'speech', title: 'x', body: 'x', authorId: who.accountId, byProfessional: false, ...extra }));
+    await post(parentA);
+    await refused(post(parentA, { approvedAt: new Date() }));
+    await refused(post(parentA, { byProfessional: true }));
+    await refused(post(clinician));
+    await refused(post(parentB, { authorId: parentA.accountId }));
+    await refused(post(noAccount));
+    await refused(as(parentA, tx => tx.update(s.communityPosts).set({ approvedAt: new Date() })));
+    await refused(as(parentA, tx => tx.insert(s.moderators).values({ accountId: parentA.accountId })));
+    assert.equal((await as(parentB, tx => tx.select().from(s.communityPosts))).length, 0);
 });

@@ -103,6 +103,7 @@ test('bubbles: touching one pops it, and the round runs to its end', async ({ br
     await finish(page);
     await page.getByRole('link', { name: 'Back to the games' }).click();
     await page.getByRole('link', { name: /Watch: Bubble Pop/ }).click();
+    await expect(page.getByRole('slider')).toBeVisible();
     await expect(page.getByText('Finished')).toBeVisible();
     await expect(number(page, 'Bubbles popped')).toHaveText('3');
 });
@@ -149,6 +150,7 @@ async function watch(page: Page, name: string) {
     await finish(page);
     await page.getByRole('link', { name: 'Back to the games' }).click();
     await page.getByRole('link', { name: new RegExp(`Watch: ${name}`) }).click();
+    await expect(page.getByRole('slider')).toBeVisible();
     await expect(page.getByText('Finished')).toBeVisible();
     await page.getByRole('slider').press('Home');
     await accessible(page);
