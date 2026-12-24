@@ -18,6 +18,12 @@
     "preview": "vite preview",
     "clinic:create": "node server/database/create-clinic.ts",
     "moderator:add": "node server/database/add-moderator.ts",
+    "backup": "node server/database/backup.ts save",
+    "backup:check": "node server/database/backup.ts check",
+    "backup:restore": "node server/database/backup.ts restore",
+    "research:export": "node server/research/export.ts",
+    "research:repeat": "node server/research/repeat.ts",
+    "docs:api": "node server/api/describe.ts",
     "test:browser": "playwright test -c playwright.portal.config.ts"
   },
   "dependencies": {
@@ -68,7 +74,9 @@
     "@playwright/test": "^1.66.1",
     "@tailwindcss/postcss": "^4.1.18",
     "@types/express": "^5.0.6",
+    "@types/fhir": "^0.0.44",
     "@types/node": "^26.6.12",
+    "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.2.5",
     "@types/react-dom": "^19.2.3",

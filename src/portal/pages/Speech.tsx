@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
 import { get, post, remove } from '../api.ts';
 import { formatDate } from '../i18n.ts';
+import { check, type SoundProblem } from '../loudness.ts';
 import { Back, Button, ButtonLink, Chip, Empty, Field, Notice, Problem, Section, Select, Steps, TextArea, Title, useProblem, Waiting } from '../ui.tsx';
 import { ChildTop, useChild, useConsents } from './Child.tsx';
 
@@ -179,7 +180,7 @@ const base64 = (blob: Blob) => new Promise<string>((resolve, reject) => {
     reader.onerror = () => reject(reader.error);
     reader.readAsDataURL(blob);
 });
-type Taken = { id: string; blob: Blob; url: string; durationMs: number };
+type Taken = { id: string; blob: Blob; url: string; durationMs: number; problem: SoundProblem };
 
 /** One thing at a time: hear it, say it, listen back, keep it or try again. */
 export function PractisePage() {
@@ -228,7 +229,9 @@ export function PractisePage() {
             stream.getTracks().forEach(track => track.stop());
             const blob = new Blob(parts, { type: machine.mimeType });
             setRecording(false);
-            setTaken({ id: crypto.randomUUID(), blob, url: URL.createObjectURL(blob), durationMs: Math.round(performance.now() - started) });
+            const id = crypto.randomUUID();
+            setTaken({ id, blob, url: URL.createObjectURL(blob), durationMs: Math.round(performance.now() - started), problem: null });
+            void check(blob).then(found => setTaken(now => now?.id === id ? { ...now, problem: found } : now));
         };
         recorder.current = machine;
         machine.start();
@@ -262,6 +265,7 @@ export function PractisePage() {
             {taken ? (
                 <div className="space-y-5">
                     <audio controls src={taken.url} aria-label={t('speech.listenBack')} />
+                    <div role="status">{taken.problem && <Notice tone="warning">{t(`speech.problems.${taken.problem}`)}</Notice>}</div>
                     <p className="font-medium">{t('speech.helped')}</p>
                     <div className="flex flex-wrap justify-center gap-3">
                         <Button disabled={save.isPending} onClick={() => save.mutate({ helped: false, item })}>{t('speech.keepAlone')}</Button>

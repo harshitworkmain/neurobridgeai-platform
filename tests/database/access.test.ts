@@ -31,7 +31,7 @@ const outsiders = {
 };
 
 const childTables = [
-    s.childIdentities, s.guardians, s.careLinks, s.consents, s.childPacks, s.diagnoses, s.assessments, s.assessmentResults, s.gameSessions, s.gameEvents,
+    s.childIdentities, s.guardians, s.careLinks, s.consents, s.childPacks, s.diagnoses, s.assessments, s.assessmentResults, s.resultReviews, s.guardianChecks, s.gameSessions, s.gameEvents,
     s.speechHistories, s.speechTargets, s.speechRecordings, s.speechMarks,
     s.goals, s.activities, s.activityLogs, s.appointments, s.visitNotes, s.auditLog
 ];
@@ -70,7 +70,9 @@ const play = (who: Caller, childId: string, sessionId: string = randomUUID()) =>
 });
 const roundA = randomUUID();
 const soundA = randomUUID();
-let targetA: string;
+let targetA: string, resultA: string;
+const signOff = (who: Caller) => ({ childId: childA, resultId: resultA, verdict: 'agree' as const, reviewedBy: who.accountId });
+const idCheck = (who: Caller) => ({ childId: childA, guardianId: parentA.accountId, clinicId, document: 'passport' as const, checkedBy: who.accountId });
 let goalA: string, activityA: string, visitA: string;
 const meeting = (by: Caller) => ({ childId: childA, accountId: clinician.accountId, startsAt: new Date(Date.now() + 86_400_000), minutes: 30, place: 'clinic' as const, createdBy: by.accountId });
 const practice = (who: Caller, activityId: string) => ({ id: randomUUID(), childId: childA, activityId, doneOn: new Date().toISOString().slice(0, 10), feeling: 'right' as const, loggedBy: who.accountId });
@@ -112,7 +114,12 @@ before(async () => {
     const v = visit(parentA, childA);
     await as(parentA, async tx => {
         await tx.insert(s.assessments).values(v);
-        await tx.insert(s.assessmentResults).values({ assessmentId: v.id, childId: childA, scorer: 'rules', scorerVersion: '3', advice: 'urgent', detail: {} });
+        const [r] = await tx.insert(s.assessmentResults).values({ assessmentId: v.id, childId: childA, scorer: 'rules', scorerVersion: '3', advice: 'urgent', detail: {} }).returning();
+        resultA = r.id;
+    });
+    await as(clinician, async tx => {
+        await tx.insert(s.resultReviews).values(signOff(clinician));
+        await tx.insert(s.guardianChecks).values(idCheck(clinician));
     });
     await play(parentA, childA, roundA);
     await decide(parentA, childA, 'voice', true);
@@ -179,6 +186,9 @@ for (const [name, who] of Object.entries(outsiders)) {
         await refused(as(who, tx => tx.insert(s.diagnoses).values({ childId: childA, codeSystem: 't', code: '1', label: 'x', recordedBy: me })));
         await refused(as(who, tx => tx.insert(s.childPacks).values({ childId: childA, packKey: 'speech', addedBy: me })));
         await refused(as(who, tx => tx.insert(s.careLinks).values({ childId: childA, clinicId, accountId: unlinkedClinician.accountId, grantedBy: me })));
+        await refused(as(who, tx => tx.insert(s.resultReviews).values(signOff(who))));
+        await refused(as(who, tx => tx.insert(s.guardianChecks).values(idCheck(who))));
+        await refused(as(who, tx => tx.select().from(s.visitReminders)));
         await refused(play(who, childA));
         await refused(as(who, tx => tx.insert(s.speechTargets).values(speechTarget(who))));
         await refused(as(who, tx => tx.insert(s.speechRecordings).values(sound(who, targetA, randomUUID()))));
@@ -196,6 +206,11 @@ for (const [name, who] of Object.entries(outsiders)) {
         assert.equal(await changed(who, tx => tx.update(s.children).set({ archivedAt: new Date() }).where(eq(s.children.id, childA)).returning()), 0);
     });
 }
+
+test('parents can neither sign off a result nor confirm their own ID', async () => {
+    await refused(as(parentA, tx => tx.insert(s.resultReviews).values(signOff(parentA))));
+    await refused(as(parentA, tx => tx.insert(s.guardianChecks).values(idCheck(parentA))));
+});
 
 test('an ended link cannot be opened again by the professional', async () => {
     assert.equal(await changed(endedClinician, tx => tx.update(s.careLinks).set({ endedAt: null }).returning()), 0);

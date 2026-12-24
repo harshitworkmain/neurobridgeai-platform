@@ -4,15 +4,17 @@ import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { get, patch, post, supabase, type StaffMember } from '../api.ts';
 import { useMe } from '../session.tsx';
-import { Button, CalmSwitch, Field, Problem, Section, Select, Title, useProblem, Waiting } from '../ui.tsx';
-import { KeyRound, ShieldCheck, UserPlus, UsersRound, Volume2 } from 'lucide-react';
+import { Button, CalmSwitch, Field, Problem, Section, Select, Switch, Title, useProblem, Waiting } from '../ui.tsx';
+import { Bell, KeyRound, ShieldCheck, UserPlus, UsersRound, Volume2 } from 'lucide-react';
 import { SignOut } from '../SignOut.tsx';
 import { SecondStep } from './Access.tsx';
 
 export function AccountPage() {
     const { t } = useTranslation();
     const me = useMe();
+    const problem = useProblem();
     const [settingUp, setSettingUp] = useState(false);
+    const remind = useMutation({ mutationFn: (emailReminders: boolean) => patch('/me', { emailReminders }), onSuccess: () => me.refetch() });
     const factors = useQuery({
         queryKey: ['factors'], queryFn: async () => {
             const { data, error } = await supabase.auth.mfa.listFactors();
@@ -38,6 +40,12 @@ export function AccountPage() {
                 {factors.data === undefined ? <Waiting error={factors.error} retry={factors.refetch} />
                     : factors.data > 0 ? <p>{t('mfa.on')}</p>
                         : <><p>{t('mfa.off')}</p><Button onClick={() => setSettingUp(true)}>{t('mfa.setUp')}</Button></>}
+            </Section>
+            <Section title={t('account.reminders')} icon={Bell}>
+                <Problem>{remind.error && problem(remind.error)}</Problem>
+                {me.data.canEmail
+                    ? <Switch on={remind.isPending ? remind.variables : me.data.account.emailReminders} onChange={remind.mutate} title={t('account.remindMe')} text={t('account.remindText')} />
+                    : <p>{t('account.noEmail')}</p>}
             </Section>
             <Section title={t('calm.section')} icon={Volume2}><CalmSwitch /></Section>
             <SignOut />

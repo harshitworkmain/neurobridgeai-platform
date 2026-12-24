@@ -9,6 +9,8 @@ import { demoQuestionsHindi } from '../engines/demoQuestions.hi.ts';
 import * as s from '../database/schema.ts';
 import { DAYS_BEFORE_DELETION } from '../database/cleanup.ts';
 import type { FileStore } from '../files.ts';
+import { canEmail } from '../email.ts';
+import { exchange, leave, relays, signal } from './calls.ts';
 import type { Caller, Transaction } from '../database/session.ts';
 
 export class ApiError extends Error {
@@ -33,6 +35,8 @@ const get = (path: string, reads: string | undefined, run: Route['run']): Route 
 const send = <B extends z.ZodType>(method: 'post' | 'patch', path: string, body: B, run: (c: Context<z.infer<B>>) => Promise<unknown>): Route =>
     ({ method, path, body, run });
 
+/** A video visit opens this long before its time, and closes this long after its end. The app shows its button by the same times. */
+const CALL_EARLY = 15 * 60_000, CALL_LATE = 60 * 60_000;
 const name = z.string().trim().min(1).max(100);
 const purpose = z.enum(s.consentPurpose.enumValues);
 const code = z.string().trim().min(6).max(20);
@@ -101,21 +105,21 @@ export const routes: Route[] = [
     // ---------- The signed-in person ----------
     get('/me', undefined, async ({ tx, caller }) => {
         const [account] = await tx.select().from(s.accounts).where(eq(s.accounts.id, caller.accountId));
-        if (!account) return { account: null, roles: [], moderator: false, needsSecondStep: false };
+        if (!account) return { account: null, roles: [], moderator: false, needsSecondStep: false, canEmail: false };
         if (account.disabledAt) throw new ApiError(403, 'This account is switched off');
         const roles = await tx.select({ clinicId: s.clinicMembers.clinicId, clinicName: s.clinics.name, role: s.clinicMembers.role }).from(s.clinicMembers)
             .innerJoin(s.clinics, eq(s.clinics.id, s.clinicMembers.clinicId))
             .where(and(eq(s.clinicMembers.accountId, caller.accountId), isNull(s.clinicMembers.endedAt)));
         const moderator = (await tx.select().from(s.moderators).where(and(eq(s.moderators.accountId, caller.accountId), isNull(s.moderators.endedAt)))).length > 0;
         // Clinic staff see no records until they finish the second sign-in step
-        return { account, roles, moderator, needsSecondStep: (roles.length > 0 || moderator || account.requiresSecondStep) && caller.aal !== 'aal2' };
+        return { account, roles, moderator, canEmail: canEmail(), needsSecondStep: (roles.length > 0 || moderator || account.requiresSecondStep) && caller.aal !== 'aal2' };
     }),
     send('post', '/me', z.strictObject({ displayName: name, locale: z.enum(['en', 'hi']).default('en') }), async ({ tx, caller, body }) => {
         await tx.insert(s.accounts).values({ id: caller.accountId, ...body });
         return { id: caller.accountId };
     }),
 
-    send('patch', '/me', z.strictObject({ displayName: name.optional(), locale: z.enum(['en', 'hi']).optional(), requiresSecondStep: z.literal(true).optional() })
+    send('patch', '/me', z.strictObject({ displayName: name.optional(), locale: z.enum(['en', 'hi']).optional(), requiresSecondStep: z.literal(true).optional(), emailReminders: z.boolean().optional() })
         .refine(b => Object.keys(b).length > 0, 'Nothing to change'), async ({ tx, caller, body }) => {
         if (body.requiresSecondStep && caller.aal !== 'aal2') throw new ApiError(403, 'Finish the second step first');
         await tx.update(s.accounts).set(body).where(eq(s.accounts.id, caller.accountId));
@@ -154,7 +158,10 @@ export const routes: Route[] = [
         const guardians = await tx.select({ accountId: s.guardians.accountId, name: s.accounts.displayName, relationship: s.guardians.relationship })
             .from(s.guardians).innerJoin(s.accounts, eq(s.accounts.id, s.guardians.accountId))
             .where(and(eq(s.guardians.childId, childId), isNull(s.guardians.endedAt)));
-        return { ...child, name: identity.name, packs, diagnoses, guardians, mine: guardians.some(g => g.accountId === caller.accountId) };
+        const checks = await tx.select({ guardianId: s.guardianChecks.guardianId, at: s.guardianChecks.createdAt, clinicName: s.clinics.name }).from(s.guardianChecks)
+            .innerJoin(s.clinics, eq(s.clinics.id, s.guardianChecks.clinicId)).where(eq(s.guardianChecks.childId, childId)).orderBy(desc(s.guardianChecks.createdAt));
+        const checked = (accountId: string) => { const c = checks.find(x => x.guardianId === accountId); return c ? { at: c.at, clinicName: c.clinicName } : null; };
+        return { ...child, name: identity.name, packs, diagnoses, guardians: guardians.map(g => ({ ...g, checked: checked(g.accountId) })), mine: guardians.some(g => g.accountId === caller.accountId) };
     }),
     send('patch', '/children/:childId', z.strictObject({ name }), async ({ tx, childId, body }) => {
         const rows = await tx.update(s.childIdentities).set({ name: body.name, updatedAt: new Date() })
@@ -167,6 +174,14 @@ export const routes: Route[] = [
             await tx.insert(s.guardians).values({ childId, accountId: await accountFor(tx, body.code), relationship: body.relationship });
             return { ok: true };
         }),
+    /** Clinic staff looked at a guardian's ID in person. Only the kind of document is kept. */
+    send('post', '/children/:childId/guardian-checks', z.strictObject({ guardianId: z.uuid(), document: z.enum(s.idDocument.enumValues) }), async ({ tx, caller, childId, body }) => {
+        const [link] = await tx.select({ clinicId: s.careLinks.clinicId }).from(s.careLinks)
+            .where(and(eq(s.careLinks.childId, childId), eq(s.careLinks.accountId, caller.accountId), isNull(s.careLinks.endedAt)));
+        if (!link) throw new ApiError(403, 'Only a linked professional can do this');
+        await tx.insert(s.guardianChecks).values({ childId, clinicId: link.clinicId, checkedBy: caller.accountId, ...body });
+        return { ok: true };
+    }),
     // Nothing is deleted here. A daily job does it once the waiting time is over (server/database/cleanup.ts).
     send('post', '/children/:childId/deletion', z.strictObject({}), async ({ tx, childId }) => {
         const rows = await tx.update(s.children).set({ deleteRequestedAt: sql`now()` }).where(eq(s.children.id, childId)).returning();
@@ -228,15 +243,43 @@ export const routes: Route[] = [
 
     // ---------- Assessments ----------
     get('/instruments/demo-10', undefined, async () => ({
-        validated: false, questions: BEHAVIORAL_QUESTIONNAIRE.map(({ id, text, domain }: Record<'id' | 'text' | 'domain', string>) => ({ id, domain, text: { en: text, hi: demoQuestionsHindi[id] } }))
+        validated: false, questions: BEHAVIORAL_QUESTIONNAIRE.map(({ id, text, domain, risk_if }: Record<'id' | 'text' | 'domain' | 'risk_if', string>) => ({ id, domain, concernIf: risk_if, text: { en: text, hi: demoQuestionsHindi[id] } }))
     })),
-    get('/children/:childId/assessments', 'assessments', ({ tx, childId }) => tx
-        .select({
-            id: s.assessments.id, createdAt: s.assessments.createdAt, packKey: s.assessments.packKey,
-            scorerVersion: s.assessmentResults.scorerVersion, advice: s.assessmentResults.advice, concernShare: s.assessmentResults.concernShare
-        })
-        .from(s.assessments).innerJoin(s.assessmentResults, eq(s.assessmentResults.assessmentId, s.assessments.id))
-        .where(eq(s.assessments.childId, childId)).orderBy(desc(s.assessments.createdAt)).limit(200)),
+    get('/children/:childId/assessments', 'assessments', async ({ tx, childId }) => {
+        const results = await tx.select({
+            id: s.assessments.id, resultId: s.assessmentResults.id, createdAt: s.assessments.createdAt, packKey: s.assessments.packKey,
+            instrument: s.assessments.instrument, instrumentVersion: s.assessments.instrumentVersion, answers: s.assessments.answers, answeredBy: s.accounts.displayName,
+            scorer: s.assessmentResults.scorer, scorerVersion: s.assessmentResults.scorerVersion, advice: s.assessmentResults.advice, concernShare: s.assessmentResults.concernShare
+        }).from(s.assessments).innerJoin(s.assessmentResults, eq(s.assessmentResults.assessmentId, s.assessments.id))
+            .leftJoin(s.accounts, eq(s.accounts.id, s.assessments.recordedBy))
+            .where(eq(s.assessments.childId, childId)).orderBy(desc(s.assessments.createdAt)).limit(200);
+        const reviews = await tx.select({ id: s.resultReviews.id, resultId: s.resultReviews.resultId, verdict: s.resultReviews.verdict, note: s.resultReviews.note, at: s.resultReviews.createdAt, by: s.accounts.displayName })
+            .from(s.resultReviews).leftJoin(s.accounts, eq(s.accounts.id, s.resultReviews.reviewedBy)).where(eq(s.resultReviews.childId, childId)).orderBy(desc(s.resultReviews.id));
+        return results.map(r => ({ ...r, reviews: reviews.filter(v => v.resultId === r.resultId) }));
+    }),
+    /** A professional signs off a result. The result itself never changes. */
+    send('post', '/children/:childId/results/:id/reviews', z.strictObject({ verdict: z.enum(s.reviewVerdict.enumValues), note: z.string().trim().max(2000) }),
+        async ({ tx, caller, childId, id, body }) => {
+            await tx.insert(s.resultReviews).values({ childId, resultId: id, reviewedBy: caller.accountId, ...body });
+            return { ok: true };
+        }),
+
+    /** What happened when, newest first. Free text stays on its own page. */
+    get('/children/:childId/timeline', 'timeline', async ({ tx, childId }) => rowsOf<{ at: string; kind: string; text: string; n: number | null; total: number | null }>(await tx.execute(sql`
+        select at, kind, text, n, total from (
+            select created_at as at, 'answers' as kind, advice as text, null::int as n, null::int as total from app.assessment_results where child_id = ${childId}
+            union all select created_at, 'review', verdict::text, null, null from app.result_reviews where child_id = ${childId}
+            union all select created_at, 'diagnosis', label, null, null from app.diagnoses where child_id = ${childId}
+            union all select created_at, 'goal', title, null, null from app.goals where child_id = ${childId}
+            union all select ended_at, 'goal_' || end_reason, title, null, null from app.goals where child_id = ${childId} and ended_at is not null
+            union all select starts_at, 'visit', place::text, null, null from app.appointments where child_id = ${childId} and cancelled_at is null and starts_at < now()
+            union all select max(created_at), 'measure', game_key, count(*)::int, null from app.game_sessions
+                where child_id = ${childId} and mode = 'measure' and end_reason = 'finished' group by game_key, created_at::date
+            union all select max(m.created_at), 'speech', t.title, count(*) filter (where m.mark = 'right')::int, count(*)::int
+                from (select distinct on (recording_id) recording_id, mark, created_at from app.speech_marks where child_id = ${childId} order by recording_id, id desc) m
+                join app.speech_recordings r on r.id = m.recording_id join app.speech_targets t on t.id = r.target_id
+                where m.mark <> 'unclear' group by t.id, t.title, m.created_at::date
+        ) x order by at desc limit 300`)).map(r => ({ ...r, at: new Date(r.at) }))),
     send('post', '/children/:childId/assessments', visitBody, async ({ tx, caller, childId, body }) => {
         const analysis = runFullAnalysis({
             attention_series: [], session_duration: 0, ...body.camera, questionnaire_responses: body.answers
@@ -414,6 +457,21 @@ export const routes: Route[] = [
             return { ok: true };
         }
     },
+    /** Both sides of a video visit call this every second or so. See calls.ts. */
+    send('post', '/children/:childId/appointments/:id/call', z.strictObject({
+        peer: z.uuid(), received: z.int().min(-1), to: z.uuid().nullable(), signals: z.array(signal).max(50), leave: z.boolean().optional()
+    }), async ({ tx, caller, childId, id, body }) => {
+        const [visit] = await tx.select().from(s.appointments).where(and(eq(s.appointments.id, id), eq(s.appointments.childId, childId), eq(s.appointments.place, 'video'), isNull(s.appointments.cancelledAt)));
+        if (!visit) throw new ApiError(404, 'Not found');
+        const [{ family }] = rowsOf<{ family: boolean }>(await tx.execute(sql`select app.is_guardian(${childId}) as family`));
+        // Another professional who follows the child may see the visit, but not walk into it
+        if (!family && visit.accountId !== caller.accountId) throw new ApiError(403, 'This visit is not yours');
+        const side = visit.accountId === caller.accountId ? 'professional' : 'family';
+        if (body.leave) { leave(id, side, body.peer); return { left: true }; }
+        const start = visit.startsAt.getTime();
+        if (Date.now() < start - CALL_EARLY || Date.now() > start + visit.minutes * 60_000 + CALL_LATE) throw new ApiError(409, 'The call is open only around the time of the visit');
+        return { side, ...exchange(id, side, body.peer, body.received, body.signals, body.to), ...(body.received < 0 && { relays: relays() }) };
+    }),
     send('post', '/children/:childId/appointments/:id/notes', z.strictObject({ body: z.string().trim().min(1).max(5000), forFamily: z.boolean() }),
         async ({ tx, caller, childId, id, body }) => {
             await tx.insert(s.visitNotes).values({ childId, appointmentId: id, writtenBy: caller.accountId, ...body });

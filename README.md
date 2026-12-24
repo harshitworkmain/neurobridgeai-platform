@@ -160,6 +160,10 @@ The demo still uses SQLite. Its replacement is being built beside it:
 - `npm run test:browser` tests that app in a real browser, with a pretend login service. Set `PLAYWRIGHT_CHANNEL=msedge` to use Edge.
 - To try it by hand without the internet database, set `LOCAL_DATABASE=.local-db` in `.env`, then start the server and `npm run dev`.
 - `npm run clinic:create -- "Name" CODE` makes a clinic and its first admin.
+- A video visit goes straight between the two devices (`src/portal/call.ts`). The server only introduces them (`server/api/calls.ts`) and keeps that in memory, so run one server process.
+- `server/jobs.ts` holds the work the server does by itself: deleting old sounds and records, and email reminders.
+- `docs/openapi.json` describes the API. `npm run docs:api` makes it from the routes, and a test fails when it is out of date.
+- [docs/safety/running.md](docs/safety/running.md) explains backups, monitoring, email, video relays and research exports. Beside it are the [risk file](docs/safety/risks.md) and the [plan for a data breach](docs/safety/breach-plan.md).
 - `npm run db:generate` writes a migration after a table change, and `npm run db:migrate` applies new ones.
 
 ---

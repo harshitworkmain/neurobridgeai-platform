@@ -9,7 +9,7 @@ import { Scene } from '../Scene.tsx';
 import { Avatar, ButtonLink, Chip, Empty, Section, Waiting, Words } from '../ui.tsx';
 
 type Work = { childId: string; toReview: number; lastAnswers: string | null; lastPractice: string | null };
-type ComingVisit = { id: string; childId: string; childName: string; startsAt: string; place: 'clinic' | 'home' | 'phone' };
+type ComingVisit = { id: string; childId: string; childName: string; startsAt: string; place: 'clinic' | 'home' | 'phone' | 'video' };
 export const when = (date: string) => formatDate(date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 /** A small calendar page. The full date is always written beside it. */
 export const DayMark = ({ date }: { date: string }) => (

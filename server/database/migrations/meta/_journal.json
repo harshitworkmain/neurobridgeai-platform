@@ -57,6 +57,13 @@
       "when": 1798138899794,
       "tag": "0007_delete_a_record",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798142905764,
+      "tag": "0008_video_reviews_checks",
+      "breakpoints": true
     }
   ]
 }

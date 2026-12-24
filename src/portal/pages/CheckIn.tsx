@@ -2,14 +2,13 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { ArrowRight, Check, Clock, Pencil, RotateCcw, SkipForward, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
-import { get, post, type CheckIn } from '../api.ts';
+import { get, post, type CheckIn, type Instrument } from '../api.ts';
 import { useDraft } from '../draft.ts';
 import { useMe } from '../session.tsx';
 import { Back, Button, ButtonLink, Emergency, Notice, Problem, Steps, useProblem, useStepHeading, Waiting, Words } from '../ui.tsx';
 import { Advice, useChild } from './Child.tsx';
 
 type Answer = 'yes' | 'no' | null;
-type Instrument = { questions: { id: string; domain: string; text: { en: string; hi: string } }[] };
 /** `at` is -1 before the first question. The visit's id is made once, so sending again after a lost connection cannot save it twice. */
 type Draft = { visitId: string; answers: Record<string, Answer>; at: number };
 const fresh = (): Draft => ({ visitId: crypto.randomUUID(), answers: {}, at: -1 });

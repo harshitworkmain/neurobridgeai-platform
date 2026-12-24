@@ -33,10 +33,10 @@ export function keep(accountId: string, childId: string, round: Round, running: 
 const keysOf = (accountId: string) => Object.keys(localStorage).filter(k => k.startsWith(prefix(accountId)));
 export const isWaiting = (accountId: string, roundId: string) => localStorage.getItem(prefix(accountId) + roundId) !== null;
 
-let sending: Promise<void> | null = null;
-/** Sends what is waiting. What cannot be sent now stays for the next try. */
+let sending = Promise.resolve();
+/** Sends what is waiting, one call after the other. What cannot be sent now stays for the next try. */
 export function sendWaiting(accountId: string) {
-    sending ??= (async () => {
+    sending = sending.then(async () => {
         await written();
         for (const key of keysOf(accountId)) {
             const item = await unseal<Waiting>(localStorage.getItem(key));
@@ -52,6 +52,6 @@ export function sendWaiting(accountId: string) {
                 else if (!(error instanceof ApiFailure)) break; // offline
             }
         }
-    })().finally(() => { sending = null; });
+    }).catch(() => {});
     return sending;
 }

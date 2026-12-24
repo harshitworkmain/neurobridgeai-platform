@@ -34,23 +34,30 @@ export const remove = <T = unknown>(path: string) => request<T>('DELETE', path);
 export type Role = 'clinician' | 'therapist' | 'clinic_admin';
 export type Purpose = 'care' | 'camera' | 'voice' | 'research';
 export type Me = {
-    account: { id: string; displayName: string; locale: string; code: string } | null;
+    account: { id: string; displayName: string; locale: string; code: string; emailReminders: boolean } | null;
     roles: { clinicId: string; clinicName: string; role: Role }[];
     moderator: boolean;
     needsSecondStep: boolean;
+    /** Whether this server can send emails */
+    canEmail: boolean;
 };
 /** `deleteOn` is set while the record waits to be deleted */
 export type ChildSummary = { id: string; name: string; birthMonth: string; mine: boolean; deleteOn: string | null };
 export type Child = ChildSummary & {
     homeLanguages: string[];
     packs: { key: string; name: string }[];
-    diagnoses: { id: string; label: string; diagnosedOn: string | null }[];
-    guardians: { accountId: string; name: string; relationship: string }[];
+    diagnoses: { id: string; codeSystem: string; code: string; label: string; diagnosedOn: string | null }[];
+    guardians: { accountId: string; name: string; relationship: string; checked: { at: string; clinicName: string } | null }[];
 };
 export type Consent = { id: number; purpose: Purpose; granted: boolean; givenAt: string };
 export type ConsentDocument = { id: string; purpose: Purpose; version: number; locale: string; body: string };
 export type CareLink = { id: string; accountId: string; name: string; clinicName: string; since: string };
 export type Practitioner = { accountId: string; name: string; clinicId: string; clinicName: string; role: Role; registrationNumber: string | null };
-export type CheckIn = { id: string; createdAt: string; advice: 'urgent' | 'monitor' | 'routine' | 'incomplete' };
+export type CheckIn = {
+    id: string; resultId: string; createdAt: string; advice: 'urgent' | 'monitor' | 'routine' | 'incomplete';
+    instrument: string; instrumentVersion: string; scorer: string; scorerVersion: string; answers: Record<string, 'yes' | 'no' | undefined>; answeredBy: string | null;
+    reviews: { id: number; verdict: 'agree' | 'disagree' | 'cannot_tell'; note: string; at: string; by: string | null }[];
+};
+export type Instrument = { questions: { id: string; domain: string; concernIf: 'yes' | 'no'; text: { en: string; hi: string } }[] };
 export type LogEntry = { at: string; action: string; entity: string; by: string | null };
 export type StaffMember = { accountId: string; name: string; role: Role };

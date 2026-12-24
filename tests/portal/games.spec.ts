@@ -346,3 +346,22 @@ test('calm mode: stays on, hides lively games, and waits for a press before spea
     await expect(page.getByText('Calm Mode was on')).toBeVisible();
     await expect(number(page, 'Repeats asked for')).toHaveText('0');
 });
+
+test('after eight rounds in a day comes a break, and only a grown-up can allow more', async ({ browser }) => {
+    const { page } = await newPerson(browser, 'Tired');
+    await addChild(page, 'Eager');
+    const id = page.url().split('/').at(-1);
+    const round = { gameKey: 'memory', mode: 'measure', endReason: 'finished', gameVersion: 1, level: 1, seed: 1, helped: null, device: {}, createdAt: new Date().toISOString(), startedAt: new Date().toISOString() };
+    await page.route(`**/api/v2/children/${id}/games`, route => route.fulfill({ json: Array.from({ length: 8 }, (_, i) => ({ ...round, id: String(i) })) }));
+    await page.goto(`/app/children/${id}/games/play/memory/play`);
+    await expect(page.getByRole('heading', { name: 'Time for a break' })).toBeVisible();
+    await accessible(page);
+    await page.getByRole('button', { name: 'Grown-ups: play more today' }).click();
+    const [a, b] = (await page.getByRole('dialog').locator('label').innerText()).match(/\d+/g)!.map(Number);
+    await page.getByRole('dialog').getByRole('textbox').fill(String(a + b + 1));
+    await page.getByRole('button', { name: 'Allow' }).click();
+    await expect(page.getByRole('dialog')).toBeVisible();
+    await page.getByRole('dialog').getByRole('textbox').fill(String(a + b));
+    await page.getByRole('button', { name: 'Allow' }).click();
+    await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
+});

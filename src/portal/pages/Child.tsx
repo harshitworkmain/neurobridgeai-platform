@@ -1,14 +1,22 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowRight, CalendarDays, Check, CircleHelp, FileText, Gamepad2, HeartPulse, ListChecks, MessageCircleQuestion, Mic, Plus, ShieldCheck, Stethoscope, Trash2, UserRound, type LucideIcon } from 'lucide-react';
+import { ArrowRight, BadgeCheck, CalendarDays, Check, CircleHelp, FileText, Gamepad2, HeartPulse, ListChecks, MessageCircleQuestion, Mic, Plus, ShieldCheck, Stethoscope, Trash2, UserRound, type LucideIcon } from 'lucide-react';
+import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useParams } from 'react-router-dom';
 import { get, post, remove, type CheckIn, type Child, type Consent } from '../api.ts';
 import { formatDate } from '../i18n.ts';
-import { Avatar, Back, Button, ButtonLink, Chip, Empty, Field, Notice, Problem, Section, Title, useProblem, Waiting } from '../ui.tsx';
+import { Avatar, Back, Button, ButtonLink, Chip, Empty, Field, Notice, Problem, Section, Select, Title, useProblem, Waiting } from '../ui.tsx';
 
 export const useChild = (id: string) => useQuery({ queryKey: ['child', id], queryFn: () => get<Child>(`/children/${id}`) });
 export const useConsents = (id: string) => useQuery({ queryKey: ['child', id, 'consents'], queryFn: () => get<Consent[]>(`/children/${id}/consents`) });
+
+type Diagnosis = Child['diagnoses'][number];
+/** Listed ones in the reader's language, others as the professional wrote them */
+export const diagnosisName = (t: TFunction<'texts'>, d: Diagnosis) => {
+    const name = d.codeSystem === 'icd-11' ? t(`child.conditions.${d.code as '6A02'}`, { defaultValue: d.label }) : d.label;
+    return d.diagnosedOn ? `${name} (${formatDate(d.diagnosedOn)})` : name;
+};
 
 /** The way back, and the other parts of the same record. */
 export function ChildTop({ child }: { child: Child }) {
@@ -22,7 +30,7 @@ export function ChildTop({ child }: { child: Child }) {
     }, []);
     const parts: [string, string, boolean][] = [
         ['games', t('games.title'), true], ['speech', t('speech.title'), child.packs.some(p => p.key === 'speech')], ['plan', t('plan.title'), true],
-        ['visits', t('visits.title'), true], ['report', t('report.tab'), true], ['sharing', t('sharing.permissions'), child.mine]
+        ['visits', t('visits.title'), true], ['timeline', t('timeline.title'), true], ['report', t('report.tab'), true], ['sharing', t('sharing.permissions'), child.mine]
     ];
     return (
         <div className="space-y-2 print:hidden">
@@ -108,6 +116,8 @@ export function ChildPage() {
     const addPack = useMutation({ mutationFn: (packKey: string) => post(`/children/${id}/packs`, { packKey }), onSuccess: refresh });
     const addDiagnosis = useMutation({ mutationFn: (body: unknown) => post(`/children/${id}/diagnoses`, body), onSuccess: refresh });
 
+    const check = useMutation({ mutationFn: (body: unknown) => post(`/children/${id}/guardian-checks`, body), onSuccess: refresh });
+    const [condition, setCondition] = useState('');
     const [monthAgo] = useState(() => Date.now() - 30 * 24 * 3600 * 1000);
 
     const failed = child.error ?? consents.error ?? checkIns.error;
@@ -140,8 +150,10 @@ export function ChildPage() {
         event.preventDefault();
         const form = event.currentTarget;
         const data = new FormData(form);
-        const label = String(data.get('label')).trim();
-        addDiagnosis.mutate({ codeSystem: 'text', code: label.slice(0, 40), label, diagnosedOn: data.get('diagnosedOn') || null }, { onSuccess: () => form.reset() });
+        const typed = String(data.get('label') ?? '').trim();
+        const what = condition === 'other' ? { codeSystem: 'text', code: typed.slice(0, 40), label: typed }
+            : { codeSystem: 'icd-11', code: condition, label: t(`child.conditions.${condition as '6A02'}`, { lng: 'en' }) };
+        addDiagnosis.mutate({ ...what, diagnosedOn: data.get('diagnosedOn') || null }, { onSuccess: () => { form.reset(); setCondition(''); } });
     }
 
     return (
@@ -162,12 +174,12 @@ export function ChildPage() {
             )}
             <Section title={t('child.results')} icon={HeartPulse}>
                 {checkIns.data.length === 0 && <Empty icon={MessageCircleQuestion}>{t('child.noResults')}</Empty>}
-                {checkIns.data[0] && <><p className="text-slate-600">{formatDate(checkIns.data[0].createdAt)}</p><Advice level={checkIns.data[0].advice} /></>}
+                {checkIns.data[0] && <><p className="text-slate-600">{formatDate(checkIns.data[0].createdAt)}</p><Advice level={checkIns.data[0].advice} /><p>{checkIns.data[0].reviews[0] ? t(`results.verdicts.${checkIns.data[0].reviews[0].verdict}`) : t('results.none')}</p><ButtonLink look="secondary" to={`results/${checkIns.data[0].id}`}>{t('results.open')}</ButtonLink></>}
                 {checkIns.data.length > 1 && (
                     <ul className="divide-y divide-slate-200">
                         {checkIns.data.slice(1).map(c => {
                             const Icon = advice[c.advice][0];
-                            return <li key={c.id} className="flex items-center gap-3 py-3"><Icon aria-hidden className="size-5 shrink-0 text-slate-600" /><span className="flex-1">{t(`advice.${c.advice}`)}</span><span className="text-slate-600">{formatDate(c.createdAt)}</span></li>;
+                            return <li key={c.id} className="flex items-center gap-3 py-3"><Icon aria-hidden className="size-5 shrink-0 text-slate-600" /><Link className="flex min-h-11 flex-1 items-center font-semibold underline" to={`results/${c.id}`}>{t(`advice.${c.advice}`)}</Link><span className="text-slate-600">{formatDate(c.createdAt)}</span></li>;
                         })}
                     </ul>
                 )}
@@ -175,11 +187,11 @@ export function ChildPage() {
             <Section title={t('child.about')} icon={UserRound}>
                 <dl className="grid gap-x-8 gap-y-5 sm:grid-cols-2">
                     <div><dt className="text-sm text-slate-600">{t('child.languages')}</dt><dd className="font-semibold">{child.data.homeLanguages.map(l => languages[l] ?? l).join(', ') || '—'}</dd></div>
-                    <div><dt className="text-sm text-slate-600">{t('child.guardians')}</dt><dd className="font-semibold">{child.data.guardians.map(g => g.name).join(', ')}</dd></div>
+                    <div><dt className="text-sm text-slate-600">{t('child.guardians')}</dt><dd className="space-y-1 font-semibold">{child.data.guardians.map(g => <span key={g.accountId} className="flex flex-wrap items-center gap-2">{g.name}{g.checked && <Chip tone="good" icon={BadgeCheck}>{t('identity.checked', { clinic: g.checked.clinicName })}</Chip>}</span>)}</dd></div>
                     <div><dt className="text-sm text-slate-600">{t('child.areas')}</dt><dd className="font-semibold">{child.data.packs.map(p => area(p.key)).join(', ') || t('child.noAreas')}</dd></div>
                     <div>
                         <dt className="text-sm text-slate-600">{t('child.diagnoses')}</dt>
-                        <dd className="font-semibold">{child.data.diagnoses.map(d => d.diagnosedOn ? `${d.label} (${formatDate(d.diagnosedOn)})` : d.label).join(', ') || t('child.noDiagnoses')}</dd>
+                        <dd className="font-semibold">{child.data.diagnoses.map(d => diagnosisName(t, d)).join(', ') || t('child.noDiagnoses')}</dd>
                     </div>
                 </dl>
                 <Problem>{addPack.error && problem(addPack.error)}</Problem>
@@ -196,13 +208,27 @@ export function ChildPage() {
                         <form onSubmit={submitDiagnosis} className="space-y-5">
                             <Problem>{addDiagnosis.error && problem(addDiagnosis.error)}</Problem>
                             <div className="grid gap-5 sm:grid-cols-2">
-                                <Field label={t('child.diagnosis')} name="label" maxLength={200} required />
+                                <Select label={t('child.diagnosis')} required options={{ '': t('app.choose'), ...t('child.conditions', { returnObjects: true }) }} value={condition} onChange={e => setCondition(e.target.value)} />
+                                {condition === 'other' && <Field label={t('child.otherDiagnosis')} name="label" maxLength={200} required />}
                                 <Field label={t('child.diagnosedOn')} name="diagnosedOn" type="date" />
                             </div>
                             <Button type="submit" disabled={addDiagnosis.isPending}>{t('app.save')}</Button>
                         </form>
                     </Section>
                 )}
+            {!mine && child.data.guardians.some(g => !g.checked) && (
+                <Section title={t('identity.title')} icon={BadgeCheck}>
+                    <p>{t('identity.text')}</p>
+                    <form className="space-y-5" onSubmit={e => { e.preventDefault(); check.mutate(Object.fromEntries(new FormData(e.currentTarget))); }}>
+                        <Problem>{check.error && problem(check.error)}</Problem>
+                        <div className="grid gap-5 sm:grid-cols-2">
+                            <Select label={t('identity.who')} name="guardianId" options={Object.fromEntries(child.data.guardians.filter(g => !g.checked).map(g => [g.accountId, g.name]))} />
+                            <Select label={t('identity.document')} name="document" required defaultValue="" options={{ '': t('app.choose'), ...t('identity.documents', { returnObjects: true }) }} />
+                        </div>
+                        <Button type="submit" disabled={check.isPending}>{t('identity.save')}</Button>
+                    </form>
+                </Section>
+            )}
         </div>
     );
 }

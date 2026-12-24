@@ -3,7 +3,7 @@ export const en = {
         name: 'Neurobridge', loading: 'Loading…', slow: 'This is taking longer than usual. It is still loading, and nothing has been decided or lost.', offline: 'You are offline. What you enter stays on this device until the internet is back.', menu: 'Main menu', parts: 'Parts of this record', next: 'Next', leave: 'Save and leave', skip: 'Skip to content', signOut: 'Sign out', account: 'Account', home: 'Home', back: 'Back',
         save: 'Save', cancel: 'Cancel', testNotice: 'Test version. Use made-up details only, never a real child’s.',
         notConfigured: 'Signing in is not set up on this server yet.', demo: 'See the public demo', notFound: 'We could not find that page.', retry: 'Try again',
-        language: 'Language'
+        language: 'Language', choose: 'Choose…'
     },
     error: {
         general: 'Something went wrong. Please try again.', offline: 'We could not reach the server. Check your internet and try again.',
@@ -53,6 +53,11 @@ export const en = {
         results: 'Past answers', noResults: 'No answers yet.', about: 'About', languages: 'Home languages', guardians: 'Family', areas: 'Areas followed', addArea: 'Follow {{area}}',
         noAreas: 'None chosen yet.', diagnoses: 'Diagnoses', noDiagnoses: 'None recorded. Only a professional can add one.',
         diagnosis: 'Diagnosis', diagnosedOn: 'Date (if known)', addDiagnosis: 'Record a diagnosis',
+        otherDiagnosis: 'Name of the diagnosis',
+        conditions: {
+            '6A02': 'Autism spectrum disorder', '6A01': 'Developmental speech or language disorder', '6A05': 'Attention deficit hyperactivity disorder', '6A03': 'Developmental learning disorder',
+            '6A04': 'Developmental motor coordination disorder', '6A00': 'Disorder of intellectual development', other: 'Another one'
+        },
         areaNames: { autism: 'Autism', speech: 'Speech and language', attention: 'Attention', learning: 'Learning', movement: 'Movement' }
     },
     tiles: {
@@ -91,12 +96,13 @@ export const en = {
         type: 'Type “{{name}}” to confirm', button: 'Delete the record', waitingTitle: 'This record will be deleted', waiting: 'Everything about {{name}} will be deleted for good on {{date}}. Until then nothing new is saved and professionals cannot see it.', stop: 'Keep the record', on: 'Will be deleted on {{date}}'
     },
     log: {
-        title: 'Who opened or changed this record', note: 'Your own visits are left out.', none: 'Nothing yet.', someone: 'Someone', read: 'opened', insert: 'added', update: 'changed',
+        title: 'Who opened or changed this record', note: 'Your own visits are left out.', none: 'Nothing yet.', someone: 'Someone', read: 'opened', insert: 'added', update: 'changed', export: 'copied without the name',
         entities: {
             'child profile': 'the profile', consents: 'permissions', 'care team': 'the care team', assessments: 'answers', assessment_results: 'a result', children: 'the child', child_identities: 'the name',
             'speech therapy': 'speech therapy', 'a voice recording': 'a voice recording', speech_histories: 'the speech background', speech_targets: 'a practice list', speech_recordings: 'a voice recording', speech_marks: 'a mark',
             'therapy plan': 'the therapy plan', appointments: 'visits', goals: 'a goal', activities: 'an activity', activity_logs: 'home practice', visit_notes: 'a visit note',
-            games: 'game rounds', game_sessions: 'a game round', guardians: 'the family', care_links: 'access', child_packs: 'an area', diagnoses: 'a diagnosis'
+            games: 'game rounds', game_sessions: 'a game round', guardians: 'the family', care_links: 'access', child_packs: 'an area', diagnoses: 'a diagnosis',
+            timeline: 'the timeline', result_reviews: 'a sign-off', guardian_checks: 'an ID check', research: 'results for research'
         }
     },
     clinic: {
@@ -118,7 +124,7 @@ export const en = {
         play: 'Play', measure: 'Measure', playText: 'Gets easier or harder to suit the child.', measureText: 'The same short round for every child, so rounds can be compared.',
         start: 'Start', stop: 'Stop', stopTitle: 'Stop the game?', stopText: 'Grown-ups: type the answer to stop.', sum: 'What is {{a}} + {{b}}?', goOn: 'Keep playing',
         wellDone: 'All done!', helped: 'Did someone help the child?', yes: 'Yes', no: 'No', again: 'Play again', toGames: 'Back to the games', saved: 'Saved.', waiting: 'Saved on this device. It will be sent when the internet is back.',
-        enough: 'That is a lot of rounds for one day. A break may be a good idea.', needsConsent: 'The family must first agree to storing answers.',
+        enough: 'That is a lot of rounds for one day. A break may be a good idea.', breakTitle: 'Time for a break', breakText: 'You played a lot today. The games will be here tomorrow.', more: 'Grown-ups: play more today', moreText: 'Type the answer to allow more rounds today.', allow: 'Allow', needsConsent: 'The family must first agree to storing answers.',
         numbers: 'What happened', round: '{{game}}, level {{level}}', watch: 'Watch', replay: 'Replay', playReplay: 'Play', pause: 'Pause', time: 'Time', seconds: '{{n}} seconds',
         ends: { finished: 'Finished', stopped: 'Stopped early', idle: 'Ended after a long pause', closed: 'The page was closed' },
         reasons: { more: 'one step on after a finished round', first: 'first round', easy: 'last round was easy', hard: 'last round was hard', right: 'last round was about right', top: 'highest level', bottom: 'lowest level', 'not-finished': 'last round was not finished', offline: 'last round not available', measure: 'same for every child' },
@@ -164,6 +170,7 @@ export const en = {
         listen: 'Listen', mark: 'Mark', marks: { right: 'Right', close: 'Close', not_yet: 'Not yet', unclear: 'Cannot tell' }, note: 'Note for the family (optional)', noteFrom: 'From the therapist:',
         erase: 'Delete', sure: 'Delete this sound for good?', count: '{{n}} of {{total}}', model: 'Hear it', record: 'Speak', stop: 'Stop', recording: 'Recording…', retry: 'Try again', listenBack: 'Your recording',
         helped: 'Keep this one?', keepAlone: 'Yes, said alone', keepHelped: 'Yes, with help', sent: 'The therapist can listen to these now.',
+        problems: { quiet: 'This is very quiet. Move closer and try again.', loud: 'This is too loud and may sound broken. Move back a little and try again.', noisy: 'There may be other noise. Try again in a quieter place.' },
         noMicrophone: 'We cannot use the microphone. Allow it in your browser, then try again.', noVoice: 'This device has no voice for this language. Say it to your child yourself.'
     },
     plan: {
@@ -174,7 +181,8 @@ export const en = {
     },
     visits: {
         title: 'Visits', open: 'See visits', coming: 'Coming visits', noneComing: 'No visits planned.', past: 'Past visits', add: 'Plan a visit', nobody: 'First give a professional access under “Permissions and sharing”.', with: 'With', day: 'Day', time: 'Time',
-        minutes: 'Minutes', place: 'Where', places: { clinic: 'At the clinic', home: 'At home', phone: 'By phone' }, length: '{{n}} minutes', cancel: 'Cancel visit', noReminder: 'Neurobridge does not send reminders yet. Agree on the time with each other first.',
+        minutes: 'Minutes', place: 'Where', places: { clinic: 'At the clinic', home: 'At home', phone: 'By phone', video: 'Video call' }, length: '{{n}} minutes', cancel: 'Cancel visit', noReminder: 'This server does not send reminders. Agree on the time with each other first.',
+        reminder: 'Agree on the time with each other first. You can turn on email reminders on your Account page.', videoSoon: 'You can join from 15 minutes before.',
         addNote: 'Write a note', note: 'Note', whoReads: 'Who can read it', readers: { professionals: 'Linked professionals only', family: 'The family too' }, shared: 'shared with the family', private: 'professionals only'
     },
     community: {
@@ -186,7 +194,35 @@ export const en = {
         answers: 'Answers', noAnswers: 'No answers yet.', answer: 'Answer', yourAnswer: 'Your answer', takeBack: 'Take back', report: 'Report', reason: 'What is wrong with it?', reported: 'Thank you. A moderator will look at it.',
         moderate: 'Posts to check', moderatorRules: 'Hide anything that names or shows a child, sells something, promises a cure, tells people to stop a treatment, or attacks someone.', queueEmpty: 'Nothing to check.', isAnswer: 'An answer', reportedFor: 'Reported:', approve: 'Approve', hide: 'Hide'
     },
+    call: {
+        title: 'Video visit', join: 'Join the call', again: 'Join again', leave: 'Leave', over: 'You left the call', back: 'Back to visits', mute: 'Mute', muted: 'Muted', hide: 'Camera off', hidden: 'Camera is off', mine: 'Your picture', theirs: 'The other person',
+        before: ['Sit with your child in a quiet, bright place.', 'Your browser will ask for the camera and microphone. You can turn the camera off.', 'Neurobridge does not record the call.', 'If the call does not work, phone each other instead.'],
+        noDevices: 'We cannot use your microphone. Allow it in your browser, then try again.',
+        states: {
+            waiting: 'Waiting for the other person…', connecting: 'Connecting…', connected: 'Connected', failed: 'The two devices cannot reach each other. Try another internet connection, or phone each other.',
+            replaced: 'This call was opened on another page or device.', closed: 'This call is not open now.'
+        }
+    },
+    timeline: {
+        title: 'Timeline', text: 'What happened when, newest first.', none: 'Nothing yet.', rounds: '{{game}}, rounds in Measure mode: {{n}}', marks: '{{right}} of {{total}} marked right',
+        kinds: {
+            answers: 'Questions answered', review: 'A professional looked at a result', diagnosis: 'Diagnosis recorded', goal: 'New goal', goal_reached: 'Goal reached', goal_changed: 'Goal changed', goal_stopped: 'Goal stopped',
+            visit: 'Visit', measure: 'Games', speech: 'Recordings marked'
+        }
+    },
+    results: {
+        title: 'Answers from {{date}}', open: 'See the answers behind this', reviews: 'What a professional says', none: 'No professional has looked at this yet.', verdict: 'Do you agree with this advice?',
+        verdicts: { agree: 'A professional agrees with this advice', disagree: 'A professional does not agree with this advice', cannot_tell: 'A professional cannot tell from these answers' },
+        choices: { agree: 'Yes', disagree: 'No', cannot_tell: 'I cannot tell from these answers' }, note: 'Why (optional)', noteHint: 'The family can read this.', sign: 'Sign off', why: 'How this advice came about', count: '{{n}} of {{total}} answers raise a concern.',
+        rule: 'One gives “Talk to a clinician”. Three or more give “Please see a clinician”. These limits have not been tested.', concern: 'Concern', versions: 'Answered by {{by}}. Questions: {{questions}}. Rules: {{rules}}.'
+    },
+    identity: {
+        title: 'Check a parent’s ID', checked: 'ID checked at {{clinic}}', who: 'Who is it?', document: 'Document you looked at', save: 'I have checked it',
+        text: 'Meet the person, look at an official ID and see that the name and face match. Do not copy it or write down its number. Neurobridge keeps only the kind of document, the date and your name.',
+        documents: { aadhaar: 'Aadhaar', passport: 'Passport', voter_id: 'Voter ID', driving_licence: 'Driving licence', other: 'Another official ID' }
+    },
     report: {
+        download: 'Download for a hospital', downloadText: 'The download is a FHIR file, which hospital systems can read. It holds the child’s name and results, so keep it safe.',
         title: 'Summary for {{name}}', tab: 'Summary', open: 'Make a summary', print: 'Print or save as PDF', made: 'Made on {{date}}', notes: 'Notes from visits',
         limits: 'This page repeats what was saved in Neurobridge. It is not a diagnosis or a medical report. The questions and games have not been tested as screening tools.'
     },
@@ -213,6 +249,9 @@ export const en = {
             }
         }
     },
-    account: { title: 'Account', yourCode: 'Your code', codeText: 'Give this to a family or clinic that wants to add you.' }
+    account: {
+        title: 'Account', yourCode: 'Your code', codeText: 'Give this to a family or clinic that wants to add you.', reminders: 'Reminders',
+        remindMe: 'Email me before a visit', remindText: 'One email the day before. It never names a child.', noEmail: 'This server cannot send emails yet.'
+    }
 };
 export type Texts = typeof en;

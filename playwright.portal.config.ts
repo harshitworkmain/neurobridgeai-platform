@@ -7,10 +7,11 @@ export default defineConfig({
     fullyParallel: true,
     forbidOnly: Boolean(process.env.CI),
     reporter: 'list',
-    timeout: 60_000,
+    workers: 4, // more of them can fill the memory of a laptop
+    timeout: 120_000,
     expect: { timeout: 10_000 },
-    use: { baseURL: 'http://127.0.0.1:5183', screenshot: 'only-on-failure', locale: 'en-IN', timezoneId: 'Asia/Kolkata', permissions: ['microphone'],
-        // A pretend microphone that beeps
+    use: { baseURL: 'http://127.0.0.1:5183', screenshot: 'only-on-failure', locale: 'en-IN', timezoneId: 'Asia/Kolkata', permissions: ['microphone', 'camera'],
+        // A pretend camera, and a pretend microphone that beeps
         launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] }
     },
     projects: [

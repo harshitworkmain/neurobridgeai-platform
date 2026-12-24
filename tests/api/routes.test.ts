@@ -75,6 +75,9 @@ const bodies: Record<string, () => unknown> = {
     'patch /children/:childId': () => ({ name: 'Renamed' }),
     'post /children/:childId/deletion': () => ({}),
     'post /children/:childId/packs': () => ({ packKey: 'speech' }),
+    'post /children/:childId/guardian-checks': () => ({ guardianId: people.parentA.id, document: 'passport' }),
+    'post /children/:childId/results/:id/reviews': () => ({ verdict: 'agree', note: '' }),
+    'post /children/:childId/appointments/:id/call': () => ({ peer: randomUUID(), received: -1, to: null, signals: [] }),
     'post /children/:childId/diagnoses': () => ({ codeSystem: 't', code: '1', label: 'x', diagnosedOn: null }),
     'post /children/:childId/consents': () => ({ purpose: 'research', documentId: docs.research, granted: true }),
     'post /children/:childId/care-links': () => ({ clinicId, accountId: people.unlinked.id }),
@@ -437,7 +440,8 @@ test('a parent deletes a record: closed at once, gone after 14 days, and any gua
         const to = `/children/${id}`;
         if (id === other) await ok(parentA, 'post', `${to}/consents`, { purpose: 'voice', documentId: docs.voice, granted: true });
         await ok(parentA, 'post', `${to}/packs`, { packKey: 'speech' });
-        await ok(parentA, 'post', `${to}/assessments`, visit());
+        await ok(clinician, 'post', `${to}/results/${(await ok(parentA, 'post', `${to}/assessments`, visit())).id}/reviews`, { verdict: 'agree', note: 'x' });
+        await ok(clinician, 'post', `${to}/guardian-checks`, { guardianId: parentA.id, document: 'aadhaar' });
         await ok(parentA, 'post', `${to}/games`, round());
         await ok(parentA, 'post', `${to}/speech/history`, { hearing: 'normal', concerns: '' });
         await ok(clinician, 'post', `${to}/diagnoses`, bodies['post /children/:childId/diagnoses']());
@@ -478,6 +482,69 @@ test('a parent deletes a record: closed at once, gone after 14 days, and any gua
     assert.deepEqual(await rowsAbout(other), untouched);
     assert.ok([...files.all.keys()].some(path => path.startsWith(other)));
     files.all.clear();
+});
+
+test('a professional signs off a result, and the family sees it and the timeline', async () => {
+    const { parentA, clinician } = people;
+    const at = `/children/${await sharedChild()}`;
+    const { id: resultId } = await ok(parentA, 'post', `${at}/assessments`, visit(3));
+    assert.equal((await call(parentA, 'post', `${at}/results/${resultId}/reviews`, { verdict: 'agree', note: '' })).status, 403);
+    await ok(clinician, 'post', `${at}/results/${resultId}/reviews`, { verdict: 'cannot_tell', note: 'Too few answers' });
+    await ok(clinician, 'post', `${at}/results/${resultId}/reviews`, { verdict: 'disagree', note: '' });
+    const [saved] = await ok(parentA, 'get', `${at}/assessments`);
+    assert.deepEqual(saved.reviews.map((r: any) => [r.verdict, r.by]), [['disagree', 'clinician'], ['cannot_tell', 'clinician']]);
+    assert.equal(saved.answers.q1, 'no');
+    await ok(clinician, 'post', `${at}/diagnoses`, { codeSystem: 'icd-11', code: '6A02', label: 'Autism spectrum disorder', diagnosedOn: null });
+    await ok(parentA, 'post', `${at}/games`, round({ mode: 'measure' }));
+    const { id: goal } = await ok(clinician, 'post', `${at}/goals`, { title: 'Waves', detail: '' });
+    await ok(clinician, 'post', `${at}/goals/${goal}/end`, { reason: 'reached' });
+    const line = await ok(parentA, 'get', `${at}/timeline`);
+    assert.deepEqual(line.map((x: any) => x.kind).sort(), ['answers', 'diagnosis', 'goal', 'goal_reached', 'measure', 'review', 'review']);
+    assert.ok(line.every((x: any, i: number) => i === 0 || x.at <= line[i - 1].at));
+});
+
+test('an ID check needs another person who is linked, and shows on the profile', async () => {
+    const { parentA, clinician, unlinked } = people;
+    const at = `/children/${await sharedChild()}`;
+    const body = { guardianId: parentA.id, document: 'passport' };
+    assert.equal((await call(parentA, 'post', `${at}/guardian-checks`, body)).status, 403);
+    assert.equal((await call(clinician, 'post', `${at}/guardian-checks`, { ...body, guardianId: unlinked.id })).status, 403);
+    assert.equal((await ok(parentA, 'get', at)).guardians[0].checked, null);
+    await ok(clinician, 'post', `${at}/guardian-checks`, body);
+    assert.equal((await ok(parentA, 'get', at)).guardians[0].checked.clinicName, 'Test clinic');
+});
+
+test('a video call opens only for the two sides of that visit, around its time', async () => {
+    const { parentA, clinician, unlinked, admin } = people;
+    const at = `/children/${await sharedChild()}`;
+    const plan = async (startsAt: Date, place = 'video') => (await ok(parentA, 'post', `${at}/appointments`, { accountId: clinician.id, startsAt: startsAt.toISOString(), minutes: 30, place })).id;
+    const soonVisit = `${at}/appointments/${await plan(new Date(Date.now() + 5 * 60_000))}/call`;
+    const [p, c] = [randomUUID(), randomUUID()];
+    const say = (peer: string, extra = {}) => ({ peer, received: -1, to: null, signals: [], ...extra });
+    const first = await ok(parentA, 'post', soonVisit, say(p));
+    assert.deepEqual([first.side, first.other, first.inbox], ['family', null, []]);
+    assert.ok(first.relays.length);
+    const second = await ok(clinician, 'post', soonVisit, say(c));
+    assert.deepEqual([second.side, second.other], ['professional', p]);
+    await ok(clinician, 'post', soonVisit, say(c, { received: 0, to: p, signals: [{ type: 'offer', sdp: 'x' }] }));
+    const got = await ok(parentA, 'post', soonVisit, say(p, { received: 0 }));
+    assert.deepEqual([got.other, got.inbox[0].signal], [c, { type: 'offer', sdp: 'x' }]);
+    assert.equal((await ok(parentA, 'post', soonVisit, say(p, { received: got.inbox[0].n }))).inbox.length, 0);
+
+    // Another professional who may read the record still cannot walk in
+    await ok(admin, 'post', `/clinics/${clinicId}/staff`, { code: unlinked.code, role: 'therapist', registrationNumber: null });
+    const link = await ok(parentA, 'post', `${at}/care-links`, { clinicId, accountId: unlinked.id });
+    assert.equal((await call(unlinked, 'post', soonVisit, say(randomUUID()))).status, 403);
+    await ok(parentA, 'delete', `${at}/care-links/${link.id}`);
+    assert.equal((await call(admin, 'post', soonVisit, say(randomUUID()))).status, 404);
+    assert.equal((await call(parentA, 'post', `${at}/appointments/${await plan(new Date(Date.now() + 3 * 3_600_000))}/call`, say(p))).status, 409);
+    assert.equal((await call(parentA, 'post', `${at}/appointments/${await plan(new Date(Date.now() + 5 * 60_000), 'phone')}/call`, say(p))).status, 404);
+    await ok(parentA, 'delete', soonVisit.replace('/call', ''));
+    assert.equal((await call(clinician, 'post', soonVisit, say(c, { received: 0 }))).status, 404, 'a cancelled visit ends the call');
+});
+
+test('the health check needs no sign-in and says nothing else', async () => {
+    assert.deepEqual(await ok(null, 'get', '/health'), { ok: true });
 });
 
 test('sounds past their date are deleted, and newer ones stay', async () => {

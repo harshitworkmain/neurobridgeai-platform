@@ -1,5 +1,5 @@
 import express, { type Request, type Response } from 'express';
-import { eq } from 'drizzle-orm';
+import { eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import * as s from '../database/schema.ts';
 import { asCaller, logRead, type Caller, type Database } from '../database/session.ts';
@@ -22,6 +22,11 @@ function toApiError(err: unknown): ApiError {
 export function createApi(db: Database, verifyToken: VerifyToken, files: FileStore) {
     const api = express.Router();
     api.use((_req, res, next) => { res.set({ 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'" }); next(); });
+    // For a service that watches whether the platform is up. Says nothing else.
+    api.get('/health', async (_req, res) => {
+        const ok = await db.execute(sql`select 1`).then(() => true, () => false);
+        res.status(ok ? 200 : 503).set('Cache-Control', 'no-store').json({ ok });
+    });
     api.use(express.json({ limit: '4mb' }));
 
     const handle = (route: Route) => async (req: Request, res: Response) => {

@@ -1,18 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
-import { get, type CheckIn } from '../api.ts';
+import { get, type CheckIn, type Instrument } from '../api.ts';
+import { healthRecord } from '../fhir.ts';
 import { stateAt, type Game, type GameEvent } from '../games/engine.ts';
 import { games, type GameKey } from '../games/index.ts';
 import { formatDate } from '../i18n.ts';
-import { Printer } from 'lucide-react';
+import { FileDown, Printer } from 'lucide-react';
 import { Button, Notice, Section, Title, Waiting } from '../ui.tsx';
-import { Advice, ChildTop, useChild } from './Child.tsx';
+import { Advice, ChildTop, diagnosisName, useChild, useConsents } from './Child.tsx';
 import { doneThisWeek, usePlan } from './Plan.tsx';
 import { useVisits } from './Visits.tsx';
 
 type Round = { id: string; gameKey: GameKey; mode: string; endReason: string; level: number; seed: number; startedAt: string };
-type Speech = { targets: { id: string; title: string; endedAt: string | null }[]; recordings: { targetId: string; mark: { mark: string } | null }[] };
+type Speech = { targets: { id: string; title: string; endedAt: string | null }[]; recordings: { id: string; targetId: string; item: string; createdAt: string; mark: { mark: string } | null }[] };
 
 /** The newest finished Measure round of each game, worked out again from its saved touches. */
 async function measured(childId: string) {
@@ -22,7 +23,7 @@ async function measured(childId: string) {
     return Promise.all([...newest.values()].map(async r => {
         const { events } = await get<{ events: GameEvent[] }>(`/children/${childId}/games/${r.id}`);
         const game = games[r.gameKey] as Game<unknown>;
-        return { key: r.gameKey, at: r.startedAt, numbers: Object.entries(game.measures(stateAt(game, r.seed, r.level, events))) };
+        return { id: r.id, key: r.gameKey, at: r.startedAt, numbers: Object.entries(game.measures(stateAt(game, r.seed, r.level, events))) };
     }));
 }
 
@@ -36,24 +37,37 @@ export function ReportPage() {
     const checkIns = useQuery({ queryKey: ['child', id, 'check-ins'], queryFn: () => get<CheckIn[]>(`/children/${id}/assessments`) });
     const speech = useQuery({ queryKey: ['child', id, 'speech'], queryFn: () => get<Speech>(`/children/${id}/speech`) });
     const rounds = useQuery({ queryKey: ['child', id, 'measured'], queryFn: () => measured(id) });
-    const all = [child, plan, visits, checkIns, speech, rounds];
-    if (!child.data || !plan.data || !visits.data || !checkIns.data || !speech.data || !rounds.data) {
+    const consents = useConsents(id);
+    const instrument = useQuery({ queryKey: ['demo-10'], queryFn: () => get<Instrument>('/instruments/demo-10') });
+    const all = [child, plan, visits, checkIns, speech, rounds, consents, instrument];
+    if (!consents.data || !instrument.data || !child.data || !plan.data || !visits.data || !checkIns.data || !speech.data || !rounds.data) {
         return <Waiting error={all.find(q => q.error)?.error} retry={() => all.forEach(q => q.error && q.refetch())} />;
     }
     const c = child.data;
     const latest = checkIns.data[0];
     const goals = plan.data.goals;
     const notes = visits.data.flatMap(v => v.notes.filter(n => n.forFamily).map(n => ({ ...n, visit: v.startsAt }))).slice(0, 10);
+    function download() {
+        const record = healthRecord({
+            child: c, results: checkIns.data!, questions: instrument.data!.questions, measured: rounds.data!, consents: consents.data!,
+            marks: speech.data!.recordings.flatMap(r => r.mark ? [{ ...r, mark: r.mark.mark }] : [])
+        });
+        const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: 'application/fhir+json' }));
+        // The file name says nothing about the child
+        Object.assign(document.createElement('a'), { href: url, download: 'neurobridge-record.json' }).click();
+        setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    }
     const lists = speech.data.targets.filter(x => !x.endedAt);
     return (
         <div className="space-y-6">
             <ChildTop child={c} />
-            <div className="flex flex-wrap items-end justify-between gap-4"><Title>{t('report.title', { name: c.name })}</Title><Button className="print:hidden" onClick={() => window.print()}><Printer aria-hidden className="size-5" />{t('report.print')}</Button></div>
+            <div className="flex flex-wrap items-end justify-between gap-4"><Title>{t('report.title', { name: c.name })}</Title><div className="flex flex-wrap gap-3 print:hidden"><Button onClick={() => window.print()}><Printer aria-hidden className="size-5" />{t('report.print')}</Button><Button look="secondary" onClick={download}><FileDown aria-hidden className="size-5" />{t('report.download')}</Button></div></div>
+            <p className="text-slate-600 print:hidden">{t('report.downloadText')}</p>
             <p>{t('home.born', { month: formatDate(c.birthMonth, { month: 'long', year: 'numeric' }) })}. {t('report.made', { date: formatDate(new Date().toISOString()) })}</p>
             <Notice tone="warning">{t('report.limits')}</Notice>
-            <Section title={t('child.diagnoses')}><p>{c.diagnoses.map(d => d.diagnosedOn ? `${d.label} (${formatDate(d.diagnosedOn)})` : d.label).join(', ') || t('child.noDiagnoses')}</p></Section>
+            <Section title={t('child.diagnoses')}><p>{c.diagnoses.map(d => diagnosisName(t, d)).join(', ') || t('child.noDiagnoses')}</p></Section>
             <Section title={t('child.results')}>
-                {latest ? <><p>{formatDate(latest.createdAt)}</p><Advice level={latest.advice} /><p>{t('checkIn.notValidated')}</p></> : <p>{t('child.noResults')}</p>}
+                {latest ? <><p>{formatDate(latest.createdAt)}</p><Advice level={latest.advice} />{latest.reviews[0] && <p><strong>{t(`results.verdicts.${latest.reviews[0].verdict}`)}</strong> ({[latest.reviews[0].by, formatDate(latest.reviews[0].at)].filter(Boolean).join(', ')})</p>}<p>{t('checkIn.notValidated')}</p></> : <p>{t('child.noResults')}</p>}
             </Section>
             <Section title={t('plan.title')}>
                 {goals.length === 0 && <p>{t('plan.noneYet')}</p>}

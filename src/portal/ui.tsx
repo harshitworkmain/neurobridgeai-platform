@@ -94,19 +94,21 @@ export function Select({ label, options, ...rest }: { label: string; options: Re
     );
 }
 
-export function CalmSwitch() {
-    const { t } = useTranslation();
-    const calm = useCalm();
+export function Switch({ on, onChange, title, text }: { on: boolean; onChange: (on: boolean) => void; title: string; text: string }) {
     return (
         <label className="flex min-h-11 cursor-pointer items-center gap-4">
             <span className="relative inline-flex shrink-0">
-                <input type="checkbox" role="switch" checked={calm} onChange={e => setCalm(e.target.checked)} className="peer absolute inset-0 z-10 size-full cursor-pointer opacity-0" />
+                <input type="checkbox" role="switch" checked={on} onChange={e => onChange(e.target.checked)} className="peer absolute inset-0 z-10 size-full cursor-pointer opacity-0" />
                 <span className="h-8 w-14 rounded-full bg-slate-500 transition-colors peer-checked:bg-primary-700 peer-focus-visible:outline-3 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-primary-500" />
                 <span className="absolute left-1 top-1 size-6 rounded-full bg-white transition-transform peer-checked:translate-x-6" />
             </span>
-            <span><strong className="block">{t('calm.title')}</strong><span className="text-slate-600">{t('calm.text')}</span></span>
+            <span><strong className="block">{title}</strong><span className="text-slate-600">{text}</span></span>
         </label>
     );
+}
+export function CalmSwitch() {
+    const { t } = useTranslation();
+    return <Switch on={useCalm()} onChange={setCalm} title={t('calm.title')} text={t('calm.text')} />;
 }
 
 export function Section({ title, icon: Icon, children, className = '' }: { title: string; icon?: LucideIcon; children: ReactNode; className?: string }) {

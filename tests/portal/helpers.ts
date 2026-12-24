@@ -55,7 +55,10 @@ export async function addChild(page: Page, name: string) {
 /** WCAG 2.2 AA rules that a program can check. People still have to check the rest. */
 export async function accessible(page: Page) {
     // Wait for movement that ends by itself
-    await page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.effect?.getTiming().iterations !== Infinity).map(a => a.finished.catch(() => {}))));
+    // Asked again and again, because the promise of a movement that was cut short may never settle
+    const moving = () => page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running' && a.effect?.getTiming().iterations !== Infinity).map(a => (a as CSSAnimation).animationName ?? (a as CSSTransition).transitionProperty));
+    // The kite holds no text and flies for 10 seconds, so nobody waits for it
+    await expect.poll(async () => (await moving()).filter(name => name !== 'nb-drift')).toEqual([]);
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(violations.map(v => `${v.id}: ${v.nodes.map(n => n.target).join(' | ')}`)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'no sideways scrolling').toBe(true);

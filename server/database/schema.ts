@@ -30,6 +30,8 @@ export const accounts = app.table('accounts', {
     locale: text().notNull().default('en'),
     /** Once true, a sign-in without the second step reaches nothing */
     requiresSecondStep: boolean().notNull().default(false),
+    /** Wants an email the day before a visit */
+    emailReminders: boolean().notNull().default(false),
     /** Told to someone in person, so they can add this account to a child or a clinic */
     code: text().notNull().unique().default(sql`upper(left(replace(gen_random_uuid()::text, '-', ''), 10))`),
     createdAt: createdAt(),
@@ -90,6 +92,19 @@ export const careLinks = app.table('care_links', {
     uniqueIndex('one_open_link').on(t.childId, t.clinicId, t.accountId).where(sql`${t.endedAt} is null`),
     index().on(t.accountId)
 ]);
+
+export const idDocument = app.enum('id_document', ['aadhaar', 'passport', 'voter_id', 'driving_licence', 'other']);
+
+/** Clinic staff saw a guardian's ID in person. Never holds a number or a copy. */
+export const guardianChecks = app.table('guardian_checks', {
+    id: id(),
+    childId: uuid().notNull().references(() => children.id),
+    guardianId: uuid().notNull().references(() => accounts.id),
+    clinicId: uuid().notNull().references(() => clinics.id),
+    document: idDocument().notNull(),
+    checkedBy: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt()
+}, t => [index().on(t.childId)]);
 
 // ---------- Consent ----------
 
@@ -170,6 +185,19 @@ export const assessmentResults = app.table('assessment_results', {
     detail: jsonb().notNull(),
     createdAt: createdAt()
 }, t => [unique().on(t.assessmentId, t.scorer, t.scorerVersion), index().on(t.childId)]);
+
+export const reviewVerdict = app.enum('review_verdict', ['agree', 'disagree', 'cannot_tell']);
+
+/** A professional's sign-off on a result. The latest one counts; earlier ones stay. */
+export const resultReviews = app.table('result_reviews', {
+    id: bigint({ mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    childId: uuid().notNull().references(() => children.id),
+    resultId: uuid().notNull().references(() => assessmentResults.id),
+    verdict: reviewVerdict().notNull(),
+    note: text().notNull().default(''),
+    reviewedBy: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt()
+}, t => [index().on(t.childId), index().on(t.resultId, t.id)]);
 
 // ---------- Games ----------
 
@@ -306,7 +334,7 @@ export const activityLogs = app.table('activity_logs', {
 
 // ---------- Appointments ----------
 
-export const appointmentPlace = app.enum('appointment_place', ['clinic', 'home', 'phone']);
+export const appointmentPlace = app.enum('appointment_place', ['clinic', 'home', 'phone', 'video']);
 
 export const appointments = app.table('appointments', {
     id: id(),
@@ -320,6 +348,13 @@ export const appointments = app.table('appointments', {
     createdAt: createdAt(),
     cancelledAt: at()
 }, t => [index().on(t.childId, t.startsAt), index().on(t.accountId, t.startsAt), check('minutes', sql`${t.minutes} between 5 and 240`)]);
+
+/** One row for each reminder sent, so nobody gets the same one twice. Only the background jobs use it. */
+export const visitReminders = app.table('visit_reminders', {
+    appointmentId: uuid().notNull().references(() => appointments.id, { onDelete: 'cascade' }),
+    accountId: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt()
+}, t => [primaryKey({ columns: [t.appointmentId, t.accountId] })]);
 
 export const visitNotes = app.table('visit_notes', {
     id: bigint({ mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),

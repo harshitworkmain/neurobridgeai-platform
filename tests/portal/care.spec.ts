@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test, type Page } from '@playwright/test';
 import { accessible, addChild, codeOf, newPerson, secondStep } from './helpers.ts';
 
@@ -80,9 +81,63 @@ test('plan, home practice, a visit with notes, and a printed summary', async ({ 
     await expect(parent.getByRole('heading', { name: 'Summary for Planner' })).toBeVisible();
     await expect(parent.getByText('Asks for help with words')).toBeVisible();
     await accessible(parent);
+    const file = parent.waitForEvent('download');
+    await parent.getByRole('button', { name: 'Download for a hospital' }).click();
+    expect(JSON.parse(await readFile(await (await file).path(), 'utf8')).resourceType).toBe('Bundle');
     await parent.emulateMedia({ media: 'print' });
     await expect(parent.getByRole('button', { name: 'Print or save as PDF' })).toBeHidden();
     await shot(parent, 'report');
+});
+
+test('a video visit: both sides see each other, and one can come back after a reload', async ({ browser }) => {
+    test.slow();
+    const [{ page: parent }, { page: pro }, { page: admin }] = await Promise.all([newPerson(browser, 'Caller'), newPerson(browser, 'Speech Pro'), newPerson(browser, 'Boss')]);
+    await fetch(`http://127.0.0.1:3101/test/clinic/${await codeOf(admin)}`, { method: 'POST' });
+    await admin.reload();
+    await secondStep(admin);
+    await admin.getByRole('link', { name: 'Manage staff' }).click();
+    const code = await codeOf(pro);
+    await admin.getByLabel('Code').fill(code);
+    await admin.getByRole('button', { name: 'Add', exact: true }).click();
+    await expect(admin.getByRole('listitem').filter({ hasText: 'Speech Pro' })).toBeVisible();
+    await addChild(parent, 'Video Kid');
+    await parent.getByRole('link', { name: 'Review permissions' }).click();
+    await parent.getByRole('button', { name: 'Yes, I agree: Store' }).click();
+    await parent.getByLabel('Code').first().fill(code);
+    await parent.getByRole('button', { name: 'Find' }).click();
+    await parent.getByRole('button', { name: 'Give Speech Pro access' }).click();
+    await parent.getByRole('link', { name: 'Visits' }).click();
+    // Ten minutes from now, in the time zone the pages use
+    const [day, time] = new Date(Date.now() + 10 * 60_000).toLocaleString('sv-SE', { timeZone: 'Asia/Kolkata' }).split(' ');
+    await parent.getByLabel('Day').fill(day);
+    await parent.getByLabel('Time').fill(time.slice(0, 5));
+    await parent.getByLabel('Where').selectOption('Video call');
+    await parent.getByRole('button', { name: 'Save' }).click();
+    await parent.getByRole('link', { name: 'Join the call' }).click();
+    await accessible(parent);
+    await parent.getByRole('button', { name: 'Join the call' }).click();
+    await expect(parent.getByText('Waiting for the other person…')).toBeVisible();
+    await accessible(parent);
+
+    await pro.reload();
+    await secondStep(pro);
+    await pro.getByRole('link', { name: /See visits/ }).click();
+    await pro.getByRole('link', { name: 'Join the call' }).click();
+    await pro.getByRole('button', { name: 'Join the call' }).click();
+    /** Pictures really arrive, not only a connection */
+    const seen = (page: Page) => expect.poll(() => page.getByLabel('The other person').evaluate((v: HTMLVideoElement) => v.videoWidth > 0 && v.currentTime > 0).catch(() => false), { timeout: 30_000 }).toBe(true);
+    await Promise.all([seen(parent), seen(pro)]);
+    await accessible(pro);
+    await shot(pro, 'call');
+    await pro.getByRole('button', { name: 'Mute' }).click();
+    await expect(pro.getByRole('button', { name: 'Muted' })).toBeVisible();
+
+    await parent.reload();
+    await parent.getByRole('button', { name: 'Join the call' }).click();
+    await Promise.all([seen(parent), seen(pro)]);
+    await parent.getByRole('button', { name: 'Leave' }).click();
+    await expect(parent.getByRole('heading', { name: 'You left the call' })).toBeVisible();
+    await expect(pro.getByText('Waiting for the other person…')).toBeVisible({ timeout: 40_000 });
 });
 
 test('community: ask, approve, answer, report', async ({ browser }) => {

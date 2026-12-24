@@ -53,3 +53,8 @@ Thumbs.db
 coverage
 test-results
 playwright-report
+
+# Backups and research exports hold personal data
+backups/
+exports/
+*.nbbackup

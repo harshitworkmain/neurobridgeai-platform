@@ -23,6 +23,7 @@ showCalm();
 const parts = {
     add: () => import('./pages/AddChild.tsx'), checkIn: () => import('./pages/CheckIn.tsx'), sharing: () => import('./pages/Sharing.tsx'), games: () => import('./pages/Games.tsx'),
     speech: () => import('./pages/Speech.tsx'), plan: () => import('./pages/Plan.tsx'), visits: () => import('./pages/Visits.tsx'), report: () => import('./pages/Report.tsx'),
+    call: () => import('./pages/Call.tsx'), timeline: () => import('./pages/Timeline.tsx'), result: () => import('./pages/Result.tsx'),
     community: () => import('./pages/Community.tsx'), areas: () => import('./pages/Areas.tsx'), settings: () => import('./pages/Settings.tsx')
 };
 const AddChild = lazy(() => parts.add().then(m => ({ default: m.AddChild })));
@@ -36,6 +37,9 @@ const PractisePage = lazy(() => parts.speech().then(m => ({ default: m.PractiseP
 const PlanPage = lazy(() => parts.plan().then(m => ({ default: m.PlanPage })));
 const VisitsPage = lazy(() => parts.visits().then(m => ({ default: m.VisitsPage })));
 const ReportPage = lazy(() => parts.report().then(m => ({ default: m.ReportPage })));
+const CallPage = lazy(() => parts.call().then(m => ({ default: m.CallPage })));
+const TimelinePage = lazy(() => parts.timeline().then(m => ({ default: m.TimelinePage })));
+const ResultPage = lazy(() => parts.result().then(m => ({ default: m.ResultPage })));
 const CommunityPage = lazy(() => parts.community().then(m => ({ default: m.CommunityPage })));
 const QuestionPage = lazy(() => parts.community().then(m => ({ default: m.QuestionPage })));
 const ModerationPage = lazy(() => parts.community().then(m => ({ default: m.ModerationPage })));
@@ -106,7 +110,7 @@ function Frame({ children }: { children: ReactNode }) {
     const me = useMe();
     useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
     // A child playing sees only the game, and a parent answering sees only the question
-    if (/\/(games\/play|speech\/practise)\//.test(pathname) || /\/(questions|children\/new)$/.test(pathname) && me.data?.account && !me.data.needsSecondStep) {
+    if (/\/(games\/play|speech\/practise)\//.test(pathname) || /\/(questions|children\/new|call)$/.test(pathname) && me.data?.account && !me.data.needsSecondStep) {
         return <main id="main" className="min-h-dvh bg-slate-50 text-slate-900">{children}</main>;
     }
     const skip = <a href="#main" className="sr-only rounded-xl bg-white font-semibold focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:p-4">{t('app.skip')}</a>;
@@ -157,10 +161,11 @@ function Gate() {
         const send = () => void sendWaiting(accountId);
         send();
         window.addEventListener('online', send);
+        const again = setInterval(send, 60_000);
         // Someone saving data gets each part only when it is opened
         const saving = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
         const timer = setTimeout(() => { if (!saving) Object.values(parts).forEach(part => part().catch(() => {})); }, 3000);
-        return () => { window.removeEventListener('online', send); clearTimeout(timer); };
+        return () => { window.removeEventListener('online', send); clearInterval(again); clearTimeout(timer); };
     }, [accountId]);
     if (!isConfigured) return <Notice>{t('app.notConfigured')} <a className="underline" href="/">{t('app.demo')}</a></Notice>;
     if (!ready) return <Waiting />;
@@ -187,6 +192,9 @@ function Gate() {
                     <Route path="/app/children/:childId/speech/practise/:targetId" element={<PractisePage />} />
                     <Route path="/app/children/:childId/plan" element={<PlanPage />} />
                     <Route path="/app/children/:childId/visits" element={<VisitsPage />} />
+                    <Route path="/app/children/:childId/visits/:visitId/call" element={<CallPage />} />
+                    <Route path="/app/children/:childId/timeline" element={<TimelinePage />} />
+                    <Route path="/app/children/:childId/results/:visitId" element={<ResultPage />} />
                     <Route path="/app/children/:childId/report" element={<ReportPage />} />
                     <Route path="/app/community" element={<CommunityPage />} />
                     <Route path="/app/community/:postId" element={<QuestionPage />} />

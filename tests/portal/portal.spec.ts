@@ -61,15 +61,32 @@ test('a family adds a child, answers, shares with a clinician and stops sharing'
     await secondStep(doctor);
     await doctor.getByRole('link', { name: /Test Child/ }).click();
     await expect(doctor.getByText('Please see a clinician')).toBeVisible();
-    await doctor.getByLabel('Diagnosis', { exact: true }).fill('Made-up diagnosis');
+    await doctor.getByLabel('Diagnosis', { exact: true }).selectOption('Another one');
+    await doctor.getByLabel('Name of the diagnosis').fill('Made-up diagnosis');
     await doctor.getByRole('button', { name: 'Save' }).click();
     await expect(doctor.getByText('Made-up diagnosis')).toBeVisible();
+    await doctor.getByLabel('Document you looked at').selectOption('Passport');
+    await doctor.getByRole('button', { name: 'I have checked it' }).click();
+    await expect(doctor.getByText('ID checked at')).toBeVisible();
     await accessible(doctor);
     await shot(doctor, 'patient');
+    await doctor.getByRole('link', { name: 'See the answers behind this' }).click();
+    await expect(doctor.getByText('No professional has looked at this yet.')).toBeVisible();
+    await doctor.getByLabel('Do you agree with this advice?').selectOption('Yes');
+    await doctor.getByLabel('Why (optional)').fill('Seen in the clinic too');
+    await doctor.getByRole('button', { name: 'Sign off' }).click();
+    await expect(doctor.getByText('Seen in the clinic too')).toBeVisible();
+    await accessible(doctor);
+    await shot(doctor, 'result');
+    await doctor.getByRole('link', { name: 'Timeline' }).click();
+    await expect(doctor.getByText('A professional looked at a result')).toBeVisible();
+    await accessible(doctor);
+    await shot(doctor, 'timeline');
 
     // The parent sees the visit and ends access
     await parent.getByRole('link', { name: 'Back to Test Child' }).click();
     await expect(parent.getByText('Made-up diagnosis')).toBeVisible();
+    await expect(parent.getByText('A professional agrees with this advice')).toBeVisible();
     await shot(parent, 'child');
     await parent.getByRole('link', { name: 'Permissions and sharing' }).click();
     await expect(parent.getByText('Dr Rao: opened the profile').first()).toBeVisible();

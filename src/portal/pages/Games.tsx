@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { AudioLines, BookOpen, Bot, Brain, CalendarClock, Circle, Eye, Flower2, Gauge, Hand, History, Images, Pause, Pencil, Play, RefreshCw, Smile, Sparkles, Star, Timer, type LucideIcon } from 'lucide-react';
+import { AudioLines, BookOpen, Bot, Brain, CalendarClock, Circle, Eye, Flower2, Gauge, Hand, History, Images, Moon, Pause, Pencil, Play, RefreshCw, Smile, Sparkles, Star, Timer, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { get } from '../api.ts';
@@ -17,6 +17,7 @@ type SavedRound = Omit<Round, 'events' | 'device'> & { device: Omit<Round['devic
 type FullRound = SavedRound & { events: GameEvent[] };
 const useRounds = (childId: string) => useQuery({ queryKey: ['child', childId, 'games'], queryFn: () => get<SavedRound[]>(`/children/${childId}/games`) });
 const ROUNDS_A_DAY = 8;
+const playedToday = (rounds: SavedRound[] = []) => { const today = new Date().toDateString(); return rounds.filter(r => new Date(r.createdAt).toDateString() === today).length; };
 const IDLE = 90_000;
 /** Every child gets the same round in Measure mode */
 const MEASURE_SEED = 20_261_224;
@@ -37,7 +38,6 @@ export function GamesPage() {
     const calm = useCalm();
     if (!child.data || !consents.data || !rounds.data) return <Waiting error={child.error ?? consents.error ?? rounds.error} retry={rounds.refetch} />;
     const allowed = consents.data.find(c => c.purpose === 'care')?.granted;
-    const today = new Date().toDateString();
     const lively = (key: GameKey) => calm && !!(games[key] as Game<unknown>).lively;
     const list = (keys: GameKey[]) => (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -64,7 +64,7 @@ export function GamesPage() {
             <ChildTop child={child.data} />
             <Title>{t('games.title')}</Title>
             {!allowed && <Notice>{t('games.needsConsent')}</Notice>}
-            {rounds.data.filter(r => new Date(r.createdAt).toDateString() === today).length >= ROUNDS_A_DAY && <Notice tone="warning">{t('games.enough')}</Notice>}
+            {playedToday(rounds.data) >= ROUNDS_A_DAY && <Notice tone="warning">{t('games.enough')}</Notice>}
             {allowed && (
                 <section aria-labelledby="choose" className="space-y-6">
                     <div className="lift grid gap-5 rounded-3xl bg-white p-5 sm:p-6 md:grid-cols-3">
@@ -112,6 +112,9 @@ export function PlayPage() {
     const [preparing, setPreparing] = useState(false);
     const accountId = me.data!.account!.id;
     const cache = useQueryClient();
+    /** A grown-up allowed more for today */
+    const [more, setMore] = useState(false);
+    const [asking, setAsking] = useState(false);
     if (!game || (mode !== 'play' && (mode !== 'measure' || game.unscored))) return <div className="p-6"><Waiting error={new Error('unknown game')} /></div>;
 
     async function chooseLevel() {
@@ -127,7 +130,9 @@ export function PlayPage() {
             return { level: 1, levelReason: 'offline' };
         }
     }
+    const enough = !more && playedToday(rounds.data) >= ROUNDS_A_DAY;
     async function start() {
+        if (enough) return setRun(null);
         window.speechSynthesis?.getVoices(); // some browsers load voices only after the first ask
         setPreparing(true);
         const chosen = await chooseLevel();
@@ -139,6 +144,18 @@ export function PlayPage() {
             onAgain={start} onSaved={() => cache.invalidateQueries({ queryKey: ['child', childId, 'games'] })} />;
     }
     const [Icon, tint] = covers[key];
+    if (enough) {
+        return (
+            <div className="flex min-h-dvh flex-col items-center justify-center gap-7 bg-sun-100 p-6 text-center">
+                <span className="grow grid size-32 place-items-center rounded-full bg-sun-400"><Moon aria-hidden className="size-16" strokeWidth={1.5} /></span>
+                <Title>{t('games.breakTitle')}</Title>
+                <p className="max-w-md text-2xl leading-snug">{t('games.breakText')}</p>
+                <ButtonLink to={`/app/children/${childId}/games`}>{t('games.toGames')}</ButtonLink>
+                <Button look="quiet" onClick={() => setAsking(true)}>{t('games.more')}</Button>
+                {asking && <GrownUp title={t('games.more')} text={t('games.moreText')} yes={t('games.allow')} no={t('app.cancel')} onYes={() => { setAsking(false); setMore(true); }} onNo={() => setAsking(false)} />}
+            </div>
+        );
+    }
     return (
         <div className={`relative isolate flex min-h-dvh flex-col items-center justify-center gap-7 overflow-hidden p-6 text-center ${tint}`}>
             <Icon aria-hidden className="absolute -bottom-[12vmin] -right-[10vmin] -z-10 size-[80vmin] text-white/50" strokeWidth={1} />
@@ -264,27 +281,27 @@ function Running({ game, mode, childId, accountId, level, levelReason, onAgain, 
         <div className="min-h-screen p-4">
             <div className="mb-4 flex justify-end"><Button look="secondary" onClick={() => setStopping(true)}>{t('games.stop')}</Button></div>
             <game.View state={state} now={now} act={act} replay={false} />
-            {stopping && <StopDialog onStop={() => finish('stopped')} onCancel={() => setStopping(false)} />}
+            {stopping && <GrownUp title={t('games.stopTitle')} text={t('games.stopText')} yes={t('games.stop')} no={t('games.goOn')} onYes={() => finish('stopped')} onNo={() => setStopping(false)} />}
         </div>
     );
 }
 
 /** A small sum keeps a young child from leaving by accident. */
-function StopDialog({ onStop, onCancel }: { onStop: () => void; onCancel: () => void }) {
+function GrownUp({ title, text, yes, no, onYes, onNo }: { title: string; text: string; yes: string; no: string; onYes: () => void; onNo: () => void }) {
     const { t } = useTranslation();
     const [[a, b]] = useState(() => [3 + Math.floor(Math.random() * 6), 3 + Math.floor(Math.random() * 6)]);
     const dialog = useRef<HTMLDialogElement>(null);
     useEffect(() => { if (!dialog.current!.open) dialog.current!.showModal(); }, []);
     return (
-        <dialog ref={dialog} onCancel={onCancel} aria-labelledby="stop-title" className="m-auto max-w-sm rounded-3xl p-7 backdrop:bg-black/60">
+        <dialog ref={dialog} onCancel={onNo} aria-labelledby="stop-title" className="m-auto max-w-sm rounded-3xl p-7 backdrop:bg-black/60">
             <form className="space-y-4" onSubmit={e => {
                 e.preventDefault();
-                if (Number(new FormData(e.currentTarget).get('sum')) === a + b) onStop();
+                if (Number(new FormData(e.currentTarget).get('sum')) === a + b) onYes();
             }}>
-                <h2 id="stop-title" className="text-3xl font-bold">{t('games.stopTitle')}</h2>
-                <p>{t('games.stopText')}</p>
+                <h2 id="stop-title" className="text-3xl font-bold">{title}</h2>
+                <p>{text}</p>
                 <Field label={t('games.sum', { a, b })} name="sum" inputMode="numeric" autoComplete="off" required />
-                <div className="flex gap-3"><Button onClick={onCancel}>{t('games.goOn')}</Button><Button look="secondary" type="submit">{t('games.stop')}</Button></div>
+                <div className="flex gap-3"><Button onClick={onNo}>{no}</Button><Button look="secondary" type="submit">{yes}</Button></div>
             </form>
         </dialog>
     );
