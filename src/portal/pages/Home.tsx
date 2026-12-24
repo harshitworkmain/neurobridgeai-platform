@@ -19,6 +19,7 @@ function ChildList({ items, work = [] }: { items: ChildSummary[]; work?: Work[] 
                     <Link to={`/app/children/${c.id}`} className="block rounded-lg border border-slate-400 p-4 hover:bg-primary-50">
                         <span className="block text-lg font-semibold text-primary-800">{c.name}</span>
                         <span className="text-slate-600">{t('home.born', { month: formatDate(c.birthMonth, { month: 'long', year: 'numeric' }) })}</span>
+                        {c.deleteOn && <span className="block font-semibold text-red-800">{t('erase.on', { date: formatDate(c.deleteOn) })}</span>}
                         {!!w?.toReview && <span className="block font-semibold text-red-800">{t('home.toReview', { n: w.toReview })}</span>}
                         {w?.lastAnswers && <span className="block text-slate-600">{t('home.lastAnswers', { date: formatDate(w.lastAnswers) })}</span>}
                         {w?.lastPractice && <span className="block text-slate-600">{t('home.lastPractice', { date: formatDate(w.lastPractice) })}</span>}

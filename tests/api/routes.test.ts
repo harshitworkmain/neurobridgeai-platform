@@ -4,6 +4,7 @@ import { after, before, test } from 'node:test';
 import { randomUUID } from 'node:crypto';
 import type { Server } from 'node:http';
 import { PGlite } from '@electric-sql/pglite';
+import { eq, sql } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/pglite';
 import { migrate } from 'drizzle-orm/pglite/migrator';
 import express from 'express';
@@ -12,7 +13,7 @@ import * as s from '../../server/database/schema.ts';
 import { supabaseTokens } from '../../server/api/auth.ts';
 import { createApi } from '../../server/api/index.ts';
 import { routes } from '../../server/api/routes.ts';
-import { deleteOldRecordings } from '../../server/database/cleanup.ts';
+import { deleteOldRecordings, deleteRequestedRecords } from '../../server/database/cleanup.ts';
 import { memoryFiles } from '../../server/files.ts';
 import type { Database } from '../../server/database/session.ts';
 
@@ -72,6 +73,7 @@ const bodies: Record<string, () => unknown> = {
     'post /me': () => ({ displayName: 'X' }),
     'post /children': () => ({ name: 'New', birthDate: '2023-01-15', homeLanguages: ['hi', 'en'], relationship: 'parent' }),
     'patch /children/:childId': () => ({ name: 'Renamed' }),
+    'post /children/:childId/deletion': () => ({}),
     'post /children/:childId/packs': () => ({ packKey: 'speech' }),
     'post /children/:childId/diagnoses': () => ({ codeSystem: 't', code: '1', label: 'x', diagnosedOn: null }),
     'post /children/:childId/consents': () => ({ purpose: 'research', documentId: docs.research, granted: true }),
@@ -421,6 +423,61 @@ test('community: nothing shows before a moderator approves it, and nobody learns
     await ok(parentA, 'delete', `/community/${id}`);
     assert.equal((await call(parentB, 'get', `/community/${id}`)).status, 404);
     await db.delete(s.moderators);
+});
+
+test('a parent deletes a record: closed at once, gone after 14 days, and any guardian can stop it', async () => {
+    const { parentA, parentB, clinician } = people;
+    const child = await sharedChild();
+    const other = await sharedChild();
+    const at = `/children/${child}`;
+    await ok(parentA, 'post', `${at}/guardians`, { code: parentB.code, relationship: 'father' });
+    await ok(parentA, 'post', `${at}/consents`, { purpose: 'voice', documentId: docs.voice, granted: true });
+    // Something in every table that holds a child's data
+    for (const id of [child, other]) {
+        const to = `/children/${id}`;
+        if (id === other) await ok(parentA, 'post', `${to}/consents`, { purpose: 'voice', documentId: docs.voice, granted: true });
+        await ok(parentA, 'post', `${to}/packs`, { packKey: 'speech' });
+        await ok(parentA, 'post', `${to}/assessments`, visit());
+        await ok(parentA, 'post', `${to}/games`, round());
+        await ok(parentA, 'post', `${to}/speech/history`, { hearing: 'normal', concerns: '' });
+        await ok(clinician, 'post', `${to}/diagnoses`, bodies['post /children/:childId/diagnoses']());
+        const r = recording((await ok(clinician, 'post', `${to}/speech/targets`, target())).id);
+        await ok(parentA, 'post', `${to}/speech/recordings`, r);
+        await ok(clinician, 'post', `${to}/speech/recordings/${r.id}/marks`, { mark: 'right', note: '' });
+        const { id: goalId } = await ok(clinician, 'post', `${to}/goals`, bodies['post /children/:childId/goals']());
+        const { id: activityId } = await ok(clinician, 'post', `${to}/activities`, { goalId, title: 'x', timesAWeek: 1 });
+        await ok(parentA, 'post', `${to}/activity-logs`, { id: randomUUID(), activityId, doneOn: day(0), feeling: 'right', note: '' });
+        const { id: visitId } = await ok(clinician, 'post', `${to}/appointments`, bodies['post /children/:childId/appointments']());
+        await ok(clinician, 'post', `${to}/appointments/${visitId}/notes`, { body: 'x', forFamily: true });
+    }
+    const tables = (await db.execute(sql`select table_name from information_schema.columns where table_schema = 'app' and column_name = 'child_id' and table_name <> 'audit_log'`) as unknown as { rows: { table_name: string }[] }).rows.map(r => r.table_name);
+    const rowsAbout = async (id: string) => Object.fromEntries(await Promise.all(tables.map(async name =>
+        [name, (await db.execute(sql`select count(*)::int as n from app.${sql.identifier(name)} where child_id = ${id}`) as unknown as { rows: { n: number }[] }).rows[0].n])));
+    const full = await rowsAbout(child);
+    assert.deepEqual(Object.entries(full).filter(([, n]) => n === 0), [], 'this test fills every table');
+    const untouched = await rowsAbout(other);
+
+    assert.equal((await call(clinician, 'post', `${at}/deletion`, {})).status, 403);
+    await ok(parentA, 'post', `${at}/deletion`, {});
+    assert.equal((await call(clinician, 'get', at)).status, 404);
+    assert.equal((await call(parentA, 'post', `${at}/games`, round())).status, 403);
+    assert.ok(Math.abs(Date.parse((await ok(parentB, 'get', at)).deleteOn) - Date.now() - 14 * 86_400_000) < 60_000);
+    assert.equal(await deleteRequestedRecords(db, files), 0, 'the wait is not over');
+
+    // The other parent stops it, and everything works as before
+    await ok(parentB, 'delete', `${at}/deletion`);
+    assert.equal((await ok(clinician, 'get', at)).deleteOn, null);
+    assert.deepEqual(await rowsAbout(child), full);
+
+    await ok(parentA, 'post', `${at}/deletion`, {});
+    await db.update(s.children).set({ deleteRequestedAt: new Date(Date.now() - 15 * 86_400_000) }).where(eq(s.children.id, child));
+    assert.equal(await deleteRequestedRecords(db, files), 1);
+    assert.equal((await call(parentA, 'get', at)).status, 404);
+    assert.deepEqual(Object.values(await rowsAbout(child)).filter(n => n !== 0), []);
+    assert.ok([...files.all.keys()].every(path => !path.startsWith(child)));
+    assert.deepEqual(await rowsAbout(other), untouched);
+    assert.ok([...files.all.keys()].some(path => path.startsWith(other)));
+    files.all.clear();
 });
 
 test('sounds past their date are deleted, and newer ones stay', async () => {

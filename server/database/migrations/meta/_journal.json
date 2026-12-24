@@ -50,6 +50,13 @@
       "when": 1798138513731,
       "tag": "0006_consent_texts_2",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798138899794,
+      "tag": "0007_delete_a_record",
+      "breakpoints": true
     }
   ]
 }

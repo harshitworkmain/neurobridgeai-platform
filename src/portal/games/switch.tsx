@@ -12,7 +12,7 @@ const boxFor = (s: State, i: number) => s.bins.findIndex(b => b[s.cards[i].rule]
 const afterChange = (s: State, i: number) => i > 0 && s.cards[i].rule !== s.cards[i - 1].rule;
 
 export const switchIt: Game<State> = {
-    key: 'switch', version: 1, measureLevel: 3, moving: false,
+    key: 'switch', version: 2, measureLevel: 3, moving: false,
     start(seed, level) {
         const random = randomFrom(seed);
         const [count, block] = LEVELS[level - 1];

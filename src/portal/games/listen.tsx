@@ -5,7 +5,8 @@ import { mean, press, randomFrom, shuffled, type Game, type ViewProps } from './
 import { useCalm } from '../calm.ts';
 import { hush, languageOf, speak } from './speak.ts';
 
-export const COLORS = { red: '#b91c1c', blue: '#1d4ed8', green: '#15803d', yellow: '#eab308' };
+/** Chosen to stay apart in the common kinds of colour blindness; tests/unit/games.test.ts checks this. The outline keeps the light ones visible. */
+export const COLORS = { red: '#c81e1e', blue: '#1e40af', green: '#34d399', yellow: '#facc15' };
 export const SHAPES = ['circle', 'square', 'triangle', 'star'] as const;
 export type Color = keyof typeof COLORS;
 export type Item = { color: Color; shape: typeof SHAPES[number] };
@@ -17,7 +18,7 @@ type Round = { items: Item[]; targets: number[] };
 type State = { rounds: Round[]; at: number; taps: number[]; right: number; repeats: number; since: number | null; times: number[]; adult: boolean };
 
 export const listen: Game<State> = {
-    key: 'listen', version: 1, measureLevel: 3, moving: false,
+    key: 'listen', version: 2, measureLevel: 3, moving: false,
     start(seed, level) {
         const random = randomFrom(seed);
         const [count, length] = LEVELS[level - 1];
@@ -50,7 +51,7 @@ export const listen: Game<State> = {
 export function Shape({ color, shape }: Item) {
     const fill = COLORS[color];
     return (
-        <svg viewBox="0 0 100 100" aria-hidden className="size-24">
+        <svg viewBox="0 0 100 100" aria-hidden className="size-24" stroke="#0f172a" strokeWidth="4" strokeLinejoin="round">
             {shape === 'circle' ? <circle cx="50" cy="50" r="42" fill={fill} />
                 : shape === 'square' ? <rect x="10" y="10" width="80" height="80" fill={fill} />
                     : shape === 'triangle' ? <polygon points="50,8 94,90 6,90" fill={fill} />

@@ -154,6 +154,7 @@ The demo still uses SQLite. Its replacement is being built beside it:
 - Community posts stay hidden until a moderator approves them. Choose a moderator with `npm run moderator:add -- THEIRCODE`; they must turn on two-step sign-in.
 - The attention, learning and movement areas are drafts (`src/portal/pages/Areas.tsx`). A family can follow one only after its row in `condition_packs` is set to `active`, which needs a specialist's approval first.
 - Voice recordings go to private file storage (`server/files.ts`), only while the family agrees, and are deleted after 180 days.
+- A parent can delete a child's whole record. It closes at once and is removed after 14 days by a daily job (`server/database/cleanup.ts`), unless a guardian stops it. A new table with a `child_id` must be added to that job; a test fails until it is.
 - `src/portal/games/` holds the games. Each one is worked out only from a seed, a level and a list of events, so a saved round can be replayed exactly. Raise a game's `version` when a change could alter a result.
 - `npm run test:browser` tests that app in a real browser, with a pretend login service. Set `PLAYWRIGHT_CHANNEL=msedge` to use Edge.
 - To try it by hand without the internet database, set `LOCAL_DATABASE=.local-db` in `.env`, then start the server and `npm run dev`.

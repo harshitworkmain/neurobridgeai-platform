@@ -58,7 +58,9 @@ export const children = app.table('children', {
     birthMonth: date().notNull(),
     homeLanguages: text().array().notNull().default(sql`'{}'::text[]`),
     createdAt: createdAt(),
-    archivedAt: at()
+    archivedAt: at(),
+    /** A guardian asked to delete the record. Everything goes 14 days later unless a guardian stops it. */
+    deleteRequestedAt: at()
 }, t => [check('birth_month_is_first_day', sql`extract(day from ${t.birthMonth}) = 1`)]);
 
 export const childIdentities = app.table('child_identities', {

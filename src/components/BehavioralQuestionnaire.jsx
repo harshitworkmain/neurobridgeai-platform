@@ -40,9 +40,9 @@ const QUESTIONNAIRE_ITEMS = [
     },
     {
         id: 'q7',
-        text: 'Does your child respond to their name being called within a few seconds?',
-        domain: 'Social Attention',
-        help: 'Without needing to repeat multiple times.'
+        text: 'Does your child come to you for comfort when they are hurt or upset?',
+        domain: 'Social Engagement',
+        help: 'For example, coming to you after a fall.'
     },
     {
         id: 'q8',

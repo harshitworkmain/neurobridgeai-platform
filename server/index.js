@@ -21,7 +21,7 @@ import { createApi } from './api/index.ts';
 import { supabaseTokens } from './api/auth.ts';
 import { connect } from './database/connect.ts';
 import { folderFiles, supabaseFiles } from './files.ts';
-import { deleteOldRecordings } from './database/cleanup.ts';
+import { deleteOldRecordings, deleteRequestedRecords } from './database/cleanup.ts';
 
 // Engine Imports
 import { THERAPY_MODULES } from './engines/therapyEngine.js';
@@ -78,7 +78,10 @@ const { DATABASE_URL, SUPABASE_URL, SUPABASE_SECRET_KEY } = process.env;
 function startApi(database, files) {
     // Higher than the demo's, because everyone at a clinic can share one internet address
     app.use('/api/v2', rateLimit({ windowMs: 60000, max: 600, standardHeaders: true, legacyHeaders: false }), createApi(database, supabaseTokens(SUPABASE_URL), files));
-    const cleanUp = () => deleteOldRecordings(database, files).catch(err => console.error('Could not delete old recordings:', err.message));
+    const cleanUp = async () => {
+        await deleteOldRecordings(database, files).catch(err => console.error('Could not delete old recordings:', err.message));
+        await deleteRequestedRecords(database, files).catch(err => console.error('Could not delete a record:', err.message));
+    };
     cleanUp();
     setInterval(cleanUp, 24 * 3600 * 1000).unref();
 }

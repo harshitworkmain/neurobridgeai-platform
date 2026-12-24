@@ -127,3 +127,26 @@ test('community: ask, approve, answer, report', async ({ browser }) => {
     await card('An answer').filter({ hasText: title }).getByRole('button', { name: 'Hide' }).click();
     await expect(card('An answer').filter({ hasText: title })).toHaveCount(0);
 });
+
+test('deleting a record: type the name, see the date, and change your mind', async ({ browser }) => {
+    const { page } = await newPerson(browser, 'Eraser');
+    await addChild(page, 'Mistake');
+    await page.getByRole('link', { name: 'Review permissions' }).click();
+    const button = page.getByRole('button', { name: 'Delete the record' });
+    await expect(button).toBeDisabled();
+    await page.getByLabel('Type “Mistake” to confirm').fill('Mistak');
+    await expect(button).toBeDisabled();
+    await page.getByLabel('Type “Mistake” to confirm').fill('mistake');
+    await button.click();
+    await expect(page.getByRole('heading', { name: 'This record will be deleted' })).toBeVisible();
+    await accessible(page);
+    await page.getByRole('link', { name: 'Back to Mistake' }).click();
+    await expect(page.getByRole('link', { name: 'Review permissions' })).toHaveCount(0);
+    await shot(page, 'deleting');
+    await page.getByRole('link', { name: 'Neurobridge' }).click();
+    await expect(page.getByText('Will be deleted on')).toBeVisible();
+    await page.getByRole('link', { name: /Mistake/ }).click();
+    await page.getByRole('button', { name: 'Keep the record' }).click();
+    await expect(page.getByRole('link', { name: 'Review permissions' })).toBeVisible();
+    await accessible(page);
+});

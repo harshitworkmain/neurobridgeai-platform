@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { nextLevel, randomFrom, stateAt, type Game, type GameEvent } from '../../src/portal/games/engine.ts';
-import { all, STORIES, telling, WORDS } from '../support/games.ts';
+import { all, COLORS, STORIES, telling, WORDS } from '../support/games.ts';
 
 const { memory, day, bubbles, stars, listen, look, copy, switch: switchIt, rhyme, names, trace, story, garden, mirror } = all;
 const at = (t: number, type: string, data: GameEvent['data'] = {}): GameEvent => ({ t, type, data });
@@ -155,6 +155,29 @@ test('rhyme: both languages have the same number of pairs, with one right answer
     for (const r of rounds) assert.equal(r.options.filter(o => o === r.asked).length, 1);
     const events = rounds.flatMap((r, i) => [at(i * 5000 + 2000, 'heard', { by: 'adult' }), at(i * 5000 + 3000, 'tap', { word: i ? r.asked : r.options.find(o => o !== r.asked)! })]);
     assert.deepEqual(measure(rhyme, 2, events), { words: 8, right: 7, choices: 3, repeats: 0, meanAnswerMs: 1000, readByAdult: 1 });
+});
+
+test('the four colours stay apart for colour-blind children', () => {
+    // How each kind of colour blindness changes light (Machado and others, 2009), then the distance between colours as people see them
+    const kinds = {
+        usual: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+        protan: [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+        deutan: [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
+        tritan: [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.3039]]
+    };
+    const times = (m: number[][], v: number[]) => m.map(row => row.reduce((sum, x, i) => sum + x * v[i], 0));
+    const light = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    const lab = (rgb: number[]) => {
+        const [x, y, z] = times([[0.4339, 0.3762, 0.1899], [0.2126, 0.7152, 0.0722], [0.0177, 0.1095, 0.8729]], rgb).map(v => v > 0.008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116);
+        return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+    };
+    const colors = Object.entries(COLORS);
+    for (const [kind, matrix] of Object.entries(kinds)) {
+        const seen = colors.map(([, hex]) => lab(times(matrix, light(hex)).map(v => Math.min(1, Math.max(0, v)))));
+        for (let i = 0; i < seen.length; i++) for (let j = 0; j < i; j++) {
+            assert.ok(Math.hypot(...seen[i].map((v, k) => v - seen[j][k])) > 40, `${kind}: ${colors[i][0]} and ${colors[j][0]}`);
+        }
+    }
 });
 
 test('story: every length is told in order, and a longer one never loses the shorter story', () => {

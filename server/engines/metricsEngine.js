@@ -259,8 +259,8 @@ export const BEHAVIORAL_QUESTIONNAIRE = [
     },
     {
         id: 'q7',
-        text: 'Does your child respond to their name being called within a few seconds?',
-        domain: 'social_attention',
+        text: 'Does your child come to you for comfort when they are hurt or upset?',
+        domain: 'social_engagement',
         risk_if: 'no'
     },
     {

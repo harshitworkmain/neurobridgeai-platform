@@ -2,9 +2,9 @@ import { useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
-import { get, post, type CheckIn, type Child, type Consent } from '../api.ts';
+import { get, post, remove, type CheckIn, type Child, type Consent } from '../api.ts';
 import { formatDate } from '../i18n.ts';
-import { Button, ButtonLink, Field, Problem, Section, Title, useProblem, Waiting } from '../ui.tsx';
+import { Button, ButtonLink, Field, Notice, Problem, Section, Title, useProblem, Waiting } from '../ui.tsx';
 
 export const useChild = (id: string) => useQuery({ queryKey: ['child', id], queryFn: () => get<Child>(`/children/${id}`) });
 export const useConsents = (id: string) => useQuery({ queryKey: ['child', id, 'consents'], queryFn: () => get<Consent[]>(`/children/${id}/consents`) });
@@ -16,6 +16,36 @@ export function Advice({ level }: { level: CheckIn['advice'] }) {
             <p className="text-lg font-semibold">{t(`advice.${level}`)}</p>
             <p>{t(`advice.${level}Text`)}</p>
         </div>
+    );
+}
+
+/** Asks for the child's name, because this cannot be undone once the waiting time is over. */
+export function DeleteRecord({ child }: { child: Child }) {
+    const { t } = useTranslation();
+    const problem = useProblem();
+    const cache = useQueryClient();
+    const [typed, setTyped] = useState('');
+    const path = `/children/${child.id}/deletion`;
+    const change = useMutation({ mutationFn: (wanted: boolean) => wanted ? post(path, {}) : remove(path), onSuccess: () => cache.invalidateQueries() });
+    const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+    if (child.deleteOn) {
+        return (
+            <Section title={t('erase.waitingTitle')}>
+                <Notice tone="warning">{t('erase.waiting', { name: child.name, date: formatDate(child.deleteOn) })}</Notice>
+                <Problem>{change.error && problem(change.error)}</Problem>
+                <Button disabled={change.isPending} onClick={() => change.mutate(false)}>{t('erase.stop')}</Button>
+            </Section>
+        );
+    }
+    return (
+        <Section title={t('erase.title')}>
+            <p>{t('erase.text')}</p>
+            <form className="space-y-3" onSubmit={e => { e.preventDefault(); change.mutate(true, { onSuccess: () => setTyped('') }); }}>
+                <Problem>{change.error && problem(change.error)}</Problem>
+                <Field label={t('erase.type', { name: child.name })} name="confirm" autoComplete="off" value={typed} onChange={e => setTyped(e.target.value)} />
+                <Button type="submit" look="danger" disabled={change.isPending || !same(typed, child.name)}>{t('erase.button')}</Button>
+            </form>
+        </Section>
     );
 }
 
@@ -37,6 +67,15 @@ export function ChildPage() {
     const failed = child.error ?? consents.error ?? checkIns.error;
     if (!child.data || !consents.data || !checkIns.data) return <Waiting error={failed} retry={refresh} />;
     const { name, mine } = child.data;
+    if (child.data.deleteOn) {
+        return (
+            <div className="space-y-6">
+                <Title>{name}</Title>
+                <DeleteRecord child={child.data} />
+                <ButtonLink look="secondary" to="report">{t('report.open')}</ButtonLink>
+            </div>
+        );
+    }
     const allowed = consents.data.find(c => c.purpose === 'care')?.granted ?? false;
     const recent = checkIns.data.some(c => c.advice !== 'incomplete' && new Date(c.createdAt).getTime() > monthAgo);
     const area = (key: string) => t(`child.areaNames.${key as 'autism'}`);

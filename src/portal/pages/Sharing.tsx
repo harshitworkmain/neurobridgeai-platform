@@ -5,7 +5,7 @@ import { useParams } from 'react-router-dom';
 import { get, post, remove, type CareLink, type ConsentDocument, type LogEntry, type Practitioner, type Purpose } from '../api.ts';
 import { formatDate } from '../i18n.ts';
 import { Button, ButtonLink, Field, Notice, Problem, Section, Select, Title, useProblem, Waiting } from '../ui.tsx';
-import { useChild, useConsents } from './Child.tsx';
+import { DeleteRecord, useChild, useConsents } from './Child.tsx';
 
 const purposes: Purpose[] = ['care', 'camera', 'voice', 'research'];
 const codeFrom = (event: FormEvent<HTMLFormElement>) => {
@@ -135,6 +135,8 @@ export function SharingPage() {
                     })}
                 </ul>
             </Section>
+
+            <DeleteRecord child={child.data} />
         </div>
     );
 }

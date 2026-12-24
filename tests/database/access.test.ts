@@ -293,6 +293,16 @@ test('withdrawing consent to care closes the record to professionals at once', a
     assert.equal((await as(clinician, tx => tx.select().from(s.children))).length, 1);
 });
 
+test('the wait before a deletion cannot be shortened, and only guardians can ask for one', async () => {
+    const ask = (who: Caller, at: Date | ReturnType<typeof sql>) => changed(who, tx => tx.update(s.children).set({ deleteRequestedAt: at }).where(eq(s.children.id, childA)).returning());
+    await refused(ask(parentA, new Date('2020-01-01')));
+    for (const who of [clinician, ...Object.values(outsiders)]) assert.equal(await ask(who, sql`now()`), 0);
+    assert.equal(await ask(parentA, sql`now()`), 1);
+    assert.equal((await as(clinician, tx => tx.select().from(s.children))).length, 0);
+    await as(parentA, tx => tx.update(s.children).set({ deleteRequestedAt: null }));
+    assert.equal((await as(clinician, tx => tx.select().from(s.children))).length, 1);
+});
+
 test('without the sign-in step the server role sees nothing', async () => {
     const rows = await db.transaction(async tx => {
         await tx.execute(sql`set local role app_server`);

@@ -89,3 +89,7 @@ test('losing the face ends a steady stretch', () => {
 test('nothing measured gives null, not zero', () => {
     assert.equal(createSteadyTracker().finish(), null);
 });
+
+test('only one question asks about answering to a name', () => {
+    assert.equal(BEHAVIORAL_QUESTIONNAIRE.filter(q => /name/.test(q.text)).length, 1);
+});

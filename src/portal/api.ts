@@ -39,7 +39,8 @@ export type Me = {
     moderator: boolean;
     needsSecondStep: boolean;
 };
-export type ChildSummary = { id: string; name: string; birthMonth: string; mine: boolean };
+/** `deleteOn` is set while the record waits to be deleted */
+export type ChildSummary = { id: string; name: string; birthMonth: string; mine: boolean; deleteOn: string | null };
 export type Child = ChildSummary & {
     homeLanguages: string[];
     packs: { key: string; name: string }[];

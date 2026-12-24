@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { BEHAVIORAL_QUESTIONNAIRE, runFullAnalysis } from '../engines/metricsEngine.js';
 import { demoQuestionsHindi } from '../engines/demoQuestions.hi.ts';
 import * as s from '../database/schema.ts';
+import { DAYS_BEFORE_DELETION } from '../database/cleanup.ts';
 import type { FileStore } from '../files.ts';
 import type { Caller, Transaction } from '../database/session.ts';
 
@@ -37,6 +38,7 @@ const purpose = z.enum(s.consentPurpose.enumValues);
 const code = z.string().trim().min(6).max(20);
 const rowsOf = <T>(result: unknown) => (result as { rows: T[] }).rows;
 const answer = z.enum(['yes', 'no']);
+const deleteOn = sql<string | null>`${s.children.deleteRequestedAt} + make_interval(days => ${DAYS_BEFORE_DELETION})`;
 
 const visitBody = z.strictObject({
     id: z.uuid(),
@@ -130,7 +132,7 @@ export const routes: Route[] = [
 
     // ---------- Children ----------
     get('/children', undefined, ({ tx }) => tx
-        .select({ id: s.children.id, name: s.childIdentities.name, birthMonth: s.children.birthMonth, mine: sql<boolean>`app.is_guardian(${s.children.id})` })
+        .select({ id: s.children.id, name: s.childIdentities.name, birthMonth: s.children.birthMonth, mine: sql<boolean>`app.is_guardian(${s.children.id})`, deleteOn })
         .from(s.children).innerJoin(s.childIdentities, eq(s.childIdentities.childId, s.children.id))
         .where(isNull(s.children.archivedAt))),
     send('post', '/children', z.strictObject({
@@ -143,7 +145,7 @@ export const routes: Route[] = [
         return rowsOf<{ id: string }>(result)[0];
     }),
     get('/children/:childId', 'child profile', async ({ tx, caller, childId }) => {
-        const [child] = await tx.select().from(s.children).where(eq(s.children.id, childId));
+        const [child] = await tx.select({ id: s.children.id, birthMonth: s.children.birthMonth, homeLanguages: s.children.homeLanguages, deleteOn }).from(s.children).where(eq(s.children.id, childId));
         const [identity] = await tx.select().from(s.childIdentities).where(eq(s.childIdentities.childId, childId));
         const packs = await tx.select({ key: s.conditionPacks.key, name: s.conditionPacks.name }).from(s.childPacks)
             .innerJoin(s.conditionPacks, eq(s.conditionPacks.key, s.childPacks.packKey))
@@ -165,6 +167,19 @@ export const routes: Route[] = [
             await tx.insert(s.guardians).values({ childId, accountId: await accountFor(tx, body.code), relationship: body.relationship });
             return { ok: true };
         }),
+    // Nothing is deleted here. A daily job does it once the waiting time is over (server/database/cleanup.ts).
+    send('post', '/children/:childId/deletion', z.strictObject({}), async ({ tx, childId }) => {
+        const rows = await tx.update(s.children).set({ deleteRequestedAt: sql`now()` }).where(eq(s.children.id, childId)).returning();
+        if (!rows.length) throw new ApiError(403, 'Only a guardian can delete this');
+        return { ok: true };
+    }),
+    {
+        method: 'delete', path: '/children/:childId/deletion', run: async ({ tx, childId }) => {
+            const rows = await tx.update(s.children).set({ deleteRequestedAt: null }).where(eq(s.children.id, childId)).returning();
+            if (!rows.length) throw new ApiError(403, 'Only a guardian can change this');
+            return { ok: true };
+        }
+    },
     get('/packs', undefined, ({ tx }) => tx.select().from(s.conditionPacks)),
     send('post', '/children/:childId/packs', z.strictObject({ packKey: z.string().max(40) }), async ({ tx, caller, childId, body }) => {
         await tx.insert(s.childPacks).values({ childId, packKey: body.packKey, addedBy: caller.accountId });
@@ -227,7 +242,7 @@ export const routes: Route[] = [
             attention_series: [], session_duration: 0, ...body.camera, questionnaire_responses: body.answers
         } as any) as any;
         const added = await tx.insert(s.assessments).values({
-            id: body.id, childId, packKey: body.packKey, instrument: 'demo-10', instrumentVersion: '1',
+            id: body.id, childId, packKey: body.packKey, instrument: 'demo-10', instrumentVersion: '2',
             answers: body.answers, camera: body.camera, appVersion: body.appVersion, recordedBy: caller.accountId
         }).onConflictDoNothing().returning({ id: s.assessments.id });
 

@@ -66,6 +66,10 @@ export const en = {
         noRegistration: 'No registration number given', end: 'End access', endFor: 'End access for {{name}}', careNeeded: 'They will see nothing until you agree to “{{purpose}}”.',
         family: 'Add another parent or guardian', familyText: 'They will see and change everything you can. You cannot undo this yourself.', familyRelationship: 'They are the child’s', familySubmit: 'Add guardian'
     },
+    erase: {
+        title: 'Delete this record', text: 'This deletes everything saved about your child: answers, games, recordings, plan, visits and notes. Professionals lose access at once. The rest goes for good after 14 days, and until then any parent or guardian on the record can stop it. Make a summary first if you want to keep one.',
+        type: 'Type “{{name}}” to confirm', button: 'Delete the record', waitingTitle: 'This record will be deleted', waiting: 'Everything about {{name}} will be deleted for good on {{date}}. Until then nothing new is saved and professionals cannot see it.', stop: 'Keep the record', on: 'Will be deleted on {{date}}'
+    },
     log: {
         title: 'Who opened or changed this record', note: 'Your own visits are left out.', none: 'Nothing yet.', someone: 'Someone', read: 'opened', insert: 'added', update: 'changed',
         entities: {
