@@ -6,30 +6,42 @@ import { useCalm } from '../calm.ts';
 import { hush, languageOf, speak, type Language } from './speak.ts';
 
 type Part = { icon: LucideIcon; en: string; hi: string };
+/** `short` says which parts make a shorter telling that still has a problem and an ending. */
+type Tale = { parts: Part[]; short: Record<number, number[]> };
 /** Draft stories. A speech therapist and a Hindi reviewer should check them. */
-export const STORIES: Part[][] = [
-    [
-        { icon: Dog, en: 'Moti the dog was hungry.', hi: 'मोती कुत्ता भूखा था।' }, { icon: Search, en: 'He looked everywhere for his bone.', hi: 'उसने अपनी हड्डी हर जगह ढूँढी।' },
-        { icon: CloudRain, en: 'Then it began to rain.', hi: 'तभी बारिश होने लगी।' }, { icon: House, en: 'He ran back to his house.', hi: 'वह भागकर अपने घर आया।' },
-        { icon: Bone, en: 'The bone was there all the time!', hi: 'हड्डी तो वहीं थी!' }, { icon: Moon, en: 'Moti ate it and went to sleep.', hi: 'मोती ने उसे खाया और सो गया।' }
-    ],
-    [
-        { icon: Sprout, en: 'Rani planted a small seed.', hi: 'रानी ने एक छोटा बीज बोया।' }, { icon: Droplets, en: 'She gave it water every day.', hi: 'वह उसे रोज़ पानी देती थी।' },
-        { icon: Sun, en: 'The sun kept it warm.', hi: 'सूरज ने उसे गर्मी दी।' }, { icon: TreePine, en: 'It grew into a tall tree.', hi: 'वह एक ऊँचा पेड़ बन गया।' },
-        { icon: Bird, en: 'A bird made a nest in it.', hi: 'एक चिड़िया ने उसमें घोंसला बनाया।' }, { icon: Egg, en: 'Soon there were eggs in the nest.', hi: 'जल्दी ही घोंसले में अंडे थे।' }
-    ],
-    [
-        { icon: Gift, en: 'It was Aman’s birthday.', hi: 'आज अमन का जन्मदिन था।' }, { icon: Bike, en: 'He got a new bicycle.', hi: 'उसे एक नई साइकिल मिली।' },
-        { icon: Umbrella, en: 'His sister forgot her umbrella.', hi: 'उसकी बहन अपना छाता भूल गई।' }, { icon: HeartHandshake, en: 'Aman rode out and took it to her.', hi: 'अमन साइकिल से उसे छाता दे आया।' },
-        { icon: PartyPopper, en: 'Friends came to the party.', hi: 'दोस्त पार्टी में आए।' }, { icon: CakeSlice, en: 'Everyone ate cake together.', hi: 'सबने मिलकर केक खाया।' }
-    ]
+export const STORIES: Tale[] = [
+    {
+        short: { 3: [0, 1, 4], 4: [0, 1, 4, 5], 5: [0, 1, 3, 4, 5] },
+        parts: [
+            { icon: Dog, en: 'Moti the dog was hungry.', hi: 'मोती कुत्ता भूखा था।' }, { icon: Search, en: 'He looked everywhere for his bone.', hi: 'उसने अपनी हड्डी हर जगह ढूँढी।' },
+            { icon: CloudRain, en: 'Then it began to rain.', hi: 'तभी बारिश होने लगी।' }, { icon: House, en: 'He ran back to his house.', hi: 'वह भागकर अपने घर आया।' },
+            { icon: Bone, en: 'The bone was in his house all the time!', hi: 'हड्डी तो उसके घर में ही थी!' }, { icon: Moon, en: 'Moti ate it and went to sleep.', hi: 'मोती ने उसे खाया और सो गया।' }
+        ]
+    },
+    {
+        short: { 3: [0, 1, 3], 4: [0, 1, 3, 4], 5: [0, 1, 3, 4, 5] },
+        parts: [
+            { icon: Sprout, en: 'Rani planted a small seed.', hi: 'रानी ने एक छोटा बीज बोया।' }, { icon: Droplets, en: 'She gave it water every day.', hi: 'वह उसे रोज़ पानी देती थी।' },
+            { icon: Sun, en: 'The sun kept it warm.', hi: 'सूरज ने उसे गर्मी दी।' }, { icon: TreePine, en: 'It grew into a tall tree.', hi: 'वह एक ऊँचा पेड़ बन गया।' },
+            { icon: Bird, en: 'A bird made a nest in it.', hi: 'एक चिड़िया ने उसमें घोंसला बनाया।' }, { icon: Egg, en: 'Soon there were eggs in the nest.', hi: 'कुछ दिन बाद घोंसले में अंडे थे।' }
+        ]
+    },
+    {
+        short: { 3: [1, 2, 3], 4: [0, 1, 2, 3], 5: [0, 1, 2, 3, 4] },
+        parts: [
+            { icon: Gift, en: 'It was Aman’s birthday.', hi: 'उस दिन अमन का जन्मदिन था।' }, { icon: Bike, en: 'Aman got a new bicycle.', hi: 'अमन को एक नई साइकिल मिली।' },
+            { icon: Umbrella, en: 'It rained, and his sister had no umbrella.', hi: 'बारिश होने लगी, और उसकी बहन के पास छाता नहीं था।' }, { icon: HeartHandshake, en: 'Aman rode out and took her one.', hi: 'अमन साइकिल से उसे छाता दे आया।' },
+            { icon: PartyPopper, en: 'They came home together for the party.', hi: 'फिर दोनों साथ में पार्टी के लिए घर आए।' }, { icon: CakeSlice, en: 'Everyone ate cake.', hi: 'सबने मिलकर केक खाया।' }
+        ]
+    }
 ];
+export const telling = ({ parts, short }: Tale, count: number) => short[count]?.map(i => parts[i]) ?? parts;
 /** Parts told, and whether the pictures stay while the child tells the story */
 const LEVELS: [number, boolean][] = [[3, true], [4, true], [5, true], [6, true], [6, false]];
 type State = { story: number; parts: number; pictures: boolean; at: number; tellFrom: number | null; told: number[]; ended: number | null; language: Language | null };
 
 export const story: Game<State> = {
-    key: 'story', version: 1, measureLevel: 3, moving: false,
+    key: 'story', version: 2, measureLevel: 3, moving: false,
     start(seed, level) {
         const [parts, pictures] = LEVELS[level - 1];
         return { story: Math.floor(randomFrom(seed)() * STORIES.length), parts, pictures, at: 0, tellFrom: null, told: [], ended: null, language: null };
@@ -58,7 +70,7 @@ function StoryView({ state: s, act, replay }: ViewProps<State>) {
     const calm = useCalm();
     const language = s.language ?? languageOf(i18n.language);
     const t = i18n.getFixedT(language);
-    const parts = STORIES[s.story].slice(0, s.parts);
+    const parts = telling(STORIES[s.story], s.parts);
     const part = parts[s.at];
     useEffect(() => {
         if (replay || !part) return;

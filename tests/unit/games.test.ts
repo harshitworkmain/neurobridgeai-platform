@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { nextLevel, randomFrom, stateAt, type Game, type GameEvent } from '../../src/portal/games/engine.ts';
-import { all, WORDS } from '../support/games.ts';
+import { all, STORIES, telling, WORDS } from '../support/games.ts';
 
 const { memory, day, bubbles, stars, listen, look, copy, switch: switchIt, rhyme, names, trace, story, garden, mirror } = all;
 const at = (t: number, type: string, data: GameEvent['data'] = {}): GameEvent => ({ t, type, data });
@@ -155,6 +155,23 @@ test('rhyme: both languages have the same number of pairs, with one right answer
     for (const r of rounds) assert.equal(r.options.filter(o => o === r.asked).length, 1);
     const events = rounds.flatMap((r, i) => [at(i * 5000 + 2000, 'heard', { by: 'adult' }), at(i * 5000 + 3000, 'tap', { word: i ? r.asked : r.options.find(o => o !== r.asked)! })]);
     assert.deepEqual(measure(rhyme, 2, events), { words: 8, right: 7, choices: 3, repeats: 0, meanAnswerMs: 1000, readByAdult: 1 });
+});
+
+test('story: every length is told in order, and a longer one never loses the shorter story', () => {
+    for (const tale of STORIES) {
+        for (const count of [3, 4, 5, 6]) {
+            const places = telling(tale, count).map(p => tale.parts.indexOf(p));
+            assert.equal(places.length, count);
+            assert.deepEqual(places, [...places].sort((a, b) => a - b));
+            if (count > 3) for (const p of telling(tale, count - 1)) assert.ok(telling(tale, count).includes(p));
+        }
+    }
+});
+
+test('rhyme: no wrong Hindi answer ends almost like the right one', () => {
+    const vowels = (word: string) => word.normalize('NFD').replace(/[^\u0905-\u0914\u093e-\u094c]/g, '');
+    const ends = WORDS.hi.rhyme.map(([, answer]) => vowels(answer));
+    assert.equal(new Set(ends).size, ends.length, ends.join(' '));
 });
 
 test('story: parts told out of order are noticed', () => {

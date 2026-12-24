@@ -87,7 +87,7 @@ export const en = {
             memory: 'Look at the pictures. When they hide, find the two that are the same.', day: 'Touch what happens first in the day, then what comes next.',
             bubbles: 'Touch the bubbles to pop them.', stars: 'Touch when you see a star. Do not touch the cloud.', listen: 'Listen, then touch the right shape.',
             story: 'Listen to the story, then tell it yourself. A grown-up marks the parts.', look: 'What is the face looking at? Touch it.', copy: 'Watch the move, then do the same. A grown-up marks it.',
-            switch: 'Put each shape in the right box. Watch out, the rule changes!', rhyme: 'Find the word that sounds like the one you hear.', names: 'Say the name of every picture, as fast as you can. A grown-up marks it.', trace: 'Start at the green dot and follow the path with your finger.',
+            switch: 'Put each shape in the right box. Watch out, the rule changes!', rhyme: 'Listen to the word, then touch the one whose sound matches.', names: 'Say the name of every picture, as fast as you can. A grown-up marks it.', trace: 'Start at the green dot and follow the path with your finger.',
             garden: 'Touch the seed and keep holding until the flower opens.', mirror: 'Look at the face and make the same one. There is no right or wrong.'
         },
         play: 'Play', measure: 'Measure', playText: 'Gets easier or harder to suit the child.', measureText: 'The same short round for every child, so rounds can be compared.',

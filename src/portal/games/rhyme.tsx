@@ -5,14 +5,17 @@ import { mean, press, randomFrom, shuffled, type Game, type ViewProps } from './
 import { useCalm } from '../calm.ts';
 import { hush, languageOf, speak, type Language } from './speak.ts';
 
-/** Pairs that go together. Words from two different pairs never do. Hindi needs a language expert's review. */
+/**
+ * Pairs that go together. Words from two different pairs never do, and Hindi rhymes also avoid pairs that end almost alike
+ * (such as ताला and बाजा), because a young child could fairly pick either. A language expert should still check both lists.
+ */
 export const WORDS: Record<Language, Record<'rhyme' | 'first', [string, string][]>> = {
     en: {
         rhyme: [['cat', 'hat'], ['dog', 'log'], ['sun', 'run'], ['bee', 'tree'], ['car', 'star'], ['fish', 'dish'], ['ball', 'wall'], ['cake', 'lake'], ['ring', 'king'], ['moon', 'spoon']],
         first: [['ball', 'book'], ['cat', 'key'], ['dog', 'door'], ['fish', 'foot'], ['goat', 'girl'], ['moon', 'milk'], ['pen', 'pig'], ['sun', 'soap'], ['tap', 'toy'], ['rain', 'red']]
     },
     hi: {
-        rhyme: [['जल', 'नल'], ['गाल', 'बाल'], ['रोटी', 'चोटी'], ['नानी', 'पानी'], ['ताला', 'माला'], ['गाड़ी', 'साड़ी'], ['दाना', 'खाना'], ['बिल्ली', 'दिल्ली'], ['फूल', 'धूल'], ['राजा', 'बाजा']],
+        rhyme: [['आम', 'शाम'], ['रोटी', 'चोटी'], ['भालू', 'आलू'], ['नानी', 'पानी'], ['मोर', 'चोर'], ['फूल', 'धूल'], ['मेज़', 'तेज़'], ['बिल्ली', 'दिल्ली'], ['पैर', 'सैर'], ['ताला', 'माला']],
         first: [['कमल', 'किताब'], ['गाय', 'गेंद'], ['चम्मच', 'चाय'], ['जूता', 'जाल'], ['तोता', 'ताला'], ['दरवाज़ा', 'दूध'], ['नल', 'नाक'], ['पानी', 'पतंग'], ['बस', 'बिल्ली'], ['मछली', 'माला']]
     }
 };
@@ -22,7 +25,7 @@ const ROUNDS = 8;
 type State = { task: 'rhyme' | 'first'; rounds: { asked: number; options: number[] }[]; at: number; right: number; repeats: number; since: number | null; times: number[]; adult: boolean; language: Language | null };
 
 export const rhyme: Game<State> = {
-    key: 'rhyme', version: 1, measureLevel: 2, moving: false,
+    key: 'rhyme', version: 2, measureLevel: 2, moving: false,
     start(seed, level) {
         const random = randomFrom(seed);
         const [task, count] = LEVELS[level - 1];
