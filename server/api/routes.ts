@@ -60,13 +60,18 @@ const visitBody = z.strictObject({
     appVersion: z.string().max(40)
 });
 
+const gameKey = z.enum(['memory', 'day', 'bubbles', 'stars', 'listen', 'story', 'look', 'copy', 'switch', 'rhyme', 'names', 'trace', 'garden', 'mirror']);
 const gameBody = z.strictObject({
     id: z.uuid(),
-    gameKey: z.enum(['memory', 'day', 'bubbles', 'stars', 'listen', 'story', 'look', 'copy', 'switch', 'rhyme', 'names', 'trace', 'garden', 'mirror']),
+    gameKey,
     gameVersion: z.int().min(1).max(1000),
     mode: z.enum(s.gameMode.enumValues),
     level: z.int().min(1).max(5),
     levelReason: z.string().max(40),
+    // Optional, because a device may still hold rounds from before these were saved
+    ruleLevel: z.int().min(1).max(5).nullish(),
+    levelByChance: z.boolean().nullish(),
+    levelProbability: z.number().gt(0).max(1).nullish(),
     seed: z.int().min(0).max(2 ** 31 - 1),
     startedAt: z.iso.datetime(),
     endReason: z.enum(s.gameEnd.enumValues),
@@ -79,6 +84,17 @@ const gameBody = z.strictObject({
         data: z.record(z.string().max(20), z.union([z.number(), z.string().max(60), z.boolean(), z.null()]))
     })).max(3000).refine(list => list.every((e, i) => i === 0 || e.t >= list[i - 1].t), 'must be in order')
 });
+
+const menuBody = z.strictObject({
+    id: z.uuid(),
+    shown: z.array(gameKey).max(30),
+    moved: z.array(gameKey).max(30),
+    calm: z.boolean(),
+    openedAt: z.iso.datetime(),
+    chosen: gameKey.nullable(),
+    chosenMode: z.enum(s.gameMode.enumValues).nullable()
+}).refine(m => (m.chosen === null) === (m.chosenMode === null), 'chosen and chosenMode go together')
+    .refine(m => m.chosen === null || [...m.shown, ...m.moved].includes(m.chosen), 'chosen must be on the page');
 
 async function accountFor(tx: Transaction, theirCode: string) {
     const [found] = rowsOf<{ id: string | null }>(await tx.execute(sql`select app.account_for_code(${theirCode}) as id`));
@@ -319,6 +335,13 @@ export const routes: Route[] = [
         // Sent twice after a lost connection: the first copy is already complete
         if (added.length && events.length) await tx.insert(s.gameEvents).values(events.map((e, n) => ({ ...e, n, sessionId: body.id, childId })));
         return { saved: added.length > 0 };
+    }),
+    // Sent when the page opens and again with the choice. Only the first choice counts.
+    send('post', '/children/:childId/game-menus', menuBody, async ({ tx, caller, childId, body }) => {
+        const m = s.gameMenus;
+        const added = await tx.insert(m).values({ ...body, childId, recordedBy: caller.accountId }).onConflictDoNothing().returning({ id: m.id });
+        if (!added.length && body.chosen) await tx.update(m).set({ chosen: body.chosen, chosenMode: body.chosenMode }).where(and(eq(m.id, body.id), eq(m.childId, childId), isNull(m.chosen)));
+        return { saved: true };
     }),
 
     // ---------- Speech ----------

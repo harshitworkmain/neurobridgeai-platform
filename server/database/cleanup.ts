@@ -19,7 +19,7 @@ export const DAYS_BEFORE_DELETION = 14;
 
 /** Everything kept about a child, in an order that never leaves a row pointing at nothing. The audit log stays: it holds no name. */
 const aboutChild: (PgTable & { childId: PgColumn })[] = [
-    s.gameEvents, s.gameSessions, s.speechMarks, s.speechRecordings, s.speechTargets, s.speechHistories, s.activityLogs, s.activities, s.goals,
+    s.gameEvents, s.gameSessions, s.gameMenus, s.speechMarks, s.speechRecordings, s.speechTargets, s.speechHistories, s.activityLogs, s.activities, s.goals,
     s.visitNotes, s.appointments, s.resultReviews, s.assessmentResults, s.assessments, s.diagnoses, s.childPacks, s.consents, s.guardianChecks, s.careLinks, s.guardians, s.childIdentities
 ];
 

@@ -31,7 +31,7 @@ const outsiders = {
 };
 
 const childTables = [
-    s.childIdentities, s.guardians, s.careLinks, s.consents, s.childPacks, s.diagnoses, s.assessments, s.assessmentResults, s.resultReviews, s.guardianChecks, s.gameSessions, s.gameEvents,
+    s.childIdentities, s.guardians, s.careLinks, s.consents, s.childPacks, s.diagnoses, s.assessments, s.assessmentResults, s.resultReviews, s.guardianChecks, s.gameSessions, s.gameEvents, s.gameMenus,
     s.speechHistories, s.speechTargets, s.speechRecordings, s.speechMarks,
     s.goals, s.activities, s.activityLogs, s.appointments, s.visitNotes, s.auditLog
 ];
@@ -67,7 +67,9 @@ const play = (who: Caller, childId: string, sessionId: string = randomUUID()) =>
         startedAt: '2026-01-01T00:00:00Z', endReason: 'finished', device: {}, recordedBy: who.accountId
     });
     await tx.insert(s.gameEvents).values({ sessionId, n: 0, childId, t: 0, type: 'tap', data: {} });
+    await tx.insert(s.gameMenus).values(menu(who, childId));
 });
+const menu = (who: Caller, childId: string) => ({ id: randomUUID(), childId, shown: ['memory'], moved: ['bubbles'], calm: true, openedAt: '2026-01-01T00:00:00Z', recordedBy: who.accountId });
 const roundA = randomUUID();
 const soundA = randomUUID();
 let targetA: string, resultA: string;
@@ -183,6 +185,7 @@ for (const [name, who] of Object.entries(outsiders)) {
     test(`${name} cannot add to or change child A`, async () => {
         const me = who.accountId;
         await refused(as(who, tx => tx.insert(s.assessments).values(visit(who, childA))));
+        await refused(as(who, tx => tx.insert(s.gameMenus).values(menu(who, childA))));
         await refused(as(who, tx => tx.insert(s.diagnoses).values({ childId: childA, codeSystem: 't', code: '1', label: 'x', recordedBy: me })));
         await refused(as(who, tx => tx.insert(s.childPacks).values({ childId: childA, packKey: 'speech', addedBy: me })));
         await refused(as(who, tx => tx.insert(s.careLinks).values({ childId: childA, clinicId, accountId: unlinkedClinician.accountId, grantedBy: me })));

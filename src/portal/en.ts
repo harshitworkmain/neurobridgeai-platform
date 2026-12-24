@@ -128,6 +128,7 @@ export const en = {
         numbers: 'What happened', round: '{{game}}, level {{level}}', watch: 'Watch', replay: 'Replay', playReplay: 'Play', pause: 'Pause', time: 'Time', seconds: '{{n}} seconds',
         ends: { finished: 'Finished', stopped: 'Stopped early', idle: 'Ended after a long pause', closed: 'The page was closed' },
         reasons: { more: 'one step on after a finished round', first: 'first round', easy: 'last round was easy', hard: 'last round was hard', right: 'last round was about right', top: 'highest level', bottom: 'lowest level', 'not-finished': 'last round was not finished', offline: 'last round not available', measure: 'same for every child' },
+        byChance: 'Tried a nearby level by chance instead of level {{level}}',
         level: 'Level {{level}} ({{reason}})', helpedYes: 'Someone helped', helpedNo: 'Played alone', helpedUnknown: 'Help not recorded',
         card: 'Card {{n}}', dayPlaced: 'The day so far', bubbleBoard: 'Bubbles', starBoard: 'Touch when a star appears',
         sayAgain: 'Say it', noSound: 'No sound? Read this aloud', touch: 'Touch {{things}}.', then: ', then ', thing: 'the {{color}} {{shape}}',

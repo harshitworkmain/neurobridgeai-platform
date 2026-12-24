@@ -48,7 +48,8 @@ before(async () => {
         const [r] = await db.insert(s.assessmentResults).values({ assessmentId: visit, childId, scorer: 'rules', scorerVersion: '3', advice: 'monitor', concernShare: 33.333332, detail: {} }).returning();
         await db.insert(s.resultReviews).values({ childId, resultId: r.id, verdict: 'agree', note: 'Secret note', reviewedBy: therapist });
         await db.insert(s.diagnoses).values([{ childId, codeSystem: 'icd-11', code: '6A02', label: 'Autism', recordedBy: therapist }, { childId, codeSystem: 'text', code: 'Secret', label: 'Secret typed words', recordedBy: therapist }]);
-        await db.insert(s.gameSessions).values({ id: round, childId, gameKey: 'memory', gameVersion: 1, mode: 'measure', level: 2, levelReason: 'measure', seed: 5, startedAt: new Date().toISOString(), endReason: 'finished', device: { width: 1 }, recordedBy: mother });
+        await db.insert(s.gameSessions).values({ id: round, childId, gameKey: 'memory', gameVersion: 1, mode: 'measure', level: 2, levelReason: 'measure', ruleLevel: 3, levelByChance: true, levelProbability: 0.1 / 3, seed: 5, startedAt: new Date().toISOString(), endReason: 'finished', device: { width: 1 }, recordedBy: mother });
+        await db.insert(s.gameMenus).values([mother, therapist].map(recordedBy => ({ id: randomUUID(), childId, shown: ['memory', 'day'], moved: ['bubbles'], calm: true, openedAt: new Date().toISOString(), chosen: 'day', chosenMode: 'play' as const, recordedBy })));
         await db.insert(s.gameEvents).values([{ sessionId: round, n: 0, childId, t: 500, type: 'tap', data: { card: 1, px: 0.1234 } }, { sessionId: round, n: 1, childId, t: 900, type: 'tap', data: { card: 2 } }]);
         const [t] = await db.insert(s.speechTargets).values({ childId, title: 'Secret title', stage: 'practise', kind: 'word', language: 'en', items: ['cat'], createdBy: therapist }).returning();
         await db.insert(s.speechRecordings).values({ id: sound, childId, targetId: t.id, item: 'Secret item', mimeType: 'audio/webm', durationMs: 900, helped: false, recordedBy: mother });
@@ -129,6 +130,12 @@ test('a research export holds only families who agree now, and nothing that name
     assert.equal(kids[0].set, kids[1].set, 'brothers and sisters stay together');
     assert.deepEqual(kids[0].diagnoses, [{ system: 'icd-11', code: '6A02' }, { system: 'other', code: null }]);
     assert.equal((out['rounds.jsonl'][0] as { events: object[] }).events.length, 2);
+    const { ruleLevel, levelByChance, levelProbability } = out['rounds.jsonl'][0] as Record<string, unknown>;
+    assert.deepEqual([ruleLevel, levelByChance, levelProbability], [3, true, 0.1 / 3]);
+    const menus = out['menus.jsonl'] as { byFamily: boolean; shown: string[]; moved: string[]; chosen: string }[];
+    assert.equal(menus.length, 4);
+    assert.equal(menus.filter(m => m.byFamily).length, 2);
+    assert.deepEqual([menus[0].shown, menus[0].moved, menus[0].chosen], [['memory', 'day'], ['bubbles'], 'day']);
     assert.deepEqual((await researchFiles(db, KEY)).files, out, 'the same data gives the same files');
     assert.notDeepEqual((await researchFiles(db, 'z'.repeat(40))).files['children.jsonl'], out['children.jsonl']);
     await assert.rejects(researchFiles(db, 'short'), /32 characters/);

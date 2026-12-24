@@ -12,7 +12,7 @@ import * as s from '../database/schema.ts';
 import type { Database } from '../database/session.ts';
 
 /** Raise this when the shape of the files changes. */
-const FORMAT = 1;
+const FORMAT = 2;
 const TEST_SHARE = 0.2;
 const DAY = 86_400_000;
 
@@ -69,6 +69,8 @@ export async function researchFiles(db: Database, key: string) {
             .where(inArray(s.speechMarks.childId, few)).orderBy(s.speechMarks.id);
         const practice = await tx.select().from(s.activityLogs).where(inArray(s.activityLogs.childId, few)).orderBy(s.activityLogs.createdAt, s.activityLogs.id);
 
+        const menus = await tx.select().from(s.gameMenus).where(inArray(s.gameMenus.childId, few)).orderBy(s.gameMenus.createdAt, s.gameMenus.id);
+
         const events = new Map<string, unknown[]>();
         for (const e of await tx.select().from(s.gameEvents).where(inArray(s.gameEvents.childId, few)).orderBy(s.gameEvents.sessionId, s.gameEvents.n)) {
             if (!events.has(e.sessionId)) events.set(e.sessionId, []);
@@ -89,8 +91,13 @@ export async function researchFiles(db: Database, key: string) {
                 reviews: reviews.filter(v => v.resultId === r.id).map(v => ({ by: code('person', v.reviewedBy), verdict: v.verdict }))
             })),
             'rounds.jsonl': rounds.map(g => ({
-                ...when(g.childId, g.createdAt), round: code('round', g.id), game: g.gameKey, gameVersion: g.gameVersion, mode: g.mode, level: g.level, levelReason: g.levelReason, seed: g.seed,
+                ...when(g.childId, g.createdAt), round: code('round', g.id), game: g.gameKey, gameVersion: g.gameVersion, mode: g.mode, level: g.level, levelReason: g.levelReason,
+                ruleLevel: g.ruleLevel, levelByChance: g.levelByChance, levelProbability: g.levelProbability, seed: g.seed,
                 endReason: g.endReason, helped: g.helped, device: g.device, events: events.get(g.id) ?? []
+            })),
+            'menus.jsonl': menus.map(m => ({
+                // A professional looking around is no choice of the child
+                ...when(m.childId, m.createdAt), byFamily: links.some(l => l.child === m.childId && l.person === m.recordedBy), shown: m.shown, moved: m.moved, calm: m.calm, chosen: m.chosen, chosenMode: m.chosenMode
             })),
             'speech.jsonl': marks.map(({ m, r, t }) => ({
                 ...when(m.childId, r.createdAt), recording: code('recording', r.id), kind: t.kind, stage: t.stage, language: t.language, durationMs: r.durationMs, helped: r.helped, mark: m.mark, by: code('person', m.markedBy)

@@ -61,6 +61,8 @@ const round = (extra = {}) => ({
     events: [{ t: 0, type: 'start', data: {} }, { t: 3000, type: 'hide', data: {} }, { t: 3500, type: 'tap', data: { card: 2, x: 0.5, y: 0.4 } }], ...extra
 });
 
+const menu = (extra = {}) => ({ id: randomUUID(), shown: ['memory', 'day'], moved: ['bubbles'], calm: true, openedAt: new Date().toISOString(), chosen: null, chosenMode: null, ...extra });
+
 const SOUND = Buffer.alloc(200, 7).toString('base64');
 const target = () => ({ title: 'K at the start', stage: 'practise', kind: 'word', language: 'en', items: ['cat', 'key'] });
 const recording = (targetId: string, extra = {}) => ({ id: randomUUID(), targetId, item: 'cat', mimeType: 'audio/webm', durationMs: 900, helped: false, sound: SOUND, ...extra });
@@ -83,6 +85,7 @@ const bodies: Record<string, () => unknown> = {
     'post /children/:childId/care-links': () => ({ clinicId, accountId: people.unlinked.id }),
     'post /children/:childId/assessments': () => visit(),
     'post /children/:childId/games': () => round(),
+    'post /children/:childId/game-menus': () => menu(),
     'post /children/:childId/speech/history': () => ({ hearing: 'not_done', concerns: '' }),
     'post /children/:childId/speech/targets': target,
     'post /children/:childId/speech/recordings': () => recording(randomUUID()),
@@ -293,6 +296,38 @@ test('a game round is saved once with every event, in order, and only with conse
     assert.equal((await call(people.parentB, 'get', `/children/${noConsent}/games/${r.id}`)).status, 404);
 });
 
+test('games shown: kept when the page opens, and the first choice is added once', async () => {
+    const at = `/children/${childA}/game-menus`;
+    const m = menu();
+    const stored = async (id: string) => (await db.select().from(s.gameMenus).where(eq(s.gameMenus.id, id)))[0];
+    await ok(people.parentA, 'post', at, m);
+    assert.deepEqual([(await stored(m.id)).shown, (await stored(m.id)).moved, (await stored(m.id)).chosen], [m.shown, m.moved, null]);
+    await ok(people.parentA, 'post', at, { ...m, chosen: 'day', chosenMode: 'play' });
+    await ok(people.parentA, 'post', at, { ...m, chosen: 'memory', chosenMode: 'play' });
+    assert.deepEqual([(await stored(m.id)).chosen, (await stored(m.id)).chosenMode], ['day', 'play']);
+    // The first note got lost: the choice brings the whole of it
+    const late = menu({ chosen: 'bubbles', chosenMode: 'measure' });
+    await ok(people.parentA, 'post', at, late);
+    assert.equal((await stored(late.id)).chosen, 'bubbles');
+    // Nobody finishes someone else's note, and a choice must have been on the page
+    const open = menu();
+    await ok(people.parentA, 'post', at, open);
+    assert.notEqual((await call(people.parentB, 'post', `/children/${childB}/game-menus`, { ...open, chosen: 'day', chosenMode: 'play' })).status, 500);
+    assert.equal((await stored(open.id)).chosen, null);
+    assert.equal((await call(people.parentA, 'post', at, menu({ chosen: 'trace', chosenMode: 'play' }))).status, 400);
+    assert.equal((await call(people.parentA, 'post', at, menu({ chosen: 'day' }))).status, 400);
+    const { id: noConsent } = await ok(people.parentB, 'post', '/children', bodies['post /children']());
+    assert.equal((await call(people.parentB, 'post', `/children/${noConsent}/game-menus`, menu())).status, 403);
+});
+
+test('a round keeps how its level was chosen, and older rounds without it still arrive', async () => {
+    const r = round({ level: 2, ruleLevel: 3, levelByChance: true, levelProbability: 0.1 / 3 });
+    await ok(people.parentA, 'post', `/children/${childA}/games`, r);
+    const saved = await ok(people.parentA, 'get', `/children/${childA}/games/${r.id}`);
+    assert.deepEqual([saved.ruleLevel, saved.levelByChance, saved.levelProbability], [3, true, 0.1 / 3]);
+    assert.deepEqual(await ok(people.parentA, 'post', `/children/${childA}/games`, round()), { saved: true });
+});
+
 test('one full cycle of speech therapy, and consent stops it at once', async () => {
     const { parentA, parentB, clinician } = people;
     const child = (await ok(parentA, 'post', '/children', bodies['post /children']())).id;
@@ -443,6 +478,7 @@ test('a parent deletes a record: closed at once, gone after 14 days, and any gua
         await ok(clinician, 'post', `${to}/results/${(await ok(parentA, 'post', `${to}/assessments`, visit())).id}/reviews`, { verdict: 'agree', note: 'x' });
         await ok(clinician, 'post', `${to}/guardian-checks`, { guardianId: parentA.id, document: 'aadhaar' });
         await ok(parentA, 'post', `${to}/games`, round());
+        await ok(parentA, 'post', `${to}/game-menus`, menu());
         await ok(parentA, 'post', `${to}/speech/history`, { hearing: 'normal', concerns: '' });
         await ok(clinician, 'post', `${to}/diagnoses`, bodies['post /children/:childId/diagnoses']());
         const r = recording((await ok(clinician, 'post', `${to}/speech/targets`, target())).id);

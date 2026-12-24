@@ -90,3 +90,18 @@ export function nextLevel(last?: { level: number; success: number; finished: boo
     if (last.success < 0.5) return { level: Math.max(1, last.level - 1), levelReason: last.level === 1 ? 'bottom' : 'hard' };
     return { level: last.level, levelReason: 'right' };
 }
+
+const CHANCE_SHARE = 0.1;
+export type Chosen = { level: number; levelReason: string; ruleLevel: number; levelByChance: boolean; levelProbability: number };
+/**
+ * In a tenth of the Play rounds chance picks between the rule's level and its neighbours. Without that, nobody could ever learn
+ * whether another level would have suited better. How likely the level was is saved too, because such a study needs it.
+ */
+export function withChance(rule: { level: number; levelReason: string }, random = Math.random): Chosen {
+    const chosen = { ...rule, ruleLevel: rule.level, levelByChance: false, levelProbability: 1 };
+    if (['first', 'not-finished', 'offline'].includes(rule.levelReason)) return chosen;
+    const near = [rule.level - 1, rule.level, rule.level + 1].filter(level => level >= 1 && level <= 5);
+    const levelByChance = random() < CHANCE_SHARE;
+    const level = levelByChance ? near[Math.floor(random() * near.length)] : rule.level;
+    return { ...chosen, level, levelByChance, levelProbability: CHANCE_SHARE / near.length + (level === rule.level ? 1 - CHANCE_SHARE : 0) };
+}

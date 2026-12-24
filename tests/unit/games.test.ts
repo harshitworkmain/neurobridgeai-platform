@@ -1,7 +1,7 @@
 /** Plays each game with made-up touches and checks what it reports. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { nextLevel, randomFrom, stateAt, type Game, type GameEvent } from '../../src/portal/games/engine.ts';
+import { nextLevel, randomFrom, stateAt, withChance, type Game, type GameEvent } from '../../src/portal/games/engine.ts';
 import { all, COLORS, STORIES, telling, WORDS } from '../support/games.ts';
 
 const { memory, day, bubbles, stars, listen, look, copy, switch: switchIt, rhyme, names, trace, story, garden, mirror } = all;
@@ -250,4 +250,31 @@ test('random numbers are spread evenly', () => {
     const random = randomFrom(1);
     const list = Array.from({ length: 10_000 }, random);
     assert.ok(Math.abs(list.reduce((a, b) => a + b) / list.length - 0.5) < 0.02);
+});
+
+test('chance: a tenth of the rounds tries a nearby level, and the saved likelihood is true', () => {
+    const rounds = 60_000;
+    for (const rule of [1, 3, 5]) {
+        const random = randomFrom(rule);
+        const seen = new Map<number, { n: number; p: number }>();
+        let byChance = 0;
+        for (let i = 0; i < rounds; i++) {
+            const c = withChance({ level: rule, levelReason: 'right' }, random);
+            assert.equal(c.ruleLevel, rule);
+            assert.ok(c.level >= 1 && c.level <= 5 && Math.abs(c.level - rule) <= 1);
+            assert.ok(c.levelByChance || c.level === rule);
+            byChance += Number(c.levelByChance);
+            seen.set(c.level, { n: (seen.get(c.level)?.n ?? 0) + 1, p: c.levelProbability });
+        }
+        assert.ok(Math.abs(byChance / rounds - 0.1) < 0.01);
+        assert.equal(seen.size, rule === 3 ? 3 : 2);
+        for (const { n, p } of seen.values()) assert.ok(Math.abs(n / rounds - p) < 0.01);
+        assert.ok(Math.abs([...seen.values()].reduce((sum, x) => sum + x.p, 0) - 1) < 1e-9);
+    }
+});
+
+test('chance never touches a first round, a round after an unfinished one, or a round without its history', () => {
+    for (const levelReason of ['first', 'not-finished', 'offline']) {
+        assert.deepEqual(withChance({ level: 2, levelReason }, () => 0), { level: 2, levelReason, ruleLevel: 2, levelByChance: false, levelProbability: 1 });
+    }
 });

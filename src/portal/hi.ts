@@ -131,6 +131,7 @@ export const hi: Texts = {
         numbers: 'क्या हुआ', round: '{{game}}, स्तर {{level}}', watch: 'देखें', replay: 'फिर से देखें', playReplay: 'चलाएँ', pause: 'रोकें', time: 'समय', seconds: '{{n}} सेकंड',
         ends: { finished: 'पूरा हुआ', stopped: 'बीच में रोका गया', idle: 'लंबे विराम के बाद बंद हुआ', closed: 'पेज बंद कर दिया गया' },
         reasons: { more: 'पूरा होने के बाद एक कदम आगे', first: 'पहला खेल', easy: 'पिछला आसान था', hard: 'पिछला कठिन था', right: 'पिछला ठीक था', top: 'सबसे ऊँचा स्तर', bottom: 'सबसे नीचा स्तर', 'not-finished': 'पिछला पूरा नहीं हुआ', offline: 'पिछला खेल उपलब्ध नहीं', measure: 'हर बच्चे के लिए एक जैसा' },
+        byChance: 'स्तर {{level}} की जगह संयोग से पास का स्तर आज़माया',
         level: 'स्तर {{level}} ({{reason}})', helpedYes: 'किसी ने मदद की', helpedNo: 'अकेले खेला', helpedUnknown: 'मदद की जानकारी नहीं',
         card: 'कार्ड {{n}}', dayPlaced: 'अब तक का दिन', bubbleBoard: 'बुलबुले', starBoard: 'तारा दिखे तो छुओ',
         sayAgain: 'सुनो', noSound: 'आवाज़ नहीं आ रही? इसे ज़ोर से पढ़ें', touch: 'छुओ: {{things}}।', then: ', फिर ', thing: '{{color}} {{shape}}',

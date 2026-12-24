@@ -3,8 +3,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { AudioLines, BookOpen, Bot, Brain, CalendarClock, Circle, Eye, Flower2, Gauge, Hand, History, Images, Moon, Pause, Pencil, Play, RefreshCw, Smile, Sparkles, Star, Timer, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
-import { get } from '../api.ts';
-import { nextLevel, stateAt, type Act, type EndReason, type Game, type GameEvent, type Mode } from '../games/engine.ts';
+import { get, post } from '../api.ts';
+import { nextLevel, stateAt, withChance, type Act, type Chosen, type EndReason, type Game, type GameEvent, type Mode } from '../games/engine.ts';
 import { games, type GameKey } from '../games/index.ts';
 import { isWaiting, keep, sendWaiting, type Round } from '../games/queue.ts';
 import { formatDate } from '../i18n.ts';
@@ -13,6 +13,7 @@ import { isCalm, useCalm } from '../calm.ts';
 import { Back, Button, ButtonLink, CalmSwitch, Chip, Empty, Field, Notice, Section, Title, Waiting } from '../ui.tsx';
 import { ChildTop, useChild, useConsents } from './Child.tsx';
 
+type Choice = Omit<Chosen, 'ruleLevel' | 'levelByChance' | 'levelProbability'> & Pick<Round, 'ruleLevel' | 'levelByChance' | 'levelProbability'>;
 type SavedRound = Omit<Round, 'events' | 'device'> & { device: Omit<Round['device'], 'calm'> & { calm?: boolean }; gameKey: GameKey; createdAt: string };
 type FullRound = SavedRound & { events: GameEvent[] };
 const useRounds = (childId: string) => useQuery({ queryKey: ['child', childId, 'games'], queryFn: () => get<SavedRound[]>(`/children/${childId}/games`) });
@@ -29,6 +30,25 @@ const covers: Record<GameKey, [LucideIcon, string]> = {
     names: [Images, 'bg-sun-200'], trace: [Pencil, 'bg-sky-soft'], garden: [Flower2, 'bg-leaf-soft'], mirror: [Smile, 'bg-kite-100']
 };
 
+/** Saves which games the page shows, and which one is then chosen. A lost note is no harm, so nobody hears of a failure. */
+function useMenu(childId: string, open: boolean, calm: boolean, shown: GameKey[], moved: GameKey[]) {
+    const note = useRef<{ id: string; about: string; openedAt: string } | null>(null);
+    const sending = useRef<Promise<unknown>>(Promise.resolve());
+    const save = (chosen: GameKey | null, chosenMode: Mode | null) => {
+        const { id, openedAt } = note.current!;
+        const body = { id, shown, moved, calm, openedAt, chosen, chosenMode };
+        sending.current = sending.current.then(() => post(`/children/${childId}/game-menus`, body)).catch(() => {});
+    };
+    useEffect(() => {
+        const about = `${childId} ${calm}`; // switching Calm Mode shows another list
+        if (!open || note.current?.about === about) return;
+        note.current = { id: crypto.randomUUID(), about, openedAt: new Date().toISOString() };
+        save(null, null);
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- the lists follow from calm
+    }, [childId, open, calm]);
+    return (key: GameKey, mode: Mode) => { if (note.current) save(key, mode); };
+}
+
 export function GamesPage() {
     const id = useParams().childId!;
     const { t } = useTranslation();
@@ -36,9 +56,12 @@ export function GamesPage() {
     const consents = useConsents(id);
     const rounds = useRounds(id);
     const calm = useCalm();
-    if (!child.data || !consents.data || !rounds.data) return <Waiting error={child.error ?? consents.error ?? rounds.error} retry={rounds.refetch} />;
-    const allowed = consents.data.find(c => c.purpose === 'care')?.granted;
     const lively = (key: GameKey) => calm && !!(games[key] as Game<unknown>).lively;
+    const keys = Object.keys(games) as GameKey[];
+    const shown = keys.filter(k => !lively(k)), moved = keys.filter(lively);
+    const allowed = consents.data?.find(c => c.purpose === 'care')?.granted;
+    const choose = useMenu(id, !!(child.data && rounds.data && allowed), calm, shown, moved);
+    if (!child.data || !consents.data || !rounds.data) return <Waiting error={child.error ?? consents.error ?? rounds.error} retry={rounds.refetch} />;
     const list = (keys: GameKey[]) => (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {keys.map(key => { const [Icon, tint] = covers[key]; return (
@@ -50,15 +73,14 @@ export function GamesPage() {
                     <div><p className="text-sm font-semibold text-primary-700">{t(`games.skills.${key}`)}</p><h3 className="text-2xl font-bold">{t(`games.names.${key}`)}</h3></div>
                     <p className="text-slate-600">{t(`games.how.${key}`)}</p>
                     <div className="mt-auto flex gap-2 pt-2">
-                        <ButtonLink to={`play/${key}/play`} aria-label={`${t('games.play')}: ${t(`games.names.${key}`)}`}><Play aria-hidden className="size-5" />{t('games.play')}</ButtonLink>
-                        {!(games[key] as Game<unknown>).unscored && <ButtonLink look="secondary" to={`play/${key}/measure`} aria-label={`${t('games.measure')}: ${t(`games.names.${key}`)}`}>{t('games.measure')}</ButtonLink>}
+                        <ButtonLink to={`play/${key}/play`} onClick={() => choose(key, 'play')} aria-label={`${t('games.play')}: ${t(`games.names.${key}`)}`}><Play aria-hidden className="size-5" />{t('games.play')}</ButtonLink>
+                        {!(games[key] as Game<unknown>).unscored && <ButtonLink look="secondary" to={`play/${key}/measure`} onClick={() => choose(key, 'measure')} aria-label={`${t('games.measure')}: ${t(`games.names.${key}`)}`}>{t('games.measure')}</ButtonLink>}
                     </div>
                     </div>
                 </li>
             ); })}
         </ul>
     );
-    const keys = Object.keys(games) as GameKey[];
     return (
         <div className="space-y-6">
             <ChildTop child={child.data} />
@@ -73,8 +95,8 @@ export function GamesPage() {
                         <p className="flex gap-3"><Timer aria-hidden className="mt-0.5 size-5 shrink-0 text-primary-700" /><span><strong>{t('games.measure')}:</strong> {t('games.measureText')}</span></p>
                     </div>
                     <h2 id="choose" className="text-3xl font-bold">{t('games.choose')}</h2>
-                    {list(keys.filter(k => !lively(k)))}
-                    {calm && <details><summary className="reveal">{t('calm.lively')}</summary>{list(keys.filter(lively))}</details>}
+                    {list(shown)}
+                    {calm && <details><summary className="reveal">{t('calm.lively')}</summary>{list(moved)}</details>}
                 </section>
             )}
             <Section title={t('games.history')} icon={History}>
@@ -108,7 +130,7 @@ export function PlayPage() {
     const { t } = useTranslation();
     const me = useMe();
     const rounds = useRounds(childId);
-    const [run, setRun] = useState<{ level: number; levelReason: string; n: number } | null>(null);
+    const [run, setRun] = useState<{ choice: Choice; n: number } | null>(null);
     const [preparing, setPreparing] = useState(false);
     const accountId = me.data!.account!.id;
     const cache = useQueryClient();
@@ -117,17 +139,17 @@ export function PlayPage() {
     const [asking, setAsking] = useState(false);
     if (!game || (mode !== 'play' && (mode !== 'measure' || game.unscored))) return <div className="p-6"><Waiting error={new Error('unknown game')} /></div>;
 
-    async function chooseLevel() {
-        if (mode === 'measure') return { level: game!.measureLevel, levelReason: 'measure' };
+    async function chooseLevel(): Promise<Choice> {
+        if (mode === 'measure') return { level: game!.measureLevel, levelReason: 'measure', ruleLevel: null, levelByChance: null, levelProbability: null };
         try {
             await sendWaiting(accountId); // so the round just played counts
             const list = (await rounds.refetch({ throwOnError: true })).data!;
             const last = list.find(r => r.gameKey === key && r.mode === 'play' && r.gameVersion === game!.version);
-            if (!last) return nextLevel();
+            if (!last) return withChance(nextLevel());
             const full = await get<FullRound>(`/children/${childId}/games/${last.id}`);
-            return nextLevel({ unscored: game!.unscored, level: full.level, finished: full.endReason === 'finished', success: game!.success(stateAt(game!, full.seed, full.level, full.events)) });
+            return withChance(nextLevel({ unscored: game!.unscored, level: full.level, finished: full.endReason === 'finished', success: game!.success(stateAt(game!, full.seed, full.level, full.events)) }));
         } catch {
-            return { level: 1, levelReason: 'offline' };
+            return withChance({ level: 1, levelReason: 'offline' });
         }
     }
     const enough = !more && playedToday(rounds.data) >= ROUNDS_A_DAY;
@@ -137,10 +159,10 @@ export function PlayPage() {
         setPreparing(true);
         const chosen = await chooseLevel();
         setPreparing(false);
-        setRun({ ...chosen, n: (run?.n ?? 0) + 1 });
+        setRun({ choice: chosen, n: (run?.n ?? 0) + 1 });
     }
     if (run) {
-        return <Running key={run.n} game={game} mode={mode} childId={childId} accountId={accountId} level={run.level} levelReason={run.levelReason}
+        return <Running key={run.n} game={game} mode={mode} childId={childId} accountId={accountId} choice={run.choice}
             onAgain={start} onSaved={() => cache.invalidateQueries({ queryKey: ['child', childId, 'games'] })} />;
     }
     const [Icon, tint] = covers[key];
@@ -168,12 +190,12 @@ export function PlayPage() {
     );
 }
 
-type RunProps = { game: Game<unknown>; mode: Mode; childId: string; accountId: string; level: number; levelReason: string; onAgain: () => void; onSaved: () => void };
+type RunProps = { game: Game<unknown>; mode: Mode; childId: string; accountId: string; choice: Choice; onAgain: () => void; onSaved: () => void };
 
-function Running({ game, mode, childId, accountId, level, levelReason, onAgain, onSaved }: RunProps) {
+function Running({ game, mode, childId, accountId, choice, onAgain, onSaved }: RunProps) {
     const { t, i18n } = useTranslation();
     const [round] = useState<Round>(() => ({
-        id: crypto.randomUUID(), gameKey: game.key, gameVersion: game.version, mode, level, levelReason,
+        id: crypto.randomUUID(), gameKey: game.key, gameVersion: game.version, mode, ...choice,
         seed: mode === 'measure' ? MEASURE_SEED : crypto.getRandomValues(new Uint32Array(1))[0] >>> 1,
         startedAt: new Date().toISOString(), endReason: 'closed', helped: null, events: [],
         device: {
@@ -181,7 +203,7 @@ function Running({ game, mode, childId, accountId, level, levelReason, onAgain, 
             touch: navigator.maxTouchPoints > 0, language: i18n.language, frameMs: null, calm: isCalm()
         }
     }));
-    const [state, setState] = useState(() => game.start(round.seed, level));
+    const [state, setState] = useState(() => game.start(round.seed, round.level));
     const [now, setNow] = useState(0);
     const [ended, setEnded] = useState<EndReason | null>(null);
     const [stopping, setStopping] = useState(false);
@@ -339,7 +361,7 @@ export function ReplayPage() {
             <Title>{t('games.round', { game: t(`games.names.${r.gameKey}`), level: r.level })}</Title>
             <p className="flex flex-wrap gap-2">
                 {[t(`games.${r.mode}`), t('games.level', { level: r.level, reason: t(`games.reasons.${r.levelReason as 'first'}`) }), t(`games.ends.${r.endReason}`),
-                    ...(r.device.calm ? [t('calm.wasOn')] : []), t(r.helped === null ? 'games.helpedUnknown' : r.helped ? 'games.helpedYes' : 'games.helpedNo'), formatDate(r.startedAt, { dateStyle: 'medium', timeStyle: 'short' })].map(x => <Chip key={x}>{x}</Chip>)}
+                    ...(r.ruleLevel && r.level !== r.ruleLevel ? [t('games.byChance', { level: r.ruleLevel })] : []), ...(r.device.calm ? [t('calm.wasOn')] : []), t(r.helped === null ? 'games.helpedUnknown' : r.helped ? 'games.helpedYes' : 'games.helpedNo'), formatDate(r.startedAt, { dateStyle: 'medium', timeStyle: 'short' })].map(x => <Chip key={x}>{x}</Chip>)}
             </p>
             <Section title={t('games.replay')} icon={Play}>
                 <div inert className="overflow-hidden rounded-2xl bg-slate-50 p-3"><game.View state={stateAt(game, r.seed, r.level, events, now)} now={now} act={() => {}} replay /></div>

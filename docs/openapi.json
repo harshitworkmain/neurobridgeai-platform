@@ -1407,6 +1407,36 @@
                     "type": "string",
                     "maxLength": 40
                   },
+                  "ruleLevel": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 5
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "levelByChance": {
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "levelProbability": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "seed": {
                     "type": "integer",
                     "minimum": 0,
@@ -1587,6 +1617,162 @@
         "responses": {
           "200": {
             "description": "Done"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Not allowed"
+          },
+          "404": {
+            "description": "Not there, or not for this person: the answer is the same"
+          }
+        }
+      }
+    },
+    "/children/{childId}/game-menus": {
+      "post": {
+        "tags": [
+          "game-menus"
+        ],
+        "parameters": [
+          {
+            "name": "childId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "shown": {
+                    "maxItems": 30,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "memory",
+                        "day",
+                        "bubbles",
+                        "stars",
+                        "listen",
+                        "story",
+                        "look",
+                        "copy",
+                        "switch",
+                        "rhyme",
+                        "names",
+                        "trace",
+                        "garden",
+                        "mirror"
+                      ]
+                    }
+                  },
+                  "moved": {
+                    "maxItems": 30,
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "memory",
+                        "day",
+                        "bubbles",
+                        "stars",
+                        "listen",
+                        "story",
+                        "look",
+                        "copy",
+                        "switch",
+                        "rhyme",
+                        "names",
+                        "trace",
+                        "garden",
+                        "mirror"
+                      ]
+                    }
+                  },
+                  "calm": {
+                    "type": "boolean"
+                  },
+                  "openedAt": {
+                    "type": "string",
+                    "format": "date-time",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                  },
+                  "chosen": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "memory",
+                          "day",
+                          "bubbles",
+                          "stars",
+                          "listen",
+                          "story",
+                          "look",
+                          "copy",
+                          "switch",
+                          "rhyme",
+                          "names",
+                          "trace",
+                          "garden",
+                          "mirror"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "chosenMode": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "play",
+                          "measure"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "shown",
+                  "moved",
+                  "calm",
+                  "openedAt",
+                  "chosen",
+                  "chosenMode"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Done"
+          },
+          "400": {
+            "description": "A field is missing or wrong; `fields` names it"
           },
           "401": {
             "description": "Not signed in"

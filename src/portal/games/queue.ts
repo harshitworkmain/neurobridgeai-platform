@@ -5,6 +5,8 @@ import type { EndReason, GameEvent, Mode } from './engine.ts';
 
 export type Round = {
     id: string; gameKey: string; gameVersion: number; mode: Mode; level: number; levelReason: string; seed: number; startedAt: string;
+    /** Empty in Measure mode, where every child gets the same level */
+    ruleLevel: number | null; levelByChance: boolean | null; levelProbability: number | null;
     endReason: EndReason; helped: boolean | null; events: GameEvent[];
     device: { width: number; height: number; pixelRatio: number; touch: boolean; language: string; frameMs: number | null; calm: boolean };
 };

@@ -51,6 +51,8 @@ The introductions are kept in memory, so all calls must reach the same server pr
 - **Left out:** names, everything people typed, dates (there are ages in months and days since joining), and all sounds. The consent text promises to ask again before using voices.
 - **Fixed:** a folder is never written twice, and `manifest.json` holds a version and a checksum for each file.
 - **Fair testing:** each child is in either `train` or `test`, for good, and brothers and sisters are always together.
+- **Levels:** in a tenth of the Play rounds chance picks a level near the one the rule wanted. `levelProbability` says how likely the used level was. Rounds from before 25 December 2026 have it empty.
+- **Games shown:** `menus.jsonl` holds which games each visit to the games page showed, in what order, and the choice. Use only rows with `byFamily` to study what children choose.
 - **Still personal data:** a rare mix of age, language and diagnosis can give a child away. Keep exports as safe as the records.
 - Families see the export in their list of who opened the record.
 

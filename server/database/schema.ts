@@ -7,7 +7,7 @@
  */
 import { sql } from 'drizzle-orm';
 import {
-    bigint, boolean, check, date, index, integer, jsonb, pgSchema, primaryKey, real,
+    bigint, boolean, check, date, doublePrecision, index, integer, jsonb, pgSchema, primaryKey, real,
     text, timestamp, unique, uniqueIndex, uuid
 } from 'drizzle-orm/pg-core';
 
@@ -213,12 +213,33 @@ export const gameSessions = app.table('game_sessions', {
     mode: gameMode().notNull(),
     level: integer().notNull(),
     levelReason: text().notNull(),
+    /** Play mode only: the level the rule asked for, whether chance picked instead, and how likely the level used was. Empty for older rounds. */
+    ruleLevel: integer(),
+    levelByChance: boolean(),
+    levelProbability: doublePrecision(),
     seed: integer().notNull(),
     /** By the device's clock. createdAt is when the server received it. */
     startedAt: text().notNull(),
     endReason: gameEnd().notNull(),
     helped: boolean(),
     device: jsonb().notNull(),
+    recordedBy: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt()
+}, t => [index().on(t.childId, t.createdAt)]);
+
+/** Which games someone saw when the games page opened, and the one they chose. No row in the audit log, or the family's list would fill up with them. */
+export const gameMenus = app.table('game_menus', {
+    id: uuid().primaryKey(),
+    childId: uuid().notNull().references(() => children.id),
+    /** In the order on the screen */
+    shown: text().array().notNull(),
+    /** Folded away by Calm Mode */
+    moved: text().array().notNull(),
+    calm: boolean().notNull(),
+    /** By the device's clock */
+    openedAt: text().notNull(),
+    chosen: text(),
+    chosenMode: gameMode(),
     recordedBy: uuid().notNull().references(() => accounts.id),
     createdAt: createdAt()
 }, t => [index().on(t.childId, t.createdAt)]);

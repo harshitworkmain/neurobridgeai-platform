@@ -61,6 +61,8 @@ test('memory: play offline, come back online, then replay the same round', async
 
 test('day: a perfect round makes the next one harder', async ({ browser }) => {
     const { page } = await newPerson(browser, 'Days');
+    await page.addInitScript(() => { Math.random = () => 0.5; }); // no level by chance
+    await page.reload();
     await toGames(page);
     await page.getByRole('link', { name: 'Play: Day Builder' }).click();
     await start(page);
@@ -364,4 +366,40 @@ test('after eight rounds in a day comes a break, and only a grown-up can allow m
     await page.getByRole('dialog').getByRole('textbox').fill(String(a + b));
     await page.getByRole('button', { name: 'Allow' }).click();
     await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
+});
+
+test('chance may pick a nearby level, the replay says so, and the games shown are saved with the choice', async ({ browser }) => {
+    const { page } = await newPerson(browser, 'Chance');
+    await page.addInitScript(() => { Math.random = () => 0; }); // always by chance, and always the easier neighbour
+    await page.reload();
+    type Menu = { id: string; shown: string[]; moved: string[]; calm: boolean; chosen: string | null; chosenMode: string | null };
+    const menus: Menu[] = [];
+    page.on('response', async r => { if (r.url().endsWith('/game-menus')) { expect(r.status()).toBe(200); menus.push(r.request().postDataJSON()); } });
+    await toGames(page);
+    await expect.poll(() => menus.length).toBe(1);
+    expect([menus[0].shown.length, menus[0].moved, menus[0].chosen]).toEqual([14, [], null]);
+    await page.getByRole('switch', { name: /Calm/ }).click();
+    await expect.poll(() => menus.length).toBe(2);
+    expect(menus[1].moved).toContain('bubbles');
+    expect(menus[1].shown).not.toContain('bubbles');
+    await page.getByRole('link', { name: 'Play: Day Builder' }).click();
+    await expect.poll(() => menus.length).toBe(3);
+    expect([menus[2].id, menus[2].chosen, menus[2].chosenMode]).toEqual([menus[1].id, 'day', 'play']);
+
+    await start(page);
+    for (const step of ['Wake up', 'School', 'Sleep']) await page.getByRole('button', { name: step }).click();
+    await finish(page);
+    await expect(page.getByText('Saved.')).toBeVisible();
+    const sent = page.waitForRequest(r => r.url().endsWith('/games') && r.method() === 'POST');
+    await page.getByRole('button', { name: 'Play again' }).click(); // the rule says 2, chance says 1
+    await expect(page.getByRole('button', { name: 'Dinner' })).toHaveCount(0);
+    for (const step of ['Wake up', 'School', 'Sleep']) await page.getByRole('button', { name: step }).click();
+    await finish(page);
+    const body = (await sent).postDataJSON();
+    expect([body.level, body.ruleLevel, body.levelByChance]).toEqual([1, 2, true]);
+    expect(body.levelProbability).toBeCloseTo(0.1 / 3);
+    await page.getByRole('link', { name: 'Back to the games' }).click();
+    await page.getByRole('link', { name: /Watch: Day Builder/ }).first().click();
+    await expect(page.getByText('Tried a nearby level by chance instead of level 2')).toBeVisible();
+    await accessible(page);
 });
