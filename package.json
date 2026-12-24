@@ -11,7 +11,7 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "test": "node --test tests/unit/*.test.js tests/database/*.test.ts tests/api/*.test.ts",
+    "test": "node --test tests/unit/*.test.* tests/database/*.test.ts tests/api/*.test.ts",
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node server/database/migrate.ts",

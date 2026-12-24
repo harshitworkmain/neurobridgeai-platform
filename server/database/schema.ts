@@ -169,6 +169,41 @@ export const assessmentResults = app.table('assessment_results', {
     createdAt: createdAt()
 }, t => [unique().on(t.assessmentId, t.scorer, t.scorerVersion), index().on(t.childId)]);
 
+// ---------- Games ----------
+
+export const gameMode = app.enum('game_mode', ['play', 'measure']);
+export const gameEnd = app.enum('game_end', ['finished', 'stopped', 'idle', 'closed']);
+
+/** One round. With its events, the seed and the level, the round can be replayed exactly. */
+export const gameSessions = app.table('game_sessions', {
+    id: uuid().primaryKey(),
+    childId: uuid().notNull().references(() => children.id),
+    gameKey: text().notNull(),
+    gameVersion: integer().notNull(),
+    mode: gameMode().notNull(),
+    level: integer().notNull(),
+    levelReason: text().notNull(),
+    seed: integer().notNull(),
+    /** By the device's clock. createdAt is when the server received it. */
+    startedAt: text().notNull(),
+    endReason: gameEnd().notNull(),
+    helped: boolean(),
+    device: jsonb().notNull(),
+    recordedBy: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt()
+}, t => [index().on(t.childId, t.createdAt)]);
+
+/** Every touch and every change on the screen, in order. */
+export const gameEvents = app.table('game_events', {
+    sessionId: uuid().notNull().references(() => gameSessions.id),
+    n: integer().notNull(),
+    childId: uuid().notNull().references(() => children.id),
+    /** Milliseconds since the round started */
+    t: integer().notNull(),
+    type: text().notNull(),
+    data: jsonb().notNull()
+}, t => [primaryKey({ columns: [t.sessionId, t.n] })]);
+
 // ---------- Audit ----------
 
 /** Append-only. The server's database role has no right to change or delete rows. */

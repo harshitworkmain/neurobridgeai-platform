@@ -1,0 +1,85 @@
+/**
+ * How every game works: the state is worked out only from the seed, the level and the list of events.
+ * The recorder saves that list, so a replay runs the same code and shows the same round.
+ */
+import type { MouseEvent, PointerEvent, ReactNode } from 'react';
+
+export type EventData = Record<string, number | string | boolean | null>;
+export type GameEvent = { t: number; type: string; data: EventData };
+export type Mode = 'play' | 'measure';
+export type EndReason = 'finished' | 'stopped' | 'idle' | 'closed';
+
+type Touch = PointerEvent | MouseEvent;
+export type Act = (type: string, data: EventData, event?: Touch) => void;
+/** Answers at first touch, and also to keyboards and screen readers, which send only a click. */
+export const press = (answer: (event: Touch) => void) => ({
+    onPointerDown: answer, onClick: (event: MouseEvent) => { if (event.detail === 0) answer(event); }
+});
+
+export type ViewProps<S> = { state: S; now: number; act: Act; replay: boolean };
+
+export type Game<S> = {
+    key: 'memory' | 'day' | 'bubbles' | 'stars' | 'listen';
+    /** Raise this whenever a change could alter a result */
+    version: number;
+    /** The level every child gets in Measure mode */
+    measureLevel: number;
+    start(seed: number, level: number): S;
+    /** Must not change `state`, read the clock or use chance */
+    apply(state: S, event: GameEvent): S;
+    /** Something the game does by itself at a set time, such as turning cards back */
+    next(state: S): { at: number; type: string } | null;
+    done(state: S): boolean;
+    /** Numbers for the therapist. Not a score of the child. */
+    measures(state: S): Record<string, number | null>;
+    /** Share of right answers, used only to choose the next level */
+    success(state: S): number;
+    View: (props: ViewProps<S>) => ReactNode;
+    /** Whether the picture moves, so it needs drawing on every frame */
+    moving: boolean;
+};
+
+/** The same seed always gives the same numbers (mulberry32). */
+export function randomFrom(seed: number) {
+    let a = seed >>> 0;
+    return () => {
+        a = (a + 0x6d2b79f5) >>> 0;
+        let x = Math.imul(a ^ (a >>> 15), 1 | a);
+        x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+        return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
+}
+
+export function shuffled<T>(items: readonly T[], random: () => number): T[] {
+    const list = [...items];
+    for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+}
+
+export const mean = (list: number[]) => list.length ? list.reduce((a, b) => a + b, 0) / list.length : null;
+export function spread(list: number[]) {
+    const m = mean(list);
+    return m === null || list.length < 2 ? null : Math.sqrt(list.reduce((sum, x) => sum + (x - m) ** 2, 0) / (list.length - 1));
+}
+
+/** Every event up to a moment gives the picture at that moment. */
+export function stateAt<S>(game: Game<S>, seed: number, level: number, events: GameEvent[], now = Infinity): S {
+    let state = game.start(seed, level);
+    for (const event of events) {
+        if (event.t > now) break;
+        state = game.apply(state, event);
+    }
+    return state;
+}
+
+/** Play mode only. Both the new level and the reason are saved with the round. */
+export function nextLevel(last?: { level: number; success: number; finished: boolean }): { level: number; levelReason: string } {
+    if (!last) return { level: 1, levelReason: 'first' };
+    if (!last.finished) return { level: last.level, levelReason: 'not-finished' };
+    if (last.success >= 0.85) return { level: Math.min(5, last.level + 1), levelReason: last.level === 5 ? 'top' : 'easy' };
+    if (last.success < 0.5) return { level: Math.max(1, last.level - 1), levelReason: last.level === 1 ? 'bottom' : 'hard' };
+    return { level: last.level, levelReason: 'right' };
+}

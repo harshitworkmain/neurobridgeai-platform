@@ -1,55 +1,6 @@
-import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test, type Browser, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+import { accessible, addChild, codeOf, newPerson, secondStep, signIn } from './helpers.ts';
 
-const PASSWORD = 'made-up-test-words';
-let count = 0;
-
-async function newPerson(browser: Browser, name: string) {
-    // baseURL and device settings come from the project
-    const page = await (await browser.newContext(test.info().project.use)).newPage();
-    const email = `${name.toLowerCase().replace(/\W/g, '')}${Date.now()}${count++}@example.test`;
-    await page.goto('/app');
-    await page.getByRole('button', { name: 'Create an account' }).click();
-    await page.getByLabel('Email').fill(email);
-    await page.getByLabel('Password').fill(PASSWORD);
-    await page.getByRole('button', { name: 'Create account' }).click();
-    await expect(page.getByRole('heading', { name: 'Check your email' })).toBeVisible();
-    await page.getByRole('button', { name: 'Back' }).click();
-    await signIn(page, email);
-    await page.getByLabel('Your name').fill(name);
-    await page.getByRole('button', { name: 'Continue' }).click();
-    await expect(page.getByRole('heading', { name: `Hello, ${name}` })).toBeVisible();
-    return { page, email };
-}
-async function signIn(page: Page, email: string, password = PASSWORD) {
-    await page.getByLabel('Email').fill(email);
-    await page.getByLabel('Password').fill(password);
-    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
-}
-async function codeOf(page: Page) {
-    await page.getByRole('link', { name: 'Account' }).click();
-    const code = await page.locator('main .font-mono').innerText();
-    await page.getByRole('link', { name: 'Neurobridge' }).click();
-    return code;
-}
-async function secondStep(page: Page) {
-    await page.getByLabel('6-digit code').fill('123456');
-    await page.getByRole('button', { name: 'Confirm' }).click();
-}
-async function addChild(page: Page, name: string) {
-    await page.getByRole('link', { name: 'Add a child' }).click();
-    await page.getByLabel('Child’s first name').fill(name);
-    await page.getByLabel('Date of birth').fill('2022-05-17');
-    await page.getByLabel('Hindi').check();
-    await page.getByRole('button', { name: 'Add child' }).click();
-    await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
-}
-/** WCAG 2.2 AA rules that a program can check. People still have to check the rest. */
-async function accessible(page: Page) {
-    const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
-    expect(violations.map(v => `${v.id}: ${v.nodes.map(n => n.target).join(' | ')}`)).toEqual([]);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'no sideways scrolling').toBe(true);
-}
 const shot = (page: Page, name: string) => page.screenshot({ path: test.info().outputPath(`${name}.png`), fullPage: true });
 
 test('a family adds a child, answers, shares with a clinician and stops sharing', async ({ browser }) => {

@@ -11,6 +11,8 @@ import { AddChild, Home } from './pages/Home.tsx';
 import { ChildPage } from './pages/Child.tsx';
 import { CheckInPage } from './pages/CheckIn.tsx';
 import { SharingPage } from './pages/Sharing.tsx';
+import { GamesPage, PlayPage, ReplayPage } from './pages/Games.tsx';
+import { sendWaiting } from './games/queue.ts';
 import { AccountPage, ClinicPage, SignOut } from './pages/Settings.tsx';
 
 const queries = new QueryClient({
@@ -23,6 +25,8 @@ function Frame({ children }: { children: ReactNode }) {
     const { pathname } = useLocation();
     const me = useMe();
     useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+    // A child playing sees only the game
+    if (pathname.includes('/games/play/')) return <main id="main" className="min-h-screen bg-slate-50 text-slate-900">{children}</main>;
     const other = i18n.language === 'hi' ? 'en' : 'hi';
     const switchLanguage = () => {
         void i18n.changeLanguage(other);
@@ -52,6 +56,14 @@ function Gate() {
     const { t } = useTranslation();
     const { session, ready, recovering } = useSession();
     const me = useMe();
+    const accountId = me.data?.account?.id;
+    useEffect(() => {
+        if (!accountId) return;
+        const send = () => void sendWaiting(accountId);
+        send();
+        window.addEventListener('online', send);
+        return () => window.removeEventListener('online', send);
+    }, [accountId]);
     if (!isConfigured) return <Narrow><Notice>{t('app.notConfigured')} <a className="underline" href="/">{t('app.demo')}</a></Notice></Narrow>;
     if (!ready) return <Waiting />;
     if (!session) return <Narrow><SignIn /></Narrow>;
@@ -68,6 +80,9 @@ function Gate() {
             <Route path="/app/children/:childId" element={<ChildPage />} />
             <Route path="/app/children/:childId/questions" element={<CheckInPage />} />
             <Route path="/app/children/:childId/sharing" element={<SharingPage />} />
+            <Route path="/app/children/:childId/games" element={<GamesPage />} />
+            <Route path="/app/children/:childId/games/play/:game/:mode" element={<PlayPage />} />
+            <Route path="/app/children/:childId/games/rounds/:roundId" element={<ReplayPage />} />
             <Route path="/app/clinics/:clinicId" element={<ClinicPage />} />
             <Route path="/app/account" element={<AccountPage />} />
             <Route path="*" element={<Navigate to="/app" replace />} />

@@ -51,6 +51,12 @@ const ok = async (...args: Parameters<typeof call>) => {
 const answers = (concerns: number) => Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`q${i + 1}`, i < concerns ? 'no' : 'yes']));
 const visit = (concerns = 10, extra = {}) => ({ id: randomUUID(), packKey: 'autism', answers: answers(concerns), camera: null, appVersion: 'test', ...extra });
 
+const round = (extra = {}) => ({
+    id: randomUUID(), gameKey: 'memory', gameVersion: 1, mode: 'play', level: 1, levelReason: 'first', seed: 7, startedAt: new Date().toISOString(),
+    endReason: 'finished', helped: null, device: { width: 1, height: 1, pixelRatio: 1, touch: true, language: 'en', frameMs: 16.7 },
+    events: [{ t: 0, type: 'start', data: {} }, { t: 3000, type: 'hide', data: {} }, { t: 3500, type: 'tap', data: { card: 2, x: 0.5, y: 0.4 } }], ...extra
+});
+
 /** A valid body for every route that takes one, so a refusal can only come from the access rules. */
 const bodies: Record<string, () => unknown> = {
     'post /me': () => ({ displayName: 'X' }),
@@ -61,6 +67,7 @@ const bodies: Record<string, () => unknown> = {
     'post /children/:childId/consents': () => ({ purpose: 'research', documentId: docs.research, granted: true }),
     'post /children/:childId/care-links': () => ({ clinicId, accountId: people.unlinked.id }),
     'post /children/:childId/assessments': () => visit(),
+    'post /children/:childId/games': () => round(),
     'patch /me': () => ({ locale: 'hi' }),
     'post /find-practitioner': () => ({ code: people.clinician.code }),
     'post /children/:childId/guardians': () => ({ code: people.unlinked.code, relationship: 'aunt' }),
@@ -241,6 +248,21 @@ test('the family sees who opened the record', async () => {
 test('ending a link closes the record at once', async () => {
     await ok(people.parentA, 'delete', `/children/${childA}/care-links/${linkId}`);
     assert.equal((await call(people.clinician, 'get', `/children/${childA}`)).status, 404);
+});
+
+test('a game round is saved once with every event, in order, and only with consent', async () => {
+    const r = round();
+    assert.deepEqual(await ok(people.parentA, 'post', `/children/${childA}/games`, r), { saved: true });
+    assert.deepEqual(await ok(people.parentA, 'post', `/children/${childA}/games`, { ...r, events: [] }), { saved: false });
+    const saved = await ok(people.parentA, 'get', `/children/${childA}/games/${r.id}`);
+    assert.deepEqual(saved.events, r.events);
+    assert.equal(saved.seed, 7);
+    assert.equal((await call(people.parentA, 'post', `/children/${childA}/games`, round({ events: [...r.events].reverse() }))).status, 400);
+
+    const noConsent = (await ok(people.parentB, 'post', '/children', bodies['post /children']())).id;
+    assert.equal((await call(people.parentB, 'post', `/children/${noConsent}/games`, round())).status, 403);
+    // The other family's round stays hidden even when asked for under one's own child
+    assert.equal((await call(people.parentB, 'get', `/children/${noConsent}/games/${r.id}`)).status, 404);
 });
 
 test('once a parent turns on the second step, a password alone opens nothing', async () => {

@@ -22,6 +22,13 @@
       "when": 1798134828785,
       "tag": "0002_codes_and_consent_texts",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798135297793,
+      "tag": "0003_games",
+      "breakpoints": true
     }
   ]
 }

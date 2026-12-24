@@ -61,6 +61,7 @@ export function ChildPage() {
                         ? <><p>{t('child.allDone')}</p><ButtonLink look="secondary" to="questions">{t('child.again')}</ButtonLink></>
                         : <><p>{t('child.needsCheckIn', { name })}</p><ButtonLink to="questions">{t('child.toCheckIn')}</ButtonLink></>}
             </Section>
+            {allowed && <Section title={t('games.title')}><ButtonLink look="secondary" to="games">{t('games.choose')}</ButtonLink></Section>}
             <Section title={t('child.results')}>
                 {checkIns.data.length === 0 && <p>{t('child.noResults')}</p>}
                 {checkIns.data[0] && <><p className="text-slate-600">{formatDate(checkIns.data[0].createdAt)}</p><Advice level={checkIns.data[0].advice} /></>}

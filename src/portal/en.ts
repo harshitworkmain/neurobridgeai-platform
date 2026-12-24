@@ -70,12 +70,41 @@ export const en = {
         title: 'Who opened or changed this record', note: 'Your own visits are left out.', none: 'Nothing yet.', someone: 'Someone', read: 'opened', insert: 'added', update: 'changed',
         entities: {
             'child profile': 'the profile', consents: 'permissions', 'care team': 'the care team', assessments: 'answers', assessment_results: 'a result', children: 'the child', child_identities: 'the name',
-            guardians: 'the family', care_links: 'access', child_packs: 'an area', diagnoses: 'a diagnosis'
+            games: 'game rounds', game_sessions: 'a game round', guardians: 'the family', care_links: 'access', child_packs: 'an area', diagnoses: 'a diagnosis'
         }
     },
     clinic: {
         staff: 'Staff', manage: 'Manage staff', add: 'Add a colleague', addText: 'They create an account first, then give you the code from their Account page.', role: 'Role', registration: 'Registration number', submit: 'Add',
         end: 'Remove', endFor: 'Remove {{name}}', roles: { clinician: 'Clinician', therapist: 'Therapist', clinic_admin: 'Clinic admin' }
+    },
+    games: {
+        title: 'Games', choose: 'Choose a game', history: 'Past rounds', noHistory: 'No rounds yet.', notScore: 'These numbers describe one round. They are not a test result and cannot show a condition.',
+        names: { memory: 'Memory Match', day: 'Day Builder', bubbles: 'Bubble Pop', stars: 'Star Catcher', listen: 'Listen and Find' },
+        how: {
+            memory: 'Look at the pictures. When they hide, find the two that are the same.', day: 'Touch what happens first in the day, then what comes next.',
+            bubbles: 'Touch the bubbles to pop them.', stars: 'Touch when you see a star. Do not touch the cloud.', listen: 'Listen, then touch the right shape.'
+        },
+        play: 'Play', measure: 'Measure', playText: 'Gets easier or harder to suit the child.', measureText: 'The same short round for every child, so rounds can be compared.',
+        start: 'Start', stop: 'Stop', stopTitle: 'Stop the game?', stopText: 'Grown-ups: type the answer to stop.', sum: 'What is {{a}} + {{b}}?', goOn: 'Keep playing',
+        wellDone: 'All done!', helped: 'Did someone help the child?', yes: 'Yes', no: 'No', again: 'Play again', toGames: 'Back to the games', saved: 'Saved.', waiting: 'Saved on this device. It will be sent when the internet is back.',
+        enough: 'That is a lot of rounds for one day. A break may be a good idea.', needsConsent: 'The family must first agree to storing answers.',
+        numbers: 'What happened', round: '{{game}}, level {{level}}', watch: 'Watch', replay: 'Replay', playReplay: 'Play', pause: 'Pause', time: 'Time', seconds: '{{n}} seconds',
+        ends: { finished: 'Finished', stopped: 'Stopped early', idle: 'Ended after a long pause', closed: 'The page was closed' },
+        reasons: { first: 'first round', easy: 'last round was easy', hard: 'last round was hard', right: 'last round was about right', top: 'highest level', bottom: 'lowest level', 'not-finished': 'last round was not finished', offline: 'last round not available', measure: 'same for every child' },
+        level: 'Level {{level}} ({{reason}})', helpedYes: 'Someone helped', helpedNo: 'Played alone', helpedUnknown: 'Help not recorded',
+        card: 'Card {{n}}', dayPlaced: 'The day so far', bubbleBoard: 'Bubbles', starBoard: 'Touch when a star appears',
+        sayAgain: 'Say it', noSound: 'No sound? Read this aloud', touch: 'Touch {{things}}.', then: ', then ', thing: 'the {{color}} {{shape}}',
+        colors: { red: 'red', blue: 'blue', green: 'green', yellow: 'yellow' }, shapes: { circle: 'circle', square: 'square', triangle: 'triangle', star: 'star' },
+        pictures: { apple: 'Apple', car: 'Car', sun: 'Sun', fish: 'Fish', flower: 'Flower', house: 'House', cat: 'Cat', moon: 'Moon', bird: 'Bird', umbrella: 'Umbrella', star: 'Star' },
+        steps: { wake: 'Wake up', breakfast: 'Breakfast', school: 'School', home: 'Come home', play: 'Play', dinner: 'Dinner', story: 'Story', sleep: 'Sleep' },
+        measures: {
+            pairsFound: 'Pairs found', pairs: 'Pairs', turns: 'Turns', avoidableMistakes: 'Missed a pair already seen', firstTapMs: 'Time to first touch (ms)',
+            steps: 'Steps', rightFirstTry: 'Right at first try', wrongTaps: 'Wrong touches', hints: 'Hints shown', longestStepMs: 'Longest step (ms)',
+            popped: 'Bubbles popped', bubbles: 'Bubbles shown', missedTaps: 'Touches that missed', meanPopMs: 'Average time to pop (ms)', offCenterPercent: 'Distance from centre (% of radius)',
+            stars: 'Stars shown', starsMissed: 'Stars missed', clouds: 'Clouds shown', cloudsTapped: 'Clouds touched', meanReactionMs: 'Average reaction time (ms)', reactionSpreadMs: 'Reaction time spread (ms)',
+            tooFast: 'Touches too fast to be a reaction', extraTaps: 'Touches when nothing was shown', instructions: 'Instructions answered', right: 'Right', thingsPerInstruction: 'Shapes per instruction', repeats: 'Repeats asked for',
+            meanAnswerMs: 'Average answer time (ms)', readByAdult: 'Read by an adult (1 = yes)'
+        }
     },
     account: { title: 'Account', yourCode: 'Your code', codeText: 'Give this to a family or clinic that wants to add you.' }
 };

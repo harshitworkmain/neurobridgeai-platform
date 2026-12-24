@@ -1,0 +1,315 @@
+import { useEffect, useRef, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import { useNavigate, useParams } from 'react-router-dom';
+import { get } from '../api.ts';
+import { nextLevel, stateAt, type Act, type EndReason, type Game, type GameEvent, type Mode } from '../games/engine.ts';
+import { games, type GameKey } from '../games/index.ts';
+import { countWaiting, keep, sendWaiting, type Round } from '../games/queue.ts';
+import { formatDate } from '../i18n.ts';
+import { useMe } from '../session.tsx';
+import { Button, ButtonLink, Field, Notice, Section, Title, Waiting } from '../ui.tsx';
+import { useChild, useConsents } from './Child.tsx';
+
+type SavedRound = Omit<Round, 'events'> & { gameKey: GameKey; createdAt: string };
+type FullRound = SavedRound & { events: GameEvent[] };
+const useRounds = (childId: string) => useQuery({ queryKey: ['child', childId, 'games'], queryFn: () => get<SavedRound[]>(`/children/${childId}/games`) });
+const ROUNDS_A_DAY = 8;
+const IDLE = 90_000;
+/** Every child gets the same round in Measure mode */
+const MEASURE_SEED = 20_261_224;
+
+export function GamesPage() {
+    const id = useParams().childId!;
+    const { t } = useTranslation();
+    const child = useChild(id);
+    const consents = useConsents(id);
+    const rounds = useRounds(id);
+    if (!child.data || !consents.data || !rounds.data) return <Waiting error={child.error ?? consents.error ?? rounds.error} retry={rounds.refetch} />;
+    const allowed = consents.data.find(c => c.purpose === 'care')?.granted;
+    const today = new Date().toDateString();
+    return (
+        <div className="space-y-6">
+            <ButtonLink look="secondary" to={`/app/children/${id}`}>{t('checkIn.toChild', { name: child.data.name })}</ButtonLink>
+            <Title>{t('games.title')}</Title>
+            {!allowed && <Notice>{t('games.needsConsent')}</Notice>}
+            {rounds.data.filter(r => new Date(r.createdAt).toDateString() === today).length >= ROUNDS_A_DAY && <Notice tone="warning">{t('games.enough')}</Notice>}
+            {allowed && (
+                <Section title={t('games.choose')}>
+                    <p><strong>{t('games.play')}:</strong> {t('games.playText')} <strong>{t('games.measure')}:</strong> {t('games.measureText')}</p>
+                    <ul className="grid gap-3 sm:grid-cols-2">
+                        {(Object.keys(games) as GameKey[]).map(key => (
+                            <li key={key} className="space-y-3 rounded-lg border border-slate-400 p-4">
+                                <h3 className="text-lg font-semibold">{t(`games.names.${key}`)}</h3>
+                                <p>{t(`games.how.${key}`)}</p>
+                                <div className="flex gap-2">
+                                    <ButtonLink to={`play/${key}/play`} aria-label={`${t('games.play')}: ${t(`games.names.${key}`)}`}>{t('games.play')}</ButtonLink>
+                                    <ButtonLink look="secondary" to={`play/${key}/measure`} aria-label={`${t('games.measure')}: ${t(`games.names.${key}`)}`}>{t('games.measure')}</ButtonLink>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
+                </Section>
+            )}
+            <Section title={t('games.history')}>
+                {rounds.data.length === 0 && <p>{t('games.noHistory')}</p>}
+                <ul className="divide-y divide-slate-300">
+                    {rounds.data.map(r => {
+                        const label = t('games.round', { game: t(`games.names.${r.gameKey}`), level: r.level });
+                        const when = formatDate(r.startedAt, { dateStyle: 'medium', timeStyle: 'short' });
+                        return (
+                            <li key={r.id} className="flex items-center justify-between gap-4 py-3">
+                                <span><strong className="block">{label}</strong>{t(`games.${r.mode}`)}, {t(`games.ends.${r.endReason}`)}, {when}</span>
+                                <ButtonLink look="secondary" to={`rounds/${r.id}`} aria-label={`${t('games.watch')}: ${label}, ${when}`}>{t('games.watch')}</ButtonLink>
+                            </li>
+                        );
+                    })}
+                </ul>
+            </Section>
+        </div>
+    );
+}
+
+export function PlayPage() {
+    const { childId, game: key, mode } = useParams() as { childId: string; game: GameKey; mode: Mode };
+    const game = games[key] as Game<unknown> | undefined;
+    const { t } = useTranslation();
+    const me = useMe();
+    const rounds = useRounds(childId);
+    const [run, setRun] = useState<{ level: number; levelReason: string; n: number } | null>(null);
+    const [preparing, setPreparing] = useState(false);
+    const accountId = me.data!.account!.id;
+    const cache = useQueryClient();
+    if (!game || (mode !== 'play' && mode !== 'measure')) return <div className="p-6"><Waiting error={new Error('unknown game')} /></div>;
+
+    async function chooseLevel() {
+        if (mode === 'measure') return { level: game!.measureLevel, levelReason: 'measure' };
+        try {
+            await sendWaiting(accountId); // so the round just played counts
+            const list = (await rounds.refetch({ throwOnError: true })).data!;
+            const last = list.find(r => r.gameKey === key && r.mode === 'play' && r.gameVersion === game!.version);
+            if (!last) return nextLevel();
+            const full = await get<FullRound>(`/children/${childId}/games/${last.id}`);
+            return nextLevel({ level: full.level, finished: full.endReason === 'finished', success: game!.success(stateAt(game!, full.seed, full.level, full.events)) });
+        } catch {
+            return { level: 1, levelReason: 'offline' };
+        }
+    }
+    async function start() {
+        window.speechSynthesis?.getVoices(); // some browsers load voices only after the first ask
+        setPreparing(true);
+        const chosen = await chooseLevel();
+        setPreparing(false);
+        setRun({ ...chosen, n: (run?.n ?? 0) + 1 });
+    }
+    if (run) {
+        return <Running key={run.n} game={game} mode={mode} childId={childId} accountId={accountId} level={run.level} levelReason={run.levelReason}
+            onAgain={start} onSaved={() => cache.invalidateQueries({ queryKey: ['child', childId, 'games'] })} />;
+    }
+    return (
+        <div className="flex min-h-screen flex-col items-center justify-center gap-8 p-6 text-center">
+            <Title>{t(`games.names.${key}`)}</Title>
+            <p className="max-w-md text-2xl">{t(`games.how.${key}`)}</p>
+            <Button className="min-h-20 min-w-48 text-2xl" disabled={preparing} onClick={start}>{t('games.start')}</Button>
+            <ButtonLink look="secondary" to={`/app/children/${childId}/games`}>{t('games.toGames')}</ButtonLink>
+        </div>
+    );
+}
+
+type RunProps = { game: Game<unknown>; mode: Mode; childId: string; accountId: string; level: number; levelReason: string; onAgain: () => void; onSaved: () => void };
+
+function Running({ game, mode, childId, accountId, level, levelReason, onAgain, onSaved }: RunProps) {
+    const { t, i18n } = useTranslation();
+    const [round] = useState<Round>(() => ({
+        id: crypto.randomUUID(), gameKey: game.key, gameVersion: game.version, mode, level, levelReason,
+        seed: mode === 'measure' ? MEASURE_SEED : crypto.getRandomValues(new Uint32Array(1))[0] >>> 1,
+        startedAt: new Date().toISOString(), endReason: 'closed', helped: null, events: [],
+        device: {
+            width: window.innerWidth, height: window.innerHeight, pixelRatio: window.devicePixelRatio,
+            touch: navigator.maxTouchPoints > 0, language: i18n.language, frameMs: null
+        }
+    }));
+    const [state, setState] = useState(() => game.start(round.seed, level));
+    const [now, setNow] = useState(0);
+    const [ended, setEnded] = useState<EndReason | null>(null);
+    const [stopping, setStopping] = useState(false);
+    const [sent, setSent] = useState<'no' | 'waiting' | 'yes'>('no');
+    // The loop below runs outside React's drawing, so it keeps its own copy of what is going on
+    const live = useRef({ events: [] as GameEvent[], state, start: 0, over: false, lastTouch: 0, frames: 0 });
+
+    const finish = (reason: EndReason) => {
+        const l = live.current;
+        if (l.over) return;
+        l.over = true;
+        const passed = performance.now() - l.start;
+        keep(accountId, childId, { ...round, events: l.events, endReason: reason, device: { ...round.device, frameMs: l.frames ? Math.round(passed / l.frames * 10) / 10 : null } }, false);
+        setStopping(false);
+        setEnded(reason);
+    };
+    const record = (time: number, type: string, data: GameEvent['data']) => {
+        const l = live.current;
+        const last = l.events.at(-1)?.t ?? 0;
+        const event = { t: Math.max(last, Math.round(time)), type, data }; // never out of order, even if the clock and the touch disagree by a moment
+        l.events.push(event);
+        l.state = game.apply(l.state, event);
+        setState(l.state);
+        keep(accountId, childId, { ...round, events: l.events }, true);
+        if (game.done(l.state)) finish('finished');
+    };
+    /** Things that were due before this moment happen first. */
+    const catchUp = (time: number) => {
+        const l = live.current;
+        for (let due = game.next(l.state); due && due.at <= time && !l.over; due = game.next(l.state)) record(due.at, due.type, {});
+    };
+    const act: Act = (type, data, event) => {
+        const l = live.current;
+        if (l.over || !l.start) return;
+        const time = (event?.timeStamp || performance.now()) - l.start;
+        l.lastTouch = performance.now();
+        catchUp(time);
+        if (l.over) return;
+        const place: GameEvent['data'] = event && 'clientX' in event ? { px: Math.round(event.clientX / window.innerWidth * 1e4) / 1e4, py: Math.round(event.clientY / window.innerHeight * 1e4) / 1e4 } : {};
+        record(time, type, { ...data, ...place });
+    };
+
+    useEffect(() => {
+        const l = live.current;
+        l.start ||= performance.now();
+        l.lastTouch ||= l.start;
+        let frame = requestAnimationFrame(function loop() {
+            if (l.over) return;
+            const clock = performance.now();
+            l.frames++;
+            catchUp(clock - l.start);
+            if (game.moving) setNow(clock - l.start);
+            // Games with a fixed length end by themselves
+            if (!game.moving && clock - l.lastTouch > IDLE) return finish('idle');
+            frame = requestAnimationFrame(loop);
+        });
+        // Timings mean nothing once the game was out of sight
+        const hidden = () => { if (document.hidden) finish('stopped'); };
+        document.addEventListener('visibilitychange', hidden);
+        return () => { cancelAnimationFrame(frame); document.removeEventListener('visibilitychange', hidden); };
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- one loop for the life of the round
+    }, []);
+
+    async function answerHelp(helped: boolean | null) {
+        const stored = localStorage.getItem(`neurobridge-round:${accountId}:${round.id}`);
+        if (stored) keep(accountId, childId, { ...JSON.parse(stored).round, helped }, false);
+        setSent('waiting');
+        await sendWaiting(accountId);
+        if (countWaiting(accountId) === 0) setSent('yes');
+        onSaved();
+    }
+
+    if (ended) {
+        return (
+            <div className="flex min-h-screen flex-col items-center justify-center gap-6 p-6 text-center">
+                <Title>{t('games.wellDone')}</Title>
+                {sent === 'no' ? (
+                    <>
+                        <p className="text-lg">{t('games.helped')}</p>
+                        <div className="flex gap-3">
+                            <Button look="secondary" onClick={() => answerHelp(true)}>{t('games.yes')}</Button>
+                            <Button look="secondary" onClick={() => answerHelp(false)}>{t('games.no')}</Button>
+                        </div>
+                    </>
+                ) : (
+                    <>
+                        <p role="status">{t(sent === 'yes' ? 'games.saved' : 'games.waiting')}</p>
+                        {mode === 'play' && <Button onClick={onAgain}>{t('games.again')}</Button>}
+                        <ButtonLink look="secondary" to={`/app/children/${childId}/games`}>{t('games.toGames')}</ButtonLink>
+                    </>
+                )}
+            </div>
+        );
+    }
+    return (
+        <div className="min-h-screen p-4">
+            <div className="mb-4 flex justify-end"><Button look="secondary" onClick={() => setStopping(true)}>{t('games.stop')}</Button></div>
+            <game.View state={state} now={now} act={act} replay={false} />
+            {stopping && <StopDialog onStop={() => finish('stopped')} onCancel={() => setStopping(false)} />}
+        </div>
+    );
+}
+
+/** A small sum keeps a young child from leaving by accident. */
+function StopDialog({ onStop, onCancel }: { onStop: () => void; onCancel: () => void }) {
+    const { t } = useTranslation();
+    const [[a, b]] = useState(() => [3 + Math.floor(Math.random() * 6), 3 + Math.floor(Math.random() * 6)]);
+    const dialog = useRef<HTMLDialogElement>(null);
+    useEffect(() => { if (!dialog.current!.open) dialog.current!.showModal(); }, []);
+    return (
+        <dialog ref={dialog} onCancel={onCancel} aria-labelledby="stop-title" className="m-auto max-w-sm rounded-2xl p-6 backdrop:bg-black/60">
+            <form className="space-y-4" onSubmit={e => {
+                e.preventDefault();
+                if (Number(new FormData(e.currentTarget).get('sum')) === a + b) onStop();
+            }}>
+                <h2 id="stop-title" className="text-xl font-semibold">{t('games.stopTitle')}</h2>
+                <p>{t('games.stopText')}</p>
+                <Field label={t('games.sum', { a, b })} name="sum" inputMode="numeric" autoComplete="off" required />
+                <div className="flex gap-3"><Button onClick={onCancel}>{t('games.goOn')}</Button><Button look="danger" type="submit">{t('games.stop')}</Button></div>
+            </form>
+        </dialog>
+    );
+}
+
+export function ReplayPage() {
+    const { childId, roundId } = useParams() as { childId: string; roundId: string };
+    const { t } = useTranslation();
+    const navigate = useNavigate();
+    const round = useQuery({ queryKey: ['child', childId, 'games', roundId], queryFn: () => get<FullRound>(`/children/${childId}/games/${roundId}`) });
+    const [now, setNow] = useState(0);
+    const [playing, setPlaying] = useState(false);
+    const events = round.data?.events ?? [];
+    const length = (events.at(-1)?.t ?? 0) + 500;
+
+    useEffect(() => {
+        if (!playing) return;
+        let before = performance.now();
+        let frame = requestAnimationFrame(function loop(clock) {
+            const step = Math.max(0, clock - before);
+            before = clock;
+            setNow(n => Math.min(length, n + step));
+            frame = requestAnimationFrame(loop);
+        });
+        return () => cancelAnimationFrame(frame);
+    }, [playing, length]);
+    const running = playing && now < length;
+
+    if (!round.data) return <Waiting error={round.error} retry={round.refetch} />;
+    const r = round.data;
+    const game = games[r.gameKey] as Game<unknown>;
+    const measures = Object.entries(game.measures(stateAt(game, r.seed, r.level, events)));
+    return (
+        <div className="space-y-6">
+            <Button look="secondary" onClick={() => navigate(`/app/children/${childId}/games`)}>{t('games.toGames')}</Button>
+            <Title>{t('games.round', { game: t(`games.names.${r.gameKey}`), level: r.level })}</Title>
+            <p>
+                {[t(`games.${r.mode}`), t('games.level', { level: r.level, reason: t(`games.reasons.${r.levelReason as 'first'}`) }), t(`games.ends.${r.endReason}`),
+                    t(r.helped === null ? 'games.helpedUnknown' : r.helped ? 'games.helpedYes' : 'games.helpedNo'), formatDate(r.startedAt, { dateStyle: 'medium', timeStyle: 'short' })].join(' · ')}
+            </p>
+            <Section title={t('games.replay')}>
+                <div inert className="rounded-lg bg-slate-50 p-3"><game.View state={stateAt(game, r.seed, r.level, events, now)} now={now} act={() => {}} replay /></div>
+                <div className="flex flex-wrap items-center gap-4">
+                    <Button onClick={() => {
+                        if (!running && now >= length) setNow(0);
+                        setPlaying(!running);
+                    }}>{t(running ? 'games.pause' : 'games.playReplay')}</Button>
+                    <label className="flex flex-1 items-center gap-3">{t('games.time')}
+                        <input type="range" min={0} max={length} step={100} value={now} className="min-h-11 flex-1 accent-primary-700" aria-valuetext={t('games.seconds', { n: Math.round(now / 1000) })}
+                            onChange={e => { setPlaying(false); setNow(Number(e.target.value)); }} />
+                    </label>
+                </div>
+            </Section>
+            <Section title={t('games.numbers')}>
+                <p>{t('games.notScore')}</p>
+                <dl className="grid gap-3 sm:grid-cols-2">
+                    {measures.map(([name, value]) => (
+                        <div key={name} className="flex justify-between gap-4 border-b border-slate-300 py-1"><dt>{t(`games.measures.${name as 'pairs'}`)}</dt><dd className="font-semibold">{value === null ? '—' : Math.round(value)}</dd></div>
+                    ))}
+                </dl>
+            </Section>
+        </div>
+    );
+}

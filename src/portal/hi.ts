@@ -73,12 +73,41 @@ export const hi: Texts = {
         title: 'यह रिकॉर्ड किसने खोला या बदला', note: 'आपके अपने देखे हुए पेज यहाँ नहीं हैं।', none: 'अभी कुछ नहीं।', someone: 'किसी ने', read: 'देखा', insert: 'जोड़ा', update: 'बदला',
         entities: {
             'child profile': 'प्रोफ़ाइल', consents: 'अनुमतियाँ', 'care team': 'देखभाल टीम', assessments: 'जवाब', assessment_results: 'नतीजा', children: 'बच्चा', child_identities: 'नाम',
-            guardians: 'परिवार', care_links: 'पहुँच', child_packs: 'क्षेत्र', diagnoses: 'निदान'
+            games: 'खेल', game_sessions: 'एक खेल', guardians: 'परिवार', care_links: 'पहुँच', child_packs: 'क्षेत्र', diagnoses: 'निदान'
         }
     },
     clinic: {
         staff: 'कर्मचारी', manage: 'कर्मचारी सँभालें', add: 'सहकर्मी जोड़ें', addText: 'वे पहले खाता बनाएँ, फिर अपने खाता पेज का कोड आपको दें।', role: 'भूमिका', registration: 'पंजीकरण संख्या', submit: 'जोड़ें',
         end: 'हटाएँ', endFor: '{{name}} को हटाएँ', roles: { clinician: 'चिकित्सक', therapist: 'थेरेपिस्ट', clinic_admin: 'क्लिनिक एडमिन' }
+    },
+    games: {
+        title: 'खेल', choose: 'एक खेल चुनें', history: 'पिछले खेल', noHistory: 'अभी कोई खेल नहीं खेला गया।', notScore: 'ये संख्याएँ सिर्फ़ एक खेल के बारे में हैं। यह जाँच का नतीजा नहीं है और इनसे किसी स्थिति का पता नहीं चलता।',
+        names: { memory: 'जोड़ी मिलाओ', day: 'मेरा दिन', bubbles: 'बुलबुले फोड़ो', stars: 'तारा पकड़ो', listen: 'सुनो और ढूँढो' },
+        how: {
+            memory: 'चित्र देखो। जब वे छिप जाएँ, तो एक जैसे दो चित्र ढूँढो।', day: 'दिन में जो पहले होता है उसे छुओ, फिर जो उसके बाद होता है।',
+            bubbles: 'बुलबुलों को छूकर फोड़ो।', stars: 'तारा दिखे तो छुओ। बादल को मत छुओ।', listen: 'सुनो, फिर सही आकार को छुओ।'
+        },
+        play: 'खेल', measure: 'माप', playText: 'बच्चे के हिसाब से आसान या कठिन होता है।', measureText: 'हर बच्चे के लिए एक जैसा छोटा खेल, ताकि तुलना हो सके।',
+        start: 'शुरू करें', stop: 'रोकें', stopTitle: 'खेल रोकें?', stopText: 'बड़ों के लिए: रोकने के लिए उत्तर लिखें।', sum: '{{a}} + {{b}} कितना होता है?', goOn: 'खेलते रहें',
+        wellDone: 'हो गया!', helped: 'क्या किसी ने बच्चे की मदद की?', yes: 'हाँ', no: 'नहीं', again: 'फिर खेलें', toGames: 'खेलों पर वापस', saved: 'सहेजा गया।', waiting: 'इस डिवाइस पर सहेजा गया। इंटरनेट आने पर भेजा जाएगा।',
+        enough: 'एक दिन के लिए काफ़ी खेल हो गए। अब थोड़ा आराम अच्छा रहेगा।', needsConsent: 'पहले परिवार को जवाब सहेजने की अनुमति देनी होगी।',
+        numbers: 'क्या हुआ', round: '{{game}}, स्तर {{level}}', watch: 'देखें', replay: 'फिर से देखें', playReplay: 'चलाएँ', pause: 'रोकें', time: 'समय', seconds: '{{n}} सेकंड',
+        ends: { finished: 'पूरा हुआ', stopped: 'बीच में रोका गया', idle: 'लंबे विराम के बाद बंद हुआ', closed: 'पेज बंद कर दिया गया' },
+        reasons: { first: 'पहला खेल', easy: 'पिछला आसान था', hard: 'पिछला कठिन था', right: 'पिछला ठीक था', top: 'सबसे ऊँचा स्तर', bottom: 'सबसे नीचा स्तर', 'not-finished': 'पिछला पूरा नहीं हुआ', offline: 'पिछला खेल उपलब्ध नहीं', measure: 'हर बच्चे के लिए एक जैसा' },
+        level: 'स्तर {{level}} ({{reason}})', helpedYes: 'किसी ने मदद की', helpedNo: 'अकेले खेला', helpedUnknown: 'मदद की जानकारी नहीं',
+        card: 'कार्ड {{n}}', dayPlaced: 'अब तक का दिन', bubbleBoard: 'बुलबुले', starBoard: 'तारा दिखे तो छुओ',
+        sayAgain: 'बोलो', noSound: 'आवाज़ नहीं आ रही? इसे ज़ोर से पढ़ें', touch: '{{things}} को छुओ।', then: ', फिर ', thing: '{{color}} {{shape}}',
+        colors: { red: 'लाल', blue: 'नीला', green: 'हरा', yellow: 'पीला' }, shapes: { circle: 'गोला', square: 'चौकोर', triangle: 'तिकोना', star: 'तारा' },
+        pictures: { apple: 'सेब', car: 'गाड़ी', sun: 'सूरज', fish: 'मछली', flower: 'फूल', house: 'घर', cat: 'बिल्ली', moon: 'चाँद', bird: 'चिड़िया', umbrella: 'छाता', star: 'तारा' },
+        steps: { wake: 'जागना', breakfast: 'नाश्ता', school: 'स्कूल', home: 'घर आना', play: 'खेलना', dinner: 'रात का खाना', story: 'कहानी', sleep: 'सोना' },
+        measures: {
+            pairsFound: 'मिली हुई जोड़ियाँ', pairs: 'कुल जोड़ियाँ', turns: 'बारियाँ', avoidableMistakes: 'देखी हुई जोड़ी छूटी', firstTapMs: 'पहली बार छूने का समय (ms)',
+            steps: 'कदम', rightFirstTry: 'पहली बार में सही', wrongTaps: 'गलत स्पर्श', hints: 'दिखाए गए संकेत', longestStepMs: 'सबसे लंबा कदम (ms)',
+            popped: 'फोड़े गए बुलबुले', bubbles: 'दिखाए गए बुलबुले', missedTaps: 'चूके हुए स्पर्श', meanPopMs: 'फोड़ने का औसत समय (ms)', offCenterPercent: 'केंद्र से दूरी (त्रिज्या का %)',
+            stars: 'दिखाए गए तारे', starsMissed: 'छूटे हुए तारे', clouds: 'दिखाए गए बादल', cloudsTapped: 'छुए गए बादल', meanReactionMs: 'औसत प्रतिक्रिया समय (ms)', reactionSpreadMs: 'प्रतिक्रिया समय का फैलाव (ms)',
+            tooFast: 'प्रतिक्रिया से भी तेज़ स्पर्श', extraTaps: 'खाली समय में स्पर्श', instructions: 'पूरे किए गए निर्देश', right: 'सही', thingsPerInstruction: 'हर निर्देश में आकार', repeats: 'फिर से सुना',
+            meanAnswerMs: 'जवाब का औसत समय (ms)', readByAdult: 'किसी बड़े ने पढ़ा (1 = हाँ)'
+        }
     },
     account: { title: 'खाता', yourCode: 'आपका कोड', codeText: 'जो परिवार या क्लिनिक आपको जोड़ना चाहे, उसे यह बताएँ।' }
 };

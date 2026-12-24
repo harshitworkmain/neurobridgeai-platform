@@ -53,6 +53,26 @@ const visitBody = z.strictObject({
     appVersion: z.string().max(40)
 });
 
+const gameBody = z.strictObject({
+    id: z.uuid(),
+    gameKey: z.enum(['memory', 'day', 'bubbles', 'stars', 'listen']),
+    gameVersion: z.int().min(1).max(1000),
+    mode: z.enum(s.gameMode.enumValues),
+    level: z.int().min(1).max(5),
+    levelReason: z.string().max(40),
+    seed: z.int().min(0).max(2 ** 31 - 1),
+    startedAt: z.iso.datetime(),
+    endReason: z.enum(s.gameEnd.enumValues),
+    helped: z.boolean().nullable(),
+    device: z.strictObject({
+        width: z.number(), height: z.number(), pixelRatio: z.number(), touch: z.boolean(), language: z.string().max(10), frameMs: z.number().nullable()
+    }),
+    events: z.array(z.strictObject({
+        t: z.int().min(0).max(3_600_000), type: z.string().max(20),
+        data: z.record(z.string().max(20), z.union([z.number(), z.string().max(60), z.boolean(), z.null()]))
+    })).max(3000).refine(list => list.every((e, i) => i === 0 || e.t >= list[i - 1].t), 'must be in order')
+});
+
 async function accountFor(tx: Transaction, theirCode: string) {
     const [found] = rowsOf<{ id: string | null }>(await tx.execute(sql`select app.account_for_code(${theirCode}) as id`));
     if (!found?.id) throw new ApiError(404, 'No account has this code');
@@ -205,6 +225,25 @@ export const routes: Route[] = [
             advice: analysis.triage.level, concernShare: analysis.overall_score, detail: analysis
         }).returning();
         return result;
+    }),
+
+    // ---------- Games ----------
+    get('/children/:childId/games', 'games', ({ tx, childId }) => tx.select().from(s.gameSessions)
+        .where(eq(s.gameSessions.childId, childId)).orderBy(desc(s.gameSessions.createdAt)).limit(200)),
+    get('/children/:childId/games/:id', 'games', async ({ tx, childId, id }) => {
+        const [session] = await tx.select().from(s.gameSessions).where(and(eq(s.gameSessions.id, id), eq(s.gameSessions.childId, childId)));
+        if (!session) throw new ApiError(404, 'Not found');
+        const events = await tx.select({ t: s.gameEvents.t, type: s.gameEvents.type, data: s.gameEvents.data }).from(s.gameEvents)
+            .where(eq(s.gameEvents.sessionId, id)).orderBy(s.gameEvents.n);
+        return { ...session, events };
+    }),
+    send('post', '/children/:childId/games', gameBody, async ({ tx, caller, childId, body }) => {
+        const { events, ...session } = body;
+        const added = await tx.insert(s.gameSessions).values({ ...session, childId, recordedBy: caller.accountId })
+            .onConflictDoNothing().returning({ id: s.gameSessions.id });
+        // Sent twice after a lost connection: the first copy is already complete
+        if (added.length && events.length) await tx.insert(s.gameEvents).values(events.map((e, n) => ({ ...e, n, sessionId: body.id, childId })));
+        return { saved: added.length > 0 };
     }),
 
     // ---------- Clinic staff ----------

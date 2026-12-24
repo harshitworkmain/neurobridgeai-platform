@@ -31,7 +31,7 @@ const outsiders = {
 };
 
 const childTables = [
-    s.childIdentities, s.guardians, s.careLinks, s.consents, s.childPacks, s.diagnoses, s.assessments, s.assessmentResults, s.auditLog
+    s.childIdentities, s.guardians, s.careLinks, s.consents, s.childPacks, s.diagnoses, s.assessments, s.assessmentResults, s.gameSessions, s.gameEvents, s.auditLog
 ];
 
 const clinicId = randomUUID();
@@ -58,6 +58,15 @@ const visit = (who: Caller, childId: string, extra = {}) => ({
     id: randomUUID(), childId, packKey: 'autism', instrument: 'demo-10', instrumentVersion: '1',
     answers: { q1: 'no' }, appVersion: 'test', recordedBy: who.accountId, ...extra
 });
+
+const play = (who: Caller, childId: string, sessionId: string = randomUUID()) => as(who, async tx => {
+    await tx.insert(s.gameSessions).values({
+        id: sessionId, childId, gameKey: 'memory', gameVersion: 1, mode: 'play', level: 1, levelReason: 'first', seed: 1,
+        startedAt: '2026-01-01T00:00:00Z', endReason: 'finished', device: {}, recordedBy: who.accountId
+    });
+    await tx.insert(s.gameEvents).values({ sessionId, n: 0, childId, t: 0, type: 'tap', data: {} });
+});
+const roundA = randomUUID();
 
 before(async () => {
     await migrate(db as never, { migrationsFolder: 'server/database/migrations' });
@@ -94,6 +103,13 @@ before(async () => {
         await tx.insert(s.assessments).values(v);
         await tx.insert(s.assessmentResults).values({ assessmentId: v.id, childId: childA, scorer: 'rules', scorerVersion: '3', advice: 'urgent', detail: {} });
     });
+    await play(parentA, childA, roundA);
+});
+
+test('a saved game round cannot be added to later, even by its owner', async () => {
+    for (const who of [parentA, clinician, parentB]) {
+        await refused(as(who, tx => tx.insert(s.gameEvents).values({ sessionId: roundA, n: 1, childId: childA, t: 1, type: 'tap', data: {} })));
+    }
 });
 
 test('every table has access rules switched on', async () => {
@@ -136,6 +152,7 @@ for (const [name, who] of Object.entries(outsiders)) {
         await refused(as(who, tx => tx.insert(s.diagnoses).values({ childId: childA, codeSystem: 't', code: '1', label: 'x', recordedBy: me })));
         await refused(as(who, tx => tx.insert(s.childPacks).values({ childId: childA, packKey: 'speech', addedBy: me })));
         await refused(as(who, tx => tx.insert(s.careLinks).values({ childId: childA, clinicId, accountId: unlinkedClinician.accountId, grantedBy: me })));
+        await refused(play(who, childA));
         await refused(decide(who, childA, 'research', true));
         assert.equal(await changed(who, tx => tx.update(s.childIdentities).set({ name: 'x' }).where(eq(s.childIdentities.childId, childA)).returning()), 0);
         assert.equal(await changed(who, tx => tx.update(s.children).set({ archivedAt: new Date() }).where(eq(s.children.id, childA)).returning()), 0);
