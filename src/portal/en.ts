@@ -79,14 +79,16 @@ export const en = {
         staff: 'Staff', manage: 'Manage staff', add: 'Add a colleague', addText: 'They create an account first, then give you the code from their Account page.', role: 'Role', registration: 'Registration number', submit: 'Add',
         end: 'Remove', endFor: 'Remove {{name}}', roles: { clinician: 'Clinician', therapist: 'Therapist', clinic_admin: 'Clinic admin' }
     },
+    calm: { section: 'Sound and movement', title: 'Calm Mode', text: 'Softer colours, less movement, and no voice until you press the button.', lively: 'Livelier games', wasOn: 'Calm Mode was on' },
     games: {
         title: 'Games', choose: 'Choose a game', history: 'Past rounds', noHistory: 'No rounds yet.', notScore: 'These numbers describe one round. They are not a test result and cannot show a condition.',
-        names: { memory: 'Memory Match', day: 'Day Builder', bubbles: 'Bubble Pop', stars: 'Star Catcher', listen: 'Listen and Find', story: 'Story Time', look: 'Look Where?', copy: 'Copy Cat', switch: 'Switch It', rhyme: 'Rhyme Train', names: 'Quick Names', trace: 'Trace Trail' },
+        names: { memory: 'Memory Match', day: 'Day Builder', bubbles: 'Bubble Pop', stars: 'Star Catcher', listen: 'Listen and Find', story: 'Story Time', look: 'Look Where?', copy: 'Copy Cat', switch: 'Switch It', rhyme: 'Rhyme Train', names: 'Quick Names', trace: 'Trace Trail', garden: 'Grow a Flower', mirror: 'Face Mirror' },
         how: {
             memory: 'Look at the pictures. When they hide, find the two that are the same.', day: 'Touch what happens first in the day, then what comes next.',
             bubbles: 'Touch the bubbles to pop them.', stars: 'Touch when you see a star. Do not touch the cloud.', listen: 'Listen, then touch the right shape.',
             story: 'Listen to the story, then tell it yourself. A grown-up marks the parts.', look: 'What is the face looking at? Touch it.', copy: 'Watch the move, then do the same. A grown-up marks it.',
-            switch: 'Put each shape in the right box. Watch out, the rule changes!', rhyme: 'Find the word that sounds like the one you hear.', names: 'Say the name of every picture, as fast as you can. A grown-up marks it.', trace: 'Start at the green dot and follow the path with your finger.'
+            switch: 'Put each shape in the right box. Watch out, the rule changes!', rhyme: 'Find the word that sounds like the one you hear.', names: 'Say the name of every picture, as fast as you can. A grown-up marks it.', trace: 'Start at the green dot and follow the path with your finger.',
+            garden: 'Touch the seed and keep holding until the flower opens.', mirror: 'Look at the face and make the same one. There is no right or wrong.'
         },
         play: 'Play', measure: 'Measure', playText: 'Gets easier or harder to suit the child.', measureText: 'The same short round for every child, so rounds can be compared.',
         start: 'Start', stop: 'Stop', stopTitle: 'Stop the game?', stopText: 'Grown-ups: type the answer to stop.', sum: 'What is {{a}} + {{b}}?', goOn: 'Keep playing',
@@ -94,7 +96,7 @@ export const en = {
         enough: 'That is a lot of rounds for one day. A break may be a good idea.', needsConsent: 'The family must first agree to storing answers.',
         numbers: 'What happened', round: '{{game}}, level {{level}}', watch: 'Watch', replay: 'Replay', playReplay: 'Play', pause: 'Pause', time: 'Time', seconds: '{{n}} seconds',
         ends: { finished: 'Finished', stopped: 'Stopped early', idle: 'Ended after a long pause', closed: 'The page was closed' },
-        reasons: { first: 'first round', easy: 'last round was easy', hard: 'last round was hard', right: 'last round was about right', top: 'highest level', bottom: 'lowest level', 'not-finished': 'last round was not finished', offline: 'last round not available', measure: 'same for every child' },
+        reasons: { more: 'one step on after a finished round', first: 'first round', easy: 'last round was easy', hard: 'last round was hard', right: 'last round was about right', top: 'highest level', bottom: 'lowest level', 'not-finished': 'last round was not finished', offline: 'last round not available', measure: 'same for every child' },
         level: 'Level {{level}} ({{reason}})', helpedYes: 'Someone helped', helpedNo: 'Played alone', helpedUnknown: 'Help not recorded',
         card: 'Card {{n}}', dayPlaced: 'The day so far', bubbleBoard: 'Bubbles', starBoard: 'Touch when a star appears',
         sayAgain: 'Say it', noSound: 'No sound? Read this aloud', touch: 'Touch {{things}}.', then: ', then ', thing: 'the {{color}} {{shape}}',
@@ -108,6 +110,8 @@ export const en = {
         copyResults: { copied: 'Copied', partly: 'Partly', not: 'Not copied' }, showAgain: 'Show again',
         sounds: { rhyme: 'Which word rhymes with {{word}}?', first: 'Which word starts with the same sound as {{word}}?' },
         storyNext: 'Next', storyTell: 'Now you tell it', storyYourTurn: 'Now you tell the story!', storyAdult: 'Grown-ups: touch each part when the child tells it. Other words with the same meaning are fine.', storyDone: 'Story finished',
+        seed: 'Seed. Touch and hold', feelings: { happy: 'Happy', sad: 'Sad', surprised: 'Surprised', calm: 'Calm', angry: 'Angry', scared: 'Scared', sleepy: 'Sleepy', silly: 'Silly' }, showMe: 'Show my face too', yourFace: 'Your face', nextFace: 'Next',
+        mirrorNote: 'The camera is only a mirror. No picture is saved or sent.', noCamera: 'We cannot use the camera. You can play without it.',
         measures: {
             pairsFound: 'Pairs found', pairs: 'Pairs', turns: 'Turns', avoidableMistakes: 'Missed a pair already seen', firstTapMs: 'Time to first touch (ms)',
             steps: 'Steps', rightFirstTry: 'Right at first try', wrongTaps: 'Wrong touches', hints: 'Hints shown', longestStepMs: 'Longest step (ms)',
@@ -119,7 +123,8 @@ export const en = {
             shapesTraced: 'Shapes followed to the end', shapes: 'Shapes', offPathThousandths: 'Distance from the path (thousandths of the board)', lifts: 'Finger lifted', speedPercent: 'Speed (% of the board a second)', speedUnevenPercent: 'Unevenness of speed (%)',
             pictures: 'Pictures', namedWrong: 'Named wrong or missed', namingMs: 'Time to name all (ms)', picturesAMinute: 'Pictures a minute',
             movesShown: 'Turns', copied: 'Copied', partly: 'Partly copied', movesInARow: 'Moves in a row', meanStartMs: 'Average time to start (ms)', words: 'Words answered',
-            storyParts: 'Parts of the story', partsTold: 'Parts told', partsInOrder: 'Parts told in order', tellingMs: 'Time spent telling (ms)'
+            storyParts: 'Parts of the story', partsTold: 'Parts told', partsInOrder: 'Parts told in order', tellingMs: 'Time spent telling (ms)',
+            flowersGrown: 'Flowers grown', flowers: 'Flowers', holdMs: 'Time to hold each (ms)', letGoEarly: 'Let go too early', facesTried: 'Faces tried', sawThemselves: 'Camera used as a mirror (1 = yes)'
         }
     },
     speech: {

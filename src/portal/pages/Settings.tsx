@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams } from 'react-router-dom';
 import { get, patch, post, supabase, type StaffMember } from '../api.ts';
 import { useMe } from '../session.tsx';
-import { Button, Field, Problem, Section, Select, Title, useProblem, Waiting } from '../ui.tsx';
+import { Button, CalmSwitch, Field, Problem, Section, Select, Title, useProblem, Waiting } from '../ui.tsx';
 import { SecondStep } from './Access.tsx';
 
 export function SignOut() {
@@ -48,6 +48,7 @@ export function AccountPage() {
                     : factors.data > 0 ? <p>{t('mfa.on')}</p>
                         : <><p>{t('mfa.off')}</p><Button onClick={() => setSettingUp(true)}>{t('mfa.setUp')}</Button></>}
             </Section>
+            <Section title={t('calm.section')}><CalmSwitch /></Section>
             <SignOut />
         </div>
     );

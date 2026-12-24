@@ -265,3 +265,84 @@ test('rhyme and story: a replay stays in the language the child played', async (
     await expect(page.locator('[inert] [lang=en]')).toBeVisible();
     await accessible(page);
 });
+
+test('garden: a hold grows a flower, by mouse and by keyboard', async ({ browser }) => {
+    const page = await open(browser, 'Grow a Flower');
+    const seed = page.getByRole('button', { name: 'Seed. Touch and hold' });
+    await expect(seed).toHaveCSS('border-top-width', '4px'); // the page's plain button style must not win
+    await seed.click(); // let go too early
+    for (let i = 0; i < 5; i++) {
+        await expect(seed).toHaveAttribute('data-seed', String(i));
+        if (i < 2) {
+            await seed.hover();
+            await page.mouse.down();
+        } else {
+            if (i === 2) await seed.focus(); // focus must stay for the ones after it
+            await page.keyboard.down('Enter');
+        }
+        await page.waitForTimeout(600);
+        if (i === 1) await shot(page, 'garden');
+        await expect(page.locator(`[data-seed="${i}"]`)).toHaveCount(0);
+        if (i < 2) await page.mouse.up(); else await page.keyboard.up('Enter');
+    }
+    await watch(page, 'Grow a Flower');
+    await expect(number(page, 'Flowers grown')).toHaveText('5');
+    await expect(number(page, 'Let go too early')).toHaveText('1');
+});
+
+test('mirror: practice with the camera as a mirror, and it goes off afterwards', async ({ browser }) => {
+    const { page } = await newPerson(browser, 'Mirror');
+    await page.context().grantPermissions(['camera']);
+    await page.addInitScript(() => {
+        const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+        navigator.mediaDevices.getUserMedia = async wanted => Object.assign(window, { stream: await real(wanted) }).stream;
+    });
+    await page.reload();
+    await toGames(page);
+    await expect(page.getByRole('link', { name: 'Measure: Face Mirror' })).toHaveCount(0);
+    await page.getByRole('link', { name: 'Play: Face Mirror' }).click();
+    await start(page);
+    await page.getByRole('button', { name: 'Show my face too' }).click();
+    await expect(page.getByLabel('Your face')).toBeVisible();
+    await accessible(page);
+    await shot(page, 'mirror');
+    for (let i = 0; i < 3; i++) await page.getByRole('button', { name: 'Next', exact: true }).click();
+    await expect(page.getByText('Did someone help the child?')).toBeVisible();
+    expect(await page.evaluate(() => (window as unknown as { stream: MediaStream }).stream.getTracks().map(x => x.readyState))).toEqual(['ended']);
+    await watch(page, 'Face Mirror');
+    await expect(number(page, 'Faces tried')).toHaveText('3');
+});
+
+test('calm mode: stays on, hides lively games, and waits for a press before speaking', async ({ browser }) => {
+    const { page } = await newPerson(browser, 'Calm');
+    await page.addInitScript(() => {
+        const w = window as unknown as { spoken: number };
+        w.spoken = 0;
+        speechSynthesis.speak = () => { w.spoken++; };
+    });
+    await page.reload();
+    await toGames(page);
+    const spoken = () => page.evaluate(() => (window as unknown as { spoken: number }).spoken);
+    await page.getByLabel(/Calm Mode/).check();
+    await expect(page.getByRole('link', { name: 'Play: Bubble Pop' })).toBeHidden();
+    await page.reload();
+    await expect(page.getByLabel(/Calm Mode/)).toBeChecked();
+    await accessible(page);
+    await page.screenshot({ path: test.info().outputPath('calm.png'), fullPage: true });
+    await page.getByRole('link', { name: 'Play: Listen and Find' }).click();
+    await start(page);
+    await expect(page.locator('[data-instruction]')).toBeAttached();
+    await page.waitForTimeout(300);
+    expect(await spoken()).toBe(0);
+    await accessible(page);
+    await page.getByRole('button', { name: 'Say it', exact: true }).click();
+    await page.getByText('No sound? Read this aloud').click();
+    for (let i = 0; i < 8; i++) {
+        const thing = (await page.locator('[data-instruction]').innerText()).replace(/^Touch /, '').replace(/\.$/, '');
+        await page.getByRole('button', { name: thing, exact: true }).press('Enter');
+        await page.waitForTimeout(50);
+    }
+    await watch(page, 'Listen and Find');
+    await expect(page.getByText('Calm Mode was on')).toBeVisible();
+    await expect(number(page, 'Repeats asked for')).toHaveText('0');
+});

@@ -14,7 +14,7 @@ test.describe('Therapy Games', () => {
         // All 4 games should be visible
         await expect(page.locator('text=Memory Match')).toBeVisible();
         await expect(page.locator('text=Day Builder')).toBeVisible();
-        await expect(page.locator('text=Gaze Garden')).toBeVisible();
+        await expect(page.locator('text=Grow a Flower')).toBeVisible();
         await expect(page.locator('text=Emotion Mirror')).toBeVisible();
     });
 
@@ -29,6 +29,9 @@ test.describe('Therapy Games', () => {
     test('Memory Match launches in Phaser overlay', async ({ page }) => {
         await page.goto('/games');
         await page.waitForTimeout(2000);
+
+        // First-time visitors see a tour on top of the page
+        await page.getByRole('button', { name: 'Skip tour' }).click();
 
         // Find Memory Match's Play button
         const memoryCard = page.locator('text=Memory Match').first();
@@ -59,6 +62,6 @@ test.describe('Therapy Games', () => {
         await page.waitForTimeout(2000);
 
         // Stats should be present
-        await expect(page.locator('text=Therapy Games')).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Therapy Games' })).toBeVisible();
     });
 });

@@ -19,7 +19,7 @@ export const press = (answer: (event: Touch) => void) => ({
 export type ViewProps<S> = { state: S; now: number; act: Act; replay: boolean };
 
 export type Game<S> = {
-    key: 'memory' | 'day' | 'bubbles' | 'stars' | 'listen' | 'story' | 'look' | 'copy' | 'switch' | 'rhyme' | 'names' | 'trace';
+    key: 'memory' | 'day' | 'bubbles' | 'stars' | 'listen' | 'story' | 'look' | 'copy' | 'switch' | 'rhyme' | 'names' | 'trace' | 'garden' | 'mirror';
     /** Raise this whenever a change could alter a result */
     version: number;
     /** The level every child gets in Measure mode */
@@ -39,6 +39,10 @@ export type Game<S> = {
     moving: boolean;
     /** A moving game that waits for an answer, so a long pause must end it */
     waits?: boolean;
+    /** Fast or flashing by nature, so Calm Mode puts it out of the way */
+    lively?: boolean;
+    /** Practice that the app cannot judge, so it has no Measure mode and no right or wrong */
+    unscored?: boolean;
 };
 
 /** The same seed always gives the same numbers (mulberry32). */
@@ -78,9 +82,10 @@ export function stateAt<S>(game: Game<S>, seed: number, level: number, events: G
 }
 
 /** Play mode only. Both the new level and the reason are saved with the round. */
-export function nextLevel(last?: { level: number; success: number; finished: boolean }): { level: number; levelReason: string } {
+export function nextLevel(last?: { level: number; success: number; finished: boolean; unscored?: boolean }): { level: number; levelReason: string } {
     if (!last) return { level: 1, levelReason: 'first' };
     if (!last.finished) return { level: last.level, levelReason: 'not-finished' };
+    if (last.unscored) return { level: Math.min(5, last.level + 1), levelReason: 'more' };
     if (last.success >= 0.85) return { level: Math.min(5, last.level + 1), levelReason: last.level === 5 ? 'top' : 'easy' };
     if (last.success < 0.5) return { level: Math.max(1, last.level - 1), levelReason: last.level === 1 ? 'bottom' : 'hard' };
     return { level: last.level, levelReason: 'right' };

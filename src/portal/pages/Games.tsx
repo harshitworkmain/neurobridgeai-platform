@@ -8,10 +8,11 @@ import { games, type GameKey } from '../games/index.ts';
 import { countWaiting, keep, sendWaiting, type Round } from '../games/queue.ts';
 import { formatDate } from '../i18n.ts';
 import { useMe } from '../session.tsx';
-import { Button, ButtonLink, Field, Notice, Section, Title, Waiting } from '../ui.tsx';
+import { isCalm, useCalm } from '../calm.ts';
+import { Button, ButtonLink, CalmSwitch, Field, Notice, Section, Title, Waiting } from '../ui.tsx';
 import { useChild, useConsents } from './Child.tsx';
 
-type SavedRound = Omit<Round, 'events'> & { gameKey: GameKey; createdAt: string };
+type SavedRound = Omit<Round, 'events' | 'device'> & { device: Omit<Round['device'], 'calm'> & { calm?: boolean }; gameKey: GameKey; createdAt: string };
 type FullRound = SavedRound & { events: GameEvent[] };
 const useRounds = (childId: string) => useQuery({ queryKey: ['child', childId, 'games'], queryFn: () => get<SavedRound[]>(`/children/${childId}/games`) });
 const ROUNDS_A_DAY = 8;
@@ -25,9 +26,26 @@ export function GamesPage() {
     const child = useChild(id);
     const consents = useConsents(id);
     const rounds = useRounds(id);
+    const calm = useCalm();
     if (!child.data || !consents.data || !rounds.data) return <Waiting error={child.error ?? consents.error ?? rounds.error} retry={rounds.refetch} />;
     const allowed = consents.data.find(c => c.purpose === 'care')?.granted;
     const today = new Date().toDateString();
+    const lively = (key: GameKey) => calm && !!(games[key] as Game<unknown>).lively;
+    const list = (keys: GameKey[]) => (
+        <ul className="grid gap-3 sm:grid-cols-2">
+            {keys.map(key => (
+                <li key={key} className="space-y-3 rounded-lg border border-slate-400 p-4">
+                    <h3 className="text-lg font-semibold">{t(`games.names.${key}`)}</h3>
+                    <p>{t(`games.how.${key}`)}</p>
+                    <div className="flex gap-2">
+                        <ButtonLink to={`play/${key}/play`} aria-label={`${t('games.play')}: ${t(`games.names.${key}`)}`}>{t('games.play')}</ButtonLink>
+                        {!(games[key] as Game<unknown>).unscored && <ButtonLink look="secondary" to={`play/${key}/measure`} aria-label={`${t('games.measure')}: ${t(`games.names.${key}`)}`}>{t('games.measure')}</ButtonLink>}
+                    </div>
+                </li>
+            ))}
+        </ul>
+    );
+    const keys = Object.keys(games) as GameKey[];
     return (
         <div className="space-y-6">
             <ButtonLink look="secondary" to={`/app/children/${id}`}>{t('checkIn.toChild', { name: child.data.name })}</ButtonLink>
@@ -36,19 +54,10 @@ export function GamesPage() {
             {rounds.data.filter(r => new Date(r.createdAt).toDateString() === today).length >= ROUNDS_A_DAY && <Notice tone="warning">{t('games.enough')}</Notice>}
             {allowed && (
                 <Section title={t('games.choose')}>
+                    <CalmSwitch />
                     <p><strong>{t('games.play')}:</strong> {t('games.playText')} <strong>{t('games.measure')}:</strong> {t('games.measureText')}</p>
-                    <ul className="grid gap-3 sm:grid-cols-2">
-                        {(Object.keys(games) as GameKey[]).map(key => (
-                            <li key={key} className="space-y-3 rounded-lg border border-slate-400 p-4">
-                                <h3 className="text-lg font-semibold">{t(`games.names.${key}`)}</h3>
-                                <p>{t(`games.how.${key}`)}</p>
-                                <div className="flex gap-2">
-                                    <ButtonLink to={`play/${key}/play`} aria-label={`${t('games.play')}: ${t(`games.names.${key}`)}`}>{t('games.play')}</ButtonLink>
-                                    <ButtonLink look="secondary" to={`play/${key}/measure`} aria-label={`${t('games.measure')}: ${t(`games.names.${key}`)}`}>{t('games.measure')}</ButtonLink>
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
+                    {list(keys.filter(k => !lively(k)))}
+                    {calm && <details><summary className="min-h-11 cursor-pointer py-2 font-medium text-primary-800">{t('calm.lively')}</summary>{list(keys.filter(lively))}</details>}
                 </Section>
             )}
             <Section title={t('games.history')}>
@@ -80,7 +89,7 @@ export function PlayPage() {
     const [preparing, setPreparing] = useState(false);
     const accountId = me.data!.account!.id;
     const cache = useQueryClient();
-    if (!game || (mode !== 'play' && mode !== 'measure')) return <div className="p-6"><Waiting error={new Error('unknown game')} /></div>;
+    if (!game || (mode !== 'play' && (mode !== 'measure' || game.unscored))) return <div className="p-6"><Waiting error={new Error('unknown game')} /></div>;
 
     async function chooseLevel() {
         if (mode === 'measure') return { level: game!.measureLevel, levelReason: 'measure' };
@@ -90,7 +99,7 @@ export function PlayPage() {
             const last = list.find(r => r.gameKey === key && r.mode === 'play' && r.gameVersion === game!.version);
             if (!last) return nextLevel();
             const full = await get<FullRound>(`/children/${childId}/games/${last.id}`);
-            return nextLevel({ level: full.level, finished: full.endReason === 'finished', success: game!.success(stateAt(game!, full.seed, full.level, full.events)) });
+            return nextLevel({ unscored: game!.unscored, level: full.level, finished: full.endReason === 'finished', success: game!.success(stateAt(game!, full.seed, full.level, full.events)) });
         } catch {
             return { level: 1, levelReason: 'offline' };
         }
@@ -126,7 +135,7 @@ function Running({ game, mode, childId, accountId, level, levelReason, onAgain, 
         startedAt: new Date().toISOString(), endReason: 'closed', helped: null, events: [],
         device: {
             width: window.innerWidth, height: window.innerHeight, pixelRatio: window.devicePixelRatio,
-            touch: navigator.maxTouchPoints > 0, language: i18n.language, frameMs: null
+            touch: navigator.maxTouchPoints > 0, language: i18n.language, frameMs: null, calm: isCalm()
         }
     }));
     const [state, setState] = useState(() => game.start(round.seed, level));
@@ -287,7 +296,7 @@ export function ReplayPage() {
             <Title>{t('games.round', { game: t(`games.names.${r.gameKey}`), level: r.level })}</Title>
             <p>
                 {[t(`games.${r.mode}`), t('games.level', { level: r.level, reason: t(`games.reasons.${r.levelReason as 'first'}`) }), t(`games.ends.${r.endReason}`),
-                    t(r.helped === null ? 'games.helpedUnknown' : r.helped ? 'games.helpedYes' : 'games.helpedNo'), formatDate(r.startedAt, { dateStyle: 'medium', timeStyle: 'short' })].join(' · ')}
+                    ...(r.device.calm ? [t('calm.wasOn')] : []), t(r.helped === null ? 'games.helpedUnknown' : r.helped ? 'games.helpedYes' : 'games.helpedNo'), formatDate(r.startedAt, { dateStyle: 'medium', timeStyle: 'short' })].join(' · ')}
             </p>
             <Section title={t('games.replay')}>
                 <div inert className="rounded-lg bg-slate-50 p-3"><game.View state={stateAt(game, r.seed, r.level, events, now)} now={now} act={() => {}} replay /></div>

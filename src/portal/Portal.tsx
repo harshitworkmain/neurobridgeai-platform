@@ -14,12 +14,15 @@ import { SharingPage } from './pages/Sharing.tsx';
 import { GamesPage, PlayPage, ReplayPage } from './pages/Games.tsx';
 import { sendWaiting } from './games/queue.ts';
 import { PractisePage, SpeechPage } from './pages/Speech.tsx';
+import { showCalm } from './calm.ts';
 import { PlanPage } from './pages/Plan.tsx';
 import { VisitsPage } from './pages/Visits.tsx';
 import { ReportPage } from './pages/Report.tsx';
 import { CommunityPage, ModerationPage, QuestionPage } from './pages/Community.tsx';
 import { DraftAreasPage } from './pages/Areas.tsx';
 import { AccountPage, ClinicPage, SignOut } from './pages/Settings.tsx';
+
+showCalm();
 
 const queries = new QueryClient({
     defaultOptions: { queries: { retry: (count, error) => count < 2 && !(error instanceof ApiFailure && error.status < 500) } }

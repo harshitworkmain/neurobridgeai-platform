@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { nextLevel, randomFrom, stateAt, type Game, type GameEvent } from '../../src/portal/games/engine.ts';
 import { all, WORDS } from '../support/games.ts';
 
-const { memory, day, bubbles, stars, listen, look, copy, switch: switchIt, rhyme, names, trace, story } = all;
+const { memory, day, bubbles, stars, listen, look, copy, switch: switchIt, rhyme, names, trace, story, garden, mirror } = all;
 const at = (t: number, type: string, data: GameEvent['data'] = {}): GameEvent => ({ t, type, data });
 const measure = <S>(game: Game<S>, level: number, events: GameEvent[], seed = 5) => game.measures(stateAt(game, seed, level, events));
 
@@ -161,6 +161,41 @@ test('story: parts told out of order are noticed', () => {
     const next = Array.from({ length: 5 }, (_, i) => at((i + 1) * 1000, 'next'));
     const events = [at(100, 'told', { part: 0 }), ...next, ...[0, 2, 1, 4].map((part, i) => at(6000 + i * 100, 'told', { part })), at(15_000, 'end')];
     assert.deepEqual(measure(story, 3, events), { storyParts: 5, partsTold: 4, partsInOrder: 3, tellingMs: 10_000 });
+});
+
+test('garden: a full hold grows a flower, and letting go early is counted', () => {
+    let state = garden.start(5, 2), t = 0;
+    const { spots, hold } = state;
+    const does = (e: GameEvent) => { state = garden.apply(state, e); };
+    does(at(300, 'miss'));
+    does(at(500, 'down'));
+    does(at(900, 'up'));
+    t = 1000;
+    for (let i = 0; i < spots.length; i++) {
+        does(at(t += 400, 'down'));
+        const due = garden.next(state)!;
+        assert.equal(due.at, t + hold);
+        does(at(t = due.at, 'bloom'));
+        does(at(t += 100, 'up')); // a finger that stays down a little longer changes nothing
+    }
+    assert.ok(garden.done(state));
+    assert.deepEqual(garden.measures(state), { flowersGrown: 5, flowers: 5, holdMs: 1200, letGoEarly: 1, missedTaps: 1, meanStartMs: 500 });
+    assert.equal(garden.success(state), 0.8);
+});
+
+test('garden: every seed fits, and never sits where the last one was', () => {
+    for (let seed = 0; seed < 200; seed++) for (let level = 1; level <= 5; level++) {
+        const { spots, size } = garden.start(seed, level);
+        spots.forEach((p, i) => {
+            assert.ok([p.x, p.y].every(v => v >= size / 2 && v <= 1 - size / 2));
+            if (i) assert.ok(Math.hypot(p.x - spots[i - 1].x, p.y - spots[i - 1].y) > size);
+        });
+    }
+});
+
+test('mirror: it only counts faces tried, and moves on without judging', () => {
+    assert.deepEqual(measure(mirror, 2, [at(100, 'camera'), ...[1, 2, 3, 4].map(n => at(n * 1000, 'next'))]), { facesTried: 4, sawThemselves: 1 });
+    assert.deepEqual(nextLevel({ level: 2, success: 1, finished: true, unscored: true }), { level: 3, levelReason: 'more' });
 });
 
 test('levels move one step at a time and say why', () => {

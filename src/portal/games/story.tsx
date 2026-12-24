@@ -2,6 +2,7 @@ import { Bird, Bike, Bone, CakeSlice, CloudRain, Dog, Droplets, Egg, Gift, Heart
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { randomFrom, type Game, type ViewProps } from './engine.ts';
+import { useCalm } from '../calm.ts';
 import { hush, languageOf, speak, type Language } from './speak.ts';
 
 type Part = { icon: LucideIcon; en: string; hi: string };
@@ -54,6 +55,7 @@ export const story: Game<State> = {
 
 function StoryView({ state: s, act, replay }: ViewProps<State>) {
     const { i18n } = useTranslation();
+    const calm = useCalm();
     const language = s.language ?? languageOf(i18n.language);
     const t = i18n.getFixedT(language);
     const parts = STORIES[s.story].slice(0, s.parts);
@@ -61,7 +63,7 @@ function StoryView({ state: s, act, replay }: ViewProps<State>) {
     useEffect(() => {
         if (replay || !part) return;
         if (s.language === null) act('language', { is: language });
-        speak(part[language], language);
+        if (!calm) speak(part[language], language);
         return hush;
         // eslint-disable-next-line react-hooks/exhaustive-deps -- read each part once
     }, [s.at]);
@@ -71,6 +73,7 @@ function StoryView({ state: s, act, replay }: ViewProps<State>) {
             <div lang={language} className="mx-auto max-w-xl space-y-6 text-center">
                 <part.icon aria-hidden className="mx-auto size-48 text-primary-800" strokeWidth={1.5} />
                 <p className="text-3xl font-semibold">{part[language]}</p>
+                <button type="button" className="mx-auto block min-h-14 rounded-2xl border-4 border-primary-700 bg-white px-6 text-lg font-semibold" onClick={e => { act('say', {}, e); speak(part[language], language); }}>{t('games.sayAgain')}</button>
                 <button type="button" className={button} onClick={e => act('next', {}, e)}>{t(s.at + 1 === s.parts ? 'games.storyTell' : 'games.storyNext')}</button>
             </div>
         );

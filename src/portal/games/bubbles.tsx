@@ -12,7 +12,7 @@ type State = { bubbles: Bubble[]; cross: number; size: number; popped: Record<nu
 const heightAt = (s: State, b: Bubble, t: number) => RATIO + s.size / 2 - ((t - b.at) / (s.cross * 1000)) * (RATIO + s.size);
 
 export const bubbles: Game<State> = {
-    key: 'bubbles', version: 1, measureLevel: 2, moving: true,
+    key: 'bubbles', version: 1, measureLevel: 2, moving: true, lively: true,
     start(seed, level) {
         const random = randomFrom(seed);
         const [cross, gap, size] = LEVELS[level - 1];

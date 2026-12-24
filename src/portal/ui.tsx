@@ -2,6 +2,7 @@ import { useId, type ButtonHTMLAttributes, type ComponentProps, type ReactNode }
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { ApiFailure } from './api.ts';
+import { setCalm, useCalm } from './calm.ts';
 
 const styles = {
     primary: 'bg-primary-700 text-white hover:bg-primary-800',
@@ -49,6 +50,16 @@ export function Select({ label, options, ...rest }: { label: string; options: Re
                 {Object.entries(options).map(([value, text]) => <option key={value} value={value}>{text}</option>)}
             </select>
         </div>
+    );
+}
+
+export function CalmSwitch() {
+    const { t } = useTranslation();
+    return (
+        <label className="flex min-h-11 items-start gap-3 py-2">
+            <input type="checkbox" checked={useCalm()} onChange={e => setCalm(e.target.checked)} className="mt-0.5 size-6 shrink-0" />
+            <span><strong className="block">{t('calm.title')}</strong>{t('calm.text')}</span>
+        </label>
     );
 }
 

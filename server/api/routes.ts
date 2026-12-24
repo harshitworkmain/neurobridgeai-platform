@@ -56,7 +56,7 @@ const visitBody = z.strictObject({
 
 const gameBody = z.strictObject({
     id: z.uuid(),
-    gameKey: z.enum(['memory', 'day', 'bubbles', 'stars', 'listen', 'story', 'look', 'copy', 'switch', 'rhyme', 'names', 'trace']),
+    gameKey: z.enum(['memory', 'day', 'bubbles', 'stars', 'listen', 'story', 'look', 'copy', 'switch', 'rhyme', 'names', 'trace', 'garden', 'mirror']),
     gameVersion: z.int().min(1).max(1000),
     mode: z.enum(s.gameMode.enumValues),
     level: z.int().min(1).max(5),
@@ -66,7 +66,7 @@ const gameBody = z.strictObject({
     endReason: z.enum(s.gameEnd.enumValues),
     helped: z.boolean().nullable(),
     device: z.strictObject({
-        width: z.number(), height: z.number(), pixelRatio: z.number(), touch: z.boolean(), language: z.string().max(10), frameMs: z.number().nullable()
+        width: z.number(), height: z.number(), pixelRatio: z.number(), touch: z.boolean(), language: z.string().max(10), frameMs: z.number().nullable(), calm: z.boolean().optional()
     }),
     events: z.array(z.strictObject({
         t: z.int().min(0).max(3_600_000), type: z.string().max(20),

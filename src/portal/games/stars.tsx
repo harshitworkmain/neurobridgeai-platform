@@ -11,7 +11,7 @@ type State = { trials: Trial[]; answers: Record<number, number>; early: number; 
 const endOf = (s: State) => s.trials[COUNT - 1].until + 500;
 
 export const stars: Game<State> = {
-    key: 'stars', version: 1, measureLevel: 2, moving: true,
+    key: 'stars', version: 1, measureLevel: 2, moving: true, lively: true,
     start(seed, level) {
         const random = randomFrom(seed);
         const [show, pause] = LEVELS[level - 1];

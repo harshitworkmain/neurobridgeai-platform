@@ -3,10 +3,10 @@ import Phaser from 'phaser';
 import { cueMatchFound, cueGameComplete, cueTransition, warmUp } from '../utils/audioCues';
 
 /**
- * Gaze Garden: a press-and-hold game built with Phaser.
+ * Grow a Flower (once called Gaze Garden): a press-and-hold game built with Phaser.
  *
- * Seeds appear and bloom when the child presses and holds them. Despite its name,
- * the game does not use the camera and does not measure where the child looks.
+ * Seeds appear and bloom when the child presses and holds them.
+ * The game does not use the camera and does not measure where the child looks.
  *
  * Levels 1-4 have 5, 7, 9 and 12 flowers, with less time and more movement each level.
  */
@@ -64,7 +64,7 @@ class GazeGardenScene extends Phaser.Scene {
         }
 
         // Title
-        this.add.text(width / 2, 22, '🌻 Gaze Garden', {
+        this.add.text(width / 2, 22, '🌻 Grow a Flower', {
             fontFamily: 'Inter, system-ui, sans-serif',
             fontSize: '20px',
             fontStyle: 'bold',

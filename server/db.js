@@ -550,13 +550,14 @@ function seedGames() {
     INSERT INTO games (id, name, category, target_skill, description, min_age, max_age, max_level)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(id) DO UPDATE SET
+      name = excluded.name,
       target_skill = excluded.target_skill,
       description = excluded.description,
       max_level = excluded.max_level
   `);
 
   const games = [
-    ['gaze_garden', 'Gaze Garden', 'attention', 'Steady touch & patience',
+    ['gaze_garden', 'Grow a Flower', 'attention', 'Steady touch & patience',
       'Press and hold each seed until it blooms.', 3, 10, 4],
     ['emotion_mirror', 'Emotion Mirror', 'emotion', 'Practising facial expressions',
       'See a feeling, then try to show it on your face. This game does not give a score.', 4, 12, 4],

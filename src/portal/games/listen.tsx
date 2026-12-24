@@ -1,7 +1,8 @@
 import { Volume2 } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { mean, press, randomFrom, shuffled, type Game, type ViewProps } from './engine.ts';
+import { useCalm } from '../calm.ts';
 import { hush, languageOf, speak } from './speak.ts';
 
 export const COLORS = { red: '#b91c1c', blue: '#1d4ed8', green: '#15803d', yellow: '#eab308' };
@@ -60,6 +61,8 @@ export function Shape({ color, shape }: Item) {
 
 function ListenView({ state: s, act, replay }: ViewProps<State>) {
     const { t, i18n } = useTranslation();
+    const calm = useCalm();
+    const asked = useRef(-1);
     const round = s.rounds[s.at];
     const name = (i: number) => {
         const { color, shape } = round.items[i];
@@ -70,7 +73,7 @@ function ListenView({ state: s, act, replay }: ViewProps<State>) {
     const say = (words: string) => speak(words, languageOf(i18n.language), () => act('heard', { by: 'device' }));
     useEffect(() => {
         if (!text || replay) return;
-        say(text);
+        if (!calm) say(text);
         return hush;
         // eslint-disable-next-line react-hooks/exhaustive-deps -- speak once per instruction
     }, [s.at]);
@@ -78,7 +81,9 @@ function ListenView({ state: s, act, replay }: ViewProps<State>) {
     return (
         <div className="mx-auto max-w-2xl space-y-6 text-center">
             <button type="button" className="mx-auto flex min-h-14 items-center gap-3 rounded-2xl border-4 border-primary-700 bg-white px-6 text-lg font-semibold" onClick={() => {
-                act('repeat', {});
+                // In Calm Mode the first press starts the voice, so it is not a repeat
+                act(calm && asked.current !== s.at ? 'say' : 'repeat', {});
+                asked.current = s.at;
                 if (!say(text)) act('heard', { by: 'adult' });
             }}><Volume2 aria-hidden /> {t('games.sayAgain')}</button>
             <details className="text-left"><summary className="min-h-11 cursor-pointer py-2">{t('games.noSound')}</summary><p className="rounded-lg bg-white p-3" data-instruction={round.targets.join(',')}>{text}</p></details>

@@ -34,7 +34,7 @@ Four short games to play together. They have not been tested as a treatment.
 - **Memory Match:** Visual memory training with OpenMoji emoji cards, animations, and tiered difficulty.
 - **Day Builder:** ADL (Activities of Daily Living) sequencing using drag-and-drop mechanics to build daily routines.
 - **Emotion Mirror:** Practise facial expressions with the camera as a mirror. It gives no score.
-- **Gaze Garden:** Press and hold seeds until they bloom. It does not track gaze.
+- **Grow a Flower** (once Gaze Garden): Press and hold seeds until they bloom. It does not track gaze.
 - **Past sessions:** Lists saved results. Move-by-move replay is not available yet.
 
 ![Games Hub](docs/assets/games.png)

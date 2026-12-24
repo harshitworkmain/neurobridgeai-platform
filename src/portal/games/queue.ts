@@ -5,7 +5,7 @@ import type { EndReason, GameEvent, Mode } from './engine.ts';
 export type Round = {
     id: string; gameKey: string; gameVersion: number; mode: Mode; level: number; levelReason: string; seed: number; startedAt: string;
     endReason: EndReason; helped: boolean | null; events: GameEvent[];
-    device: { width: number; height: number; pixelRatio: number; touch: boolean; language: string; frameMs: number | null };
+    device: { width: number; height: number; pixelRatio: number; touch: boolean; language: string; frameMs: number | null; calm: boolean };
 };
 type Waiting = { childId: string; round: Round; running: boolean; savedAt: number };
 

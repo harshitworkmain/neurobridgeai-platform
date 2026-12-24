@@ -195,9 +195,12 @@
 }
 
 /* High contrast button styles for light mode */
-.bg-white button,
-.bg-slate-50 button {
-  border: 1px solid #cbd5e1;
+/* In the base layer, so a button that names its own border keeps it */
+@layer base {
+  .bg-white button,
+  .bg-slate-50 button {
+    border: 1px solid #cbd5e1;
+  }
 }
 
 /* Mute shadows in sensory mode */
@@ -349,3 +352,7 @@
 .animate-fade-in {
   animation: pageTransition 0.35s ease-out backwards; /* not "both": a kept transform would trap full-screen overlays */
 }
+
+/* Calm Mode in the signed-in app (src/portal/calm.ts) */
+.calm main { filter: saturate(0.6); }
+.calm *, .calm *::before, .calm *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }

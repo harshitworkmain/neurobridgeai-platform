@@ -1,7 +1,8 @@
 import { Volume2 } from 'lucide-react';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { mean, press, randomFrom, shuffled, type Game, type ViewProps } from './engine.ts';
+import { useCalm } from '../calm.ts';
 import { hush, languageOf, speak, type Language } from './speak.ts';
 
 /** Pairs that go together. Words from two different pairs never do. Hindi needs a language expert's review. */
@@ -47,6 +48,8 @@ export const rhyme: Game<State> = {
 
 function RhymeView({ state: s, act, replay }: ViewProps<State>) {
     const { i18n } = useTranslation();
+    const calm = useCalm();
+    const asked = useRef(-1);
     const language = s.language ?? languageOf(i18n.language);
     const t = i18n.getFixedT(language);
     const round = s.rounds[s.at];
@@ -56,7 +59,7 @@ function RhymeView({ state: s, act, replay }: ViewProps<State>) {
     useEffect(() => {
         if (replay || !text) return;
         if (s.language === null) act('language', { is: language });
-        say();
+        if (!calm) say();
         return hush;
         // eslint-disable-next-line react-hooks/exhaustive-deps -- speak once per word
     }, [s.at]);
@@ -64,7 +67,9 @@ function RhymeView({ state: s, act, replay }: ViewProps<State>) {
     return (
         <div lang={language} className="mx-auto max-w-2xl space-y-6 text-center">
             <button type="button" className="mx-auto flex min-h-14 items-center gap-3 rounded-2xl border-4 border-primary-700 bg-white px-6 text-lg font-semibold" onClick={() => {
-                act('repeat', {});
+                // In Calm Mode the first press starts the voice, so it is not a repeat
+                act(calm && asked.current !== s.at ? 'say' : 'repeat', {});
+                asked.current = s.at;
                 if (!say()) act('heard', { by: 'adult' });
             }}><Volume2 aria-hidden /> {t('games.sayAgain')}</button>
             <p className="text-xl">{t(`games.sounds.${s.task}`, { word: words[round.asked][0] })}</p>
