@@ -13,6 +13,7 @@ import { CheckInPage } from './pages/CheckIn.tsx';
 import { SharingPage } from './pages/Sharing.tsx';
 import { GamesPage, PlayPage, ReplayPage } from './pages/Games.tsx';
 import { sendWaiting } from './games/queue.ts';
+import { PractisePage, SpeechPage } from './pages/Speech.tsx';
 import { AccountPage, ClinicPage, SignOut } from './pages/Settings.tsx';
 
 const queries = new QueryClient({
@@ -26,7 +27,7 @@ function Frame({ children }: { children: ReactNode }) {
     const me = useMe();
     useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
     // A child playing sees only the game
-    if (pathname.includes('/games/play/')) return <main id="main" className="min-h-screen bg-slate-50 text-slate-900">{children}</main>;
+    if (/\/(games\/play|speech\/practise)\//.test(pathname)) return <main id="main" className="min-h-screen bg-slate-50 text-slate-900">{children}</main>;
     const other = i18n.language === 'hi' ? 'en' : 'hi';
     const switchLanguage = () => {
         void i18n.changeLanguage(other);
@@ -83,6 +84,8 @@ function Gate() {
             <Route path="/app/children/:childId/games" element={<GamesPage />} />
             <Route path="/app/children/:childId/games/play/:game/:mode" element={<PlayPage />} />
             <Route path="/app/children/:childId/games/rounds/:roundId" element={<ReplayPage />} />
+            <Route path="/app/children/:childId/speech" element={<SpeechPage />} />
+            <Route path="/app/children/:childId/speech/practise/:targetId" element={<PractisePage />} />
             <Route path="/app/clinics/:clinicId" element={<ClinicPage />} />
             <Route path="/app/account" element={<AccountPage />} />
             <Route path="*" element={<Navigate to="/app" replace />} />

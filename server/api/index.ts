@@ -3,6 +3,7 @@ import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 import * as s from '../database/schema.ts';
 import { asCaller, logRead, type Caller, type Database } from '../database/session.ts';
+import type { FileStore } from '../files.ts';
 import type { VerifyToken } from './auth.ts';
 import { ApiError, routes, type Route } from './routes.ts';
 
@@ -18,9 +19,9 @@ function toApiError(err: unknown): ApiError {
     return new ApiError(500, 'Something went wrong');
 }
 
-export function createApi(db: Database, verifyToken: VerifyToken) {
+export function createApi(db: Database, verifyToken: VerifyToken, files: FileStore) {
     const api = express.Router();
-    api.use(express.json({ limit: '1mb' }));
+    api.use(express.json({ limit: '4mb' }));
 
     const handle = (route: Route) => async (req: Request, res: Response) => {
         let caller: Caller;
@@ -45,7 +46,7 @@ export function createApi(db: Database, verifyToken: VerifyToken) {
                     if (!seen) throw new ApiError(404, 'Not found');
                     if (route.reads) await logRead(tx, caller, childId, route.reads);
                 }
-                return route.run({ tx, caller, childId, id, body });
+                return route.run({ tx, files, caller, childId, id, body });
             });
             res.set('Cache-Control', 'no-store').json(result);
         } catch (err) {

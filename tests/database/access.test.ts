@@ -31,7 +31,8 @@ const outsiders = {
 };
 
 const childTables = [
-    s.childIdentities, s.guardians, s.careLinks, s.consents, s.childPacks, s.diagnoses, s.assessments, s.assessmentResults, s.gameSessions, s.gameEvents, s.auditLog
+    s.childIdentities, s.guardians, s.careLinks, s.consents, s.childPacks, s.diagnoses, s.assessments, s.assessmentResults, s.gameSessions, s.gameEvents,
+    s.speechHistories, s.speechTargets, s.speechRecordings, s.speechMarks, s.auditLog
 ];
 
 const clinicId = randomUUID();
@@ -67,6 +68,12 @@ const play = (who: Caller, childId: string, sessionId: string = randomUUID()) =>
     await tx.insert(s.gameEvents).values({ sessionId, n: 0, childId, t: 0, type: 'tap', data: {} });
 });
 const roundA = randomUUID();
+const soundA = randomUUID();
+let targetA: string;
+const speechTarget = (who: Caller) => ({ childId: childA, title: 'x', stage: 'practise' as const, kind: 'word' as const, language: 'en', items: ['cat'], createdBy: who.accountId });
+const sound = (who: Caller, targetId: string, id: string = soundA) => ({
+    id, childId: childA, targetId, item: 'cat', mimeType: 'audio/webm', durationMs: 1, helped: false, recordedBy: who.accountId
+});
 
 before(async () => {
     await migrate(db as never, { migrationsFolder: 'server/database/migrations' });
@@ -104,6 +111,14 @@ before(async () => {
         await tx.insert(s.assessmentResults).values({ assessmentId: v.id, childId: childA, scorer: 'rules', scorerVersion: '3', advice: 'urgent', detail: {} });
     });
     await play(parentA, childA, roundA);
+    await decide(parentA, childA, 'voice', true);
+    const [target] = await as(clinician, async tx => {
+        await tx.insert(s.speechHistories).values({ childId: childA, hearing: 'normal', concerns: '', recordedBy: clinician.accountId });
+        return tx.insert(s.speechTargets).values(speechTarget(clinician)).returning();
+    });
+    await as(parentA, tx => tx.insert(s.speechRecordings).values(sound(parentA, target.id)));
+    await as(clinician, tx => tx.insert(s.speechMarks).values({ childId: childA, recordingId: soundA, mark: 'right', markedBy: clinician.accountId }));
+    targetA = target.id;
 });
 
 test('a saved game round cannot be added to later, even by its owner', async () => {
@@ -153,6 +168,10 @@ for (const [name, who] of Object.entries(outsiders)) {
         await refused(as(who, tx => tx.insert(s.childPacks).values({ childId: childA, packKey: 'speech', addedBy: me })));
         await refused(as(who, tx => tx.insert(s.careLinks).values({ childId: childA, clinicId, accountId: unlinkedClinician.accountId, grantedBy: me })));
         await refused(play(who, childA));
+        await refused(as(who, tx => tx.insert(s.speechTargets).values(speechTarget(who))));
+        await refused(as(who, tx => tx.insert(s.speechRecordings).values(sound(who, targetA, randomUUID()))));
+        await refused(as(who, tx => tx.insert(s.speechMarks).values({ childId: childA, recordingId: soundA, mark: 'right', markedBy: me })));
+        assert.equal(await changed(who, tx => tx.update(s.speechRecordings).set({ deletedAt: new Date() }).where(eq(s.speechRecordings.id, soundA)).returning()), 0);
         await refused(decide(who, childA, 'research', true));
         assert.equal(await changed(who, tx => tx.update(s.childIdentities).set({ name: 'x' }).where(eq(s.childIdentities.childId, childA)).returning()), 0);
         assert.equal(await changed(who, tx => tx.update(s.children).set({ archivedAt: new Date() }).where(eq(s.children.id, childA)).returning()), 0);

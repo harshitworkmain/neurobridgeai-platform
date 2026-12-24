@@ -20,6 +20,8 @@ import pushRoutes from './routes/push.js';
 import { createApi } from './api/index.ts';
 import { supabaseTokens } from './api/auth.ts';
 import { connect } from './database/connect.ts';
+import { folderFiles, supabaseFiles } from './files.ts';
+import { deleteOldRecordings } from './database/cleanup.ts';
 
 // Engine Imports
 import { THERAPY_MODULES } from './engines/therapyEngine.js';
@@ -66,21 +68,28 @@ app.use(bodyParser.json({ limit: '10mb' }));
 
 // Rate Limiting (F4)
 import rateLimit from 'express-rate-limit';
-const generalLimiter = rateLimit({ windowMs: 60000, max: 100, standardHeaders: true, legacyHeaders: false, message: { error: true, message: 'Too many requests, please slow down.' } });
+const generalLimiter = rateLimit({ windowMs: 60000, max: 100, skip: req => req.path.startsWith('/api/v2/'), standardHeaders: true, legacyHeaders: false, message: { error: true, message: 'Too many requests, please slow down.' } });
 const postLimiter = rateLimit({ windowMs: 60000, max: 20, standardHeaders: true, legacyHeaders: false, message: { error: true, message: 'Too many write requests.' } });
 app.use(generalLimiter);
 
 // The new signed-in API. It needs the Postgres database and its login service; without them
 // only the shared demo below runs.
-const { DATABASE_URL, SUPABASE_URL } = process.env;
+const { DATABASE_URL, SUPABASE_URL, SUPABASE_SECRET_KEY } = process.env;
+function startApi(database, files) {
+    // Higher than the demo's, because everyone at a clinic can share one internet address
+    app.use('/api/v2', rateLimit({ windowMs: 60000, max: 600, standardHeaders: true, legacyHeaders: false }), createApi(database, supabaseTokens(SUPABASE_URL), files));
+    const cleanUp = () => deleteOldRecordings(database, files).catch(err => console.error('Could not delete old recordings:', err.message));
+    cleanUp();
+    setInterval(cleanUp, 24 * 3600 * 1000).unref();
+}
 if (process.env.LOCAL_DATABASE && SUPABASE_URL) {
     const { openLocalDatabase } = await import('./database/local.ts');
-    app.use('/api/v2', createApi((await openLocalDatabase(process.env.LOCAL_DATABASE)).db, supabaseTokens(SUPABASE_URL)));
+    startApi((await openLocalDatabase(process.env.LOCAL_DATABASE)).db, folderFiles(`${process.env.LOCAL_DATABASE}-files`));
     console.log('The signed-in API uses the local test database in', process.env.LOCAL_DATABASE);
-} else if (DATABASE_URL && SUPABASE_URL) {
-    app.use('/api/v2', createApi(connect(DATABASE_URL).db, supabaseTokens(SUPABASE_URL)));
+} else if (DATABASE_URL && SUPABASE_URL && SUPABASE_SECRET_KEY) {
+    startApi(connect(DATABASE_URL).db, supabaseFiles(SUPABASE_URL, SUPABASE_SECRET_KEY));
 } else {
-    console.warn('DATABASE_URL or SUPABASE_URL is not set: the signed-in API (/api/v2) is off.');
+    console.warn('DATABASE_URL, SUPABASE_URL or SUPABASE_SECRET_KEY is not set: the signed-in API (/api/v2) is off.');
 }
 
 // ============================================

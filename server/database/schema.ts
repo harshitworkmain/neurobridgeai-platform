@@ -204,6 +204,64 @@ export const gameEvents = app.table('game_events', {
     data: jsonb().notNull()
 }, t => [primaryKey({ columns: [t.sessionId, t.n] })]);
 
+// ---------- Speech ----------
+
+export const speechKind = app.enum('speech_kind', ['word', 'sentence', 'story']);
+export const speechStage = app.enum('speech_stage', ['assess', 'practise']);
+export const speechMark = app.enum('speech_mark', ['right', 'close', 'not_yet', 'unclear']);
+export const hearingTest = app.enum('hearing_test', ['normal', 'problem', 'not_done', 'unsure']);
+
+/** What the parent tells the therapist first. A new answer is a new row. */
+export const speechHistories = app.table('speech_histories', {
+    id: bigint({ mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    childId: uuid().notNull().references(() => children.id),
+    hearing: hearingTest().notNull(),
+    concerns: text().notNull(),
+    recordedBy: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt()
+}, t => [index().on(t.childId)]);
+
+/** A list of words, sentences or a story that a therapist asks the child to say. */
+export const speechTargets = app.table('speech_targets', {
+    id: id(),
+    childId: uuid().notNull().references(() => children.id),
+    title: text().notNull(),
+    stage: speechStage().notNull(),
+    kind: speechKind().notNull(),
+    language: text().notNull(),
+    items: text().array().notNull(),
+    createdBy: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt(),
+    endedAt: at()
+}, t => [index().on(t.childId)]);
+
+/** Only facts about the recording. The sound itself is in private file storage under the same id. */
+export const speechRecordings = app.table('speech_recordings', {
+    id: uuid().primaryKey(),
+    childId: uuid().notNull().references(() => children.id),
+    targetId: uuid().notNull().references(() => speechTargets.id),
+    item: text().notNull(),
+    mimeType: text().notNull(),
+    durationMs: integer().notNull(),
+    helped: boolean().notNull(),
+    recordedBy: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt(),
+    /** The sound is deleted after this day */
+    keepUntil: date().notNull().default(sql`(now() + interval '180 days')::date`),
+    deletedAt: at()
+}, t => [index().on(t.childId, t.createdAt)]);
+
+/** The therapist's judgement. The latest one counts; earlier ones stay. */
+export const speechMarks = app.table('speech_marks', {
+    id: bigint({ mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    recordingId: uuid().notNull().references(() => speechRecordings.id),
+    childId: uuid().notNull().references(() => children.id),
+    mark: speechMark().notNull(),
+    note: text().notNull().default(''),
+    markedBy: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt()
+}, t => [index().on(t.recordingId, t.id), index().on(t.childId)]);
+
 // ---------- Audit ----------
 
 /** Append-only. The server's database role has no right to change or delete rows. */

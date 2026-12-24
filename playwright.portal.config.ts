@@ -9,7 +9,10 @@ export default defineConfig({
     reporter: 'list',
     timeout: 60_000,
     expect: { timeout: 10_000 },
-    use: { baseURL: 'http://127.0.0.1:5183', screenshot: 'only-on-failure', locale: 'en-IN', timezoneId: 'Asia/Kolkata' },
+    use: { baseURL: 'http://127.0.0.1:5183', screenshot: 'only-on-failure', locale: 'en-IN', timezoneId: 'Asia/Kolkata', permissions: ['microphone'],
+        // A pretend microphone that beeps
+        launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] }
+    },
     projects: [
         { name: 'desktop', use: { ...devices['Desktop Chrome'], channel } },
         { name: 'phone', use: { ...devices['Pixel 7'], channel } }

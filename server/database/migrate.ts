@@ -2,6 +2,7 @@
 import { fileURLToPath } from 'node:url';
 import { migrate } from 'drizzle-orm/node-postgres/migrator';
 import '../config.js';
+import { makePrivateBucket } from '../files.ts';
 import { connect } from './connect.ts';
 
 const url = process.env.DATABASE_URL;
@@ -13,6 +14,11 @@ const { db, close } = connect(url);
 try {
     await migrate(db, { migrationsFolder: fileURLToPath(new URL('./migrations', import.meta.url)) });
     console.log('The database is up to date.');
+    const { SUPABASE_URL, SUPABASE_SECRET_KEY } = process.env;
+    if (SUPABASE_URL && SUPABASE_SECRET_KEY) {
+        await makePrivateBucket(SUPABASE_URL, SUPABASE_SECRET_KEY);
+        console.log('The private file storage is ready.');
+    }
 } finally {
     await close();
 }

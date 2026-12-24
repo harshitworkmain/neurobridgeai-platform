@@ -10,6 +10,7 @@ import { createLocalJWKSet, decodeJwt, exportJWK, generateKeyPair, SignJWT } fro
 import { createApi } from '../../server/api/index.ts';
 import { supabaseTokens } from '../../server/api/auth.ts';
 import { openLocalDatabase } from '../../server/database/local.ts';
+import { memoryFiles } from '../../server/files.ts';
 import * as s from '../../server/database/schema.ts';
 
 const PORT = 3101;
@@ -73,7 +74,7 @@ auth.post('/factors/:id/verify', async (req, res) => {
 const app = express();
 app.use(cors());
 app.use('/auth/v1', auth);
-app.use('/api/v2', createApi(db, supabaseTokens(URL, createLocalJWKSet({ keys: [{ ...await exportJWK(publicKey), kid: 'test', alg: 'ES256' }] }))));
+app.use('/api/v2', createApi(db, supabaseTokens(URL, createLocalJWKSet({ keys: [{ ...await exportJWK(publicKey), kid: 'test', alg: 'ES256' }] })), memoryFiles()));
 // What the platform owner does with `npm run clinic:create`
 app.post('/test/clinic/:code', async (req, res) => {
     const [admin] = await db.select().from(s.accounts).where(eq(s.accounts.code, req.params.code));

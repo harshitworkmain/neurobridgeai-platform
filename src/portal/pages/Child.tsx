@@ -62,6 +62,7 @@ export function ChildPage() {
                         : <><p>{t('child.needsCheckIn', { name })}</p><ButtonLink to="questions">{t('child.toCheckIn')}</ButtonLink></>}
             </Section>
             {allowed && <Section title={t('games.title')}><ButtonLink look="secondary" to="games">{t('games.choose')}</ButtonLink></Section>}
+            {allowed && child.data.packs.some(p => p.key === 'speech') && <Section title={t('speech.title')}><ButtonLink look="secondary" to="speech">{t('speech.open')}</ButtonLink></Section>}
             <Section title={t('child.results')}>
                 {checkIns.data.length === 0 && <p>{t('child.noResults')}</p>}
                 {checkIns.data[0] && <><p className="text-slate-600">{formatDate(checkIns.data[0].createdAt)}</p><Advice level={checkIns.data[0].advice} /></>}

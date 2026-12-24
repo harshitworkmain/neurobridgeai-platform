@@ -70,6 +70,7 @@ export const en = {
         title: 'Who opened or changed this record', note: 'Your own visits are left out.', none: 'Nothing yet.', someone: 'Someone', read: 'opened', insert: 'added', update: 'changed',
         entities: {
             'child profile': 'the profile', consents: 'permissions', 'care team': 'the care team', assessments: 'answers', assessment_results: 'a result', children: 'the child', child_identities: 'the name',
+            'speech therapy': 'speech therapy', 'a voice recording': 'a voice recording', speech_histories: 'the speech background', speech_targets: 'a practice list', speech_recordings: 'a voice recording', speech_marks: 'a mark',
             games: 'game rounds', game_sessions: 'a game round', guardians: 'the family', care_links: 'access', child_packs: 'an area', diagnoses: 'a diagnosis'
         }
     },
@@ -105,6 +106,20 @@ export const en = {
             tooFast: 'Touches too fast to be a reaction', extraTaps: 'Touches when nothing was shown', instructions: 'Instructions answered', right: 'Right', thingsPerInstruction: 'Shapes per instruction', repeats: 'Repeats asked for',
             meanAnswerMs: 'Average answer time (ms)', readByAdult: 'Read by an adult (1 = yes)'
         }
+    },
+    speech: {
+        title: 'Speech and language', open: 'Open speech therapy', back: 'Back to speech', needsConsent: 'Recording your child’s voice needs your permission first.', waitingConsent: 'The family has not agreed to voice recordings.',
+        hearingFirst: 'There is no normal hearing test on record. Hearing loss can look like a speech delay, so ask a doctor about a hearing test first.',
+        targets: 'Practice lists', noTargets: 'The therapist has not added anything yet.', noTargetsYet: 'Add a first list below.', ended: 'ended', start: 'Start', end: 'End this list',
+        progress: '{{right}} of the last {{total}} marked right', noMarks: 'Nothing marked yet.', add: 'Add a practice list', targetTitle: 'Name, such as “K at the start”', stage: 'Use', kind: 'What the child says',
+        stages: { assess: 'Assessment', practise: 'Home practice' }, kinds: { word: 'Words', sentence: 'Sentences', story: 'A story' }, items: 'What to say', itemsHint: 'One per line. For a story, write one line that tells the child what to do.',
+        recordings: 'Recordings', noRecordings: 'No recordings.', kept: 'Sounds are deleted after 180 days. A parent can delete one at any time.', toReview: 'To review ({{n}})',
+        history: 'Background', noHistory: 'Not answered yet.', changeHistory: 'Answer or change', hearing: 'Hearing test', concerns: 'What have you noticed? When did it start?',
+        hearingAnswers: { unsure: 'Not sure', not_done: 'Not done', normal: 'Done, normal', problem: 'Done, a problem was found' },
+        listen: 'Listen', mark: 'Mark', marks: { right: 'Right', close: 'Close', not_yet: 'Not yet', unclear: 'Cannot tell' }, note: 'Note for the family (optional)', noteFrom: 'From the therapist:',
+        erase: 'Delete', sure: 'Delete this sound for good?', count: '{{n}} of {{total}}', model: 'Hear it', record: 'Speak', stop: 'Stop', recording: 'Recording…', retry: 'Try again', listenBack: 'Your recording',
+        helped: 'Keep this one?', keepAlone: 'Yes, said alone', keepHelped: 'Yes, with help', sent: 'The therapist can listen to these now.',
+        noMicrophone: 'We cannot use the microphone. Allow it in your browser, then try again.', noVoice: 'This device has no voice for this language. Say it to your child yourself.'
     },
     account: { title: 'Account', yourCode: 'Your code', codeText: 'Give this to a family or clinic that wants to add you.' }
 };

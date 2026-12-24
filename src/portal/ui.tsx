@@ -29,6 +29,17 @@ export function Field({ label, hint, ...rest }: { label: string; hint?: string }
     );
 }
 
+export function TextArea({ label, hint, ...rest }: { label: string; hint?: string } & ComponentProps<'textarea'>) {
+    const id = useId();
+    return (
+        <div>
+            <label htmlFor={id} className="mb-1 block font-medium">{label}</label>
+            {hint && <p id={`${id}-hint`} className="mb-1 text-sm text-slate-600">{hint}</p>}
+            <textarea id={id} aria-describedby={hint ? `${id}-hint` : undefined} className={control} {...rest} />
+        </div>
+    );
+}
+
 export function Select({ label, options, ...rest }: { label: string; options: Record<string, string> } & ComponentProps<'select'>) {
     const id = useId();
     return (

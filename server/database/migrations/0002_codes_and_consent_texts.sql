@@ -37,8 +37,8 @@ You can withdraw at any time. The professionals you added then lose access at on
 During an activity the camera can measure where your child''s face is pointing. The video stays on your device and is never sent or saved. Only the measurements are saved.
 You can say no and still use everything else. You can withdraw at any time, and no new measurements will be saved.'),
 ('voice', 1, 'en', 'DRAFT, not yet reviewed by a lawyer.
-Speech activities can record your child''s voice, so that the therapist you chose can listen to it.
-You can say no and still use everything else. You can withdraw at any time, and no new recordings will be saved.'),
+Speech activities can record your child''s voice, so that the therapist you chose can listen to it. Each recording is deleted after 180 days, and you can delete it sooner.
+You can say no and still use everything else. You can withdraw at any time, and no new recordings will be saved and the therapist can no longer listen to the old ones.'),
 ('research', 1, 'en', 'DRAFT, not yet reviewed by a lawyer.
 Your child''s results, without their name, may be used to study and improve tools like this one.
 This is your choice and does not change the care your child gets. You can withdraw at any time, and later studies will leave your child out.');

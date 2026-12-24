@@ -12,10 +12,13 @@ import * as s from '../../server/database/schema.ts';
 import { supabaseTokens } from '../../server/api/auth.ts';
 import { createApi } from '../../server/api/index.ts';
 import { routes } from '../../server/api/routes.ts';
+import { deleteOldRecordings } from '../../server/database/cleanup.ts';
+import { memoryFiles } from '../../server/files.ts';
 import type { Database } from '../../server/database/session.ts';
 
 const SUPABASE = 'https://test.supabase.co';
 const db = drizzle(new PGlite(), { schema: s, casing: 'snake_case' }) as unknown as Database;
+const files = memoryFiles();
 let server: Server;
 let base: string;
 let key: CryptoKey;
@@ -57,6 +60,10 @@ const round = (extra = {}) => ({
     events: [{ t: 0, type: 'start', data: {} }, { t: 3000, type: 'hide', data: {} }, { t: 3500, type: 'tap', data: { card: 2, x: 0.5, y: 0.4 } }], ...extra
 });
 
+const SOUND = Buffer.alloc(200, 7).toString('base64');
+const target = () => ({ title: 'K at the start', stage: 'practise', kind: 'word', language: 'en', items: ['cat', 'key'] });
+const recording = (targetId: string, extra = {}) => ({ id: randomUUID(), targetId, item: 'cat', mimeType: 'audio/webm', durationMs: 900, helped: false, sound: SOUND, ...extra });
+
 /** A valid body for every route that takes one, so a refusal can only come from the access rules. */
 const bodies: Record<string, () => unknown> = {
     'post /me': () => ({ displayName: 'X' }),
@@ -68,6 +75,10 @@ const bodies: Record<string, () => unknown> = {
     'post /children/:childId/care-links': () => ({ clinicId, accountId: people.unlinked.id }),
     'post /children/:childId/assessments': () => visit(),
     'post /children/:childId/games': () => round(),
+    'post /children/:childId/speech/history': () => ({ hearing: 'not_done', concerns: '' }),
+    'post /children/:childId/speech/targets': target,
+    'post /children/:childId/speech/recordings': () => recording(randomUUID()),
+    'post /children/:childId/speech/recordings/:id/marks': () => ({ mark: 'right', note: '' }),
     'patch /me': () => ({ locale: 'hi' }),
     'post /find-practitioner': () => ({ code: people.clinician.code }),
     'post /children/:childId/guardians': () => ({ code: people.unlinked.code, relationship: 'aunt' }),
@@ -83,7 +94,7 @@ before(async () => {
     const keys = createLocalJWKSet({ keys: [{ ...await exportJWK(pair.publicKey), kid: 'test', alg: 'ES256' }] });
 
     const app = express();
-    app.use('/api/v2', createApi(db, supabaseTokens(SUPABASE, keys)));
+    app.use('/api/v2', createApi(db, supabaseTokens(SUPABASE, keys), files));
     await new Promise<void>(done => { server = app.listen(0, '127.0.0.1', () => done()); });
     base = `http://127.0.0.1:${(server.address() as { port: number }).port}/api/v2`;
 
@@ -98,7 +109,7 @@ before(async () => {
 
     await db.insert(s.clinics).values({ id: clinicId, name: 'Test clinic' });
     await db.insert(s.clinicMembers).values({ clinicId, accountId: people.admin.id, role: 'clinic_admin' });
-    for (const purpose of ['care', 'camera', 'research'] as const) {
+    for (const purpose of ['care', 'camera', 'research', 'voice'] as const) {
         const [doc] = await db.insert(s.consentDocuments).values({ purpose, version: 99, locale: 'en', body: 'Test' }).returning();
         docs[purpose] = doc.id;
     }
@@ -263,6 +274,64 @@ test('a game round is saved once with every event, in order, and only with conse
     assert.equal((await call(people.parentB, 'post', `/children/${noConsent}/games`, round())).status, 403);
     // The other family's round stays hidden even when asked for under one's own child
     assert.equal((await call(people.parentB, 'get', `/children/${noConsent}/games/${r.id}`)).status, 404);
+});
+
+test('one full cycle of speech therapy, and consent stops it at once', async () => {
+    const { parentA, parentB, clinician } = people;
+    const child = (await ok(parentA, 'post', '/children', bodies['post /children']())).id;
+    const at = `/children/${child}`;
+    const consent = (purpose: string, granted: boolean) => ok(parentA, 'post', `${at}/consents`, { purpose, documentId: docs[purpose], granted });
+    await consent('care', true);
+    await ok(parentA, 'post', `${at}/care-links`, { clinicId, accountId: clinician.id });
+    await ok(parentA, 'post', `${at}/speech/history`, { hearing: 'not_done', concerns: 'Few words' });
+
+    // Only the therapist chooses targets
+    assert.equal((await call(parentA, 'post', `${at}/speech/targets`, target())).status, 403);
+    const { id: targetId } = await ok(clinician, 'post', `${at}/speech/targets`, target());
+
+    // No sound is stored before the family agrees to recording
+    const r = recording(targetId);
+    assert.equal((await call(parentA, 'post', `${at}/speech/recordings`, r)).status, 403);
+    assert.equal(files.all.size, 0);
+    await consent('voice', true);
+    assert.equal((await call(parentA, 'post', `${at}/speech/recordings`, recording(targetId, { item: 'not on the list' }))).status, 403);
+    assert.deepEqual(await ok(parentA, 'post', `${at}/speech/recordings`, r), { saved: true });
+    assert.deepEqual(await ok(parentA, 'post', `${at}/speech/recordings`, r), { saved: false });
+    assert.equal(files.all.size, 1);
+
+    // The therapist listens and marks; the parent sees the mark but cannot give one
+    const one = `${at}/speech/recordings/${r.id}`;
+    assert.deepEqual(await ok(clinician, 'get', one), { mimeType: 'audio/webm', sound: SOUND });
+    assert.equal((await call(parentA, 'post', `${one}/marks`, { mark: 'right', note: '' })).status, 403);
+    await ok(clinician, 'post', `${one}/marks`, { mark: 'close', note: '' });
+    await ok(clinician, 'post', `${one}/marks`, { mark: 'right', note: 'Clear k' });
+    assert.equal((await ok(parentA, 'get', `${at}/speech`)).recordings[0].mark.mark, 'right');
+    assert.equal((await call(parentB, 'get', one)).status, 404);
+
+    // Withdrawing consent closes the sounds to the therapist, and the parent can still delete them
+    await consent('voice', false);
+    assert.equal((await call(clinician, 'get', one)).status, 404);
+    assert.deepEqual((await ok(clinician, 'get', `${at}/speech`)).recordings, []);
+    assert.equal((await call(parentA, 'post', `${at}/speech/recordings`, recording(targetId))).status, 403);
+    assert.equal((await call(clinician, 'delete', one)).status, 403);
+    await ok(parentA, 'delete', one);
+    assert.equal(files.all.size, 0);
+    assert.equal((await call(parentA, 'get', one)).status, 404);
+});
+
+test('sounds past their date are deleted, and newer ones stay', async () => {
+    const child = (await ok(people.parentA, 'post', '/children', bodies['post /children']())).id;
+    const [t] = await db.insert(s.speechTargets).values({ childId: child, createdBy: people.clinician.id, title: 't', stage: 'practise', kind: 'word', language: 'en', items: ['cat'] }).returning();
+    const add = async (keepUntil: string) => {
+        const id = randomUUID();
+        await db.insert(s.speechRecordings).values({ id, childId: child, targetId: t.id, item: 'cat', mimeType: 'audio/webm', durationMs: 1, helped: false, recordedBy: people.parentA.id, keepUntil });
+        await files.put(`${child}/${id}`, Buffer.from('x'), 'audio/webm');
+        return id;
+    };
+    await add('2020-01-01');
+    const newer = await add('2999-01-01');
+    assert.equal(await deleteOldRecordings(db, files), 1);
+    assert.deepEqual([...files.all.keys()], [`${child}/${newer}`]);
 });
 
 test('once a parent turns on the second step, a password alone opens nothing', async () => {

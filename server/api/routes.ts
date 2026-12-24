@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { BEHAVIORAL_QUESTIONNAIRE, runFullAnalysis } from '../engines/metricsEngine.js';
 import { demoQuestionsHindi } from '../engines/demoQuestions.hi.ts';
 import * as s from '../database/schema.ts';
+import type { FileStore } from '../files.ts';
 import type { Caller, Transaction } from '../database/session.ts';
 
 export class ApiError extends Error {
@@ -17,7 +18,7 @@ export class ApiError extends Error {
     }
 }
 
-type Context<B> = { tx: Transaction; caller: Caller; childId: string; id: string; body: B };
+type Context<B> = { tx: Transaction; files: FileStore; caller: Caller; childId: string; id: string; body: B };
 export type Route = {
     method: 'get' | 'post' | 'patch' | 'delete';
     path: string;
@@ -245,6 +246,69 @@ export const routes: Route[] = [
         if (added.length && events.length) await tx.insert(s.gameEvents).values(events.map((e, n) => ({ ...e, n, sessionId: body.id, childId })));
         return { saved: added.length > 0 };
     }),
+
+    // ---------- Speech ----------
+    get('/children/:childId/speech', 'speech therapy', async ({ tx, childId }) => {
+        const [history] = await tx.select().from(s.speechHistories).where(eq(s.speechHistories.childId, childId)).orderBy(desc(s.speechHistories.id)).limit(1);
+        const targets = await tx.select().from(s.speechTargets).where(eq(s.speechTargets.childId, childId)).orderBy(desc(s.speechTargets.createdAt));
+        const recordings = await tx.select().from(s.speechRecordings)
+            .where(and(eq(s.speechRecordings.childId, childId), isNull(s.speechRecordings.deletedAt))).orderBy(desc(s.speechRecordings.createdAt)).limit(300);
+        const marks = await tx.select().from(s.speechMarks).where(eq(s.speechMarks.childId, childId)).orderBy(s.speechMarks.id);
+        const latest = new Map(marks.map(m => [m.recordingId, { mark: m.mark, note: m.note, at: m.createdAt }]));
+        return { history: history ?? null, targets, recordings: recordings.map(r => ({ ...r, mark: latest.get(r.id) ?? null })) };
+    }),
+    send('post', '/children/:childId/speech/history', z.strictObject({ hearing: z.enum(s.hearingTest.enumValues), concerns: z.string().trim().max(2000) }),
+        async ({ tx, caller, childId, body }) => {
+            await tx.insert(s.speechHistories).values({ childId, recordedBy: caller.accountId, ...body });
+            return { ok: true };
+        }),
+    send('post', '/children/:childId/speech/targets', z.strictObject({
+        title: name, stage: z.enum(s.speechStage.enumValues), kind: z.enum(s.speechKind.enumValues), language: z.string().regex(/^[a-z]{2,3}$/),
+        items: z.array(z.string().trim().min(1).max(300)).min(1).max(40)
+    }), async ({ tx, caller, childId, body }) => {
+        const [row] = await tx.insert(s.speechTargets).values({ childId, createdBy: caller.accountId, ...body }).returning({ id: s.speechTargets.id });
+        return row;
+    }),
+    {
+        method: 'delete', path: '/children/:childId/speech/targets/:id', run: async ({ tx, childId, id }) => {
+            const rows = await tx.update(s.speechTargets).set({ endedAt: new Date() })
+                .where(and(eq(s.speechTargets.id, id), eq(s.speechTargets.childId, childId), isNull(s.speechTargets.endedAt))).returning();
+            if (!rows.length) throw new ApiError(403, 'Only a linked professional can end this');
+            return { ok: true };
+        }
+    },
+    send('post', '/children/:childId/speech/recordings', z.strictObject({
+        id: z.uuid(), targetId: z.uuid(), item: z.string().max(300), mimeType: z.enum(['audio/webm', 'audio/ogg', 'audio/mp4']),
+        durationMs: z.int().min(100).max(120_000), helped: z.boolean(), sound: z.base64().min(100).max(3_500_000)
+    }), async ({ tx, files, caller, childId, body }) => {
+        const { sound, ...recording } = body;
+        const added = await tx.insert(s.speechRecordings).values({ ...recording, childId, recordedBy: caller.accountId })
+            .onConflictDoNothing().returning({ id: s.speechRecordings.id });
+        // Last, so a failed upload also undoes the row
+        if (added.length) await files.put(`${childId}/${body.id}`, Buffer.from(sound, 'base64'), body.mimeType);
+        return { saved: added.length > 0 };
+    }),
+    get('/children/:childId/speech/recordings/:id', 'a voice recording', async ({ tx, files, childId, id }) => {
+        const [found] = await tx.select().from(s.speechRecordings)
+            .where(and(eq(s.speechRecordings.id, id), eq(s.speechRecordings.childId, childId), isNull(s.speechRecordings.deletedAt)));
+        const sound = found && await files.get(`${childId}/${id}`);
+        if (!sound) throw new ApiError(404, 'Not found');
+        return { mimeType: found.mimeType, sound: sound.toString('base64') };
+    }),
+    {
+        method: 'delete', path: '/children/:childId/speech/recordings/:id', run: async ({ tx, files, childId, id }) => {
+            const rows = await tx.update(s.speechRecordings).set({ deletedAt: new Date() })
+                .where(and(eq(s.speechRecordings.id, id), eq(s.speechRecordings.childId, childId), isNull(s.speechRecordings.deletedAt))).returning();
+            if (!rows.length) throw new ApiError(403, 'Only a guardian can delete this');
+            await files.remove(`${childId}/${id}`);
+            return { ok: true };
+        }
+    },
+    send('post', '/children/:childId/speech/recordings/:id/marks', z.strictObject({ mark: z.enum(s.speechMark.enumValues), note: z.string().trim().max(1000) }),
+        async ({ tx, caller, childId, id, body }) => {
+            await tx.insert(s.speechMarks).values({ childId, recordingId: id, markedBy: caller.accountId, ...body });
+            return { ok: true };
+        }),
 
     // ---------- Clinic staff ----------
     get('/clinics/:id/staff', undefined, ({ tx, id }) => tx

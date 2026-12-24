@@ -27,6 +27,7 @@ server/neurobridge.db-wal
 
 # Local copy of the new database (made-up data only)
 .local-db/
+.local-db-files/
 
 # Local Node.js binaries (not needed in repo)
 node-v*/

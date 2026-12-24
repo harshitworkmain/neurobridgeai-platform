@@ -73,6 +73,7 @@ export const hi: Texts = {
         title: 'यह रिकॉर्ड किसने खोला या बदला', note: 'आपके अपने देखे हुए पेज यहाँ नहीं हैं।', none: 'अभी कुछ नहीं।', someone: 'किसी ने', read: 'देखा', insert: 'जोड़ा', update: 'बदला',
         entities: {
             'child profile': 'प्रोफ़ाइल', consents: 'अनुमतियाँ', 'care team': 'देखभाल टीम', assessments: 'जवाब', assessment_results: 'नतीजा', children: 'बच्चा', child_identities: 'नाम',
+            'speech therapy': 'स्पीच थेरेपी', 'a voice recording': 'आवाज़ की रिकॉर्डिंग', speech_histories: 'बोली की पृष्ठभूमि', speech_targets: 'अभ्यास सूची', speech_recordings: 'आवाज़ की रिकॉर्डिंग', speech_marks: 'जाँच',
             games: 'खेल', game_sessions: 'एक खेल', guardians: 'परिवार', care_links: 'पहुँच', child_packs: 'क्षेत्र', diagnoses: 'निदान'
         }
     },
@@ -108,6 +109,20 @@ export const hi: Texts = {
             tooFast: 'प्रतिक्रिया से भी तेज़ स्पर्श', extraTaps: 'खाली समय में स्पर्श', instructions: 'पूरे किए गए निर्देश', right: 'सही', thingsPerInstruction: 'हर निर्देश में आकार', repeats: 'फिर से सुना',
             meanAnswerMs: 'जवाब का औसत समय (ms)', readByAdult: 'किसी बड़े ने पढ़ा (1 = हाँ)'
         }
+    },
+    speech: {
+        title: 'बोली और भाषा', open: 'स्पीच थेरेपी खोलें', back: 'बोली पर वापस', needsConsent: 'बच्चे की आवाज़ रिकॉर्ड करने के लिए पहले आपकी अनुमति चाहिए।', waitingConsent: 'परिवार ने आवाज़ रिकॉर्ड करने की अनुमति नहीं दी है।',
+        hearingFirst: 'सामान्य सुनने की जाँच दर्ज नहीं है। कम सुनाई देना बोलने में देरी जैसा लग सकता है, इसलिए पहले डॉक्टर से सुनने की जाँच के बारे में पूछें।',
+        targets: 'अभ्यास सूचियाँ', noTargets: 'थेरेपिस्ट ने अभी कुछ नहीं जोड़ा है।', noTargetsYet: 'नीचे पहली सूची जोड़ें।', ended: 'समाप्त', start: 'शुरू करें', end: 'यह सूची बंद करें',
+        progress: 'पिछले {{total}} में से {{right}} सही', noMarks: 'अभी कुछ जाँचा नहीं गया।', add: 'अभ्यास सूची जोड़ें', targetTitle: 'नाम, जैसे “शुरू में क”', stage: 'उपयोग', kind: 'बच्चा क्या बोलेगा',
+        stages: { assess: 'आकलन', practise: 'घर पर अभ्यास' }, kinds: { word: 'शब्द', sentence: 'वाक्य', story: 'कहानी' }, items: 'क्या बोलना है', itemsHint: 'हर पंक्ति में एक। कहानी के लिए एक पंक्ति लिखें कि बच्चे को क्या करना है।',
+        recordings: 'रिकॉर्डिंग', noRecordings: 'कोई रिकॉर्डिंग नहीं।', kept: 'आवाज़ें 180 दिन बाद हटा दी जाती हैं। माता-पिता कभी भी हटा सकते हैं।', toReview: 'जाँचना बाकी ({{n}})',
+        history: 'पृष्ठभूमि', noHistory: 'अभी जवाब नहीं दिया गया।', changeHistory: 'जवाब दें या बदलें', hearing: 'सुनने की जाँच', concerns: 'आपने क्या देखा? यह कब शुरू हुआ?',
+        hearingAnswers: { unsure: 'पता नहीं', not_done: 'नहीं हुई', normal: 'हुई, सामान्य', problem: 'हुई, समस्या मिली' },
+        listen: 'सुनें', mark: 'जाँच', marks: { right: 'सही', close: 'लगभग सही', not_yet: 'अभी नहीं', unclear: 'पता नहीं चला' }, note: 'परिवार के लिए टिप्पणी (वैकल्पिक)', noteFrom: 'थेरेपिस्ट की ओर से:',
+        erase: 'हटाएँ', sure: 'क्या यह आवाज़ हमेशा के लिए हटा दें?', count: '{{n}} / {{total}}', model: 'सुनो', record: 'बोलो', stop: 'रुको', recording: 'रिकॉर्ड हो रहा है…', retry: 'फिर से', listenBack: 'आपकी रिकॉर्डिंग',
+        helped: 'क्या इसे रखें?', keepAlone: 'हाँ, खुद बोला', keepHelped: 'हाँ, मदद से बोला', sent: 'अब थेरेपिस्ट इन्हें सुन सकते हैं।',
+        noMicrophone: 'माइक्रोफ़ोन नहीं चल रहा। ब्राउज़र में अनुमति दें और फिर कोशिश करें।', noVoice: 'इस डिवाइस पर इस भाषा की आवाज़ नहीं है। बच्चे को आप खुद बोलकर सुनाएँ।'
     },
     account: { title: 'खाता', yourCode: 'आपका कोड', codeText: 'जो परिवार या क्लिनिक आपको जोड़ना चाहे, उसे यह बताएँ।' }
 };
