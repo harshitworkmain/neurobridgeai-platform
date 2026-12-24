@@ -20,7 +20,7 @@ let server: Server;
 let base: string;
 let key: CryptoKey;
 
-type Person = { id: string; token: string };
+type Person = { id: string; token: string; code?: string };
 const people = {} as Record<'parentA' | 'parentB' | 'clinician' | 'clinicianNoMfa' | 'unlinked' | 'admin' | 'noAccount', Person>;
 const clinicId = randomUUID();
 const docs: Record<string, string> = {};
@@ -61,7 +61,11 @@ const bodies: Record<string, () => unknown> = {
     'post /children/:childId/consents': () => ({ purpose: 'research', documentId: docs.research, granted: true }),
     'post /children/:childId/care-links': () => ({ clinicId, accountId: people.unlinked.id }),
     'post /children/:childId/assessments': () => visit(),
-    'post /clinics/:id/staff': () => ({ accountId: people.parentB.id, role: 'therapist', registrationNumber: null })
+    'patch /me': () => ({ locale: 'hi' }),
+    'post /find-practitioner': () => ({ code: people.clinician.code }),
+    'post /children/:childId/guardians': () => ({ code: people.unlinked.code, relationship: 'aunt' }),
+    'post /clinics/:id/staff': () => ({ code: people.parentB.code, role: 'therapist', registrationNumber: null }),
+    'post /clinics/:id/staff/end': () => ({ accountId: people.clinician.id, role: 'clinician' })
 };
 const fill = (path: string) => path.replace(':childId', childA).replace(':id', path.startsWith('/clinics') ? clinicId : linkId);
 
@@ -79,18 +83,20 @@ before(async () => {
     for (const name of ['parentA', 'parentB', 'clinician', 'unlinked', 'admin', 'noAccount'] as const) {
         const id = randomUUID();
         people[name] = { id, token: await sign(id, { aal: name.startsWith('parent') ? 'aal1' : 'aal2' }) };
-        if (name !== 'noAccount') await ok(people[name], 'post', '/me', { displayName: name });
+        if (name === 'noAccount') continue;
+        await ok(people[name], 'post', '/me', { displayName: name });
+        people[name].code = (await ok(people[name], 'get', '/me')).account.code;
     }
     people.clinicianNoMfa = { id: people.clinician.id, token: await sign(people.clinician.id) };
 
     await db.insert(s.clinics).values({ id: clinicId, name: 'Test clinic' });
     await db.insert(s.clinicMembers).values({ clinicId, accountId: people.admin.id, role: 'clinic_admin' });
     for (const purpose of ['care', 'camera', 'research'] as const) {
-        const [doc] = await db.insert(s.consentDocuments).values({ purpose, version: 1, locale: 'en', body: 'Test' }).returning();
+        const [doc] = await db.insert(s.consentDocuments).values({ purpose, version: 99, locale: 'en', body: 'Test' }).returning();
         docs[purpose] = doc.id;
     }
     for (const who of [people.clinician, people.unlinked]) {
-        await ok(people.admin, 'post', `/clinics/${clinicId}/staff`, { accountId: who.id, role: 'clinician', registrationNumber: 'T-1' });
+        await ok(people.admin, 'post', `/clinics/${clinicId}/staff`, { code: who.code, role: 'clinician', registrationNumber: 'T-1' });
     }
     childA = (await ok(people.parentA, 'post', '/children', { name: 'Child A', birthDate: '2022-05-17', homeLanguages: ['hi', 'en'], relationship: 'mother' })).id;
     childB = (await ok(people.parentB, 'post', '/children', { name: 'Child B', birthDate: '2022-05-17', homeLanguages: [], relationship: 'father' })).id;
@@ -151,10 +157,38 @@ test('a parent cannot record a diagnosis, and a linked clinician can', async () 
 
 test('staff routes work only for that clinic’s admin', async () => {
     for (const who of [people.parentA, people.clinician, people.noAccount]) {
-        assert.equal((await call(who, 'post', `/clinics/${clinicId}/staff`, bodies['post /clinics/:id/staff']())).status, 403);
+        // Someone without an account cannot even look up a code
+        assert.equal((await call(who, 'post', `/clinics/${clinicId}/staff`, bodies['post /clinics/:id/staff']())).status, who === people.noAccount ? 404 : 403);
+        assert.equal((await call(who, 'post', `/clinics/${clinicId}/staff/end`, bodies['post /clinics/:id/staff/end']())).status, 404);
     }
     assert.deepEqual(await ok(people.parentA, 'get', `/clinics/${clinicId}/staff`), []);
     assert.equal((await ok(people.admin, 'get', `/clinics/${clinicId}/staff`)).length, 3);
+});
+
+test('a code finds only its own practitioner, and only for someone with an account', async () => {
+    const [found, ...others] = await ok(people.parentB, 'post', '/find-practitioner', { code: people.clinician.code!.toLowerCase() });
+    assert.equal(others.length, 0);
+    assert.deepEqual([found.name, found.clinicName, found.accountId], ['clinician', 'Test clinic', people.clinician.id]);
+    for (const code of [people.parentA.code, 'WRONGCODE1']) assert.deepEqual(await ok(people.parentB, 'post', '/find-practitioner', { code }), []);
+    assert.deepEqual(await ok(people.noAccount, 'post', '/find-practitioner', { code: people.clinician.code }), []);
+});
+
+test('a guardian can add another guardian, and a linked clinician cannot', async () => {
+    const child = (await ok(people.parentA, 'post', '/children', bodies['post /children']())).id;
+    const body = { code: people.parentB.code, relationship: 'father' };
+    assert.equal((await call(people.clinician, 'post', `/children/${childA}/guardians`, body)).status, 403);
+    assert.equal((await call(people.parentB, 'get', `/children/${child}`)).status, 404);
+    await ok(people.parentA, 'post', `/children/${child}/guardians`, body);
+    assert.equal((await ok(people.parentB, 'get', `/children/${child}`)).guardians.length, 2);
+});
+
+test('staff who leave lose access to every child at the clinic', async () => {
+    const child = (await ok(people.parentB, 'post', '/children', bodies['post /children']())).id;
+    await ok(people.parentB, 'post', `/children/${child}/consents`, { purpose: 'care', documentId: docs.care, granted: true });
+    await ok(people.parentB, 'post', `/children/${child}/care-links`, { clinicId, accountId: people.unlinked.id });
+    await ok(people.unlinked, 'get', `/children/${child}`);
+    await ok(people.admin, 'post', `/clinics/${clinicId}/staff/end`, { accountId: people.unlinked.id, role: 'clinician' });
+    assert.equal((await call(people.unlinked, 'get', `/children/${child}`)).status, 404);
 });
 
 test('10 concerning answers always advise seeing a clinician, and nothing is scored without consent', async () => {
@@ -207,4 +241,19 @@ test('the family sees who opened the record', async () => {
 test('ending a link closes the record at once', async () => {
     await ok(people.parentA, 'delete', `/children/${childA}/care-links/${linkId}`);
     assert.equal((await call(people.clinician, 'get', `/children/${childA}`)).status, 404);
+});
+
+test('once a parent turns on the second step, a password alone opens nothing', async () => {
+    const strong = { id: people.parentA.id, token: await sign(people.parentA.id, { aal: 'aal2' }) };
+    assert.equal((await call(people.parentA, 'patch', '/me', { requiresSecondStep: true })).status, 403);
+    await ok(strong, 'patch', '/me', { requiresSecondStep: true });
+    assert.equal((await ok(people.parentA, 'get', '/me')).needsSecondStep, true);
+    assert.equal((await call(people.parentA, 'get', `/children/${childA}`)).status, 404);
+    assert.equal((await ok(strong, 'get', `/children/${childA}`)).name, 'Child A');
+});
+
+test('every demo question has a Hindi draft', async () => {
+    const { questions } = await ok(people.parentB, 'get', '/instruments/demo-10');
+    assert.equal(questions.length, 10);
+    for (const q of questions) assert.ok(q.text.en && q.text.hi, q.id);
 });

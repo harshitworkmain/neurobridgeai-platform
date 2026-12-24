@@ -1,0 +1,86 @@
+import { useEffect, type ReactNode } from 'react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import './i18n.ts';
+import { ApiFailure, isConfigured, patch } from './api.ts';
+import { SessionProvider, useMe, useSession } from './session.tsx';
+import { Button, ButtonLink, Notice, Waiting } from './ui.tsx';
+import { NewPassword, SecondStep, SetUpAccount, SignIn } from './pages/Access.tsx';
+import { AddChild, Home } from './pages/Home.tsx';
+import { ChildPage } from './pages/Child.tsx';
+import { CheckInPage } from './pages/CheckIn.tsx';
+import { SharingPage } from './pages/Sharing.tsx';
+import { AccountPage, ClinicPage, SignOut } from './pages/Settings.tsx';
+
+const queries = new QueryClient({
+    defaultOptions: { queries: { retry: (count, error) => count < 2 && !(error instanceof ApiFailure && error.status < 500) } }
+});
+
+function Frame({ children }: { children: ReactNode }) {
+    const { t, i18n } = useTranslation();
+    const { session } = useSession();
+    const { pathname } = useLocation();
+    const me = useMe();
+    useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+    const other = i18n.language === 'hi' ? 'en' : 'hi';
+    const switchLanguage = () => {
+        void i18n.changeLanguage(other);
+        if (session) patch('/me', { locale: other }).catch(() => {}); // the choice is also kept on this device
+    };
+    return (
+        <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900">
+            <a href="#main" className="sr-only focus:not-sr-only focus:p-3">{t('app.skip')}</a>
+            <p className="bg-amber-100 px-4 py-2 text-center text-sm font-medium text-amber-950">{t('app.testNotice')}</p>
+            <header className="border-b border-slate-300 bg-white">
+                <nav aria-label={t('app.name')} className="mx-auto flex max-w-4xl flex-wrap items-center gap-2 px-4 py-2">
+                    <Link to="/app" className="mr-auto text-xl font-bold text-primary-800">{t('app.name')}</Link>
+                    <Button look="secondary" lang={other} onClick={switchLanguage}>{other === 'hi' ? 'हिन्दी' : 'English'}</Button>
+                    {me.data?.account && !me.data.needsSecondStep
+                        ? <ButtonLink look="secondary" to="/app/account">{t('app.account')}</ButtonLink>
+                        : session && <SignOut />}
+                </nav>
+            </header>
+            <main id="main" className="mx-auto w-full max-w-4xl flex-1 px-4 py-8">{children}</main>
+        </div>
+    );
+}
+
+const Narrow = ({ children }: { children: ReactNode }) => <div className="mx-auto max-w-md">{children}</div>;
+
+function Gate() {
+    const { t } = useTranslation();
+    const { session, ready, recovering } = useSession();
+    const me = useMe();
+    if (!isConfigured) return <Narrow><Notice>{t('app.notConfigured')} <a className="underline" href="/">{t('app.demo')}</a></Notice></Narrow>;
+    if (!ready) return <Waiting />;
+    if (!session) return <Narrow><SignIn /></Narrow>;
+    if (recovering) return <Narrow><NewPassword /></Narrow>;
+    if (!me.data) return <Waiting error={me.error} retry={me.refetch} />;
+    if (!me.data.account) return <Narrow><SetUpAccount /></Narrow>;
+    if (me.data.needsSecondStep) {
+        return <Narrow><div className="space-y-4">{me.data.roles.length > 0 && <Notice>{t('mfa.required')}</Notice>}<SecondStep onDone={() => queries.invalidateQueries()} /></div></Narrow>;
+    }
+    return (
+        <Routes>
+            <Route path="/app" element={<Home />} />
+            <Route path="/app/children/new" element={<AddChild />} />
+            <Route path="/app/children/:childId" element={<ChildPage />} />
+            <Route path="/app/children/:childId/questions" element={<CheckInPage />} />
+            <Route path="/app/children/:childId/sharing" element={<SharingPage />} />
+            <Route path="/app/clinics/:clinicId" element={<ClinicPage />} />
+            <Route path="/app/account" element={<AccountPage />} />
+            <Route path="*" element={<Navigate to="/app" replace />} />
+        </Routes>
+    );
+}
+
+export default function Portal() {
+    return (
+        <QueryClientProvider client={queries}>
+            <SessionProvider>
+                <BrowserRouter><Frame><Gate /></Frame></BrowserRouter>
+            </SessionProvider>
+        </QueryClientProvider>
+    );
+}

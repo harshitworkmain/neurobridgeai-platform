@@ -28,6 +28,10 @@ export const accounts = app.table('accounts', {
     id: uuid().primaryKey(),
     displayName: text().notNull(),
     locale: text().notNull().default('en'),
+    /** Once true, a sign-in without the second step reaches nothing */
+    requiresSecondStep: boolean().notNull().default(false),
+    /** Told to someone in person, so they can add this account to a child or a clinic */
+    code: text().notNull().unique().default(sql`upper(left(replace(gen_random_uuid()::text, '-', ''), 10))`),
     createdAt: createdAt(),
     disabledAt: at()
 });

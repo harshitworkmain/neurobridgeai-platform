@@ -69,7 +69,7 @@ before(async () => {
     await db.insert(s.clinics).values({ id: clinicId, name: 'Test clinic' });
     await db.insert(s.clinicMembers).values({ clinicId, accountId: clinicAdmin.accountId, role: 'clinic_admin' });
     for (const purpose of ['care', 'camera', 'research', 'voice'] as const) {
-        const [doc] = await db.insert(s.consentDocuments).values({ purpose, version: 1, locale: 'en', body: 'Test text' }).returning();
+        const [doc] = await db.insert(s.consentDocuments).values({ purpose, version: 99, locale: 'en', body: 'Test text' }).returning();
         docs[purpose] = doc.id;
     }
     for (const who of [clinician, unlinkedClinician, endedClinician, formerStaff]) {

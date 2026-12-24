@@ -11,7 +11,17 @@
         "skipLibCheck": true,
         "allowJs": true,
         "checkJs": false,
-        "types": ["node"]
+        "types": [
+            "node",
+            "vite/client"
+        ],
+        "jsx": "react-jsx"
     },
-    "include": ["server/**/*.ts", "tests/**/*.ts", "drizzle.config.ts"]
+    "include": [
+        "src/**/*.ts",
+        "src/**/*.tsx",
+        "server/**/*.ts",
+        "tests/**/*.ts",
+        "drizzle.config.ts"
+    ]
 }

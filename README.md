@@ -150,6 +150,10 @@ The demo still uses SQLite. Its replacement is being built beside it:
 
 - `server/database/schema.ts` holds the tables. `migrations/0001_access_rules.sql` holds the rules for who may see what. Postgres enforces them on every query.
 - `server/api/routes.ts` lists every signed-in route under `/api/v2`. A new route must also work in `tests/api/routes.test.ts`, which calls each one as every role.
+- `src/portal/` is the signed-in app for families and clinics, at `/app`. Its texts are in `en.ts` and `hi.ts`. The Hindi, the consent texts and the questions are drafts that experts must review.
+- `npm run test:browser` tests that app in a real browser, with a pretend login service. Set `PLAYWRIGHT_CHANNEL=msedge` to use Edge.
+- To try it by hand without the internet database, set `LOCAL_DATABASE=.local-db` in `.env`, then start the server and `npm run dev`.
+- `npm run clinic:create -- "Name" CODE` makes a clinic and its first admin.
 - `npm run db:generate` writes a migration after a table change, and `npm run db:migrate` applies new ones.
 
 ---

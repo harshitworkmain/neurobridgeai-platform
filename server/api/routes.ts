@@ -2,9 +2,10 @@
  * The signed-in API. Every route runs as the caller inside `asCaller`, so the database rules decide
  * what exists for them. A child the caller may not see answers 404, exactly like one that does not exist.
  */
-import { and, desc, eq, isNull, sql } from 'drizzle-orm';
+import { and, desc, eq, isNull, ne, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
-import { runFullAnalysis } from '../engines/metricsEngine.js';
+import { BEHAVIORAL_QUESTIONNAIRE, runFullAnalysis } from '../engines/metricsEngine.js';
+import { demoQuestionsHindi } from '../engines/demoQuestions.hi.ts';
 import * as s from '../database/schema.ts';
 import type { Caller, Transaction } from '../database/session.ts';
 
@@ -32,6 +33,8 @@ const send = <B extends z.ZodType>(method: 'post' | 'patch', path: string, body:
 
 const name = z.string().trim().min(1).max(100);
 const purpose = z.enum(s.consentPurpose.enumValues);
+const code = z.string().trim().min(6).max(20);
+const rowsOf = <T>(result: unknown) => (result as { rows: T[] }).rows;
 const answer = z.enum(['yes', 'no']);
 
 const visitBody = z.strictObject({
@@ -50,25 +53,47 @@ const visitBody = z.strictObject({
     appVersion: z.string().max(40)
 });
 
+async function accountFor(tx: Transaction, theirCode: string) {
+    const [found] = rowsOf<{ id: string | null }>(await tx.execute(sql`select app.account_for_code(${theirCode}) as id`));
+    if (!found?.id) throw new ApiError(404, 'No account has this code');
+    return found.id;
+}
+
 export const routes: Route[] = [
     // ---------- The signed-in person ----------
     get('/me', undefined, async ({ tx, caller }) => {
         const [account] = await tx.select().from(s.accounts).where(eq(s.accounts.id, caller.accountId));
         if (!account) return { account: null, roles: [], needsSecondStep: false };
         if (account.disabledAt) throw new ApiError(403, 'This account is switched off');
-        const roles = await tx.select({ clinicId: s.clinicMembers.clinicId, role: s.clinicMembers.role }).from(s.clinicMembers)
+        const roles = await tx.select({ clinicId: s.clinicMembers.clinicId, clinicName: s.clinics.name, role: s.clinicMembers.role }).from(s.clinicMembers)
+            .innerJoin(s.clinics, eq(s.clinics.id, s.clinicMembers.clinicId))
             .where(and(eq(s.clinicMembers.accountId, caller.accountId), isNull(s.clinicMembers.endedAt)));
         // Clinic staff see no records until they finish the second sign-in step
-        return { account, roles, needsSecondStep: roles.length > 0 && caller.aal !== 'aal2' };
+        return { account, roles, needsSecondStep: (roles.length > 0 || account.requiresSecondStep) && caller.aal !== 'aal2' };
     }),
     send('post', '/me', z.strictObject({ displayName: name, locale: z.enum(['en', 'hi']).default('en') }), async ({ tx, caller, body }) => {
         await tx.insert(s.accounts).values({ id: caller.accountId, ...body });
         return { id: caller.accountId };
     }),
 
+    send('patch', '/me', z.strictObject({ displayName: name.optional(), locale: z.enum(['en', 'hi']).optional(), requiresSecondStep: z.literal(true).optional() })
+        .refine(b => Object.keys(b).length > 0, 'Nothing to change'), async ({ tx, caller, body }) => {
+        if (body.requiresSecondStep && caller.aal !== 'aal2') throw new ApiError(403, 'Finish the second step first');
+        await tx.update(s.accounts).set(body).where(eq(s.accounts.id, caller.accountId));
+        return { ok: true };
+    }),
+    /** Shows who a code belongs to, so a parent can check before giving access */
+    send('post', '/find-practitioner', z.strictObject({ code }), async ({ tx, body }) =>
+        rowsOf<{ account_id: string; name: string; clinic_id: string; clinic_name: string; role: string; registration_number: string | null }>(
+            await tx.execute(sql`select * from app.find_practitioner(${body.code})`)
+        ).map(r => ({
+            accountId: r.account_id, name: r.name, clinicId: r.clinic_id, clinicName: r.clinic_name,
+            role: r.role, registrationNumber: r.registration_number
+        }))),
+
     // ---------- Children ----------
     get('/children', undefined, ({ tx }) => tx
-        .select({ id: s.children.id, name: s.childIdentities.name, birthMonth: s.children.birthMonth })
+        .select({ id: s.children.id, name: s.childIdentities.name, birthMonth: s.children.birthMonth, mine: sql<boolean>`app.is_guardian(${s.children.id})` })
         .from(s.children).innerJoin(s.childIdentities, eq(s.childIdentities.childId, s.children.id))
         .where(isNull(s.children.archivedAt))),
     send('post', '/children', z.strictObject({
@@ -78,16 +103,19 @@ export const routes: Route[] = [
         const languages = sql.param(body.homeLanguages, { mapToDriverValue: (v: string[]) => `{${v.join(',')}}` });
         const result = await tx.execute(
             sql`select app.create_child(${body.name}, ${body.birthDate}::date, ${languages}::text[], ${body.relationship}) as id`);
-        return (result as unknown as { rows: { id: string }[] }).rows[0];
+        return rowsOf<{ id: string }>(result)[0];
     }),
-    get('/children/:childId', 'child profile', async ({ tx, childId }) => {
+    get('/children/:childId', 'child profile', async ({ tx, caller, childId }) => {
         const [child] = await tx.select().from(s.children).where(eq(s.children.id, childId));
         const [identity] = await tx.select().from(s.childIdentities).where(eq(s.childIdentities.childId, childId));
         const packs = await tx.select({ key: s.conditionPacks.key, name: s.conditionPacks.name }).from(s.childPacks)
             .innerJoin(s.conditionPacks, eq(s.conditionPacks.key, s.childPacks.packKey))
             .where(and(eq(s.childPacks.childId, childId), isNull(s.childPacks.endedAt)));
         const diagnoses = await tx.select().from(s.diagnoses).where(eq(s.diagnoses.childId, childId));
-        return { ...child, name: identity.name, packs, diagnoses };
+        const guardians = await tx.select({ accountId: s.guardians.accountId, name: s.accounts.displayName, relationship: s.guardians.relationship })
+            .from(s.guardians).innerJoin(s.accounts, eq(s.accounts.id, s.guardians.accountId))
+            .where(and(eq(s.guardians.childId, childId), isNull(s.guardians.endedAt)));
+        return { ...child, name: identity.name, packs, diagnoses, guardians, mine: guardians.some(g => g.accountId === caller.accountId) };
     }),
     send('patch', '/children/:childId', z.strictObject({ name }), async ({ tx, childId, body }) => {
         const rows = await tx.update(s.childIdentities).set({ name: body.name, updatedAt: new Date() })
@@ -95,6 +123,12 @@ export const routes: Route[] = [
         if (!rows.length) throw new ApiError(403, 'Only a guardian can change this');
         return { ok: true };
     }),
+    send('post', '/children/:childId/guardians', z.strictObject({ code, relationship: z.string().trim().min(1).max(50) }),
+        async ({ tx, childId, body }) => {
+            await tx.insert(s.guardians).values({ childId, accountId: await accountFor(tx, body.code), relationship: body.relationship });
+            return { ok: true };
+        }),
+    get('/packs', undefined, ({ tx }) => tx.select().from(s.conditionPacks)),
     send('post', '/children/:childId/packs', z.strictObject({ packKey: z.string().max(40) }), async ({ tx, caller, childId, body }) => {
         await tx.insert(s.childPacks).values({ childId, packKey: body.packKey, addedBy: caller.accountId });
         return { ok: true };
@@ -116,8 +150,9 @@ export const routes: Route[] = [
             return { ok: true };
         }),
     get('/children/:childId/care-links', 'care team', ({ tx, childId }) => tx
-        .select({ id: s.careLinks.id, accountId: s.careLinks.accountId, name: s.accounts.displayName, since: s.careLinks.createdAt })
+        .select({ id: s.careLinks.id, accountId: s.careLinks.accountId, name: s.accounts.displayName, clinicName: s.clinics.name, since: s.careLinks.createdAt })
         .from(s.careLinks).innerJoin(s.accounts, eq(s.accounts.id, s.careLinks.accountId))
+        .innerJoin(s.clinics, eq(s.clinics.id, s.careLinks.clinicId))
         .where(and(eq(s.careLinks.childId, childId), isNull(s.careLinks.endedAt)))),
     send('post', '/children/:childId/care-links', z.strictObject({ clinicId: z.uuid(), accountId: z.uuid() }),
         async ({ tx, caller, childId, body }) => {
@@ -133,12 +168,16 @@ export const routes: Route[] = [
         }
     },
     // Not logged itself: only guardians get rows, and looking at the log would fill it
-    get('/children/:childId/access-log', undefined, ({ tx, childId }) => tx
+    get('/children/:childId/access-log', undefined, ({ tx, caller, childId }) => tx
         .select({ at: s.auditLog.at, action: s.auditLog.action, entity: s.auditLog.entity, by: s.accounts.displayName })
         .from(s.auditLog).leftJoin(s.accounts, eq(s.accounts.id, s.auditLog.actorId))
-        .where(eq(s.auditLog.childId, childId)).orderBy(desc(s.auditLog.id)).limit(200)),
+        // The reader's own page views would bury everyone else's
+        .where(and(eq(s.auditLog.childId, childId), or(ne(s.auditLog.action, 'read'), ne(s.auditLog.actorId, caller.accountId)))).orderBy(desc(s.auditLog.id)).limit(200)),
 
     // ---------- Assessments ----------
+    get('/instruments/demo-10', undefined, async () => ({
+        validated: false, questions: BEHAVIORAL_QUESTIONNAIRE.map(({ id, text }: { id: string; text: string }) => ({ id, text: { en: text, hi: demoQuestionsHindi[id] } }))
+    })),
     get('/children/:childId/assessments', 'assessments', ({ tx, childId }) => tx
         .select({
             id: s.assessments.id, createdAt: s.assessments.createdAt, packKey: s.assessments.packKey,
@@ -174,9 +213,17 @@ export const routes: Route[] = [
         .from(s.clinicMembers).innerJoin(s.accounts, eq(s.accounts.id, s.clinicMembers.accountId))
         .where(and(eq(s.clinicMembers.clinicId, id), isNull(s.clinicMembers.endedAt)))),
     send('post', '/clinics/:id/staff', z.strictObject({
-        accountId: z.uuid(), role: z.enum(['clinician', 'therapist']), registrationNumber: z.string().max(60).nullable()
+        code, role: z.enum(['clinician', 'therapist']), registrationNumber: z.string().max(60).nullable()
     }), async ({ tx, id, body }) => {
-        await tx.insert(s.clinicMembers).values({ clinicId: id, ...body });
+        const { code, ...member } = body;
+        await tx.insert(s.clinicMembers).values({ clinicId: id, accountId: await accountFor(tx, code), ...member });
+        return { ok: true };
+    }),
+    send('post', '/clinics/:id/staff/end', z.strictObject({ accountId: z.uuid(), role: z.enum(['clinician', 'therapist']) }), async ({ tx, id, body }) => {
+        const rows = await tx.update(s.clinicMembers).set({ endedAt: new Date() }).where(and(
+            eq(s.clinicMembers.clinicId, id), eq(s.clinicMembers.accountId, body.accountId), eq(s.clinicMembers.role, body.role), isNull(s.clinicMembers.endedAt)
+        )).returning();
+        if (!rows.length) throw new ApiError(404, 'Not found');
         return { ok: true };
     })
 ];

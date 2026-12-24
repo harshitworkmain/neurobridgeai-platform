@@ -73,7 +73,11 @@ app.use(generalLimiter);
 // The new signed-in API. It needs the Postgres database and its login service; without them
 // only the shared demo below runs.
 const { DATABASE_URL, SUPABASE_URL } = process.env;
-if (DATABASE_URL && SUPABASE_URL) {
+if (process.env.LOCAL_DATABASE && SUPABASE_URL) {
+    const { openLocalDatabase } = await import('./database/local.ts');
+    app.use('/api/v2', createApi((await openLocalDatabase(process.env.LOCAL_DATABASE)).db, supabaseTokens(SUPABASE_URL)));
+    console.log('The signed-in API uses the local test database in', process.env.LOCAL_DATABASE);
+} else if (DATABASE_URL && SUPABASE_URL) {
     app.use('/api/v2', createApi(connect(DATABASE_URL).db, supabaseTokens(SUPABASE_URL)));
 } else {
     console.warn('DATABASE_URL or SUPABASE_URL is not set: the signed-in API (/api/v2) is off.');
