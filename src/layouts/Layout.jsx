@@ -32,7 +32,7 @@ const Layout = ({ children }) => {
 
     const navItems = [
         { name: 'Dashboard', path: '/', icon: LayoutDashboard },
-        { name: 'AI Screening', path: '/screening', icon: Brain },
+        { name: 'Screening', path: '/screening', icon: Brain },
         { name: 'Therapy', path: '/therapy', icon: Activity },
         { name: 'Games', path: '/games', icon: Gamepad2 },
         { name: 'Goals', path: '/goals', icon: Target },
@@ -128,6 +128,9 @@ const Layout = ({ children }) => {
             <div className="flex-1 flex flex-col min-w-0">
                 {/* Top Header */}
                 <header className="bg-white border-b border-slate-200 sticky top-0 z-30">
+                    <p role="note" className="bg-amber-100 text-amber-900 text-sm text-center px-4 py-2 border-b border-amber-200">
+                        <strong>Demo only.</strong> Not a medical test. Please do not enter a real child's details.
+                    </p>
                     <div className="h-16 flex items-center justify-between px-4 lg:px-6">
                         {/* Mobile menu button + Logo on mobile */}
                         <div className="flex items-center gap-3">
@@ -276,7 +279,7 @@ const Layout = ({ children }) => {
                 {/* Footer */}
                 <footer className="bg-white border-t border-slate-200">
                     <div className="max-w-7xl mx-auto py-6 px-4 lg:px-6 flex justify-between items-center text-sm text-slate-500">
-                        <p>© 2024 NeuroBridge AI. Demo Platform.</p>
+                        <p>NeuroBridge AI. Demo only, not for medical use.</p>
                         <div className="flex space-x-4">
                             <Link to="/consent" className="hover:text-slate-900">Privacy & Consent</Link>
                             <span>|</span>

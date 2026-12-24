@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { requireClinician } from '../access.js';
 import {
     getCategories,
     getPosts,
@@ -19,6 +20,8 @@ import {
 } from '../engines/communityEngine.js';
 
 const router = Router();
+router.use('/community/moderation', requireClinician);
+router.post('/community/posts/:id/verify', requireClinician);
 
 // ─── Lightweight Profanity Filter (ESM-compatible) ───────────
 // Curated word list for community safety — extends over time

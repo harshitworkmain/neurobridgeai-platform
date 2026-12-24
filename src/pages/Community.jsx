@@ -183,7 +183,7 @@ const Community = () => {
     };
 
     const timeAgo = (dateStr) => {
-        const diff = Date.now() - new Date(dateStr).getTime();
+        const diff = Date.now() - new Date(`${dateStr.replace(' ', 'T')}Z`).getTime(); // the server stores UTC
         const mins = Math.floor(diff / 60000);
         if (mins < 60) return `${mins}m ago`;
         const hours = Math.floor(mins / 60);

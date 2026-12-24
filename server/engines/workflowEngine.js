@@ -16,13 +16,22 @@
 
 import db from '../db.js';
 import { getTherapyPlanFromScreening, THERAPY_MODULES } from './therapyEngine.js';
-import { getPatientAnalytics, updatePatientAnalytics } from './analyticsEngine.js';
+import { classifyTriage } from './metricsEngine.js';
+import { updatePatientAnalytics } from './analyticsEngine.js';
 
 // ============================================
 // CONSTANTS
 // ============================================
 
 const DISCLAIMER = 'This is a screening support tool and not a medical diagnosis. All results should be reviewed by a qualified healthcare professional.';
+
+/** Activity plan for a saved screening, ordered by that screening's answers. */
+function planForScreening(screening) {
+    const answers = db.prepare(
+        'SELECT domain_severity_json FROM questionnaire_responses WHERE screening_id = ? ORDER BY id DESC LIMIT 1'
+    ).get(screening.id);
+    return getTherapyPlanFromScreening(screening, answers ? JSON.parse(answers.domain_severity_json) : null);
+}
 
 // ============================================
 // PHASE 1 — DAILY CAREGIVER VALUE LOOP
@@ -40,20 +49,20 @@ function getTodayTasks(userId) {
 
     // Get latest screening to derive therapy plan
     const latestScreening = db.prepare(`
-        SELECT * FROM screenings WHERE user_id = ? ORDER BY id DESC LIMIT 1
+        SELECT * FROM screenings WHERE user_id = ? ORDER BY overall_score IS NULL, id DESC LIMIT 1
     `).get(userId);
 
     if (!latestScreening) {
         return {
             tasks: [],
             completionSummary: { total: 0, completed: 0, pending: 0, totalMinutes: 0 },
-            dailyInsight: 'Complete your first screening session to receive a personalized therapy plan.',
+            dailyInsight: 'Complete the screening questionnaire to get activity ideas.',
             disclaimer: DISCLAIMER
         };
     }
 
     // Generate therapy plan from latest screening
-    const plan = getTherapyPlanFromScreening(latestScreening);
+    const plan = planForScreening(latestScreening);
     const allTasks = [];
 
     // Flatten plan domains into individual tasks
@@ -107,7 +116,7 @@ function getTodayTasks(userId) {
     const totalMinutes = tasks.reduce((sum, t) => sum + t.duration_minutes, 0);
 
     // Generate daily insight from existing analytics
-    const dailyInsight = generateDailyInsight(userId, latestScreening, plan);
+    const dailyInsight = generateDailyInsight(plan);
 
     return {
         tasks,
@@ -153,61 +162,12 @@ function completeTherapyTask({ user_id, task_id, duration_minutes }) {
     return { success: true, task_id, status: 'completed', date: today };
 }
 
-/**
- * Generate a simple daily insight message from existing analytics.
- */
-function generateDailyInsight(userId, latestScreening, plan) {
-    const insights = [];
-
-    // Check patient analytics for trends
-    try {
-        const analytics = db.prepare('SELECT * FROM patient_analytics WHERE user_id = ?').get(userId);
-        if (analytics) {
-            if (analytics.engagement_trend > 3) {
-                insights.push('Engagement is improving! Keep up the consistent sessions.');
-            } else if (analytics.engagement_trend < -3) {
-                insights.push('Engagement dropped recently. Try increasing daily interaction time with high-interest activities.');
-            }
-
-            if (analytics.risk_trend_slope < -2) {
-                insights.push('Great progress — risk scores are trending downward.');
-            } else if (analytics.risk_trend_slope > 5) {
-                insights.push('Risk trend is rising. Consider more frequent screening and focused therapy.');
-            }
-
-            if (analytics.improvement_rate > 10) {
-                insights.push(`${Math.round(analytics.improvement_rate)}% improvement from baseline. Continue current therapy modules.`);
-            }
-        }
-    } catch (e) { /* analytics not available yet */ }
-
-    // Check gaze/fixation from latest screening
-    if (latestScreening) {
-        const components = latestScreening.component_scores_json
-            ? JSON.parse(latestScreening.component_scores_json) : null;
-        if (components) {
-            if (components.fixation_risk < 30) {
-                insights.push('Eye contact improved this week. Continue Joint Attention exercises.');
-            }
-            if (components.engagement_risk > 60) {
-                insights.push('Focus on engagement activities — try interactive play sessions.');
-            }
-        }
-    }
-
-    // Prioritize plan-based insight
-    if (plan && plan.domains && plan.domains.length > 0) {
-        const topDomain = plan.domains[0];
-        if (topDomain.priority === 'High') {
-            insights.push(`Priority focus today: ${topDomain.name || topDomain.id}. ${topDomain.reason || ''}`);
-        }
-    }
-
-    if (insights.length === 0) {
-        insights.push('Keep up consistent daily therapy sessions for the best outcomes.');
-    }
-
-    return insights[0]; // Return the most relevant single insight
+/** One line telling the parent where to start today. */
+function generateDailyInsight(plan) {
+    const first = plan?.domains?.[0];
+    if (!first) return 'Complete the screening questionnaire to get activity ideas.';
+    if (first.priority === 'Low') return 'Pick any activity your child enjoys.';
+    return `Start with ${first.name}. ${first.reason}`;
 }
 
 
@@ -234,7 +194,7 @@ function generateAlerts(userId) {
     `).get(userId);
 
     // Condition 1: Risk trend slope > +5 (regression)
-    if (analytics && analytics.risk_trend_slope > 5) {
+    if (analytics && analytics.regression_flag === 1) {
         const existing = db.prepare(`
             SELECT id FROM alerts WHERE user_id = ? AND type = 'risk_regression' AND resolved = 0
         `).get(userId);
@@ -243,23 +203,26 @@ function generateAlerts(userId) {
             db.prepare(`
                 INSERT INTO alerts (user_id, type, severity, message) 
                 VALUES (?, 'risk_regression', 'high', ?)
-            `).run(userId, `Risk regression detected: slope +${analytics.risk_trend_slope.toFixed(1)} per session. Immediate clinical review recommended.`);
+            `).run(userId, 'More answers raised a concern in recent questionnaires. Please review.');
             generated.push({ type: 'risk_regression', severity: 'high' });
         }
     }
 
-    // Condition 2: Engagement drop > 20%
-    if (analytics && analytics.engagement_trend < -20) {
+    // Condition 2: the latest answers advise seeing a clinician
+    const latest = db.prepare(`
+        SELECT risk_level, triage_level FROM screenings
+        WHERE user_id = ? AND overall_score IS NOT NULL ORDER BY id DESC LIMIT 1
+    `).get(userId);
+    if (latest?.triage_level === 'urgent') {
         const existing = db.prepare(`
-            SELECT id FROM alerts WHERE user_id = ? AND type = 'engagement_drop' AND resolved = 0
+            SELECT id FROM alerts WHERE user_id = ? AND type = 'questionnaire_concern' AND resolved = 0
         `).get(userId);
-
         if (!existing) {
             db.prepare(`
-                INSERT INTO alerts (user_id, type, severity, message) 
-                VALUES (?, 'engagement_drop', 'medium', ?)
-            `).run(userId, `Significant engagement decline: ${analytics.engagement_trend.toFixed(1)}% trend. Consider adjusting therapy approach.`);
-            generated.push({ type: 'engagement_drop', severity: 'medium' });
+                INSERT INTO alerts (user_id, type, severity, message)
+                VALUES (?, 'questionnaire_concern', 'high', ?)
+            `).run(userId, 'Several caregiver answers raised a concern. Clinical review recommended.');
+            generated.push({ type: 'questionnaire_concern', severity: 'high' });
         }
     }
 
@@ -293,21 +256,6 @@ function generateAlerts(userId) {
         }
     }
 
-    // Condition 4: High predicted risk
-    if (analytics && analytics.predicted_risk_30d > 70) {
-        const existing = db.prepare(`
-            SELECT id FROM alerts WHERE user_id = ? AND type = 'high_forecast' AND resolved = 0
-        `).get(userId);
-
-        if (!existing) {
-            db.prepare(`
-                INSERT INTO alerts (user_id, type, severity, message)
-                VALUES (?, 'high_forecast', 'high', ?)
-            `).run(userId, `30-day risk forecast is HIGH (${analytics.predicted_risk_30d}). Proactive intervention recommended.`);
-            generated.push({ type: 'high_forecast', severity: 'high' });
-        }
-    }
-
     return generated;
 }
 
@@ -317,14 +265,14 @@ function generateAlerts(userId) {
  * @returns {Array} Worklist entries
  */
 function getClinicianWorklist() {
-    const users = db.prepare('SELECT id, name, age_string FROM users').all();
+    const users = db.prepare("SELECT id, name, age_string FROM users WHERE role IS NULL OR role = 'parent'").all();
     const severityOrder = { high: 3, medium: 2, low: 1 };
 
     const worklist = users.map(user => {
         // Latest screening
         const lastScreening = db.prepare(`
             SELECT overall_score, risk_level, timestamp FROM screenings
-            WHERE user_id = ? ORDER BY id DESC LIMIT 1
+            WHERE user_id = ? ORDER BY overall_score IS NULL, id DESC LIMIT 1
         `).get(user.id);
 
         // Patient analytics
@@ -341,9 +289,10 @@ function getClinicianWorklist() {
         }, 'none');
 
         // Determine trend direction
-        let trendDirection = 'stable';
+        let trendDirection = analytics ? 'stable' : 'not enough data';
         if (analytics) {
-            if (analytics.risk_trend_slope > 3) trendDirection = 'worsening';
+            if (analytics.total_sessions < 3) trendDirection = 'not enough data';
+            else if (analytics.risk_trend_slope > 3) trendDirection = 'worsening';
             else if (analytics.risk_trend_slope < -3) trendDirection = 'improving';
         }
 
@@ -352,15 +301,13 @@ function getClinicianWorklist() {
             name: user.name,
             age: user.age_string,
             current_risk: lastScreening ? lastScreening.overall_score : null,
-            risk_level: lastScreening ? lastScreening.risk_level : 'Unknown',
+            risk_level: lastScreening ? lastScreening.risk_level : 'Not assessed',
             trend_direction: trendDirection,
             last_session_date: lastScreening ? lastScreening.timestamp : null,
             alert_count: alerts.length,
             highest_severity: highestSeverity,
             alerts: alerts.slice(0, 3), // Top 3 alerts
             improvement_rate: analytics ? analytics.improvement_rate : null,
-            predicted_risk_30d: analytics ? analytics.predicted_risk_30d : null,
-            confidence_level: lastScreening ? (lastScreening.overall_score != null ? 'computed' : 'insufficient_data') : 'no_data',
             disclaimer: DISCLAIMER
         };
     });
@@ -394,14 +341,11 @@ function calculateImprovement(userId) {
     const user = db.prepare('SELECT name, age_string FROM users WHERE id = ?').get(userId);
 
     if (!analytics) {
-        return { error: 'No analytics data available. Complete at least one screening session.' };
+        return { error: 'No result yet. Complete the screening questionnaire first.' };
     }
 
     // Calculate improvement score
     const improvementScore = Math.round((analytics.baseline_risk - analytics.current_risk) * 100) / 100;
-
-    // Engagement change (from engagement_trend slope)
-    const engagementChange = analytics.engagement_trend;
 
     // Therapy effectiveness (from therapy_outcomes table)
     const therapyOutcomes = db.prepare(`
@@ -435,17 +379,15 @@ function calculateImprovement(userId) {
         improvement_score: improvementScore,
         baseline_risk: analytics.baseline_risk,
         current_risk: analytics.current_risk,
-        risk_level: analytics.current_risk > 70 ? 'High' : analytics.current_risk > 40 ? 'Moderate' : 'Low',
-        engagement_change: Math.round(engagementChange * 100) / 100,
+        risk_level: db.prepare(`
+            SELECT risk_level FROM screenings WHERE user_id = ? AND overall_score IS NOT NULL ORDER BY id DESC LIMIT 1
+        `).get(userId).risk_level,
         therapy_effectiveness: therapyEffectiveness,
         therapy_modules_tried: therapyOutcomes.length,
         effective_modules: effectiveCount,
         weeks_tracked: weeksTracked,
         total_sessions: analytics.total_sessions,
-        stability_index: analytics.stability_index,
-        predicted_risk_30d: analytics.predicted_risk_30d,
         regression_flag: analytics.regression_flag === 1,
-        confidence_level: analytics.total_sessions >= 3 ? 'high' : analytics.total_sessions >= 2 ? 'moderate' : 'low',
         disclaimer: DISCLAIMER
     };
 }
@@ -472,19 +414,19 @@ function generateReportData(userId) {
 
     // Latest screening
     const latestScreening = db.prepare(`
-        SELECT * FROM screenings WHERE user_id = ? ORDER BY id DESC LIMIT 1
+        SELECT * FROM screenings WHERE user_id = ? ORDER BY overall_score IS NULL, id DESC LIMIT 1
     `).get(userId);
 
     // Therapy plan
     let therapyPlan = null;
     if (latestScreening) {
-        therapyPlan = getTherapyPlanFromScreening(latestScreening);
+        therapyPlan = planForScreening(latestScreening);
     }
 
     // Risk history (for trend chart data)
     const riskHistory = db.prepare(`
-        SELECT overall_score, engagement, timestamp 
-        FROM screenings WHERE user_id = ? ORDER BY timestamp ASC
+        SELECT overall_score, timestamp
+        FROM screenings WHERE user_id = ? AND overall_score IS NOT NULL ORDER BY timestamp ASC
     `).all(userId);
 
     // Active alerts
@@ -492,9 +434,6 @@ function generateReportData(userId) {
         SELECT type, severity, message, created_at FROM alerts
         WHERE user_id = ? AND resolved = 0
     `).all(userId);
-
-    // Analytics
-    const analytics = db.prepare('SELECT * FROM patient_analytics WHERE user_id = ?').get(userId);
 
     // Parse explanations from latest screening
     let explanations = null;
@@ -504,7 +443,7 @@ function generateReportData(userId) {
 
     return {
         report_generated_at: new Date().toISOString(),
-        report_type: 'Clinical Progress Report',
+        report_type: 'Progress Summary',
 
         patient: {
             id: user.id,
@@ -518,7 +457,6 @@ function generateReportData(userId) {
             baseline_risk: outcome.baseline_risk,
             current_risk: outcome.current_risk,
             risk_level: outcome.risk_level,
-            engagement_change: outcome.engagement_change,
             therapy_effectiveness: outcome.therapy_effectiveness,
             weeks_tracked: outcome.weeks_tracked,
             total_sessions: outcome.total_sessions
@@ -526,34 +464,26 @@ function generateReportData(userId) {
 
         risk_trend_data: riskHistory.map(r => ({
             date: r.timestamp,
-            risk_score: r.overall_score,
-            engagement: r.engagement
+            risk_score: r.overall_score
         })),
 
         latest_therapy_plan: therapyPlan ? {
             domains: (therapyPlan.domains || []).map(d => ({
                 name: d.name || d.id,
                 priority: d.priority,
-                severity: d.severity,
                 task_count: (d.tasks || []).length
             })),
-            total_daily_time: therapyPlan.total_daily_time || 'N/A'
+            total_daily_time: `${therapyPlan.total_daily_minutes} min`
         } : null,
 
         ai_explanations: explanations,
 
-        forecast: analytics ? {
-            predicted_risk_30d: analytics.predicted_risk_30d,
-            risk_trend_slope: analytics.risk_trend_slope,
-            regression_flag: analytics.regression_flag === 1,
-            stability_index: analytics.stability_index
-        } : null,
+        advice: classifyTriage(outcome.risk_level).recommendation,
 
         active_alerts: alerts,
 
-        confidence_level: outcome.confidence_level,
         disclaimer: DISCLAIMER,
-        quality_notice: 'Report generated from automated screening data. Clinical judgment should always supersede algorithmic assessments.'
+        quality_notice: 'This summary lists caregiver answers from an unvalidated questionnaire. It is not a clinical assessment.'
     };
 }
 
@@ -763,6 +693,7 @@ function resolveUserAlerts(userId) {
 
 export {
     // Phase 1: Daily Caregiver Loop
+    planForScreening,
     getTodayTasks,
     completeTherapyTask,
     generateDailyInsight,

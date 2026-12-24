@@ -5,11 +5,11 @@ import { Link } from 'react-router-dom';
 import API from '../config/api.js';
 
 const MODULE_CONSENTS = [
-    { id: 'screening', label: 'AI Screening — Camera', description: 'Allow webcam access for AI-powered developmental screening. Video is processed locally.', icon: Camera, color: 'text-blue-500' },
+    { id: 'screening', label: 'Screening — Camera', description: 'Optional and experimental. Video stays on your device. Only measurements and a map of head position are sent to the server.', icon: Camera, color: 'text-blue-500' },
     { id: 'teleconsult_camera', label: 'Teleconsult — Camera', description: 'Allow webcam for video consultations with your clinician.', icon: Camera, color: 'text-emerald-500' },
     { id: 'teleconsult_mic', label: 'Teleconsult — Microphone', description: 'Allow microphone access so your clinician can hear you during calls.', icon: Mic, color: 'text-emerald-500' },
-    { id: 'games_camera', label: 'Therapy Games — Camera', description: 'Some games use gaze tracking via your camera to measure attention.', icon: Gamepad2, color: 'text-violet-500' },
-    { id: 'games_gaze', label: 'Therapy Games — Gaze Data', description: 'Allow collection of gaze movement data during game sessions for progress analytics.', icon: Eye, color: 'text-violet-500' },
+    { id: 'games_camera', label: 'Therapy Games — Camera', description: 'Emotion Mirror shows your camera picture like a mirror. Nothing is recorded or sent.', icon: Gamepad2, color: 'text-violet-500' },
+    { id: 'games_gaze', label: 'Therapy Games — Gaze Data', description: 'Not used today. No game measures where a child looks.', icon: Eye, color: 'text-violet-500' },
     { id: 'community_tos', label: 'Community — Terms of Service', description: 'Agree to community guidelines: respectful communication, no medical advice, and content moderation.', icon: Users, color: 'text-pink-500' },
 ];
 
@@ -67,7 +67,7 @@ const Consent = () => {
                     <Shield className="w-12 h-12" />
                 </div>
                 <h1 className="text-3xl font-bold text-slate-900">Privacy & Consent</h1>
-                <p className="text-slate-500 mt-2 text-lg">Your child's data privacy is our highest priority.</p>
+                <p className="text-slate-500 mt-2 text-lg">What this demo does with what you enter.</p>
             </div>
 
             {/* Data Practices Card */}
@@ -78,9 +78,9 @@ const Consent = () => {
                             <Lock className="w-6 h-6 text-slate-600" />
                         </div>
                         <div>
-                            <h3 className="font-bold text-slate-900">Data Encryption & Security</h3>
+                            <h3 className="font-bold text-slate-900">This demo is not private</h3>
                             <p className="text-slate-600 text-sm mt-1 leading-relaxed">
-                                All video and audio data is processed locally whenever possible. Data transmitted to our secure cloud is end-to-end encrypted (AES-256). We comply with HIPAA and GDPR standards for health data protection.
+                                Everyone who is not signed in shares the same demo profile, so other visitors can see what you enter. The demo has not been checked against health data laws. Video from the screening camera is not uploaded.
                             </p>
                         </div>
                     </div>
@@ -90,15 +90,15 @@ const Consent = () => {
                             <FileCheck className="w-6 h-6 text-slate-600" />
                         </div>
                         <div>
-                            <h3 className="font-bold text-slate-900">Purpose of Data Collection</h3>
+                            <h3 className="font-bold text-slate-900">What is stored</h3>
                             <p className="text-slate-600 text-sm mt-1 leading-relaxed">
-                                Collected data is used solely for generating developmental screening assessments, therapy game analytics, teleconsultation sessions, and progress reports. Data is never sold to third parties or advertisers.
+                                Questionnaire answers, camera measurements, game results, goals, appointments, notes and posts are saved on the demo server.
                             </p>
                         </div>
                     </div>
 
                     <div className="bg-amber-50 p-4 rounded-xl border border-amber-100 text-sm text-amber-900">
-                        <strong>Demo Note:</strong> This is a conceptual platform. No actual data is being recorded or processed in this session.
+                        <strong>Please use made-up details only.</strong> Do not enter a real child's name, answers or medical information.
                     </div>
                 </div>
             </div>
@@ -199,7 +199,7 @@ const Consent = () => {
                 <div className="flex items-start gap-2">
                     <AlertTriangle className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
                     <p className="text-[11px] text-slate-500">
-                        You can change your consent preferences at any time. Revoking consent for a module may limit functionality. For questions about data handling, contact privacy@neurobridge.ai.
+                        You can change your consent preferences at any time. Revoking consent for a module may limit functionality.
                     </p>
                 </div>
             </div>

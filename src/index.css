@@ -1,17 +1,19 @@
 @import "tailwindcss";
 
-@layer theme {
-  :root {
-    --color-background: #f8fafc;
-    --color-surface: #ffffff;
-    --color-primary-50: #f0f9ff;
-    --color-primary-100: #e0f2fe;
-    --color-primary: #0284c7;
-    --color-primary-600: #0284c7;
-    --color-primary-700: #0369a1;
-    --color-secondary: #0d9488;
-    --color-secondary-600: #0d9488;
-  }
+/* Tailwind 4 only makes classes such as bg-primary-600 for colours listed in @theme */
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  --color-primary-50: #f0f9ff;
+  --color-primary-100: #e0f2fe;
+  --color-primary-200: #bae6fd;
+  --color-primary-300: #7dd3fc;
+  --color-primary-400: #38bdf8;
+  --color-primary-500: #0ea5e9;
+  --color-primary-600: #0284c7;
+  --color-primary-700: #0369a1;
+  --color-primary-800: #075985;
+  --color-primary-900: #0c4a6e;
 }
 
 @layer base {
@@ -254,11 +256,11 @@
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.3s ease-out both;
+  animation: fadeIn 0.3s ease-out backwards; /* not "both": a kept transform would trap full-screen overlays */
 }
 
 .animate-fade-in-right {
-  animation: fadeInRight 0.3s ease-out both;
+  animation: fadeInRight 0.3s ease-out backwards; /* not "both": a kept transform would trap full-screen overlays */
 }
 
 /* Text truncation helper */
@@ -340,10 +342,10 @@
 }
 
 .page-transition {
-  animation: pageTransition 0.35s ease-out both;
+  animation: pageTransition 0.35s ease-out backwards; /* not "both": a kept transform would trap full-screen overlays */
 }
 
 /* Smooth transition between pages */
 .animate-fade-in {
-  animation: pageTransition 0.35s ease-out both;
+  animation: pageTransition 0.35s ease-out backwards; /* not "both": a kept transform would trap full-screen overlays */
 }

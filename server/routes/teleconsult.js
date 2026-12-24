@@ -1,4 +1,6 @@
 import { Router } from 'express';
+import { ownRecordOrClinician, requireClinician } from '../access.js';
+import { getIceServers } from '../config.js';
 import {
     createAppointment,
     getUserAppointments,
@@ -11,6 +13,9 @@ import {
 } from '../engines/teleconsultEngine.js';
 
 const router = Router();
+router.param('userId', ownRecordOrClinician);
+router.param('patientId', ownRecordOrClinician);
+router.use('/appointments/clinician', requireClinician);
 
 // ============================================
 // APPOINTMENT ROUTES
@@ -111,6 +116,11 @@ router.get('/teleconsult/token', (req, res) => {
     } catch (error) {
         res.status(400).json({ error: error.message });
     }
+});
+
+// GET /teleconsult/ice-servers: connection servers for video calls
+router.get('/teleconsult/ice-servers', (req, res) => {
+    res.json({ iceServers: getIceServers() });
 });
 
 // POST /teleconsult/check-missed — Check for missed appointments (internal/cron)

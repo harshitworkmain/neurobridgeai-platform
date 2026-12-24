@@ -1,3 +1,4 @@
+import { JWT_SECRET } from './config.js'; // first, so .env is loaded before anything reads it
 import express from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
@@ -7,6 +8,7 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
 import { initSocketServer } from './socketManager.js';
 import { initScheduler } from './scheduler.js';
+import { clinicianLogin, clinicianLoginLimiter, ownRecordOrClinician, requireClinician } from './access.js';
 
 // Route Imports
 import teleconsultRoutes from './routes/teleconsult.js';
@@ -17,7 +19,7 @@ import extrasRoutes from './routes/extras.js';
 import pushRoutes from './routes/push.js';
 
 // Engine Imports
-import { generateTherapyPlan, getTherapyPlanFromScreening, THERAPY_MODULES } from './engines/therapyEngine.js';
+import { THERAPY_MODULES } from './engines/therapyEngine.js';
 import {
     updatePatientAnalytics,
     getPatientAnalytics,
@@ -28,6 +30,7 @@ import {
     getClinicianPerformance
 } from './engines/analyticsEngine.js';
 import {
+    planForScreening,
     getTodayTasks,
     completeTherapyTask,
     generateAlerts,
@@ -44,14 +47,8 @@ import {
 } from './engines/workflowEngine.js';
 import {
     runFullAnalysis,
-    assessSessionQuality,
-    computeRiskScore,
     scoreBehavioralQuestionnaire,
-    fuseRiskScores,
-    generateExplanations,
-    classifyTriage,
     detectRegression,
-    extractTemporalFeatures,
     BEHAVIORAL_QUESTIONNAIRE
 } from './engines/metricsEngine.js';
 import { preloadModel, getModelStatus } from './engines/moderationEngine.js';
@@ -60,7 +57,6 @@ import { initEmailTransporter, sendWeeklyReport, getEmailStatus } from './engine
 
 const app = express();
 const PORT = process.env.PORT || 3001;
-const JWT_SECRET = process.env.JWT_SECRET || 'neurobridge-insecure-dev-secret';
 
 app.use(cors());
 app.use(bodyParser.json({ limit: '10mb' }));
@@ -90,18 +86,19 @@ function authenticateToken(req, res, next) {
     }
 }
 
-// Middleware: Strict Authentication (blocks if no valid token)
-function requireAuth(req, res, next) {
-    if (!req.user) return res.status(401).json({ error: 'Authentication required' });
-    next();
-}
-
 // Helper to get User ID with legacy fallback (Demo Mode)
 function getUserId(req) {
     return (req.user && req.user.id) ? req.user.id : 1;
 }
 
 app.use(authenticateToken);
+
+// Who may open what
+app.param('userId', ownRecordOrClinician);
+app.use(['/clinician', '/clinic', '/analytics', '/api/patients', '/reminders'], requireClinician);
+app.post('/alerts/:alertId/resolve', requireClinician);
+app.post('/alerts/user/:userId/resolve-all', requireClinician);
+app.post('/api/auth/clinician', clinicianLoginLimiter, clinicianLogin);
 
 // ============================================
 // AUTH ROUTES (New Phase 8)
@@ -184,192 +181,77 @@ app.get('/api/user', (req, res) => {
 // SCREENING ENDPOINTS
 // ============================================
 
+// Save a screening: the caregiver's answers plus the optional camera measurements.
+// The app sends both together, once per visit.
 app.post('/api/screenings', (req, res) => {
-    const body = req.body;
-
-    // Detect V2 (structured metrics) vs V1 (legacy) format
-    const isV2 = Array.isArray(body.attention_series) && body.attention_series.length > 0;
-
-    if (isV2) {
-        return handleV2Screening(body, res, req);
-    } else {
-        return handleV1Screening(body, res, req);
-    }
-});
-
-/**
- * V2 Screening: Structured metrics pipeline
- */
-function handleV2Screening(body, res, req) {
+    const body = req.body || {};
     try {
-        // Validation (Data Integrity)
-        if (!body.attention_series || !Array.isArray(body.attention_series)) {
-            return res.status(400).json({ error: 'Invalid attention_series format' });
+        if (!Array.isArray(body.attention_series)) {
+            return res.status(400).json({ error: 'attention_series must be a list' });
         }
         if (body.session_duration == null) {
             return res.status(400).json({ error: 'Missing session_duration' });
         }
 
-        // Run the full analysis pipeline
-        const analysis = runFullAnalysis(body);
         const userId = getUserId(req);
+        const analysis = runFullAnalysis(body);
+        const values = {
+            overall_score: analysis.overall_score,
+            risk_level: analysis.risk_level,
+            attention_metric: analysis.camera?.facing_camera ?? null,
+            session_duration: analysis.quality.session_duration,
+            face_presence: analysis.quality.face_presence,
+            fixation_avg: analysis.camera?.steady_seconds ?? null,
+            quality_score: analysis.quality.quality_score,
+            quality_label: analysis.quality.quality_label,
+            is_reliable: analysis.quality.is_reliable ? 1 : 0,
+            fusion_mode: analysis.fusion_mode,
+            behavioral_score: analysis.behavioral ? analysis.behavioral.behavior_score : null,
+            component_scores_json: JSON.stringify(analysis.camera),
+            temporal_features_json: JSON.stringify(analysis.temporal_features),
+            explanations_json: JSON.stringify(analysis.explanations),
+            triage_level: analysis.triage.level,
+            triage_color: analysis.triage.color,
+            attention_series_json: JSON.stringify(body.attention_series.slice(-300)) // last 300 points
+        };
+        if (body.heatmap_image) values.heatmap_image = body.heatmap_image;
 
-        // Store in database
-        const stmt = db.prepare(`
-            INSERT INTO screenings (
-                user_id,
-                overall_score,
-                risk_level,
-                vision_score,
-                vision_probability,
-                eeg_score,
-                attention_metric,
-                motor_metric,
-                session_duration,
-                face_presence,
-                engagement,
-                fixation_avg,
-                quality_score,
-                quality_label,
-                is_reliable,
-                fusion_mode,
-                behavioral_score,
-                component_scores_json,
-                temporal_features_json,
-                explanations_json,
-                triage_level,
-                triage_color,
-                heatmap_image,
-                attention_series_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        `);
+        const columns = Object.keys(values);
+        const id = db.transaction(() => {
+            const screeningId = db.prepare(`INSERT INTO screenings (user_id, ${columns.join(', ')}) VALUES (@user_id, ${columns.map(c => `@${c}`).join(', ')})`)
+                .run({ ...values, user_id: userId }).lastInsertRowid;
 
-        const info = stmt.run(
-            userId,
-            analysis.overall_score,
-            analysis.risk_level,
-            analysis.component_scores.vision_risk,
-            analysis.component_scores.vision_risk / 100,
-            null, // eeg_score (not used in V2)
-            analysis.temporal_features.mean,
-            (body.motor_metric != null ? body.motor_metric : null),
-            analysis.quality.session_duration,
-            analysis.quality.face_presence,
-            (body.engagement != null ? body.engagement : analysis.temporal_features.sustained_attention_ratio),
-            (body.fixation_avg != null ? body.fixation_avg : null),
-            analysis.quality.quality_score,
-            analysis.quality.quality_label,
-            analysis.quality.is_reliable ? 1 : 0,
-            analysis.fusion_mode,
-            analysis.behavioral ? analysis.behavioral.behavior_score : null,
-            JSON.stringify(analysis.component_scores),
-            JSON.stringify(analysis.temporal_features),
-            JSON.stringify(analysis.explanations),
-            analysis.triage.level,
-            analysis.triage.color,
-            body.heatmap_image || null,
-            JSON.stringify(body.attention_series.slice(-300)) // Store last 300 points max
-        );
+            if (analysis.behavioral) {
+                db.prepare(`
+                    INSERT INTO questionnaire_responses (
+                        user_id, screening_id, responses_json, behavior_score, risk_level, domain_severity_json
+                    ) VALUES (?, ?, ?, ?, ?, ?)
+                `).run(
+                    userId,
+                    screeningId,
+                    JSON.stringify(body.questionnaire_responses),
+                    analysis.behavioral.behavior_score,
+                    analysis.risk_level,
+                    JSON.stringify(analysis.behavioral.domain_severity)
+                );
+            }
+            return screeningId;
+        })();
 
-        // Also store questionnaire responses if provided
-        if (body.questionnaire_responses && analysis.behavioral) {
-            const qStmt = db.prepare(`
-                INSERT INTO questionnaire_responses (
-                    user_id, screening_id, responses_json, behavior_score, risk_level, domain_severity_json
-                ) VALUES (?, ?, ?, ?, ?, ?)
-            `);
-            qStmt.run(
-                userId,
-                info.lastInsertRowid,
-                JSON.stringify(body.questionnaire_responses),
-                analysis.behavioral.behavior_score,
-                analysis.behavioral.risk_level,
-                JSON.stringify(analysis.behavioral.domain_severity)
-            );
-        }
-
-        // Check for regression across sessions
         const recentSessions = db.prepare(`
             SELECT * FROM screenings WHERE user_id = ? ORDER BY id DESC LIMIT 5
         `).all(userId);
         const regression = detectRegression(recentSessions);
 
-        // Trigger patient analytics update (Phase 9 — Clinician Intelligence)
         try { updatePatientAnalytics(userId); } catch (e) { console.warn('Analytics update skipped:', e.message); }
-
-        // Trigger alert generation (Phase 10 — Product Workflow)
         try { generateAlerts(userId); } catch (e) { console.warn('Alert generation skipped:', e.message); }
 
-        res.json({
-            success: true,
-            id: info.lastInsertRowid,
-            version: 'v2',
-            ...analysis,
-            regression
-        });
+        res.json({ success: true, id, ...analysis, regression });
     } catch (error) {
-        console.error('V2 Screening Error:', error);
+        console.error('Screening Error:', error);
         res.status(500).json({ error: error.message });
     }
-}
-
-/**
- * V1 Screening: Legacy compatibility (nose-only mode)
- */
-function handleV1Screening(body, res, req) {
-    const {
-        visionScore,
-        eegScore,
-        attentionMetric,
-        motorMetric,
-        visionProbability
-    } = body;
-
-    const vProbScore = (visionProbability || 0) * 100;
-    const riskFromVision = vProbScore;
-    const riskFromAtt = 100 - (attentionMetric || 50);
-    const riskFromMotor = Math.min(100, (motorMetric || 0));
-
-    const finalScore = Math.round(
-        (riskFromVision * 0.45) +
-        (riskFromAtt * 0.35) +
-        (riskFromMotor * 0.20)
-    );
-
-    let riskLevel = 'Low';
-    if (finalScore > 40) riskLevel = 'Medium';
-    if (finalScore > 70) riskLevel = 'High';
-
-    try {
-        const userId = getUserId(req);
-        const stmt = db.prepare(`
-            INSERT INTO screenings (
-                user_id, overall_score, risk_level, vision_score, vision_probability,
-                eeg_score, attention_metric, motor_metric, fusion_mode
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
-        `);
-
-        const info = stmt.run(
-            userId, finalScore, riskLevel, vProbScore, visionProbability,
-            eegScore, attentionMetric, motorMetric, 'legacy_v1'
-        );
-
-        res.json({
-            success: true,
-            id: info.lastInsertRowid,
-            version: 'v1',
-            riskLevel,
-            overallScore: finalScore,
-            breakdown: {
-                vision: riskFromVision,
-                attention: riskFromAtt,
-                motor: riskFromMotor
-            }
-        });
-    } catch (error) {
-        res.status(500).json({ error: error.message });
-    }
-}
+});
 
 // ============================================
 // HEATMAP ENDPOINT (On-demand retrieval)
@@ -377,7 +259,7 @@ function handleV1Screening(body, res, req) {
 
 app.get('/api/screenings/:id/heatmap', (req, res) => {
     try {
-        const row = db.prepare('SELECT heatmap_image FROM screenings WHERE id = ?').get(req.params.id);
+        const row = db.prepare('SELECT heatmap_image FROM screenings WHERE id = ? AND user_id = ?').get(req.params.id, getUserId(req));
         if (!row || !row.heatmap_image) {
             return res.status(404).json({ error: 'No heatmap available for this session.' });
         }
@@ -408,25 +290,6 @@ app.post('/api/questionnaire/score', (req, res) => {
 });
 
 // ============================================
-// MODEL INFERENCE (Legacy)
-// ============================================
-
-app.post('/api/model_infer', async (req, res) => {
-    try {
-        const { image } = req.body;
-        if (!image) return res.status(400).json({ error: 'Image data required' });
-
-        // Lazy load screeningEngine
-        const { analyzeHeatmap } = await import('./engines/screeningEngine.js');
-        const result = await analyzeHeatmap(image);
-        res.json(result);
-    } catch (error) {
-        console.error("Model Inference Error:", error);
-        res.status(500).json({ error: "Inference Failed - legacy endpoint requires Node 14+" });
-    }
-});
-
-// ============================================
 // PROGRESS & LONGITUDINAL TRACKING
 // ============================================
 
@@ -441,20 +304,7 @@ app.get('/api/progress', (req, res) => {
         const reversedRows = [...rows].reverse(); // newest first
         const regression = detectRegression(reversedRows);
 
-        // Trend Analysis
-        let regressionWarning = regression ? regression.message : null;
-        let attentionTrend = "Stable";
-
-        if (rows.length >= 3) {
-            const last = rows[rows.length - 1];
-            const prev3 = rows.slice(Math.max(0, rows.length - 4), rows.length - 1);
-            if (prev3.length > 0) {
-                const avgPrevAtt = prev3.reduce((a, b) => a + (b.attention_metric || 50), 0) / prev3.length;
-                const delta = (last.attention_metric || 50) - avgPrevAtt;
-                if (delta < -15) attentionTrend = "declining";
-                else if (delta > 10) attentionTrend = "improving";
-            }
-        }
+        const regressionWarning = regression ? regression.message : null;
 
         // Transform for frontend
         const data = rows.map(row => ({
@@ -462,28 +312,21 @@ app.get('/api/progress', (req, res) => {
             date: new Date(row.timestamp).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
             timestamp: row.timestamp,
             riskScore: row.overall_score,
-            attention: row.attention_metric,
-            motor: row.motor_metric,
-            visionRisk: row.vision_probability ? Math.round(row.vision_probability * 100) : 0,
             riskLevel: row.risk_level,
-            // V2 fields
             qualityLabel: row.quality_label || null,
             isReliable: row.is_reliable !== 0,
             fusionMode: row.fusion_mode || 'legacy_v1',
-            engagement: row.engagement ? Math.round(row.engagement * 100) : null,
-            facePresence: row.face_presence ? Math.round(row.face_presence * 100) : null,
+            facePresence: row.face_presence != null ? Math.round(row.face_presence * 100) : null,
             triageColor: row.triage_color || null,
             triageLevel: row.triage_level || null,
             hasHeatmap: !!row.heatmap_image,
-            explanations: row.explanations_json ? JSON.parse(row.explanations_json) : null,
-            componentScores: row.component_scores_json ? JSON.parse(row.component_scores_json) : null
+            explanations: row.explanations_json ? JSON.parse(row.explanations_json) : null
         }));
 
         res.json({
             data,
             trends: {
                 regressionWarning,
-                attentionTrend,
                 regression
             }
         });
@@ -505,7 +348,7 @@ app.get('/api/screenings/:id', (req, res) => {
         // Parse JSON fields
         const result = {
             ...row,
-            component_scores: row.component_scores_json ? JSON.parse(row.component_scores_json) : null,
+            camera: row.component_scores_json ? JSON.parse(row.component_scores_json) : null,
             temporal_features: row.temporal_features_json ? JSON.parse(row.temporal_features_json) : null,
             explanations: row.explanations_json ? JSON.parse(row.explanations_json) : null,
             attention_series: row.attention_series_json ? JSON.parse(row.attention_series_json) : null,
@@ -536,7 +379,7 @@ app.get('/api/patients', (req, res) => {
 
         const patients = users.map(user => {
             const latestScreening = db.prepare(`
-                SELECT * FROM screenings WHERE user_id = ? ORDER BY id DESC LIMIT 1
+                SELECT * FROM screenings WHERE user_id = ? ORDER BY overall_score IS NULL, id DESC LIMIT 1
             `).get(user.id);
 
             const screeningCount = db.prepare(
@@ -551,7 +394,7 @@ app.get('/api/patients', (req, res) => {
                     ? new Date(latestScreening.timestamp).toLocaleDateString()
                     : 'Never',
                 risk: (latestScreening && latestScreening.risk_level) || 'Unknown',
-                riskScore: (latestScreening && latestScreening.overall_score) || 0,
+                riskScore: latestScreening?.overall_score ?? null,
                 triageColor: (latestScreening && latestScreening.triage_color) || 'gray',
                 triageLevel: (latestScreening && latestScreening.triage_level) || 'none',
                 qualityLabel: (latestScreening && latestScreening.quality_label) || null,
@@ -560,9 +403,6 @@ app.get('/api/patients', (req, res) => {
                 screeningCount: screeningCount.count,
                 latestExplanations: (latestScreening && latestScreening.explanations_json)
                     ? JSON.parse(latestScreening.explanations_json)
-                    : null,
-                latestComponentScores: (latestScreening && latestScreening.component_scores_json)
-                    ? JSON.parse(latestScreening.component_scores_json)
                     : null
             };
         });
@@ -610,17 +450,17 @@ app.get('/api/therapy-plan', (req, res) => {
     try {
         const userId = getUserId(req);
         const latestScreening = db.prepare(`
-            SELECT * FROM screenings WHERE user_id = ? ORDER BY id DESC LIMIT 1
+            SELECT * FROM screenings WHERE user_id = ? ORDER BY overall_score IS NULL, id DESC LIMIT 1
         `).get(userId);
 
         if (!latestScreening) {
             return res.status(404).json({
                 error: 'No screening data found',
-                message: 'Complete an AI screening session first to generate a personalized therapy plan.'
+                message: 'Complete the screening questionnaire first.'
             });
         }
 
-        const plan = getTherapyPlanFromScreening(latestScreening);
+        const plan = planForScreening(latestScreening);
 
         res.json({
             success: true,
@@ -630,17 +470,6 @@ app.get('/api/therapy-plan', (req, res) => {
         });
     } catch (error) {
         console.error('Therapy Plan Error:', error);
-        res.status(500).json({ error: error.message });
-    }
-});
-
-app.post('/api/therapy-plan/generate', (req, res) => {
-    try {
-        const inputData = req.body;
-        const plan = generateTherapyPlan(inputData);
-        res.json({ success: true, plan });
-    } catch (error) {
-        console.error('Therapy Generation Error:', error);
         res.status(500).json({ error: error.message });
     }
 });
@@ -909,7 +738,8 @@ app.get('/reports/patient/:userId', async (req, res) => {
 
         // Header
         doc.fontSize(22).font('Helvetica-Bold').text('NeuroBridge AI', { align: 'center' });
-        doc.fontSize(12).font('Helvetica').text('Clinical Progress Report', { align: 'center' });
+        doc.fontSize(12).font('Helvetica').text('Progress Summary', { align: 'center' });
+        doc.fontSize(10).font('Helvetica-Bold').fillColor('#b45309').text('DEMO: not a medical record. The questionnaire is not clinically validated.', { align: 'center' });
         doc.moveDown(0.5);
         doc.fontSize(9).fillColor('#666').text(`Generated: ${new Date().toLocaleString()}`, { align: 'center' });
         doc.moveDown(1);
@@ -930,21 +760,18 @@ app.get('/reports/patient/:userId', async (req, res) => {
         doc.moveDown(0.3);
         doc.fontSize(10).font('Helvetica');
         const o = reportData.outcome_summary;
-        doc.text(`Improvement Score: ${o.improvement_score > 0 ? '+' : ''}${o.improvement_score} points`);
-        doc.text(`Baseline Risk: ${o.baseline_risk}  →  Current Risk: ${o.current_risk} (${o.risk_level})`);
-        doc.text(`Engagement Change: ${o.engagement_change > 0 ? '+' : ''}${o.engagement_change}`);
-        doc.text(`Therapy Effectiveness: ${o.therapy_effectiveness != null ? o.therapy_effectiveness + '%' : 'Not yet assessed'}`);
-        doc.text(`Weeks Tracked: ${o.weeks_tracked}  |  Total Sessions: ${o.total_sessions}`);
+        doc.text(`Latest questionnaire: ${o.current_risk}% of answers raised a concern (first time: ${o.baseline_risk}%)`);
+        doc.text(`Advice: ${reportData.advice}`);
+        doc.text(`Questionnaires completed: ${o.total_sessions}`);
         doc.moveDown(1);
 
         // Risk Trend Data
         if (reportData.risk_trend_data && reportData.risk_trend_data.length > 0) {
-            doc.fontSize(14).font('Helvetica-Bold').text('Risk Score History');
+            doc.fontSize(14).font('Helvetica-Bold').text('Questionnaire History');
             doc.moveDown(0.3);
             doc.fontSize(9).font('Helvetica');
             for (const entry of reportData.risk_trend_data.slice(-10)) {
-                const date = new Date(entry.date).toLocaleDateString();
-                doc.text(`  ${date}  —  Risk: ${entry.risk_score}  |  Engagement: ${entry.engagement != null ? (entry.engagement <= 1 ? Math.round(entry.engagement * 100) + '%' : Math.round(entry.engagement) + '%') : 'N/A'}`);
+                doc.text(`  ${new Date(entry.date).toLocaleDateString()}: ${entry.risk_score}% of answers raised a concern`);
             }
             doc.moveDown(1);
         }
@@ -955,31 +782,19 @@ app.get('/reports/patient/:userId', async (req, res) => {
             doc.moveDown(0.3);
             doc.fontSize(10).font('Helvetica');
             for (const domain of reportData.latest_therapy_plan.domains) {
-                doc.text(`  • ${domain.name} — Priority: ${domain.priority}, Severity: ${domain.severity}, Tasks: ${domain.task_count}`);
+                doc.text(`  • ${domain.name} (${domain.priority} priority, ${domain.task_count} activities)`);
             }
             doc.moveDown(1);
         }
 
         // AI Explanations
         if (reportData.ai_explanations && reportData.ai_explanations.length > 0) {
-            doc.fontSize(14).font('Helvetica-Bold').text('AI Analysis Explanations');
+            doc.fontSize(14).font('Helvetica-Bold').text('What Was Recorded');
             doc.moveDown(0.3);
             doc.fontSize(9).font('Helvetica');
             for (const exp of reportData.ai_explanations) {
-                doc.text(`  • ${exp}`);
+                doc.text(`  • ${exp.text}`);
             }
-            doc.moveDown(1);
-        }
-
-        // Forecast
-        if (reportData.forecast) {
-            doc.fontSize(14).font('Helvetica-Bold').text('Risk Forecast');
-            doc.moveDown(0.3);
-            doc.fontSize(10).font('Helvetica');
-            doc.text(`30-Day Predicted Risk: ${reportData.forecast.predicted_risk_30d}`);
-            doc.text(`Trend Slope: ${reportData.forecast.risk_trend_slope}`);
-            doc.text(`Regression Alert: ${reportData.forecast.regression_flag ? 'YES' : 'No'}`);
-            doc.text(`Stability Index: ${reportData.forecast.stability_index}`);
             doc.moveDown(1);
         }
 
@@ -990,7 +805,6 @@ app.get('/reports/patient/:userId', async (req, res) => {
         doc.fontSize(8).fillColor('#999').font('Helvetica-Oblique');
         doc.text(DISCLAIMER, { align: 'center' });
         doc.text(reportData.quality_notice, { align: 'center' });
-        doc.text(`Confidence Level: ${reportData.confidence_level}`, { align: 'center' });
 
         doc.end();
     } catch (error) {

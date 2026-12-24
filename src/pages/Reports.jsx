@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import {
     FileText, Download, Loader, AlertTriangle, Info,
-    TrendingUp, TrendingDown, Activity, Shield, Brain,
-    Clock, CheckCircle2, Users, BarChart3, RefreshCw, Eye, Bell
+    Activity, Brain, Users, BarChart3, RefreshCw, Bell
 } from 'lucide-react';
 
 import API from '../config/api.js';
+import { describeResult, percentOrDash } from '../utils/result';
 
 const Reports = () => {
     const [reportData, setReportData] = useState(null);
@@ -64,7 +64,7 @@ const Reports = () => {
             <div className="min-h-[60vh] flex items-center justify-center">
                 <div className="text-center">
                     <Loader className="w-8 h-8 text-primary-500 animate-spin mx-auto mb-4" />
-                    <p className="text-slate-600">Generating clinical report...</p>
+                    <p className="text-slate-600">Preparing the report...</p>
                 </div>
             </div>
         );
@@ -88,7 +88,6 @@ const Reports = () => {
     const outcome = reportData?.outcome_summary;
     const riskTrend = reportData?.risk_trend_data || [];
     const therapy = reportData?.latest_therapy_plan;
-    const forecast = reportData?.forecast;
     const alerts = reportData?.active_alerts || [];
     const explanations = reportData?.ai_explanations;
 
@@ -101,9 +100,9 @@ const Reports = () => {
                         <FileText className="w-5 h-5 text-white" />
                     </div>
                     <div>
-                        <h1 className="text-2xl font-bold text-slate-900">Clinical Report</h1>
+                        <h1 className="text-2xl font-bold text-slate-900">Progress Summary</h1>
                         <p className="text-slate-500 text-sm">
-                            Patient: {patient?.name || 'Unknown'} • Generated: {new Date(reportData?.report_generated_at || Date.now()).toLocaleDateString()}
+                            Child: {patient?.name || 'Unknown'} • Generated: {new Date(reportData?.report_generated_at || Date.now()).toLocaleDateString()}
                         </p>
                     </div>
                 </div>
@@ -118,7 +117,7 @@ const Reports = () => {
                         className="flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-lg shadow-sm font-medium transition-colors disabled:opacity-50"
                     >
                         {downloading ? <Loader className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
-                        {downloading ? 'Generating...' : 'Download PDF Report'}
+                        {downloading ? 'Generating...' : 'Download PDF'}
                     </button>
                 </div>
             </div>
@@ -128,7 +127,7 @@ const Reports = () => {
                 <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
                     <h3 className="font-bold text-slate-900 flex items-center gap-2 mb-4">
                         <Users className="w-5 h-5 text-primary-500" />
-                        Patient Profile
+                        Child
                     </h3>
                     <div className="space-y-3">
                         <div className="flex justify-between text-sm">
@@ -140,7 +139,7 @@ const Reports = () => {
                             <span className="font-semibold text-slate-900">{patient?.age || '—'}</span>
                         </div>
                         <div className="flex justify-between text-sm">
-                            <span className="text-slate-500">Patient ID</span>
+                            <span className="text-slate-500">ID</span>
                             <span className="font-mono text-slate-600">#NB-{patient?.id || userId}</span>
                         </div>
                         <div className="flex justify-between text-sm">
@@ -154,80 +153,38 @@ const Reports = () => {
                     </div>
                 </div>
 
-                {outcome && (
-                    <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                        <h3 className="font-bold text-slate-900 flex items-center gap-2 mb-4">
-                            <Brain className="w-5 h-5 text-violet-500" />
-                            Outcome Summary
-                        </h3>
+                <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <h3 className="font-bold text-slate-900 flex items-center gap-2 mb-4">
+                        <Brain className="w-5 h-5 text-violet-500" />
+                        Questionnaire
+                    </h3>
+                    {outcome ? (
                         <div className="space-y-3">
                             <div className="flex justify-between text-sm">
-                                <span className="text-slate-500">Improvement Score</span>
-                                <span className={`font-bold ${outcome.improvement_score > 0 ? 'text-emerald-600' : outcome.improvement_score < 0 ? 'text-red-600' : 'text-slate-600'}`}>
-                                    {outcome.improvement_score > 0 ? '+' : ''}{outcome.improvement_score} pts
+                                <span className="text-slate-500">Latest result</span>
+                                <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${describeResult(outcome.risk_level).badge}`}>
+                                    {describeResult(outcome.risk_level).label}
                                 </span>
                             </div>
                             <div className="flex justify-between text-sm">
-                                <span className="text-slate-500">Current Risk</span>
-                                <span className={`font-bold ${outcome.current_risk > 70 ? 'text-red-600' : outcome.current_risk > 40 ? 'text-amber-600' : 'text-emerald-600'}`}>
-                                    {outcome.current_risk}/100
-                                </span>
+                                <span className="text-slate-500">Answers raising a concern</span>
+                                <span className="font-semibold text-slate-900">{percentOrDash(outcome.current_risk)}</span>
                             </div>
                             <div className="flex justify-between text-sm">
-                                <span className="text-slate-500">Risk Level</span>
-                                <span className={`px-2 py-0.5 rounded-full text-xs font-bold ${outcome.risk_level === 'High' ? 'bg-red-100 text-red-700' :
-                                    outcome.risk_level === 'Moderate' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'}`}>
-                                    {outcome.risk_level}
-                                </span>
+                                <span className="text-slate-500">First time</span>
+                                <span className="text-slate-700">{percentOrDash(outcome.baseline_risk)}</span>
                             </div>
                             <div className="flex justify-between text-sm">
-                                <span className="text-slate-500">Baseline → Current</span>
-                                <span className="font-mono text-slate-600">{outcome.baseline_risk} → {outcome.current_risk}</span>
+                                <span className="text-slate-500">Questionnaires completed</span>
+                                <span className="text-slate-700">{outcome.total_sessions}</span>
                             </div>
-                            <div className="flex justify-between text-sm">
-                                <span className="text-slate-500">Engagement Change</span>
-                                <span className={`font-semibold ${outcome.engagement_change > 0 ? 'text-emerald-600' : outcome.engagement_change < 0 ? 'text-red-600' : 'text-slate-500'}`}>
-                                    {outcome.engagement_change > 0 ? '+' : ''}{outcome.engagement_change}%
-                                </span>
-                            </div>
-                            <div className="flex justify-between text-sm">
-                                <span className="text-slate-500">Sessions • Weeks</span>
-                                <span className="text-slate-700">{outcome.total_sessions} sessions • {outcome.weeks_tracked} weeks</span>
-                            </div>
+                            <p className="text-sm text-slate-700 bg-slate-50 rounded-lg p-3">{reportData.advice}</p>
                         </div>
-                    </div>
-                )}
-            </div>
-
-            {/* Stats Cards */}
-            {outcome && (
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div className="bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-5 rounded-2xl">
-                        <TrendingUp className="w-7 h-7 opacity-80 mb-2" />
-                        <p className="text-emerald-100 text-xs uppercase font-bold">Improvement</p>
-                        <p className="text-3xl font-bold mt-1">{outcome.improvement_score > 0 ? '+' : ''}{outcome.improvement_score}</p>
-                    </div>
-                    <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                        <p className="text-xs text-slate-500 uppercase font-bold">Therapy Effectiveness</p>
-                        <p className="text-3xl font-bold text-violet-600 mt-2">{outcome.therapy_effectiveness ?? '—'}%</p>
-                    </div>
-                    <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                        <p className="text-xs text-slate-500 uppercase font-bold">Sessions Recorded</p>
-                        <p className="text-3xl font-bold text-slate-800 mt-2">{outcome.total_sessions}</p>
-                    </div>
-                    {forecast && (
-                        <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
-                            <p className="text-xs text-slate-500 uppercase font-bold">30-Day Forecast</p>
-                            <p className={`text-3xl font-bold mt-2 ${forecast.predicted_risk_30d > 70 ? 'text-red-600' : forecast.predicted_risk_30d > 40 ? 'text-amber-600' : 'text-emerald-600'}`}>
-                                {Math.round(forecast.predicted_risk_30d)}/100
-                            </p>
-                            <p className="text-xs text-slate-400 mt-1">
-                                {forecast.regression_flag ? '⚠ Regression detected' : 'Stable trajectory'}
-                            </p>
-                        </div>
+                    ) : (
+                        <p className="text-sm text-slate-500">Not answered yet, so there is no result.</p>
                     )}
                 </div>
-            )}
+            </div>
 
             {/* Active Alerts */}
             {alerts.length > 0 && (
@@ -243,7 +200,7 @@ const Reports = () => {
                                 <AlertTriangle className={`w-4 h-4 shrink-0 mt-0.5 ${alert.severity === 'high' ? 'text-red-500' : alert.severity === 'medium' ? 'text-amber-500' : 'text-blue-500'}`} />
                                 <div>
                                     <span className={`text-xs font-bold uppercase ${alert.severity === 'high' ? 'text-red-700' : alert.severity === 'medium' ? 'text-amber-700' : 'text-blue-700'}`}>
-                                        {alert.type?.replace('_', ' ')}
+                                        {alert.type?.replaceAll('_', ' ')}
                                     </span>
                                     <p className="text-slate-600 mt-0.5">{alert.message}</p>
                                 </div>
@@ -257,14 +214,14 @@ const Reports = () => {
             {explanations && explanations.length > 0 && (
                 <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
                     <h3 className="font-bold text-slate-900 flex items-center gap-2 mb-4">
-                        <Brain className="w-5 h-5 text-purple-500" /> AI-Generated Findings
+                        <Brain className="w-5 h-5 text-purple-500" /> What was recorded
                     </h3>
                     <div className="space-y-2">
                         {explanations.map((exp, i) => (
                             <div key={i} className={`p-3 rounded-lg text-sm border ${exp.severity === 'high' ? 'bg-red-50 border-red-200 text-red-800' :
                                 exp.severity === 'moderate' ? 'bg-amber-50 border-amber-200 text-amber-800' :
                                     exp.severity === 'warning' ? 'bg-orange-50 border-orange-200 text-orange-800' :
-                                        'bg-emerald-50 border-emerald-200 text-emerald-800'
+                                        'bg-slate-50 border-slate-200 text-slate-700'
                                 }`}>
                                 <span className="mr-2">{exp.icon}</span>
                                 {exp.text}
@@ -279,42 +236,23 @@ const Reports = () => {
                 <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
                     <h3 className="font-bold text-slate-900 flex items-center gap-2 mb-4">
                         <BarChart3 className="w-5 h-5 text-blue-500" />
-                        Risk Trend History ({riskTrend.length} sessions)
+                        Questionnaire history
                     </h3>
                     <div className="overflow-x-auto">
                         <table className="w-full text-left text-sm">
                             <thead className="bg-slate-50 text-slate-600">
                                 <tr>
                                     <th className="p-3 font-semibold">Date</th>
-                                    <th className="p-3 font-semibold">Risk Score</th>
-                                    <th className="p-3 font-semibold">Engagement</th>
-                                    <th className="p-3 font-semibold">Change</th>
+                                    <th className="p-3 font-semibold">Answers raising a concern</th>
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-slate-50">
-                                {riskTrend.map((entry, i) => {
-                                    const prevScore = i > 0 ? riskTrend[i - 1].risk_score : entry.risk_score;
-                                    const delta = entry.risk_score - prevScore;
-                                    return (
-                                        <tr key={i} className="hover:bg-slate-50">
-                                            <td className="p-3 text-slate-700">{new Date(entry.date).toLocaleDateString()}</td>
-                                            <td className="p-3">
-                                                <span className={`font-bold ${entry.risk_score > 70 ? 'text-red-600' : entry.risk_score > 40 ? 'text-amber-600' : 'text-emerald-600'}`}>
-                                                    {entry.risk_score}
-                                                </span>
-                                            </td>
-                                            <td className="p-3 font-mono text-slate-600">{entry.engagement != null ? `${entry.engagement}%` : '—'}</td>
-                                            <td className="p-3">
-                                                {i > 0 && (
-                                                    <span className={`text-sm flex items-center gap-1 ${delta < 0 ? 'text-emerald-600' : delta > 0 ? 'text-red-600' : 'text-slate-400'}`}>
-                                                        {delta < 0 ? <TrendingDown className="w-3 h-3" /> : delta > 0 ? <TrendingUp className="w-3 h-3" /> : null}
-                                                        {delta > 0 ? '+' : ''}{delta}
-                                                    </span>
-                                                )}
-                                            </td>
-                                        </tr>
-                                    );
-                                })}
+                                {riskTrend.map((entry) => (
+                                    <tr key={entry.date} className="hover:bg-slate-50">
+                                        <td className="p-3 text-slate-700">{new Date(entry.date).toLocaleDateString()}</td>
+                                        <td className="p-3 font-semibold text-slate-800">{percentOrDash(entry.risk_score)}</td>
+                                    </tr>
+                                ))}
                             </tbody>
                         </table>
                     </div>
@@ -326,7 +264,7 @@ const Reports = () => {
                 <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
                     <h3 className="font-bold text-slate-900 flex items-center gap-2 mb-4">
                         <Activity className="w-5 h-5 text-teal-500" />
-                        Active Therapy Plan
+                        Home activity ideas
                     </h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
                         <div className="bg-slate-50 rounded-xl p-4">
@@ -357,20 +295,13 @@ const Reports = () => {
                 </div>
             )}
 
-            {/* Confidence & Disclaimer */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-gradient-to-br from-slate-800 to-slate-900 text-white p-6 rounded-2xl">
-                    <Shield className="w-8 h-8 mb-3 opacity-80" />
-                    <p className="text-slate-300 text-sm">Confidence Level</p>
-                    <p className="text-2xl font-bold mt-1 capitalize">{reportData?.confidence_level || '—'}</p>
-                    <p className="text-xs text-slate-400 mt-2">Based on {riskTrend.length} screening session{riskTrend.length !== 1 ? 's' : ''}</p>
-                </div>
-
+            {/* Disclaimer */}
+            <div>
                 <div className="p-6 bg-slate-50 rounded-2xl border border-slate-200">
                     <div className="flex items-start gap-3">
                         <Info className="w-5 h-5 text-slate-400 shrink-0 mt-0.5" />
                         <div className="text-sm text-slate-600">
-                            <p className="font-medium text-slate-700 mb-1">Medical Disclaimer</p>
+                            <p className="font-medium text-slate-700 mb-1">Not a medical record</p>
                             <p className="text-xs">{reportData?.disclaimer}</p>
                             {reportData?.quality_notice && (
                                 <p className="text-xs text-slate-400 mt-2 italic">{reportData.quality_notice}</p>

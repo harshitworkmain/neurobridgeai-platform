@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { ClipboardList, Check, X, ChevronRight, ChevronLeft, AlertCircle, Sparkles } from 'lucide-react';
 
 const QUESTIONNAIRE_ITEMS = [
@@ -66,7 +66,7 @@ const QUESTIONNAIRE_ITEMS = [
 
 /**
  * Behavioral Questionnaire Component
- * M-CHAT inspired caregiver questionnaire for behavioral fusion.
+ * 10 yes/no questions for the caregiver. Written for this demo, not a validated test.
  * 
  * @param {Object} props
  * @param {Function} props.onComplete - Callback with { responses, score }
@@ -120,7 +120,7 @@ const BehavioralQuestionnaire = ({ onComplete, onSkip, compact = false }) => {
                         </div>
                         <div>
                             <h3 className="font-bold text-slate-900">Developmental Questionnaire</h3>
-                            <p className="text-sm text-slate-500">Quick caregiver observations to enhance screening accuracy</p>
+                            <p className="text-sm text-slate-500">10 questions about what your child usually does. Not a validated test.</p>
                         </div>
                     </div>
                     {/* Progress bar */}
@@ -139,7 +139,7 @@ const BehavioralQuestionnaire = ({ onComplete, onSkip, compact = false }) => {
                             <span className="text-xs font-bold text-slate-400 w-6 text-center shrink-0">{idx + 1}</span>
                             <div className="flex-1 min-w-0">
                                 <p className="text-sm text-slate-700">{item.text}</p>
-                                <span className="text-[10px] text-slate-400 uppercase tracking-wider font-medium">{item.domain}</span>
+                                <p className="text-xs text-slate-400 mt-0.5">{item.help}</p>
                             </div>
                             <div className="flex gap-2 shrink-0">
                                 <button
@@ -168,7 +168,7 @@ const BehavioralQuestionnaire = ({ onComplete, onSkip, compact = false }) => {
                 <div className="p-4 bg-slate-50 border-t border-slate-200 flex justify-between items-center">
                     {onSkip && (
                         <button onClick={onSkip} className="text-sm text-slate-500 hover:text-slate-700 transition-colors">
-                            Skip Questionnaire
+                            Skip (no result)
                         </button>
                     )}
                     <button
@@ -180,7 +180,7 @@ const BehavioralQuestionnaire = ({ onComplete, onSkip, compact = false }) => {
                             }`}
                     >
                         <Sparkles className="w-4 h-4" />
-                        Submit & Enhance Analysis
+                        Submit answers
                     </button>
                 </div>
             </div>

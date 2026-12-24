@@ -2,12 +2,13 @@
   "name": "neurobridge-ai",
   "private": true,
   "version": "2.0.0",
-  "description": "AI-powered neurodevelopmental screening & therapy platform",
+  "description": "Demo of a support platform for families of children with developmental differences",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "test": "node --test tests/unit/*.test.js",
     "preview": "vite preview"
   },
   "dependencies": {

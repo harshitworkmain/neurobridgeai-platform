@@ -16,7 +16,9 @@ function getUserId(req) {
 
 // GET /push/vapid-key — Get VAPID public key for frontend subscription
 router.get('/push/vapid-key', (req, res) => {
-    res.json({ success: true, publicKey: getVapidPublicKey() });
+    const publicKey = getVapidPublicKey();
+    if (!publicKey) return res.status(503).json({ error: 'Push notifications are switched off on this server.' });
+    res.json({ success: true, publicKey });
 });
 
 // POST /push/subscribe — Save push subscription

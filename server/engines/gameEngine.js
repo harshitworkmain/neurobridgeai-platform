@@ -36,12 +36,7 @@ export function saveGameSession({
     if (!game) throw new Error(`Game not found: ${game_id}`);
 
     // Calculate difficulty adjustment
-    const difficulty_adjustment = calculateDifficultyAdjustment(user_id, game_id, accuracy_score || 0);
-
-    // Derive engagement if not provided
-    const derivedEngagement = engagement_score != null ? engagement_score :
-        Math.min(1, ((completion_rate || 0) * 0.5 + (1 - Math.min(1, (error_count || 0) / 10)) * 0.3 +
-            (duration_seconds ? Math.min(1, duration_seconds / 300) : 0.5) * 0.2));
+    const difficulty_adjustment = calculateDifficultyAdjustment(user_id, game_id, accuracy_score ?? null);
 
     // Insert session
     const stmt = db.prepare(`
@@ -57,12 +52,12 @@ export function saveGameSession({
         user_id, game_id,
         duration_seconds || 0,
         level || 1,
-        accuracy_score || 0,
-        completion_rate || 0,
-        avg_response_time_ms || 0,
+        accuracy_score ?? null,   // null = this game cannot measure it
+        completion_rate ?? null,
+        avg_response_time_ms ?? null,
         error_count || 0,
         hint_usage || 0,
-        derivedEngagement,
+        engagement_score ?? null,
         difficulty_adjustment,
         gaze_metrics_json ? JSON.stringify(gaze_metrics_json) : null,
         raw_events_json ? JSON.stringify(raw_events_json) : null,
@@ -70,7 +65,7 @@ export function saveGameSession({
     );
 
     // Update progress
-    updateGameProgress(user_id, game_id, accuracy_score || 0, duration_seconds || 0, difficulty_adjustment);
+    updateGameProgress(user_id, game_id, accuracy_score ?? null, duration_seconds || 0, difficulty_adjustment);
 
     // Run adaptive recommendations
     updateRecommendations(user_id);
@@ -81,7 +76,6 @@ export function saveGameSession({
     return {
         session_id: info.lastInsertRowid,
         difficulty_adjustment,
-        engagement_score: derivedEngagement,
         success: true
     };
 }
@@ -195,7 +189,6 @@ export function getGameAnalytics(userId) {
       COUNT(*) as total_sessions,
       SUM(duration_seconds) as total_play_time,
       AVG(accuracy_score) as avg_accuracy,
-      AVG(engagement_score) as avg_engagement,
       MIN(started_at) as first_played,
       MAX(started_at) as last_played
     FROM game_sessions
@@ -208,7 +201,6 @@ export function getGameAnalytics(userId) {
       g.category,
       COUNT(*) as sessions,
       AVG(gs.accuracy_score) as avg_accuracy,
-      AVG(gs.engagement_score) as avg_engagement,
       SUM(gs.duration_seconds) as total_time
     FROM game_sessions gs
     JOIN games g ON gs.game_id = g.id
@@ -240,8 +232,7 @@ export function getGameAnalytics(userId) {
         overall: {
             ...overallStats,
             total_play_time_minutes: Math.round((overallStats.total_play_time || 0) / 60),
-            avg_accuracy: Math.round((overallStats.avg_accuracy || 0) * 100) / 100,
-            avg_engagement: Math.round((overallStats.avg_engagement || 0) * 100) / 100
+            avg_accuracy: overallStats.avg_accuracy == null ? null : Math.round(overallStats.avg_accuracy * 100) / 100
         },
         by_category: categoryStats,
         accuracy_trend: accuracyTrend,
@@ -258,9 +249,11 @@ export function getGameAnalytics(userId) {
  * Rule: 3 consecutive ≥80% → up, 2 consecutive ≤40% → down, else hold
  */
 function calculateDifficultyAdjustment(userId, gameId, currentAccuracy) {
+    if (currentAccuracy == null) return 'hold'; // nothing measured, nothing to adapt to
+
     const recentSessions = db.prepare(`
     SELECT accuracy_score FROM game_sessions
-    WHERE user_id = ? AND game_id = ?
+    WHERE user_id = ? AND game_id = ? AND accuracy_score IS NOT NULL
     ORDER BY started_at DESC
     LIMIT 3
   `).all(userId, gameId);
@@ -300,7 +293,7 @@ function updateGameProgress(userId, gameId, accuracy, durationSeconds, difficult
 
         // Calculate streak
         let streak = existing.streak_days;
-        const lastPlayed = existing.last_played_at ? existing.last_played_at.split('T')[0] : null;
+        const lastPlayed = existing.last_played_at ? existing.last_played_at.split(/[T ]/)[0] : null;
         if (lastPlayed === today) {
             // Same day, don't change streak
         } else {
@@ -314,13 +307,15 @@ function updateGameProgress(userId, gameId, accuracy, durationSeconds, difficult
 
         // Update
         const newTotal = existing.total_sessions + 1;
-        const newAvg = ((existing.avg_accuracy * existing.total_sessions) + accuracy) / newTotal;
+        const newAvg = db.prepare(
+            'SELECT AVG(accuracy_score) as a FROM game_sessions WHERE user_id = ? AND game_id = ?'
+        ).get(userId, gameId).a;
 
         db.prepare(`
       UPDATE game_progress SET
         current_level = ?,
         total_sessions = ?,
-        best_accuracy = MAX(best_accuracy, ?),
+        best_accuracy = MAX(COALESCE(best_accuracy, 0), COALESCE(?, 0)),
         avg_accuracy = ?,
         total_play_time_seconds = total_play_time_seconds + ?,
         last_played_at = CURRENT_TIMESTAMP,
@@ -341,9 +336,6 @@ function updateGameProgress(userId, gameId, accuracy, durationSeconds, difficult
  */
 function updateRecommendations(userId) {
     try {
-        // Get patient analytics (if exists)
-        const analytics = db.prepare('SELECT * FROM patient_analytics WHERE user_id = ?').get(userId);
-
         // Get game progress
         const progress = db.prepare('SELECT * FROM game_progress WHERE user_id = ?').all(userId);
         const playedGameIds = new Set(progress.map(p => p.game_id));
@@ -352,13 +344,6 @@ function updateRecommendations(userId) {
         db.prepare("DELETE FROM game_recommendations WHERE user_id = ? AND source = 'system'").run(userId);
 
         const recommendations = [];
-
-        // Rule 1: If low fixation_avg in screenings → attention games
-        if (analytics && analytics.gaze_variance_trend > 0.5) {
-            if (!playedGameIds.has('gaze_garden') || getLatestAccuracy(userId, 'gaze_garden') < 0.7) {
-                recommendations.push({ game_id: 'gaze_garden', reason: 'High gaze variance detected — attention training recommended', priority: 1 });
-            }
-        }
 
         // Rule 2: If no game played in 3+ days → recommend easiest unplayed
         const threeDaysAgo = new Date(Date.now() - 3 * 86400000).toISOString();
@@ -370,7 +355,7 @@ function updateRecommendations(userId) {
                 recommendations.push({ game_id: unplayed[0].id, reason: "Haven't played in a while — try something new!", priority: 2 });
             } else {
                 // Recommend game with lowest accuracy
-                const lowest = progress.sort((a, b) => a.avg_accuracy - b.avg_accuracy)[0];
+                const lowest = progress.filter(p => p.avg_accuracy != null).sort((a, b) => a.avg_accuracy - b.avg_accuracy)[0];
                 if (lowest) {
                     recommendations.push({ game_id: lowest.game_id, reason: 'Practice makes progress — try improving your score!', priority: 3 });
                 }
@@ -405,11 +390,6 @@ function updateRecommendations(userId) {
     } catch (e) {
         console.warn('Recommendation update failed:', e.message);
     }
-}
-
-function getLatestAccuracy(userId, gameId) {
-    const session = db.prepare('SELECT accuracy_score FROM game_sessions WHERE user_id = ? AND game_id = ? ORDER BY started_at DESC LIMIT 1').get(userId, gameId);
-    return session?.accuracy_score || 0;
 }
 
 /**

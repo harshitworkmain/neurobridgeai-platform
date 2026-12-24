@@ -7,13 +7,15 @@
 import webPush from 'web-push';
 import db from '../db.js';
 
-// VAPID keys for Web Push
-const VAPID_PUBLIC_KEY = process.env.VAPID_PUBLIC_KEY || 'BN2qnUNfe7ns8EmTLcCPsL71DZ8ZJ13s3L_zGYR_BYiTkLxVd2FMLpG_UIZX2l0izOsdX979sIfcXJtVEFe4f8M';
-const VAPID_PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY || 'GKQXc_oVUUVNneLQ-wasndDIH7UCEQnFrrlSI5EGkEo';
-const VAPID_SUBJECT = process.env.VAPID_SUBJECT || 'mailto:harshit.workmain@gmail.com';
+import { VAPID } from '../config.js';
 
-// Configure web-push
-webPush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY);
+// Push stays off until all three VAPID settings are provided.
+const pushEnabled = Boolean(VAPID.publicKey && VAPID.privateKey && VAPID.subject);
+if (pushEnabled) {
+    webPush.setVapidDetails(VAPID.subject, VAPID.publicKey, VAPID.privateKey);
+} else {
+    console.log('📬 Push Notifications: off (VAPID settings are missing)');
+}
 
 /**
  * Initialize push subscriptions table
@@ -77,6 +79,8 @@ export function removeSubscription(endpoint) {
  * Send push notification to a specific user
  */
 export async function sendPushToUser(userId, payload) {
+    if (!pushEnabled) return { sent: 0, reason: 'push_not_configured' };
+
     const subscriptions = db.prepare(
         'SELECT * FROM push_subscriptions WHERE user_id = ? AND active = 1'
     ).all(userId);
@@ -208,7 +212,7 @@ export function getUserPushStatus(userId) {
  * Get VAPID public key (needed by frontend to subscribe)
  */
 export function getVapidPublicKey() {
-    return VAPID_PUBLIC_KEY;
+    return pushEnabled ? VAPID.publicKey : null;
 }
 
 /**

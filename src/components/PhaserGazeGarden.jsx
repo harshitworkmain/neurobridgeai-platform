@@ -3,25 +3,12 @@ import Phaser from 'phaser';
 import { cueMatchFound, cueGameComplete, cueTransition, warmUp } from '../utils/audioCues';
 
 /**
- * Gaze Garden — Phaser-based gaze attention game
+ * Gaze Garden: a press-and-hold game built with Phaser.
  *
- * Target zones appear as "seeds". The child focuses their gaze (or clicks/taps
- * as a proxy for gaze) on the target. Flowers bloom from sustained attention.
+ * Seeds appear and bloom when the child presses and holds them. Despite its name,
+ * the game does not use the camera and does not measure where the child looks.
  *
- * MVP: Uses click/tap to simulate gaze fixation.
- * Future: Integrate WebGazer.js for real eye tracking.
- *
- * Metrics tracked:
- *  - Fixation duration per target
- *  - Accuracy (hit targets vs misses)
- *  - Attention span (consecutive successful fixations)
- *  - Total engagement time
- *
- * Levels:
- *  1 — 5 flowers with generous timing (4s each)
- *  2 — 7 flowers, 3.5s each
- *  3 — 9 flowers, 3s each, some move
- *  4 — 12 flowers, 2.5s each, more movement
+ * Levels 1-4 have 5, 7, 9 and 12 flowers, with less time and more movement each level.
  */
 
 // Flower types 
@@ -84,7 +71,7 @@ class GazeGardenScene extends Phaser.Scene {
             color: '#e2e8f0'
         }).setOrigin(0.5);
 
-        this.add.text(width / 2, 45, `Level ${this.level} — Focus on the seeds to grow flowers!`, {
+        this.add.text(width / 2, 45, `Level ${this.level} — Press and hold the seeds to grow flowers!`, {
             fontFamily: 'Inter, system-ui, sans-serif',
             fontSize: '12px',
             color: '#94a3b8'
@@ -355,10 +342,6 @@ class GazeGardenScene extends Phaser.Scene {
         const { width, height } = this.sys.game.config;
         const duration = Math.round((Date.now() - this.startTime) / 1000);
         const accuracy = Math.round((this.bloomed / (this.bloomed + this.misses)) * 100) || 100;
-        const avgFixation = this.fixationTimes.length > 0
-            ? Math.round(this.fixationTimes.reduce((a, b) => a + b, 0) / this.fixationTimes.length)
-            : 0;
-
         cueGameComplete();
 
         // Dark overlay
@@ -407,7 +390,6 @@ class GazeGardenScene extends Phaser.Scene {
             attempts: this.bloomed + this.misses,
             duration,
             level: this.level,
-            avgResponseTime: avgFixation,
             maxConsecutive: this.maxConsecutive,
             misses: this.misses
         });

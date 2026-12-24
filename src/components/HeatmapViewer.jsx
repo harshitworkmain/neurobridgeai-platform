@@ -37,11 +37,11 @@ const HeatmapViewer = ({ localImage, screeningId, className = '' }) => {
             setLoading(true);
             try {
                 const res = await fetch(`${API_BASE}/api/screenings/${screeningId}/heatmap`);
-                if (!res.ok) throw new Error('No heatmap available for this session.');
+                if (!res.ok) throw new Error('No map for this session.');
                 const data = await res.json();
                 setImageData(data.heatmap_image);
             } catch (e) {
-                setError(e.message || 'Failed to load heatmap.');
+                setError(e.message || 'Could not load the map.');
             } finally {
                 setLoading(false);
             }
@@ -73,7 +73,7 @@ const HeatmapViewer = ({ localImage, screeningId, className = '' }) => {
                     transition-all duration-200 active:scale-95 ${className}`}
             >
                 <Eye className="w-4 h-4 text-sky-400 group-hover:text-sky-300 transition-colors" />
-                View Attention Heatmap
+                View head position map
             </button>
 
             {/* Modal Overlay */}
@@ -89,10 +89,10 @@ const HeatmapViewer = ({ localImage, screeningId, className = '' }) => {
                             <div>
                                 <h3 className="font-bold text-slate-900 flex items-center gap-2">
                                     <Eye className="w-5 h-5 text-sky-600" />
-                                    Gaze Attention Heatmap
+                                    Head position map
                                 </h3>
                                 <p className="text-xs text-slate-500 mt-0.5">
-                                    Visualization only — not used in risk inference
+                                    Where the child's nose was in the picture. It does not show where they looked.
                                 </p>
                             </div>
                             <div className="flex items-center gap-2">
@@ -108,7 +108,7 @@ const HeatmapViewer = ({ localImage, screeningId, className = '' }) => {
                                         <button
                                             onClick={handleDownload}
                                             className="p-2 hover:bg-slate-100 rounded-lg transition-colors text-slate-500"
-                                            title="Download heatmap"
+                                            title="Download map"
                                         >
                                             <Download className="w-4 h-4" />
                                         </button>
@@ -128,7 +128,7 @@ const HeatmapViewer = ({ localImage, screeningId, className = '' }) => {
                             {loading ? (
                                 <div className="flex flex-col items-center justify-center py-16 text-slate-400">
                                     <Loader2 className="w-8 h-8 animate-spin mb-3" />
-                                    <p className="text-sm">Loading heatmap data...</p>
+                                    <p className="text-sm">Loading...</p>
                                 </div>
                             ) : error ? (
                                 <div className="flex flex-col items-center justify-center py-16 text-slate-400">
@@ -140,17 +140,17 @@ const HeatmapViewer = ({ localImage, screeningId, className = '' }) => {
                                     onClick={() => setZoomed(!zoomed)}>
                                     <img
                                         src={imageData}
-                                        alt="Gaze Attention Heatmap"
+                                        alt="Head position map"
                                         className={`w-full h-auto transition-transform duration-300 ${zoomed ? 'scale-150' : 'scale-100'}`}
                                     />
                                     <div className="absolute bottom-3 left-3 bg-black/70 text-white text-[10px] px-2 py-1 rounded-full backdrop-blur-sm">
-                                        🔥 Heat = Gaze Concentration
+                                        Brighter = more time here
                                     </div>
                                 </div>
                             ) : (
                                 <div className="flex flex-col items-center justify-center py-16 text-slate-400">
                                     <Eye className="w-8 h-8 mb-3 opacity-50" />
-                                    <p className="text-sm">No heatmap data available.</p>
+                                    <p className="text-sm">No map for this session.</p>
                                 </div>
                             )}
 
@@ -160,18 +160,17 @@ const HeatmapViewer = ({ localImage, screeningId, className = '' }) => {
                                     <div className="flex items-center gap-4">
                                         <div className="flex items-center gap-1.5">
                                             <div className="w-3 h-3 rounded-full bg-red-500 opacity-70" />
-                                            <span>High Concentration</span>
+                                            <span>More time</span>
                                         </div>
                                         <div className="flex items-center gap-1.5">
                                             <div className="w-3 h-3 rounded-full bg-red-300 opacity-50" />
-                                            <span>Moderate</span>
+                                            <span>Some time</span>
                                         </div>
                                         <div className="flex items-center gap-1.5">
                                             <div className="w-3 h-3 rounded-full bg-slate-700" />
-                                            <span>No Gaze</span>
+                                            <span>None</span>
                                         </div>
                                     </div>
-                                    <span className="text-slate-400 italic">Visualization only</span>
                                 </div>
                             )}
                         </div>

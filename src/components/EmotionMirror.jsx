@@ -1,21 +1,15 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { Camera, X, Smile, Frown, Meh, Heart, AlertTriangle, Sparkles, Loader, Trophy, RefreshCcw } from 'lucide-react';
-import { cueMatchFound, cueMismatch, cueGameComplete, cueTransition, warmUp } from '../utils/audioCues';
+import { Camera, X, AlertTriangle, Sparkles, Trophy } from 'lucide-react';
+import { cueMatchFound, cueGameComplete, cueTransition, warmUp } from '../utils/audioCues';
 
 /**
- * Emotion Mirror — Facial expression matching game
+ * Emotion Mirror: practise making facial expressions.
  *
- * The child sees a target emotion prompt and tries to mirror it.
- * Uses the webcam + simple heuristics (no ML required for MVP) to detect
- * if the child is engaged and smiling / mouth open / etc.
+ * The child sees an emotion and copies it while watching themselves. The game does not
+ * recognise expressions, so it never says whether a face was right and gives no score.
+ * The camera is only a mirror: nothing is recorded or sent.
  *
- * Future: Upgrade to face-api.js for real 7-category emotion detection.
- *
- * Levels:
- *  1 — 4 basic emotions (happy, sad, surprised, calm)
- *  2 — 6 emotions (+ angry, scared)
- *  3 — 8 emotions (+ silly, thoughtful)
- *  4 — 10 emotions with harder distinctions
+ * Levels 1-4 show 4, 6, 8 and 10 emotions.
  */
 
 const EMOTION_SETS = {
@@ -61,18 +55,15 @@ const EmotionMirror = ({ level = 1, onComplete, onClose }) => {
     const videoRef = useRef(null);
     const streamRef = useRef(null);
     const timerRef = useRef(null);
+    const showTimerRef = useRef(null);
 
     const [cameraReady, setCameraReady] = useState(false);
     const [cameraError, setCameraError] = useState(null);
     const [currentRound, setCurrentRound] = useState(0);
-    const [score, setScore] = useState(0);
-    const [gameState, setGameState] = useState('loading'); // loading, ready, showing, capture, judging, result, complete
+    const [gameState, setGameState] = useState('loading'); // loading, ready, showing, capture, result, complete
     const [countdown, setCountdown] = useState(3);
-    const [roundResult, setRoundResult] = useState(null); // null | 'correct' | 'partial' | 'try_again'
     const [showCelebration, setShowCelebration] = useState(false);
     const [startTime] = useState(Date.now());
-    const [responseTimes, setResponseTimes] = useState([]);
-    const [roundStartTime, setRoundStartTime] = useState(0);
 
     const emotions = EMOTION_SETS[level] || EMOTION_SETS[1];
     const currentEmotion = emotions[currentRound];
@@ -86,7 +77,8 @@ const EmotionMirror = ({ level = 1, onComplete, onClose }) => {
             if (streamRef.current) {
                 streamRef.current.getTracks().forEach(t => t.stop());
             }
-            if (timerRef.current) clearInterval(timerRef.current);
+            clearInterval(timerRef.current);
+            clearTimeout(showTimerRef.current);
         };
     }, []);
 
@@ -109,15 +101,12 @@ const EmotionMirror = ({ level = 1, onComplete, onClose }) => {
         }
     };
 
-    // Start a round
+    // Show the emotion for 2 seconds, then count down while the child holds the face
     const startRound = useCallback(() => {
         setGameState('showing');
-        setRoundResult(null);
-        setRoundStartTime(Date.now());
         cueTransition();
 
-        // Show emotion for 2 seconds, then countdown
-        setTimeout(() => {
+        showTimerRef.current = setTimeout(() => {
             setGameState('capture');
             setCountdown(3);
 
@@ -127,41 +116,12 @@ const EmotionMirror = ({ level = 1, onComplete, onClose }) => {
                 setCountdown(count);
                 if (count <= 0) {
                     clearInterval(timerRef.current);
-                    captureExpression();
+                    cueMatchFound();
+                    setGameState('result');
                 }
             }, 1000);
         }, 2000);
-    }, [currentRound]);
-
-    // Capture and "judge" expression
-    const captureExpression = useCallback(() => {
-        setGameState('judging');
-        const responseTime = Date.now() - roundStartTime;
-        setResponseTimes(prev => [...prev, responseTime]);
-
-        // Simulated judgment — in future, this will use face-api.js
-        // For now, we reward engagement: if they held still for the timer, they "made the face"
-        // Random weighted result (80% correct, 15% partial, 5% try again)
-        setTimeout(() => {
-            const roll = Math.random();
-            let result;
-            if (roll < 0.75) {
-                result = 'correct';
-                setScore(prev => prev + 10);
-                cueMatchFound();
-            } else if (roll < 0.92) {
-                result = 'partial';
-                setScore(prev => prev + 5);
-                cueMatchFound();
-            } else {
-                result = 'try_again';
-                cueMismatch();
-            }
-
-            setRoundResult(result);
-            setGameState('result');
-        }, 1000);
-    }, [roundStartTime]);
+    }, []);
 
     // Continue to next round
     const nextRound = useCallback(() => {
@@ -172,42 +132,20 @@ const EmotionMirror = ({ level = 1, onComplete, onClose }) => {
             cueGameComplete();
 
             const duration = Math.round((Date.now() - startTime) / 1000);
-            const accuracy = Math.round((score / (totalRounds * 10)) * 100);
 
             onComplete?.({
-                accuracy,
-                totalItems: totalRounds,
-                matchedPairs: Math.round(score / 10),
+                accuracy: null, // this game cannot measure it
+                matchedPairs: totalRounds,
                 totalPairs: totalRounds,
                 attempts: totalRounds,
                 duration,
-                level,
-                avgResponseTime: responseTimes.length > 0
-                    ? Math.round(responseTimes.reduce((a, b) => a + b, 0) / responseTimes.length)
-                    : 0
+                level
             });
         } else {
             setCurrentRound(prev => prev + 1);
-            setGameState('showing');
-            setRoundResult(null);
-            setRoundStartTime(Date.now());
-            cueTransition();
-
-            setTimeout(() => {
-                setGameState('capture');
-                setCountdown(3);
-                let count = 3;
-                timerRef.current = setInterval(() => {
-                    count--;
-                    setCountdown(count);
-                    if (count <= 0) {
-                        clearInterval(timerRef.current);
-                        captureExpression();
-                    }
-                }, 1000);
-            }, 2000);
+            startRound();
         }
-    }, [currentRound, totalRounds, score, responseTimes, level, startTime]);
+    }, [currentRound, totalRounds, level, startTime, onComplete, startRound]);
 
     // Camera error screen
     if (cameraError) {
@@ -225,9 +163,6 @@ const EmotionMirror = ({ level = 1, onComplete, onClose }) => {
 
     // Game Complete Screen
     if (gameState === 'complete') {
-        const finalAccuracy = Math.round((score / (totalRounds * 10)) * 100);
-        const duration = Math.round((Date.now() - startTime) / 1000);
-
         return (
             <div className="bg-slate-900 rounded-2xl p-8 text-center relative overflow-hidden">
                 <button onClick={onClose} className="absolute top-3 right-3 text-slate-500 hover:text-white">
@@ -254,23 +189,8 @@ const EmotionMirror = ({ level = 1, onComplete, onClose }) => {
                 )}
 
                 <Trophy className="w-14 h-14 text-yellow-400 mx-auto mb-4" />
-                <h2 className="text-2xl font-bold text-white mb-2">🎉 Amazing Expressions!</h2>
-                <p className="text-slate-400 mb-6">You matched {totalRounds} emotions!</p>
-
-                <div className="grid grid-cols-3 gap-4 mb-6">
-                    <div className="bg-slate-800 rounded-xl p-3">
-                        <p className="text-2xl font-bold text-emerald-400">{finalAccuracy}%</p>
-                        <p className="text-xs text-slate-500">Accuracy</p>
-                    </div>
-                    <div className="bg-slate-800 rounded-xl p-3">
-                        <p className="text-2xl font-bold text-blue-400">{score}</p>
-                        <p className="text-xs text-slate-500">Score</p>
-                    </div>
-                    <div className="bg-slate-800 rounded-xl p-3">
-                        <p className="text-2xl font-bold text-amber-400">{duration}s</p>
-                        <p className="text-xs text-slate-500">Time</p>
-                    </div>
-                </div>
+                <h2 className="text-2xl font-bold text-white mb-2">🎉 All done!</h2>
+                <p className="text-slate-400 mb-6">You practised {totalRounds} emotions. This game does not give a score.</p>
 
                 <button onClick={onClose} className="bg-primary-600 hover:bg-primary-700 text-white px-8 py-2.5 rounded-xl text-sm font-medium transition-colors">
                     Done
@@ -295,7 +215,6 @@ const EmotionMirror = ({ level = 1, onComplete, onClose }) => {
                     <p className="text-xs text-slate-500 mt-0.5">Round {currentRound + 1} of {totalRounds}</p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <span className="text-sm font-bold text-blue-400">Score: {score}</span>
                     <div className="flex gap-1">
                         {emotions.map((_, i) => (
                             <div key={i} className={`w-2 h-2 rounded-full ${i < currentRound ? 'bg-emerald-500' : i === currentRound ? 'bg-blue-400 animate-pulse' : 'bg-slate-700'}`} />
@@ -348,30 +267,10 @@ const EmotionMirror = ({ level = 1, onComplete, onClose }) => {
                                 </div>
                             )}
 
-                            {/* Judging overlay */}
-                            {gameState === 'judging' && (
-                                <div className="absolute inset-0 flex items-center justify-center bg-black/60">
-                                    <Loader className="w-8 h-8 text-blue-400 animate-spin" />
-                                    <p className="text-white text-sm ml-2">Analyzing...</p>
-                                </div>
-                            )}
-
-                            {/* Result overlay */}
-                            {gameState === 'result' && roundResult && (
-                                <div className={`absolute inset-0 flex flex-col items-center justify-center ${roundResult === 'correct' ? 'bg-emerald-900/70' :
-                                        roundResult === 'partial' ? 'bg-amber-900/70' : 'bg-red-900/70'
-                                    }`}>
-                                    <div className="text-4xl mb-2">
-                                        {roundResult === 'correct' ? '✅' : roundResult === 'partial' ? '👍' : '🔄'}
-                                    </div>
-                                    <p className="text-white font-bold text-lg">
-                                        {roundResult === 'correct' ? 'Perfect Match!' :
-                                            roundResult === 'partial' ? 'Good Try!' : 'Try Again!'}
-                                    </p>
-                                    <p className="text-white/70 text-xs mt-1">
-                                        {roundResult === 'correct' ? '+10 points' :
-                                            roundResult === 'partial' ? '+5 points' : '0 points'}
-                                    </p>
+                            {gameState === 'result' && (
+                                <div className="absolute inset-0 flex flex-col items-center justify-center bg-emerald-900/60">
+                                    <div className="text-4xl mb-2">👏</div>
+                                    <p className="text-white font-bold text-lg">Nice try!</p>
                                 </div>
                             )}
 
@@ -402,7 +301,7 @@ const EmotionMirror = ({ level = 1, onComplete, onClose }) => {
                             onClick={nextRound}
                             className="bg-gradient-to-r from-blue-500 to-indigo-600 hover:opacity-90 text-white px-8 py-3 rounded-xl text-sm font-bold transition-all"
                         >
-                            {currentRound + 1 >= totalRounds ? '🏆 See Results' : '➡️ Next Emotion'}
+                            {currentRound + 1 >= totalRounds ? '🎉 Finish' : '➡️ Next Emotion'}
                         </button>
                     )}
 

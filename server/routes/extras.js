@@ -1,11 +1,25 @@
 import { Router } from 'express';
+import { isClinician, ownRecordOrClinician, requireClinician } from '../access.js';
 import db from '../db.js';
 
 const router = Router();
+router.param('userId', ownRecordOrClinician);
+router.use(['/patient360', '/previsit'], requireClinician);
+
+// Average accuracy in %, or null when no session measured it
+function averageAccuracy(sessions) {
+    const scores = sessions.map(s => s.accuracy_score).filter(a => a != null);
+    return scores.length ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length * 100) : null;
+}
 
 // Helper to get user ID
 function getUserId(req) {
     return (req.user && req.user.id) ? req.user.id : 1;
+}
+
+function findOwnGoal(req, goalId) {
+    const goal = db.prepare('SELECT * FROM therapy_goals WHERE id = ?').get(goalId);
+    return goal && (goal.user_id === getUserId(req) || isClinician(req)) ? goal : null;
 }
 
 // ============================================
@@ -17,6 +31,9 @@ router.get('/users/:id', (req, res) => {
     try {
         const userId = parseInt(req.params.id);
         if (isNaN(userId)) return res.status(400).json({ error: 'Invalid user ID' });
+        if (userId !== getUserId(req) && !isClinician(req)) {
+            return res.status(403).json({ error: 'You cannot open another family\'s record' });
+        }
         const user = db.prepare('SELECT id, name, age_string, role, display_name FROM users WHERE id = ?').get(userId);
         if (!user) return res.status(404).json({ error: 'User not found' });
         res.json({ success: true, user });
@@ -114,9 +131,7 @@ router.get('/digest/weekly/:userId', (req, res) => {
         const gameStats = {
             total_sessions: gameSessions.length,
             total_play_time_minutes: Math.round(gameSessions.reduce((s, g) => s + (g.duration_seconds || 0), 0) / 60),
-            avg_accuracy: gameSessions.length > 0
-                ? Math.round(gameSessions.reduce((s, g) => s + (g.accuracy_score || 0), 0) / gameSessions.length * 100)
-                : 0,
+            avg_accuracy: averageAccuracy(gameSessions),
             games_played: [...new Set(gameSessions.map(g => g.game_name))]
         };
 
@@ -127,11 +142,9 @@ router.get('/digest/weekly/:userId', (req, res) => {
       WHERE user_id = ? AND started_at > ? AND started_at <= ?
     `).all(userId, twoWeeksAgo, oneWeekAgo);
 
-        const prevAvg = prevSessions.length > 0
-            ? Math.round(prevSessions.reduce((s, g) => s + (g.accuracy_score || 0), 0) / prevSessions.length * 100)
-            : null;
+        const prevAvg = averageAccuracy(prevSessions);
 
-        gameStats.accuracy_change = prevAvg != null ? gameStats.avg_accuracy - prevAvg : null;
+        gameStats.accuracy_change = prevAvg != null && gameStats.avg_accuracy != null ? gameStats.avg_accuracy - prevAvg : null;
 
         // Therapy tasks this week
         const therapyTasks = db.prepare(`
@@ -165,7 +178,7 @@ router.get('/digest/weekly/:userId', (req, res) => {
         const screenings = db.prepare(`
       SELECT overall_score, risk_level FROM screenings
       WHERE user_id = ? AND timestamp > ?
-      ORDER BY timestamp DESC
+      ORDER BY overall_score IS NULL, id DESC
     `).all(userId, oneWeekAgo);
 
         // Build digest message
@@ -173,7 +186,7 @@ router.get('/digest/weekly/:userId', (req, res) => {
         if (user) parts.push(`📊 Weekly Digest for ${user.name}`);
 
         if (gameStats.total_sessions > 0) {
-            parts.push(`🎮 Played ${gameStats.total_sessions} game sessions (avg accuracy: ${gameStats.avg_accuracy}%${gameStats.accuracy_change != null ? `, ${gameStats.accuracy_change > 0 ? '+' : ''}${gameStats.accuracy_change}% from last week` : ''})`);
+            parts.push(`🎮 Played ${gameStats.total_sessions} game sessions ${gameStats.avg_accuracy == null ? '' : `(avg accuracy: ${gameStats.avg_accuracy}%${gameStats.accuracy_change != null ? `, ${gameStats.accuracy_change > 0 ? '+' : ''}${gameStats.accuracy_change}% from last week` : ''})`}`);
         }
         if (therapyStats.total_tasks > 0) {
             parts.push(`✅ Completed ${therapyStats.completed}/${therapyStats.total_tasks} therapy tasks (${therapyStats.completion_rate}% rate)`);
@@ -182,7 +195,7 @@ router.get('/digest/weekly/:userId', (req, res) => {
             parts.push(`📅 ${appointmentStats.upcoming} upcoming appointment(s)`);
         }
         if (screenings.length > 0) {
-            parts.push(`🧠 ${screenings.length} screening(s) — latest risk: ${screenings[0].risk_level}`);
+            parts.push(`🧠 ${screenings.length} screening(s) — latest result: ${screenings[0].risk_level}`);
         }
 
         res.json({
@@ -284,8 +297,8 @@ router.get('/patient360/:userId', (req, res) => {
         screenings.forEach(s => timeline.push({
             type: 'screening',
             date: s.date,
-            title: `AI Screening — ${s.risk_level || 'Unknown'} Risk`,
-            detail: `Score: ${s.overall_score}${s.quality_label ? ` (Quality: ${s.quality_label})` : ''}`,
+            title: `Screening: ${s.risk_level || 'Not assessed'}`,
+            detail: `Answers raising a concern: ${s.overall_score == null ? 'not answered' : `${s.overall_score}%`}${s.quality_label ? ` (Quality: ${s.quality_label})` : ''}`,
             data: s
         }));
 
@@ -333,7 +346,7 @@ router.get('/patient360/:userId', (req, res) => {
             type: 'game_session',
             date: gs.started_at,
             title: `🎮 ${gs.game_name} — Level ${gs.level}`,
-            detail: `Accuracy: ${Math.round((gs.accuracy_score || 0) * 100)}% | ${Math.round(gs.duration_seconds || 0)}s | ${gs.difficulty_adjustment}`,
+            detail: `${gs.accuracy_score == null ? '' : `Accuracy: ${Math.round(gs.accuracy_score * 100)}% | `}${Math.round(gs.duration_seconds || 0)}s | ${gs.difficulty_adjustment}`,
             data: gs
         }));
 
@@ -489,15 +502,15 @@ router.get('/previsit/:appointmentId', (req, res) => {
         // Latest screening
         const latestScreening = db.prepare(`
       SELECT overall_score, risk_level, quality_label, fusion_mode, timestamp
-      FROM screenings WHERE user_id = ?
-      ORDER BY timestamp DESC LIMIT 1
+      FROM screenings WHERE user_id = ? AND overall_score IS NOT NULL
+      ORDER BY id DESC LIMIT 1
     `).get(patientId);
 
         // Recent screenings trend (last 5)
         const screeningTrend = db.prepare(`
       SELECT overall_score, risk_level, timestamp
-      FROM screenings WHERE user_id = ?
-      ORDER BY timestamp DESC LIMIT 5
+      FROM screenings WHERE user_id = ? AND overall_score IS NOT NULL
+      ORDER BY id DESC LIMIT 5
     `).all(patientId);
 
         // Recent game performance
@@ -651,7 +664,7 @@ router.patch('/goals/:goalId', (req, res) => {
         const goalId = parseInt(req.params.goalId);
         if (isNaN(goalId)) return res.status(400).json({ error: 'Invalid goal ID' });
 
-        const existing = db.prepare('SELECT * FROM therapy_goals WHERE id = ?').get(goalId);
+        const existing = findOwnGoal(req, goalId);
         if (!existing) return res.status(404).json({ error: 'Goal not found' });
 
         const { current_value, status, title, description, priority, due_date } = req.body;
@@ -694,7 +707,7 @@ router.delete('/goals/:goalId', (req, res) => {
         const goalId = parseInt(req.params.goalId);
         if (isNaN(goalId)) return res.status(400).json({ error: 'Invalid goal ID' });
 
-        const existing = db.prepare('SELECT * FROM therapy_goals WHERE id = ?').get(goalId);
+        const existing = findOwnGoal(req, goalId);
         if (!existing) return res.status(404).json({ error: 'Goal not found' });
 
         db.prepare('DELETE FROM therapy_goals WHERE id = ?').run(goalId);

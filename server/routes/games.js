@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { ownRecordOrClinician, requireClinician } from '../access.js';
 import {
     getActiveGames,
     getGameConfig,
@@ -11,6 +12,8 @@ import {
 } from '../engines/gameEngine.js';
 
 const router = Router();
+router.param('userId', ownRecordOrClinician);
+router.post('/games/recommendations', requireClinician);
 
 // ============================================
 // GAME ROUTES
@@ -41,8 +44,8 @@ router.post('/games/session', (req, res) => {
     try {
         const userId = (req.user && req.user.id) ? req.user.id : 1;
         const result = saveGameSession({
-            user_id: userId,
-            ...req.body
+            ...req.body,
+            user_id: userId
         });
         res.json(result);
     } catch (error) {

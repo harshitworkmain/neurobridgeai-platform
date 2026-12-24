@@ -58,7 +58,7 @@ const SessionQualityBanner = ({ quality, compact = false }) => {
                 {style.icon}
                 <div>
                     <span className={`font-semibold text-sm ${style.text}`}>
-                        Session Quality: {quality_label}
+                        Recording quality: {quality_label}
                     </span>
                     <span className="text-xs text-slate-500 ml-2">Score: {quality_score}/100</span>
                 </div>
@@ -74,7 +74,7 @@ const SessionQualityBanner = ({ quality, compact = false }) => {
                 <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
                         <span className={`font-bold text-sm ${style.text}`}>
-                            {!is_reliable ? '⚠️ Results May Be Unreliable' : `Session Quality: ${quality_label}`}
+                            {!is_reliable ? '⚠️ Ignore these camera measurements' : `Recording quality: ${quality_label}`}
                         </span>
                         <span className={`text-xs px-2 py-0.5 rounded-full font-mono ${style.badge}`}>
                             {quality_score}/100
@@ -101,7 +101,7 @@ const SessionQualityBanner = ({ quality, compact = false }) => {
                     {!is_reliable && (
                         <p className="text-xs text-slate-500 mt-3 flex items-center gap-1">
                             <Info className="w-3 h-3" />
-                            Consider re-screening under optimal conditions for more accurate results.
+                            The recording was too poor to measure anything. The advice above does not use it.
                         </p>
                     )}
                 </div>

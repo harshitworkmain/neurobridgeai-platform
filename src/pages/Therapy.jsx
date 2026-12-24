@@ -8,6 +8,7 @@ import {
 import VisualSchedule from '../components/VisualSchedule';
 
 import API from '../config/api.js';
+import { describeResult } from '../utils/result';
 
 // Priority badge colors
 const priorityColors = {
@@ -149,7 +150,7 @@ const Therapy = () => {
                     <p className="text-slate-600 mb-6">{error}</p>
                     <a href="/screening" className="inline-flex items-center gap-2 bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors">
                         <Brain className="w-5 h-5" />
-                        Start AI Screening
+                        Start Screening
                     </a>
                 </div>
             </div>
@@ -184,7 +185,7 @@ const Therapy = () => {
                         <div>
                             <h1 className="text-2xl font-bold text-slate-900">Therapy Plan</h1>
                             <p className="text-slate-500 text-sm">
-                                {screeningDate ? `Based on screening from ${screeningDate}` : 'Personalized activities for your child'}
+                                {screeningDate ? `Based on screening from ${screeningDate}` : 'Play ideas for your child'}
                             </p>
                         </div>
                     </div>
@@ -359,19 +360,9 @@ const Therapy = () => {
 
                         <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
                             <Brain className="w-8 h-8 text-purple-500 mb-3" />
-                            <p className="text-slate-600 text-sm mb-2">Input Metrics</p>
-                            <div className="grid grid-cols-2 gap-2 text-xs">
-                                <div className="bg-slate-50 rounded-lg px-2 py-1">
-                                    <span className="text-slate-500">Attention:</span>
-                                    <span className="font-semibold text-slate-700 ml-1">{plan.inputMetrics.attention}%</span>
-                                </div>
-                                <div className="bg-slate-50 rounded-lg px-2 py-1">
-                                    <span className="text-slate-500">Risk:</span>
-                                    <span className={`font-semibold ml-1 ${plan.inputMetrics.overallRisk === 'High' ? 'text-red-600' :
-                                        (plan.inputMetrics.overallRisk === 'Medium' || plan.inputMetrics.overallRisk === 'Moderate') ? 'text-amber-600' : 'text-emerald-600'
-                                        }`}>{plan.inputMetrics.overallRisk}</span>
-                                </div>
-                            </div>
+                            <p className="text-slate-600 text-sm mb-2">Based on</p>
+                            <p className="font-semibold text-slate-900">Your questionnaire answers</p>
+                            <p className="text-xs text-slate-500 mt-1">Latest result: {describeResult(plan.inputMetrics.overallRisk).label}</p>
                         </div>
 
                         <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
@@ -390,7 +381,7 @@ const Therapy = () => {
                             <div className="flex items-center gap-3">
                                 <Lightbulb className="w-5 h-5 text-amber-500" />
                                 <span className="font-semibold text-slate-800">Why This Plan?</span>
-                                <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">AI Explanation</span>
+                                <span className="text-xs bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">Simple rules</span>
                             </div>
                             {showExplanation ? <ChevronDown className="w-5 h-5 text-slate-400" /> : <ChevronRight className="w-5 h-5 text-slate-400" />}
                         </button>
@@ -398,11 +389,6 @@ const Therapy = () => {
                         {showExplanation && (
                             <div className="px-5 pb-5 border-t border-slate-200">
                                 <p className="text-slate-700 leading-relaxed whitespace-pre-line mt-4">{plan.explanation}</p>
-                                <div className="flex flex-wrap gap-2 mt-4">
-                                    {plan.frameworks.map((fw, idx) => (
-                                        <span key={idx} className="text-xs bg-white border border-slate-200 text-slate-600 px-2 py-1 rounded-full">{fw}</span>
-                                    ))}
-                                </div>
                             </div>
                         )}
                     </div>
@@ -438,7 +424,7 @@ const Therapy = () => {
                                                     {domain.priority} Priority
                                                 </span>
                                             </div>
-                                            <p className="text-sm text-slate-500 truncate">{domain.framework}</p>
+                                            <p className="text-sm text-slate-500 truncate">{domain.description}</p>
                                         </div>
                                         <div className="flex items-center gap-3">
                                             <div className="text-right">
@@ -503,7 +489,7 @@ const Therapy = () => {
                 <div className="bg-white p-12 rounded-2xl text-center border border-slate-200 shadow-sm">
                     <Brain className="w-12 h-12 text-slate-300 mx-auto mb-4" />
                     <h3 className="text-lg font-bold text-slate-600 mb-2">No Full Plan Available</h3>
-                    <p className="text-slate-400 text-sm mb-4">Complete an AI screening to generate a comprehensive therapy plan.</p>
+                    <p className="text-slate-400 text-sm mb-4">Complete the screening questionnaire to see play ideas.</p>
                     <a href="/screening" className="text-primary-600 font-medium hover:text-primary-700">Start Screening →</a>
                 </div>
             )}
@@ -517,7 +503,7 @@ const Therapy = () => {
                         </div>
                         <h2 className="text-2xl font-bold text-slate-900 mb-2">Amazing Work! 🎉</h2>
                         <p className="text-slate-600 mb-6">
-                            You've completed all therapy activities for today. Consistency is key to progress!
+                            You've finished all of today's activities. Well done.
                         </p>
                         <button
                             onClick={() => setMode('full')}
@@ -536,9 +522,8 @@ const Therapy = () => {
                     <div className="text-sm text-slate-600">
                         <p className="font-medium text-slate-700 mb-1">Important Notice</p>
                         <p>
-                            This plan is generated by NeuroBridge AI as a decision-support tool. It is not a diagnostic
-                            instrument or replacement for professional clinical evaluation. Always consult with qualified
-                            healthcare providers before implementing therapy interventions.
+                            These are general play ideas put in order by simple rules. No therapist has reviewed them for
+                            your child. Please ask a qualified therapist before starting any therapy.
                         </p>
                     </div>
                 </div>

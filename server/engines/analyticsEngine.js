@@ -89,10 +89,14 @@ function updatePatientAnalytics(userId) {
     // Fetch recent screenings (newest first → reverse for chronological)
     const rows = db.prepare(`
         SELECT overall_score, engagement, vision_score, timestamp
-        FROM screenings WHERE user_id = ? ORDER BY id DESC LIMIT ?
+        FROM screenings WHERE user_id = ? AND overall_score IS NOT NULL ORDER BY id DESC LIMIT ?
     `).all(userId, WINDOW);
 
-    if (rows.length === 0) return null;
+    // Only sessions with an answered questionnaire have a result to track
+    if (rows.length === 0) {
+        db.prepare('DELETE FROM patient_analytics WHERE user_id = ?').run(userId);
+        return null;
+    }
 
     // Chronological order
     const sessions = rows.reverse();
@@ -106,12 +110,12 @@ function updatePatientAnalytics(userId) {
     const visionScores = sessions.map(r => r.vision_score ?? 0);
 
     const totalSessions = db.prepare(
-        'SELECT COUNT(*) as cnt FROM screenings WHERE user_id = ?'
+        'SELECT COUNT(*) as cnt FROM screenings WHERE user_id = ? AND overall_score IS NOT NULL'
     ).get(userId).cnt;
 
     // Baseline = first screening risk
     const baselineRow = db.prepare(
-        'SELECT overall_score FROM screenings WHERE user_id = ? ORDER BY id ASC LIMIT 1'
+        'SELECT overall_score FROM screenings WHERE user_id = ? AND overall_score IS NOT NULL ORDER BY id ASC LIMIT 1'
     ).get(userId);
     const baselineRisk = baselineRow ? baselineRow.overall_score : risks[0];
 
@@ -120,9 +124,8 @@ function updatePatientAnalytics(userId) {
     const engSlope = Math.round(slope(engagements) * 100) / 100;
     const gazeVarSlope = Math.round(slope(visionScores) * 100) / 100;
     const improvementRate = Math.round((baselineRisk - currentRisk) * 100) / 100;
-    const predicted30d = clamp(Math.round(currentRisk + riskSlope * 3), 0, 100);
     const stabilityIdx = Math.round(stdDev(risks) * 100) / 100;
-    const regressionFlag = riskSlope > 5 ? 1 : 0;
+    const regressionFlag = risks.length >= 3 && riskSlope > 5 ? 1 : 0; // two points are not a trend
 
     const analytics = {
         user_id: userId,
@@ -134,7 +137,7 @@ function updatePatientAnalytics(userId) {
         gaze_variance_trend: gazeVarSlope,
         improvement_rate: improvementRate,
         regression_flag: regressionFlag,
-        predicted_risk_30d: predicted30d,
+        predicted_risk_30d: null, // no validated way to forecast
         stability_index: stabilityIdx,
         last_updated: new Date().toISOString()
     };
@@ -182,44 +185,22 @@ function getPatientAnalytics(userId) {
     const reasons = [];
 
     if (row.risk_trend_slope > 3) {
-        reasons.push(`Risk increasing trend (+${row.risk_trend_slope.toFixed(1)} per session over last 5 sessions)`);
+        reasons.push('More answers raised a concern over the last 5 questionnaires');
     } else if (row.risk_trend_slope < -3) {
-        reasons.push(`Risk improving trend (${row.risk_trend_slope.toFixed(1)} per session over last 5 sessions)`);
+        reasons.push('Fewer answers raised a concern over the last 5 questionnaires');
     } else {
         reasons.push(`Risk trend is stable (slope: ${row.risk_trend_slope.toFixed(1)})`);
     }
 
-    if (row.engagement_trend < -5) {
-        reasons.push(`Engagement dropped (trend: ${row.engagement_trend.toFixed(1)}% per session)`);
-    } else if (row.engagement_trend > 5) {
-        reasons.push(`Engagement is improving (trend: +${row.engagement_trend.toFixed(1)}% per session)`);
-    }
-
-    if (row.improvement_rate > 10) {
-        reasons.push(`Patient showing ${row.improvement_rate.toFixed(0)}% improvement from baseline`);
-    } else if (row.improvement_rate < -10) {
-        reasons.push(`Patient worsened by ${Math.abs(row.improvement_rate).toFixed(0)}% from baseline`);
-    }
-
     if (row.regression_flag) {
-        reasons.push('⚠️ REGRESSION ALERT: Significant upward risk trend detected');
-    }
-
-    if (row.stability_index > 15) {
-        reasons.push(`High variability across sessions (σ=${row.stability_index.toFixed(1)}), consider more frequent monitoring`);
-    }
-
-    if (row.predicted_risk_30d > 70) {
-        reasons.push(`30-day risk forecast: HIGH (${row.predicted_risk_30d}). Proactive intervention recommended.`);
-    } else if (row.predicted_risk_30d > 40) {
-        reasons.push(`30-day risk forecast: MODERATE (${row.predicted_risk_30d}). Continue monitoring.`);
-    } else {
-        reasons.push(`30-day risk forecast: LOW (${row.predicted_risk_30d}). Positive trajectory.`);
+        reasons.push('More answers raised a concern in recent questionnaires.');
     }
 
     return {
         ...row,
-        risk_category: row.current_risk > 70 ? 'High' : row.current_risk > 40 ? 'Moderate' : 'Low',
+        risk_category: db.prepare(`
+            SELECT risk_level FROM screenings WHERE user_id = ? AND overall_score IS NOT NULL ORDER BY id DESC LIMIT 1
+        `).get(userId)?.risk_level ?? 'Not assessed',
         forecast_reason: reasons
     };
 }
@@ -247,13 +228,13 @@ function updateTherapyOutcome({ user_id, therapy_module, start_date, end_date })
         ORDER BY timestamp ASC LIMIT 1
     `).get(user_id, end_date || new Date().toISOString());
 
-    const riskBefore = beforeScreening?.overall_score ?? 50;
-    const riskAfter = afterScreening?.overall_score ?? riskBefore;
-    const engBefore = (beforeScreening?.engagement ?? 0.5);
-    const engAfter = (afterScreening?.engagement ?? engBefore);
-
+    if (beforeScreening?.overall_score == null || afterScreening?.overall_score == null) {
+        throw new Error('A completed questionnaire is needed before and after the activity');
+    }
+    const riskBefore = beforeScreening.overall_score;
+    const riskAfter = afterScreening.overall_score;
     const riskChange = Math.round((riskBefore - riskAfter) * 100) / 100; // positive = improvement
-    const engChange = Math.round(((engAfter - engBefore) * (engBefore <= 1 ? 100 : 1)) * 100) / 100;
+    const engChange = null; // engagement is not measured
 
     let status = 'no_change';
     if (riskChange > 10) status = 'effective';
@@ -271,10 +252,10 @@ function updateTherapyOutcome({ user_id, therapy_module, start_date, end_date })
         engagement_change: engChange,
         status,
         explanation: status === 'effective'
-            ? `Risk reduced by ${riskChange.toFixed(1)} points during ${therapy_module}. Therapy appears effective.`
+            ? `${riskChange.toFixed(1)} points fewer answers raised a concern after ${therapy_module}. This does not show that the activity caused it.`
             : status === 'ineffective'
-                ? `Risk increased by ${Math.abs(riskChange).toFixed(1)} points. Consider alternative therapy module.`
-                : `Minimal change (${riskChange.toFixed(1)} pts). More sessions may be needed to evaluate.`
+                ? `${Math.abs(riskChange).toFixed(1)} points more answers raised a concern after ${therapy_module}. This does not show that the activity caused it.`
+                : `Little change (${riskChange.toFixed(1)} points).`
     };
 }
 

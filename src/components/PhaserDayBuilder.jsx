@@ -64,6 +64,7 @@ class DayBuilderScene extends Phaser.Scene {
         this.attempts = 0;
         this.score = 0;
         this.hintsUsed = 0;
+        this.firstTryAccuracy = null; // the game only ends when all is right, so only the first check says anything
         this.startTime = 0;
         this.level = 1;
     }
@@ -354,6 +355,7 @@ class DayBuilderScene extends Phaser.Scene {
 
         const accuracy = Math.round((correct / this.slots.length) * 100);
         this.score = accuracy;
+        this.firstTryAccuracy ??= accuracy;
         this.scoreText.setText(`Score: ${this.score}%`);
 
         if (correct === this.slots.length) {
@@ -400,7 +402,7 @@ class DayBuilderScene extends Phaser.Scene {
     handleWin() {
         const { width, height } = this.sys.game.config;
         const duration = Math.round((Date.now() - this.startTime) / 1000);
-        const accuracy = 100;
+        const accuracy = this.firstTryAccuracy;
         const totalItems = this.correctOrder.length;
 
         // Celebration overlay

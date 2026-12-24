@@ -4,38 +4,12 @@ import {
     Video, VideoOff, Mic, MicOff, PhoneOff, Monitor, MonitorOff,
     Users, Loader, AlertTriangle, Maximize2, Minimize2, Clock
 } from 'lucide-react';
-import { WS_URL } from '../config/api';
+import { API, WS_URL } from '../config/api';
 
 const SOCKET_URL = WS_URL;
 
-const ICE_SERVERS = {
-    iceServers: [
-        { urls: 'stun:stun.l.google.com:19302' },
-        { urls: 'stun:stun1.l.google.com:19302' },
-        // Metered Open Relay TURN servers (free tier — 20 GB/month)
-        // Enables connections behind corporate firewalls / symmetric NATs
-        {
-            urls: 'turn:a.relay.metered.ca:80',
-            username: 'e8dd65bea7a3e04945669cbe',
-            credential: '97fBhIdD4/qLoYhq'
-        },
-        {
-            urls: 'turn:a.relay.metered.ca:80?transport=tcp',
-            username: 'e8dd65bea7a3e04945669cbe',
-            credential: '97fBhIdD4/qLoYhq'
-        },
-        {
-            urls: 'turn:a.relay.metered.ca:443',
-            username: 'e8dd65bea7a3e04945669cbe',
-            credential: '97fBhIdD4/qLoYhq'
-        },
-        {
-            urls: 'turns:a.relay.metered.ca:443?transport=tcp',
-            username: 'e8dd65bea7a3e04945669cbe',
-            credential: '97fBhIdD4/qLoYhq'
-        }
-    ]
-};
+// Used when the server list cannot be loaded. Calls may then fail on strict networks.
+const FALLBACK_ICE_SERVERS = [{ urls: 'stun:stun.l.google.com:19302' }];
 
 const VideoCall = ({ roomId, userId = 1, userName = 'Alex (Parent)', onEnd }) => {
     const [status, setStatus] = useState('connecting'); // connecting, waiting, connected, ended
@@ -51,6 +25,7 @@ const VideoCall = ({ roomId, userId = 1, userName = 'Alex (Parent)', onEnd }) =>
     const remoteVideoRef = useRef(null);
     const socketRef = useRef(null);
     const pcRef = useRef(null);
+    const iceServersRef = useRef(FALLBACK_ICE_SERVERS);
     const localStreamRef = useRef(null);
     const screenStreamRef = useRef(null);
     const timerRef = useRef(null);
@@ -68,6 +43,13 @@ const VideoCall = ({ roomId, userId = 1, userName = 'Alex (Parent)', onEnd }) =>
                 localStreamRef.current = stream;
                 if (localVideoRef.current) {
                     localVideoRef.current.srcObject = stream;
+                }
+
+                try {
+                    const res = await fetch(`${API}/teleconsult/ice-servers`);
+                    if (res.ok) iceServersRef.current = (await res.json()).iceServers;
+                } catch (err) {
+                    console.warn('[VideoCall] Using the fallback connection server:', err.message);
                 }
 
                 // Connect socket
@@ -146,7 +128,7 @@ const VideoCall = ({ roomId, userId = 1, userName = 'Alex (Parent)', onEnd }) =>
     const createPeerConnection = useCallback((socket, targetSocketId, isInitiator) => {
         if (pcRef.current) pcRef.current.close();
 
-        const pc = new RTCPeerConnection(ICE_SERVERS);
+        const pc = new RTCPeerConnection({ iceServers: iceServersRef.current });
         pcRef.current = pc;
 
         // Add local tracks

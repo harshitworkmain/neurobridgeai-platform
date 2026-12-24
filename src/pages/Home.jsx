@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 
 import API from '../config/api.js';
+import { describeResult, percentOrDash } from '../utils/result';
 
 const Home = () => {
     const [user, setUser] = useState(null);
@@ -16,6 +17,7 @@ const Home = () => {
     const [loading, setLoading] = useState(true);
     const [completingTask, setCompletingTask] = useState(null);
     const [digest, setDigest] = useState(null);
+    const [loadFailed, setLoadFailed] = useState(false);
 
     useEffect(() => {
         loadDashboard();
@@ -29,8 +31,6 @@ const Home = () => {
             if (userRes.ok) {
                 const userData = await userRes.json();
                 setUser(userData);
-            } else {
-                setUser({ id: 1, name: 'Alex', age_string: '3 years, 2 months', lastScreeningDate: 'Never' });
             }
 
             // Fetch today's therapy tasks
@@ -54,6 +54,7 @@ const Home = () => {
             }
         } catch (e) {
             console.error('Dashboard load error:', e);
+            setLoadFailed(true);
         } finally {
             setLoading(false);
         }
@@ -98,11 +99,11 @@ const Home = () => {
             {/* Welcome Header */}
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                 <div>
-                    <h1 className="text-3xl font-bold text-slate-900">Welcome back, Sarah</h1>
-                    <p className="text-slate-500 mt-1">Here's "{user?.name}'s" daily care overview.</p>
+                    <h1 className="text-3xl font-bold text-slate-900">Welcome back</h1>
+                    <p className="text-slate-500 mt-1">Today's overview for {user?.name || 'your child'}.</p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <span className="text-sm text-slate-500">Last Screening: {user?.lastScreeningDate}</span>
+                    <span className="text-sm text-slate-500">Last screening: {user?.lastScreeningDate || 'Unknown'}</span>
                     <Link to="/screening" className="bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-lg shadow-sm font-medium transition-colors flex items-center gap-2">
                         <Play className="w-4 h-4 fill-current" />
                         Start New Screening
@@ -150,17 +151,15 @@ const Home = () => {
                     <p className="text-2xl font-bold text-slate-900 mt-1">{summary?.totalMinutes || 0} <span className="text-sm font-normal text-slate-400">min</span></p>
                 </div>
 
-                {/* Improvement Score */}
-                {outcome && (
-                    <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
-                        <TrendingUp className="w-7 h-7 text-violet-500 mb-3" />
-                        <p className="text-sm text-slate-600 font-medium">Improvement</p>
-                        <p className={`text-2xl font-bold mt-1 ${outcome.improvement_score > 0 ? 'text-emerald-600' : outcome.improvement_score < 0 ? 'text-red-600' : 'text-slate-600'}`}>
-                            {outcome.improvement_score > 0 ? '+' : ''}{outcome.improvement_score}
-                            <span className="text-sm font-normal text-slate-400 ml-1">pts</span>
-                        </p>
-                    </div>
-                )}
+                {/* Latest result */}
+                <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100">
+                    <Heart className="w-7 h-7 text-pink-500 mb-3" />
+                    <p className="text-sm text-slate-600 font-medium">Latest questionnaire</p>
+                    <p className={`text-lg font-bold mt-1 ${describeResult(outcome?.risk_level).text}`}>
+                        {outcome ? describeResult(outcome.risk_level).label : loadFailed ? 'Could not load' : 'Not done yet'}
+                    </p>
+                    {outcome && <p className="text-xs text-slate-400 mt-1">{percentOrDash(outcome.current_risk)} of answers raised a concern</p>}
+                </div>
 
                 {/* Quick Actions */}
                 <div className="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 flex flex-col justify-center gap-2.5">
@@ -168,9 +167,9 @@ const Home = () => {
                     <Link to="/progress" className="w-full bg-slate-50 hover:bg-slate-100 text-slate-700 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2">
                         <TrendingUp className="w-4 h-4" /> View Progress
                     </Link>
-                    <a href={`${API}/reports/patient/1`} target="_blank" rel="noopener noreferrer" className="w-full bg-slate-50 hover:bg-slate-100 text-slate-700 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2">
-                        <Download className="w-4 h-4" /> Download Report
-                    </a>
+                    <Link to="/reports" className="w-full bg-slate-50 hover:bg-slate-100 text-slate-700 py-2.5 rounded-lg text-sm font-medium transition-colors flex items-center justify-center gap-2">
+                        <Download className="w-4 h-4" /> View Report
+                    </Link>
                 </div>
             </div>
 
@@ -247,36 +246,6 @@ const Home = () => {
                 </div>
             )}
 
-            {/* Outcome Summary Cards */}
-            {outcome && (
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl p-6 text-white">
-                        <Award className="w-8 h-8 mb-3 opacity-80" />
-                        <p className="text-emerald-100 text-sm">Weeks Tracked</p>
-                        <p className="text-3xl font-bold">{outcome.weeks_tracked}</p>
-                        <p className="text-emerald-200 text-xs mt-1">{outcome.total_sessions} total sessions</p>
-                    </div>
-
-                    <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-                        <Heart className="w-8 h-8 text-pink-500 mb-3" />
-                        <p className="text-sm text-slate-600">Current Risk Level</p>
-                        <p className={`text-2xl font-bold mt-1 ${outcome.risk_level === 'High' ? 'text-red-600' : outcome.risk_level === 'Moderate' ? 'text-amber-600' : 'text-emerald-600'}`}>
-                            {outcome.risk_level}
-                        </p>
-                        <p className="text-xs text-slate-400 mt-1">Score: {outcome.current_risk}/100 (baseline: {outcome.baseline_risk})</p>
-                    </div>
-
-                    <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-                        <Brain className="w-8 h-8 text-violet-500 mb-3" />
-                        <p className="text-sm text-slate-600">Confidence Level</p>
-                        <p className={`text-2xl font-bold mt-1 ${outcome.confidence_level === 'high' ? 'text-emerald-600' : outcome.confidence_level === 'moderate' ? 'text-amber-600' : 'text-slate-600'}`}>
-                            {outcome.confidence_level?.charAt(0).toUpperCase() + outcome.confidence_level?.slice(1)}
-                        </p>
-                        <p className="text-xs text-slate-400 mt-1">Based on {outcome.total_sessions} sessions</p>
-                    </div>
-                </div>
-            )}
-
             {/* Weekly Digest */}
             {digest && (
                 <div className="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
@@ -327,7 +296,7 @@ const Home = () => {
                             <p className="text-xl font-bold text-slate-900">{digest.screenings?.count || 0}</p>
                             <p className="text-[10px] text-slate-400 uppercase">Screenings</p>
                             {digest.screenings?.latest && (
-                                <p className="text-[10px] text-slate-400 mt-0.5">Latest: {digest.screenings.latest.risk_level}</p>
+                                <p className="text-[10px] text-slate-400 mt-0.5">Latest: {describeResult(digest.screenings.latest.risk_level).label}</p>
                             )}
                         </div>
                     </div>
@@ -339,7 +308,7 @@ const Home = () => {
                 <div className="flex items-start gap-2">
                     <AlertTriangle className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
                     <p className="text-[11px] text-slate-500">
-                        <strong>Screening Support Tool.</strong> This platform is designed to assist caregivers and clinicians. It is not a diagnostic instrument. All results should be reviewed by a qualified healthcare professional.
+                        <strong>Not a medical test.</strong> This demo cannot diagnose a child or rule anything out. If something worries you, see your child's doctor.
                     </p>
                 </div>
             </div>

@@ -18,11 +18,11 @@ test.describe('Therapy Games', () => {
         await expect(page.locator('text=Emotion Mirror')).toBeVisible();
     });
 
-    test('All games have Play Interactive buttons', async ({ page }) => {
+    test('All games have a Play button', async ({ page }) => {
         await page.goto('/games');
         await page.waitForTimeout(2000);
 
-        const interactiveButtons = page.locator('text=Play Interactive');
+        const interactiveButtons = page.getByRole('button', { name: 'Play', exact: true });
         await expect(interactiveButtons).toHaveCount(4);
     });
 
@@ -30,14 +30,14 @@ test.describe('Therapy Games', () => {
         await page.goto('/games');
         await page.waitForTimeout(2000);
 
-        // Find Memory Match's Play Interactive button
+        // Find Memory Match's Play button
         const memoryCard = page.locator('text=Memory Match').first();
         await memoryCard.scrollIntoViewIfNeeded();
 
-        // Click the Play Interactive button near Memory Match
-        const playButtons = page.locator('text=Play Interactive');
+        // Click the Play button near Memory Match
+        const playButtons = page.getByRole('button', { name: 'Play', exact: true });
         // Memory Match is the 4th game — its button position varies
-        // Use a more targeted approach: click the last Play Interactive
+        // Use a more targeted approach: click the last one
         await playButtons.last().click();
         await page.waitForTimeout(3000);
 

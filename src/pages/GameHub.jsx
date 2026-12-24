@@ -1,8 +1,7 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
 import {
-    Gamepad2, Trophy, Flame, Star, Target, Clock, TrendingUp, ChevronRight,
-    Loader, Play, Lock, Zap, Brain, Eye, Smile, ListOrdered, Grid3X3,
-    BarChart3, ArrowRight, Sparkles, AlertTriangle, MessageCircle, History
+    Gamepad2, Flame, Target, Clock, Loader, Play, Flower2, Smile, ListOrdered, Grid3X3,
+    BarChart3, Sparkles, AlertTriangle, History
 } from 'lucide-react';
 import SessionReplayViewer from '../components/SessionReplayViewer';
 
@@ -13,11 +12,15 @@ const PhaserGazeGarden = lazy(() => import('../components/PhaserGazeGarden'));
 const EmotionMirror = lazy(() => import('../components/EmotionMirror'));
 
 import API from '../config/api.js';
+import { percentOrDash } from '../utils/result';
+
+// Accuracy is stored as 0-1. It is null when a game cannot measure it.
+const accuracyText = (value) => percentOrDash(value == null ? null : value * 100);
 
 // Game metadata (icons, colors, illustrations)
 const GAME_META = {
     gaze_garden: {
-        icon: Eye,
+        icon: Flower2,
         gradient: 'from-emerald-500 to-teal-600',
         bgLight: 'bg-emerald-50',
         textColor: 'text-emerald-600',
@@ -57,21 +60,9 @@ const GameHub = () => {
     const [analytics, setAnalytics] = useState(null);
     const [recommendations, setRecommendations] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [selectedGame, setSelectedGame] = useState(null);
-    const [showPlayModal, setShowPlayModal] = useState(false);
-    const [submitting, setSubmitting] = useState(false);
-    const [caregiverNotes, setCaregiverNotes] = useState('');
+    const [saveError, setSaveError] = useState('');
     const [showPhaserGame, setShowPhaserGame] = useState(null); // { gameId, level }
-    const [showReplay, setShowReplay] = useState(null); // sessionId
-
-    // Simulated game form state
-    const [gameResult, setGameResult] = useState({
-        accuracy_score: 0.75,
-        completion_rate: 0.9,
-        duration_seconds: 120,
-        error_count: 2,
-        level: 1
-    });
+    const [showReplay, setShowReplay] = useState(null); // game whose past sessions are open
 
     useEffect(() => {
         loadAll();
@@ -79,6 +70,12 @@ const GameHub = () => {
 
     const loadAll = async () => {
         setLoading(true);
+        await refresh();
+        setLoading(false);
+    };
+
+    // Refresh the numbers without the full-page spinner, which would close a game's end screen
+    const refresh = async () => {
         try {
             const [gamesRes, progressRes, analyticsRes, recsRes] = await Promise.all([
                 fetch(`${API}/games`),
@@ -105,42 +102,13 @@ const GameHub = () => {
             }
         } catch (e) {
             console.error('Load error:', e);
-        } finally {
-            setLoading(false);
         }
     };
 
     const startGame = (game) => {
-        const prog = progress.played.find(p => p.game_id === game.id);
-        setGameResult({
-            ...gameResult,
-            level: prog?.current_level || 1
-        });
-        setSelectedGame(game);
-        setShowPlayModal(true);
-    };
-
-    const saveSession = async () => {
-        if (!selectedGame) return;
-        setSubmitting(true);
-        try {
-            await fetch(`${API}/games/session`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    game_id: selectedGame.id,
-                    ...gameResult,
-                    caregiver_notes: caregiverNotes || undefined
-                })
-            });
-            setShowPlayModal(false);
-            setCaregiverNotes('');
-            await loadAll();
-        } catch (e) {
-            console.error('Save error:', e);
-        } finally {
-            setSubmitting(false);
-        }
+        const level = progress.played.find(p => p.game_id === game.id)?.current_level || 1;
+        setSaveError('');
+        setShowPhaserGame({ gameId: game.id, level });
     };
 
     const getProgressForGame = (gameId) => {
@@ -151,22 +119,25 @@ const GameHub = () => {
 
     const handlePhaserComplete = async (result) => {
         try {
-            await fetch(`${API}/games/session`, {
+            const res = await fetch(`${API}/games/session`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     game_id: showPhaserGame?.gameId || 'memory_match',
-                    accuracy_score: result.accuracy / 100,
+                    accuracy_score: result.accuracy == null ? null : result.accuracy / 100,
                     completion_rate: result.matchedPairs / result.totalPairs,
                     duration_seconds: result.duration,
                     error_count: result.attempts - result.matchedPairs,
+                    hint_usage: result.hintsUsed,
                     level: result.level,
                     avg_response_time_ms: result.avgResponseTime
                 })
             });
-            await loadAll();
+            if (!res.ok) throw new Error(`Server responded with ${res.status}`);
+            await refresh();
         } catch (e) {
             console.error('Save Phaser session error:', e);
+            setSaveError('The last game could not be saved.');
         }
     };
 
@@ -184,7 +155,8 @@ const GameHub = () => {
             {/* Header */}
             <div>
                 <h1 className="text-3xl font-bold text-slate-900">🎮 Therapy Games</h1>
-                <p className="text-slate-500 mt-1">Fun activities designed to build cognitive and social skills.</p>
+                <p className="text-slate-500 mt-1">Short activities to play together.</p>
+                {saveError && <p className="text-sm text-red-600 mt-2">{saveError}</p>}
             </div>
 
             {/* Stats Row */}
@@ -217,7 +189,7 @@ const GameHub = () => {
                             <Target className="w-5 h-5 text-emerald-600" />
                         </div>
                         <div>
-                            <p className="text-2xl font-bold text-slate-900">{Math.round((analytics?.overall?.avg_accuracy || 0) * 100)}%</p>
+                            <p className="text-2xl font-bold text-slate-900">{accuracyText(analytics?.overall?.avg_accuracy)}</p>
                             <p className="text-xs text-slate-500">Avg Accuracy</p>
                         </div>
                     </div>
@@ -300,7 +272,7 @@ const GameHub = () => {
                                                     <p className="text-[10px] text-slate-400 uppercase">Sessions</p>
                                                 </div>
                                                 <div className="text-center">
-                                                    <p className="text-lg font-bold text-slate-900">{Math.round((prog.avg_accuracy || 0) * 100)}%</p>
+                                                    <p className="text-lg font-bold text-slate-900">{accuracyText(prog.avg_accuracy)}</p>
                                                     <p className="text-[10px] text-slate-400 uppercase">Accuracy</p>
                                                 </div>
                                                 <div className="text-center">
@@ -313,7 +285,7 @@ const GameHub = () => {
                                             <div className="mb-4">
                                                 <div className="flex justify-between text-xs text-slate-400 mb-1">
                                                     <span>{levelLabel}</span>
-                                                    <span>Best: {Math.round((prog.best_accuracy || 0) * 100)}%</span>
+                                                    {prog.avg_accuracy != null && <span>Best: {accuracyText(prog.best_accuracy)}</span>}
                                                 </div>
                                                 <div className="w-full bg-slate-100 rounded-full h-2">
                                                     <div
@@ -341,34 +313,21 @@ const GameHub = () => {
                                         </div>
                                     )}
 
-                                    <button
-                                        onClick={() => startGame(game)}
-                                        className={`w-full py-2.5 rounded-lg font-medium transition-all flex items-center justify-center gap-2 text-sm ${prog
-                                            ? 'bg-slate-900 hover:bg-slate-800 text-white'
-                                            : `bg-gradient-to-r ${meta.gradient} text-white hover:opacity-90`
-                                            }`}
-                                    >
-                                        <Play className="w-4 h-4" />
-                                        {prog ? 'Play Again' : 'Start Playing'}
-                                    </button>
-
-                                    <div className="flex gap-2 mt-2">
-                                        {['memory_match', 'day_builder', 'gaze_garden', 'emotion_mirror'].includes(game.id) && (
-                                            <button
-                                                onClick={() => setShowPhaserGame({ gameId: game.id, level: prog?.current_level || 1 })}
-                                                className={`flex-1 py-2 rounded-lg text-xs font-medium transition-colors flex items-center justify-center gap-1.5 ${meta.bgLight} hover:opacity-80 ${meta.textColor}`}
-                                            >
-                                                <Sparkles className="w-3.5 h-3.5" />
-                                                Play Interactive
-                                            </button>
-                                        )}
+                                    <div className="flex gap-2">
+                                        <button
+                                            onClick={() => startGame(game)}
+                                            className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-opacity flex items-center justify-center gap-2 bg-gradient-to-r ${meta.gradient} text-white hover:opacity-90`}
+                                        >
+                                            <Play className="w-4 h-4" />
+                                            Play
+                                        </button>
                                         {prog && (
                                             <button
-                                                onClick={() => setShowReplay(prog.game_id)}
-                                                className="flex-1 py-2 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors flex items-center justify-center gap-1.5"
+                                                onClick={() => setShowReplay(game)}
+                                                className="px-4 py-2 rounded-lg text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-600 transition-colors flex items-center justify-center gap-1.5"
                                             >
                                                 <History className="w-3.5 h-3.5" />
-                                                View Replay
+                                                Past sessions
                                             </button>
                                         )}
                                     </div>
@@ -399,105 +358,11 @@ const GameHub = () => {
                                     <p className="text-xs text-slate-400">{cat.sessions} sessions • {Math.round(cat.total_time / 60)}min total</p>
                                 </div>
                                 <div className="text-right">
-                                    <p className="text-lg font-bold text-slate-900">{Math.round((cat.avg_accuracy || 0) * 100)}%</p>
+                                    <p className="text-lg font-bold text-slate-900">{accuracyText(cat.avg_accuracy)}</p>
                                     <p className="text-xs text-slate-400">accuracy</p>
                                 </div>
                             </div>
                         ))}
-                    </div>
-                </div>
-            )}
-
-            {/* Play / Submit Session Modal */}
-            {showPlayModal && selectedGame && (
-                <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-4 backdrop-blur-sm" onClick={() => setShowPlayModal(false)}>
-                    <div className="bg-white rounded-2xl shadow-xl w-full max-w-md" onClick={e => e.stopPropagation()}>
-                        <div className={`bg-gradient-to-r ${getGameMeta(selectedGame.id).gradient} p-5 rounded-t-2xl text-white`}>
-                            <div className="flex items-center gap-3">
-                                <div className="text-4xl">{getGameMeta(selectedGame.id).emoji}</div>
-                                <div>
-                                    <h3 className="text-xl font-bold">{selectedGame.name}</h3>
-                                    <p className="text-white/80 text-sm">{selectedGame.description}</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div className="p-5 space-y-4">
-                            <div className="bg-amber-50 rounded-xl p-3 flex items-start gap-2">
-                                <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
-                                <p className="text-xs text-amber-700">
-                                    <strong>Demo Mode:</strong> In the full version, this would launch an interactive Phaser game. For now, adjust the simulated results below and submit.
-                                </p>
-                            </div>
-
-                            <div className="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label className="block text-sm font-medium text-slate-700 mb-1">Accuracy</label>
-                                    <input
-                                        type="range" min="0" max="100" step="5"
-                                        value={Math.round(gameResult.accuracy_score * 100)}
-                                        onChange={e => setGameResult({ ...gameResult, accuracy_score: parseInt(e.target.value) / 100 })}
-                                        className="w-full accent-primary-600"
-                                    />
-                                    <p className="text-center text-sm font-bold text-slate-900">{Math.round(gameResult.accuracy_score * 100)}%</p>
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-medium text-slate-700 mb-1">Duration (sec)</label>
-                                    <input
-                                        type="number" min="10" max="600"
-                                        value={gameResult.duration_seconds}
-                                        onChange={e => setGameResult({ ...gameResult, duration_seconds: parseInt(e.target.value) || 60 })}
-                                        className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-medium text-slate-700 mb-1">Level</label>
-                                    <input
-                                        type="number" min="1" max={selectedGame.max_level}
-                                        value={gameResult.level}
-                                        onChange={e => setGameResult({ ...gameResult, level: parseInt(e.target.value) || 1 })}
-                                        className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
-                                    />
-                                </div>
-                                <div>
-                                    <label className="block text-sm font-medium text-slate-700 mb-1">Errors</label>
-                                    <input
-                                        type="number" min="0" max="20"
-                                        value={gameResult.error_count}
-                                        onChange={e => setGameResult({ ...gameResult, error_count: parseInt(e.target.value) || 0 })}
-                                        className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
-                                    />
-                                </div>
-                            </div>
-
-                            {/* Caregiver Co-Play Notes (A5) */}
-                            <div>
-                                <label className="block text-sm font-medium text-slate-700 mb-1 flex items-center gap-1.5">
-                                    <MessageCircle className="w-3.5 h-3.5 text-emerald-500" />
-                                    Caregiver Notes <span className="text-slate-400 font-normal">(optional)</span>
-                                </label>
-                                <textarea
-                                    value={caregiverNotes}
-                                    onChange={e => setCaregiverNotes(e.target.value)}
-                                    placeholder="How did your child respond? Any observations during play...
-• Maintained eye contact longer than usual
-• Needed verbal prompts to stay focused
-• Laughed when matching pairs"
-                                    rows={3}
-                                    className="w-full px-3 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 resize-none"
-                                />
-                                <p className="text-[10px] text-slate-400 mt-1">These observations help your clinician understand your child's engagement during play.</p>
-                            </div>
-
-                            <button
-                                onClick={saveSession}
-                                disabled={submitting}
-                                className="w-full bg-slate-900 hover:bg-slate-800 disabled:bg-slate-300 text-white py-2.5 rounded-lg font-medium transition-colors flex items-center justify-center gap-2"
-                            >
-                                {submitting ? <Loader className="w-4 h-4 animate-spin" /> : <Trophy className="w-4 h-4" />}
-                                {submitting ? 'Saving Session...' : 'Submit Game Session'}
-                            </button>
-                        </div>
                     </div>
                 </div>
             )}
@@ -545,12 +410,13 @@ const GameHub = () => {
                 </div>
             )}
 
-            {/* Session Replay Overlay */}
+            {/* Past Sessions Overlay */}
             {showReplay && (
                 <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
                     <div className="w-full max-w-3xl">
                         <SessionReplayViewer
-                            sessionId={showReplay}
+                            gameId={showReplay.id}
+                            gameName={showReplay.name}
                             onClose={() => setShowReplay(null)}
                         />
                     </div>
@@ -562,7 +428,7 @@ const GameHub = () => {
                 <div className="flex items-start gap-2">
                     <AlertTriangle className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
                     <p className="text-[11px] text-slate-500">
-                        <strong>Therapy Games.</strong> These games are designed to support development, not diagnose conditions. Game performance data feeds into your clinician's analytics dashboard for holistic progress tracking.
+                        <strong>Therapy Games.</strong> These games are for play and practice. They have not been tested as a treatment, and the scores say nothing about a child's development.
                     </p>
                 </div>
             </div>

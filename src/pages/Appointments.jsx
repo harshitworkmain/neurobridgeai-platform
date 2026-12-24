@@ -597,7 +597,7 @@ const Appointments = () => {
                                     value={notesData.follow_up_actions}
                                     onChange={e => setNotesData({ ...notesData, follow_up_actions: e.target.value })}
                                     className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 h-20 resize-none"
-                                    placeholder="Schedule follow-up in 2 weeks&#10;Increase gaze tracking exercises&#10;..."
+                                    placeholder="Schedule follow-up in 2 weeks&#10;Practise taking turns&#10;..."
                                 />
                             </div>
                             <button
@@ -618,7 +618,7 @@ const Appointments = () => {
                 <div className="flex items-start gap-2">
                     <AlertTriangle className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
                     <p className="text-[11px] text-slate-500">
-                        <strong>Teleconsultation Notice.</strong> Video calls are peer-to-peer and not recorded. Session notes are stored securely on-device. This is a support tool, not a replacement for in-person clinical evaluation.
+                        <strong>Teleconsultation Notice.</strong> Video calls are peer-to-peer and not recorded. Session notes are saved on the demo server and other visitors can see them. This is a demo, not a replacement for in-person clinical evaluation.
                     </p>
                 </div>
             </div>

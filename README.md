@@ -1,7 +1,7 @@
 <div align="center">
   <h1>NeuroBridge AI</h1>
   <p><strong>A Full Remote Autism Care Ecosystem</strong></p>
-  <p>AI-powered neurodevelopmental screening, interactive therapy, and clinical intelligence.</p>
+  <p>A demo of support for families of children with developmental differences. Not a medical tool.</p>
 </div>
 
 ![Landing Page](docs/assets/landing-page.png)
@@ -21,29 +21,27 @@ NeuroBridge AI has evolved from a screening tool into a **comprehensive Continuo
 
 ## ✨ Key Features & Modules
 
-### 🧠 1. AI Screening & Risk Assessment
-A robust initial screening tool that uses the device camera to analyze facial and behavioral features.
-- **Real-time Face Analysis:** Uses MediaPipe Face Mesh (468 landmarks) to track expressions.
-- **Hybrid Gaze Tracking:** Iris and nose-based attention scoring to assess focus and eye contact.
-- **Behavioral Questionnaire Fusion:** Multi-modal risk assessment combining AI metrics with standardized questions.
-- **Triage Classification:** Provides severity classification with clinical explanations.
+### 🧠 1. Screening
+Ten questions for a caregiver, with an optional camera experiment.
+- **The result uses only the caregiver's answers.** Three or more concerning answers always give "See a clinician".
+- **Not validated:** the questions were written for this demo and the cut-off is a cautious placeholder.
+- **Camera measurements (experimental):** MediaPipe measures face visibility and direction. They are shown but never change the result.
 
 ![AI Screening](docs/assets/screening-model.png)
 
 ### 🎮 2. Therapy Games
-An interactive hub with 4 custom-built Phaser games designed specifically for neurodevelopmental therapy.
+Four short games to play together. They have not been tested as a treatment.
 - **Memory Match:** Visual memory training with OpenMoji emoji cards, animations, and tiered difficulty.
 - **Day Builder:** ADL (Activities of Daily Living) sequencing using drag-and-drop mechanics to build daily routines.
-- **Emotion Mirror:** Webcam-based emotion matching game that prompts children to mimic expressions.
-- **Gaze Garden:** Sustained attention training using a click-and-hold focus mechanic.
-- **Caregiver Co-Play:** Includes note-taking functionality during games and game session replays.
+- **Emotion Mirror:** Practise facial expressions with the camera as a mirror. It gives no score.
+- **Gaze Garden:** Press and hold seeds until they bloom. It does not track gaze.
+- **Past sessions:** Lists saved results. Move-by-move replay is not available yet.
 
 ![Games Hub](docs/assets/games.png)
 
 ### 📊 3. Clinician Intelligence & Analytics
-A powerful dashboard designed for clinical professionals to monitor patient progress over time.
-- **Patient Trends & Cohort Analytics:** Track engagement, therapy effectiveness, and overall progress.
-- **Regression Alerts:** Automatically detects regressions in skills and alerts the clinician.
+A worklist showing which families' answers raised concerns.
+- **Alerts:** Flags families whose answers advise seeing a clinician, or who report more concerns than before.
 - **Therapy Goal Management:** Set, track, and update domain-based therapy goals.
 - **Recharts-powered Dashboards:** Comprehensive line, area, bar, and radar charts.
 
@@ -54,14 +52,14 @@ A powerful dashboard designed for clinical professionals to monitor patient prog
 ### 👥 4. Community Platform
 A safe, supportive forum for caregivers to share experiences, ask questions, and build a network.
 - **ML Content Moderation:** Integration with TensorFlow.js Toxicity model for automated moderation and profanity filtering.
-- **"Ask a Clinician" Section:** Dedicated category with clinician verification badges.
+- **"Ask a Clinician" Section:** Not staffed in this demo.
 - **Community Features:** Pinned posts, bookmarks, likes, nested comments, and post reporting.
 
 ![Community Platform](docs/assets/community.png)
 
 ### 📹 5. Teleconsultation
 Integrated video calls for remote consultations and therapy sessions.
-- **WebRTC Video Calls:** Uses Socket.IO for signaling and Metered TURN servers for reliable real-time video.
+- **WebRTC Video Calls:** Uses Socket.IO for signaling and an optional TURN server set in `.env`.
 - **Appointment Management:** Weekly calendar grid views for easy scheduling.
 - **Session Notes & Summaries:** Pre-visit clinical snapshots and post-session note keeping.
 
@@ -121,7 +119,7 @@ This project is built with a modern, decoupled architecture capable of seamless 
    ```bash
    cp .env.example .env
    ```
-   *(The default variables are sufficient for local development. If you wish to test Email or Push Notifications, you will need to add SMTP credentials and VAPID keys to the `.env` file).*
+   *(Set `CLINICIAN_ACCESS_CODE` to open the clinician view. Push notifications, email and TURN stay off until you add their settings).*
 
 4. **Start the Backend Server (Port 3001)**
    ```bash
@@ -139,8 +137,17 @@ This project is built with a modern, decoupled architecture capable of seamless 
 
 ---
 
+## ☁️ Hosting on Render
+
+1. **Backend settings:** add `JWT_SECRET` and `CLINICIAN_ACCESS_CODE`. Add the VAPID and TURN settings from `.env.example` if you use them.
+2. **Frontend page refresh:** in the static site's **Redirects/Rewrites** tab, add a **Rewrite** from `/*` to `/index.html`. Without it, opening or refreshing a page such as `/screening` gives a 404 ([Render docs](https://render.com/docs/redirects-rewrites)).
+
+Run the scoring tests with `npm test`.
+
+---
+
 ## 🛡️ License & Disclaimer
 
 This project is part of academic research. All rights reserved.
 
-> ⚠️ **Disclaimer:** NeuroBridge is a continuous remote care and screening support tool. It is **not** a diagnostic instrument. All screening and assessment results are intended to assist caregivers and should be reviewed by a qualified healthcare professional.
+> ⚠️ **Disclaimer:** This is a demo. Do not enter a real child's details. It is **not** a diagnostic instrument. All screening and assessment results are intended to assist caregivers and should be reviewed by a qualified healthcare professional.

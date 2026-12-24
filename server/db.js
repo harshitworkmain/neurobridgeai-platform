@@ -517,6 +517,16 @@ function initDb() {
     console.warn('Migration check failed:', e.message);
   }
 
+  // Older versions mixed unvalidated camera numbers into the score. Those scores must not
+  // be compared with today's questionnaire results, so they are moved into the notes.
+  db.exec(`
+    UPDATE screenings
+    SET notes = COALESCE(notes || ' | ', '') || 'old score: ' || overall_score || ', ' || COALESCE(risk_level, ''),
+        overall_score = NULL, risk_level = 'Not assessed', triage_level = 'incomplete', triage_color = 'gray',
+        explanations_json = NULL
+    WHERE overall_score IS NOT NULL AND (fusion_mode IS NULL OR fusion_mode <> 'questionnaire')
+  `);
+
   // Seed default user if not exists
   const stmt = db.prepare('SELECT count(*) as count FROM users');
   const result = stmt.get();
@@ -535,24 +545,25 @@ function initDb() {
 }
 
 function seedGames() {
-  const gameCount = db.prepare('SELECT count(*) as count FROM games').get();
-  if (gameCount.count > 0) return;
-
-  console.log('Seeding therapy games...');
+  // Also refreshes the wording and level count in databases made by older versions
   const insert = db.prepare(`
     INSERT INTO games (id, name, category, target_skill, description, min_age, max_age, max_level)
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET
+      target_skill = excluded.target_skill,
+      description = excluded.description,
+      max_level = excluded.max_level
   `);
 
   const games = [
-    ['gaze_garden', 'Gaze Garden', 'attention', 'Sustained attention & gaze fixation',
-      'Flowers grow where you look! Keep your gaze steady on target zones to water the plants.', 3, 10, 5],
-    ['emotion_mirror', 'Emotion Mirror', 'emotion', 'Facial expression identification',
-      'Can you match the emotion? See a feeling, then show it on your face!', 4, 12, 5],
+    ['gaze_garden', 'Gaze Garden', 'attention', 'Steady touch & patience',
+      'Press and hold each seed until it blooms.', 3, 10, 4],
+    ['emotion_mirror', 'Emotion Mirror', 'emotion', 'Practising facial expressions',
+      'See a feeling, then try to show it on your face. This game does not give a score.', 4, 12, 4],
     ['day_builder', 'Day Builder', 'daily_living', 'ADL skills & sequencing',
-      'Put the daily activities in the right order. Build your perfect day!', 3, 8, 5],
+      'Put the daily activities in the right order. Build your perfect day!', 3, 8, 4],
     ['memory_match', 'Memory Match', 'memory', 'Visual memory & pattern recognition',
-      'Find the matching pairs! Flip cards and remember where each picture is.', 3, 12, 5]
+      'Find the matching pairs! Flip cards and remember where each picture is.', 3, 12, 4]
   ];
 
   const insertMany = db.transaction(() => {
@@ -561,6 +572,7 @@ function seedGames() {
     }
   });
   insertMany();
+  db.exec('UPDATE game_progress SET current_level = 4 WHERE current_level > 4');
 }
 
 function seedCommunityCategories() {
@@ -579,9 +591,9 @@ function seedCommunityCategories() {
     ['daily_challenges', 'Daily Challenges', 'Discuss everyday hurdles and solutions', '💪', 3],
     ['sensory_tools', 'Sensory Tools', 'Recommendations for sensory-friendly products and environments', '🎧', 4],
     ['school_tips', 'School & Education', 'IEP advice, school accommodations, and learning support', '📚', 5],
-    ['teen_life', 'Teen & Adult Life', 'Topics for older individuals on the spectrum', '🌟', 6],
-    ['research_corner', 'Research Corner', 'Share and discuss latest ASD research', '🔬', 7],
-    ['ask_clinician', 'Ask a Clinician', 'Get verified answers from qualified professionals', '⚕️', 8]
+    ['teen_life', 'Teen & Adult Life', 'Topics for older children, teens and adults', '🌟', 6],
+    ['research_corner', 'Research Corner', 'Share and discuss research, with a link to the source', '🔬', 7],
+    ['ask_clinician', 'Ask a Clinician', 'Not staffed in this demo. Please ask your child\'s doctor.', '⚕️', 8]
   ];
 
   const insertMany = db.transaction(() => {
@@ -592,7 +604,26 @@ function seedCommunityCategories() {
   insertMany();
 }
 
+// Earlier versions seeded invented parent stories, a fictional clinician and an unsourced
+// study as if they were real. Hide them in any database that still has them.
+const INVENTED_POSTS = [
+  '📌 How "Ask a Clinician" Works',
+  'Morning routine visual schedule that changed our lives',
+  'Grocery store strategies for sensory-sensitive kids',
+  '🎉 First time my daughter said "I love you"',
+  'Memory Match game streak — 5 days and counting!',
+  'Meltdown at the park — what I learned',
+  'Sleep struggles — what actually works?',
+  'Our top 5 sensory tools under $20',
+  'IEP meeting tips from a parent who\'s been through 12 of them',
+  'New study: Early intervention outcomes at 5-year follow-up',
+  'Is it normal for progress to "plateau" after initial gains?'
+];
+
 function seedCommunityPosts() {
+  const hide = db.prepare("UPDATE community_posts SET status = 'removed' WHERE title = ? AND status <> 'removed'");
+  for (const title of INVENTED_POSTS) hide.run(title);
+
   const postCount = db.prepare('SELECT count(*) as count FROM community_posts').get();
   if (postCount.count > 0) return;
 
@@ -608,64 +639,17 @@ function seedCommunityPosts() {
     systemUserId = result.lastInsertRowid;
   }
 
-  const clinicianUser = db.prepare('SELECT id FROM users WHERE role = ?').get('clinician');
-  let clinicianId = clinicianUser?.id;
-  if (!clinicianId) {
-    const result = db.prepare('INSERT INTO users (name, age_string, parent_email, role, display_name) VALUES (?, ?, ?, ?, ?)').run(
-      'Dr. Emily Carter', '', 'dr.carter@neurobridge.ai', 'clinician', 'Dr. Carter'
-    );
-    clinicianId = result.lastInsertRowid;
-  }
-
   const insertPost = db.prepare(`
     INSERT INTO community_posts (author_id, category_id, title, content, is_pinned, is_verified, verified_by, status)
     VALUES (?, ?, ?, ?, ?, ?, ?, 'active')
   `);
 
   const seedPosts = [
-    // Pinned Welcome Posts
     [systemUserId, 'parenting_tips', '📌 Welcome to NeuroBridge Community!',
-      'Welcome to NeuroBridge Community — a safe space for families, therapists, and researchers navigating the autism spectrum together.\n\n🛡️ **Community Guidelines:**\n- Be kind and respectful. Everyone is at a different point in their journey.\n- Share what works for YOUR family — avoid absolute medical advice.\n- Use the "Ask a Clinician" category for medical questions.\n- Report anything that feels unsafe using the flag button.\n\nWe\'re glad you\'re here. 💛', 1, 0, null],
+      'This is a demo community. Nobody checks these posts, and no clinicians answer here.\n\n**Please:**\n- Be kind and respectful.\n- Do not share a child\'s name, photo, school or medical details.\n- Use the flag button on anything that feels unsafe.\n\nFor medical questions, talk to your child\'s doctor.', 1, 0, null],
 
-    [systemUserId, 'ask_clinician', '📌 How "Ask a Clinician" Works',
-      'This category is special — **only verified clinicians can respond** to ensure medical accuracy.\n\n**How to ask a question:**\n1. Post your question here with as much context as you\'re comfortable sharing.\n2. A verified clinician will respond, usually within 24-48 hours.\n3. Clinician responses are marked with a ✅ badge.\n\n⚠️ **Important:** Answers here are informational, not diagnostic. Always consult your child\'s care team for specific medical decisions.\n\nLet\'s support each other! 🧠', 1, 1, clinicianId],
-
-    // Parenting Tips
-    [1, 'parenting_tips', 'Morning routine visual schedule that changed our lives',
-      'We struggled with mornings for months — transitions were the worst part of the day. Then I made a simple laminated visual schedule with velcro icons:\n\n1. 🌅 Wake up\n2. 🚿 Bathroom\n3. 👕 Get dressed\n4. 🥣 Breakfast\n5. 🎒 Backpack ready\n6. 🚗 Go time!\n\nMy son (5yo, ASD level 2) now goes through it independently most days. The predictability really helps. We use the "Day Builder" game on NeuroBridge to practice sequencing too!\n\nHas anyone else found visual schedules helpful? What format works for you?', 0, 0, null],
-
-    [1, 'parenting_tips', 'Grocery store strategies for sensory-sensitive kids',
-      'Grocery shopping used to be our biggest trigger. Here\'s what finally worked:\n\n- 🎧 Noise-cancelling headphones are non-negotiable\n- 📋 Visual list with pictures of items (he helps check them off)\n- ⏰ Go during off-peak hours (Tuesday 10am is our sweet spot)\n- 🍎 Let him pick ONE surprise item as a reward\n- 🚗 Always have the car as an escape plan\n\nIt\'s not perfect every time, but it went from impossible to manageable. Progress! 💪', 0, 0, null],
-
-    // Therapy Wins
-    [1, 'therapy_wins', '🎉 First time my daughter said "I love you"',
-      'I know this might seem small to some parents, but after 3 years of speech therapy... my daughter (6yo) said "I love you mama" completely unprompted today.\n\nI ugly cried in the kitchen. 😭💛\n\nFor any parent in the early days feeling like progress is invisible — keep going. It\'s happening even when you can\'t see it. The NeuroBridge screening actually showed her engagement scores improving over the last 6 months, which gave us hope even before this moment.\n\nCelebrate every win, no matter how small. 🎉', 0, 0, null],
-
-    [1, 'therapy_wins', 'Memory Match game streak — 5 days and counting!',
-      'My son has been playing the Memory Match game on NeuroBridge for 5 days straight now! 🔥\n\nHis accuracy went from 45% to 72% and he\'s so proud of his streak badge. The adaptive difficulty is perfect — it\'s challenging enough to keep him engaged but not so hard he gets frustrated.\n\nAnyone else\'s kids getting into the therapy games? Which ones are favorites?', 0, 0, null],
-
-    // Daily Challenges
-    [1, 'daily_challenges', 'Meltdown at the park — what I learned',
-      'Bad day today. Full meltdown at the park because another kid took the swing he wanted. 30 minutes of screaming.\n\nWhat I\'m reminding myself:\n- It\'s not a reflection of my parenting\n- He\'s communicating the only way he can right now\n- Tomorrow is a new day\n- The progress we\'ve made doesn\'t disappear because of one bad moment\n\nSending solidarity to anyone else who had a tough day today. We\'re doing harder work than most people realize. ❤️', 0, 0, null],
-
-    [1, 'daily_challenges', 'Sleep struggles — what actually works?',
-      'We\'ve been battling bedtime for weeks. My son (7yo) takes 90+ minutes to fall asleep some nights. We\'ve tried:\n\n- Weighted blanket (helps a little)\n- White noise machine (he likes ocean sounds)\n- Strict no-screens after 7pm\n- Melatonin (asking clinician about this)\n\nWhat has worked for your family? I\'m especially curious about the "Calm Cloud" breathing exercises I\'ve seen mentioned — is that coming to NeuroBridge?', 0, 0, null],
-
-    // Sensory Tools
-    [1, 'sensory_tools', 'Our top 5 sensory tools under $20',
-      'After 2 years of trial and error, here are our family\'s MVP sensory tools:\n\n1. **Pop-it fidget** ($5) — constant companion\n2. **Chewelry necklace** ($12) — saved us from chewed shirt collars\n3. **Kinetic sand** ($8) — the only thing that calms him down consistently\n4. **Compression vest** ($18) — wearing it during homework = game changer\n5. **Timer cube** ($15) — visual countdown for transitions\n\nTotal: Under $60 for tools we use literally every day. What are your must-haves?', 0, 0, null],
-
-    // School & Education
-    [1, 'school_tips', 'IEP meeting tips from a parent who\'s been through 12 of them',
-      'Year 4 of IEP meetings and I finally feel like I know what I\'m doing. My tips:\n\n📝 **Before the meeting:**\n- Request draft IEP 5 days ahead (it\'s your RIGHT)\n- Bring your own data (NeuroBridge progress reports are great for this)\n- Write down your top 3 priorities\n\n🗣️ **During the meeting:**\n- You can say "I need time to think about that"\n- Ask "How will this be measured?"\n- Request everything in writing\n\n💪 **Remember:**\n- You are an equal member of the IEP team\n- You can bring an advocate\n- Nothing is final until YOU sign\n\nDon\'t be afraid to push back. You know your child best.', 0, 0, null],
-
-    // Research Corner
-    [clinicianId, 'research_corner', 'New study: Early intervention outcomes at 5-year follow-up',
-      'Sharing an interesting study from JAMA Pediatrics (2025):\n\n**Key findings:**\n- Children who received ABA + developmental therapy before age 3 showed 40% better adaptive behavior scores at age 8 compared to therapy started after age 5\n- Even "low-intensity" early intervention (10 hrs/week) showed significant benefits\n- Parent-mediated approaches were nearly as effective as clinic-based ones\n\n**What this means for families:**\nEarly screening matters. If you\'re using NeuroBridge\'s screening tools and getting early indicators, that data can help make the case for early intervention with your pediatrician.\n\n*Note: This is a summary for educational purposes. Always discuss treatment decisions with your child\'s care team.*', 0, 1, clinicianId],
-
-    // Ask a Clinician
-    [1, 'ask_clinician', 'Is it normal for progress to "plateau" after initial gains?',
-      'My daughter (4yo, diagnosed at 2.5) made amazing progress in her first year of therapy — eye contact improved, started using PECS, fewer meltdowns.\n\nBut the last 3 months feel like we\'re stuck. Her NeuroBridge screening scores are stable but not improving. Is this normal? Should we change our approach?\n\nFeeling discouraged and would appreciate a clinician\'s perspective. 🙏', 0, 0, null],
+    [systemUserId, 'parenting_tips', 'Example post: a picture schedule for mornings',
+      'This is an example written by the NeuroBridge team, not a real family\'s story.\n\nSome families put pictures of the morning steps in order, such as wake up, get dressed, eat breakfast and pack the bag. The Day Builder game practises the same idea.\n\nWhat would you like to ask other families?', 0, 0, null]
   ];
 
   const insertMany = db.transaction(() => {

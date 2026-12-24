@@ -1,18 +1,10 @@
 /**
- * NeuroBridge AI — Metrics Intelligence Engine
- * 
- * Structured behavioral biomarker analysis pipeline.
- * Replaces heatmap-based inference with temporal metrics analysis.
- * 
- * Features:
- *   - Temporal feature extraction (variance, trend, saccades)
- *   - Multi-factor risk scoring
- *   - Session quality validation
- *   - Behavioral questionnaire fusion
- *   - Clinician explanation generation
- *   - Triage classification
- * 
- * DISCLAIMER: Decision-support tool only. Not a diagnostic instrument.
+ * NeuroBridge AI: screening rules
+ *
+ * The result comes only from the caregiver's answers. The camera measurements
+ * are experimental: they are described, stored and shown, but never scored.
+ *
+ * Not a diagnostic instrument, and not clinically validated.
  */
 
 // ============================================
@@ -28,17 +20,17 @@
 export function extractTemporalFeatures(series, fps = 30) {
     if (!series || series.length < 10) {
         return {
-            mean: 50,
+            mean: null,
             variance: 0,
             std_dev: 0,
             trend_slope: 0,
             saccade_frequency: 0,
             attention_drops: 0,
             sustained_attention_ratio: 0,
-            first_half_mean: 50,
-            second_half_mean: 50,
-            peak_attention: 50,
-            min_attention: 50,
+            first_half_mean: null,
+            second_half_mean: null,
+            peak_attention: null,
+            min_attention: null,
             range: 0
         };
     }
@@ -105,6 +97,18 @@ export function extractTemporalFeatures(series, fps = 30) {
  * @returns {Object} Quality assessment
  */
 export function assessSessionQuality(metrics) {
+    if (!(metrics.total_frames > 0)) {
+        return {
+            camera_used: false,
+            quality_score: null,
+            is_reliable: false,
+            quality_label: null,
+            flags: [],
+            face_presence: null,
+            session_duration: metrics.session_duration ?? null
+        };
+    }
+
     const flags = [];
     let qualityScore = 100;
 
@@ -116,7 +120,7 @@ export function assessSessionQuality(metrics) {
         flags.push({
             type: 'low_face_presence',
             severity: 'high',
-            message: `Face detected in only ${Math.round(facePresence * 100)}% of frames. Results may be unreliable.`,
+            message: `Face detected in only ${Math.round(facePresence * 100)}% of frames. The camera measurements should be ignored.`,
             detail: 'Ensure child is facing camera with adequate lighting.'
         });
         qualityScore -= 30;
@@ -137,7 +141,7 @@ export function assessSessionQuality(metrics) {
             type: 'very_short_session',
             severity: 'high',
             message: `Session lasted only ${Math.round(durationSec)} seconds. Minimum 10 seconds recommended.`,
-            detail: 'Longer sessions provide more reliable data.'
+            detail: 'The recording was too short to measure anything.'
         });
         qualityScore -= 25;
     } else if (durationSec < 15) {
@@ -145,7 +149,7 @@ export function assessSessionQuality(metrics) {
             type: 'short_session',
             severity: 'medium',
             message: `Session was ${Math.round(durationSec)} seconds. 15+ seconds recommended.`,
-            detail: 'Consider running a longer session for better accuracy.'
+            detail: 'Try a longer recording.'
         });
         qualityScore -= 10;
     }
@@ -164,27 +168,13 @@ export function assessSessionQuality(metrics) {
         qualityScore -= 15;
     }
 
-    // 4. Low light check (> 30% frames)
-    const lowLightRatio = metrics.total_frames > 0
-        ? ((metrics.low_light_frames != null ? metrics.low_light_frames : 0)) / metrics.total_frames
-        : 0;
-    if (lowLightRatio > 0.30) {
-        flags.push({
-            type: 'low_light',
-            severity: 'medium',
-            message: `Low lighting detected in ${Math.round(lowLightRatio * 100)}% of frames.`,
-            detail: 'Ensure the room is well-lit for accurate face tracking.'
-        });
-        qualityScore -= 15;
-    }
-
-    // 5. Insufficient data points
+    // 4. Insufficient data points
     const totalFrames = (metrics.total_frames != null) ? metrics.total_frames : 0;
     if (totalFrames < 100) {
         flags.push({
             type: 'insufficient_data',
             severity: 'medium',
-            message: `Only ${totalFrames} frames captured. More data improves accuracy.`,
+            message: `Only ${totalFrames} frames captured.`,
             detail: 'Try to maintain a stable camera feed throughout the session.'
         });
         qualityScore -= 10;
@@ -194,6 +184,7 @@ export function assessSessionQuality(metrics) {
     const isReliable = qualityScore >= 60 && flags.filter(f => f.severity === 'high').length === 0;
 
     return {
+        camera_used: true,
         quality_score: qualityScore,
         is_reliable: isReliable,
         quality_label: qualityScore >= 80 ? 'High' : qualityScore >= 60 ? 'Moderate' : 'Low',
@@ -204,103 +195,30 @@ export function assessSessionQuality(metrics) {
 }
 
 // ============================================
-// RISK SCORING MODEL
+// CAMERA MEASUREMENTS (experimental)
 // ============================================
 
 /**
- * Compute multi-factor risk score from structured metrics.
- * 
- * Model:
- *   VisionScore     = normalize(attention_variance)          — higher variance = higher risk
- *   EngagementScore = 1 - engagement                         — lower engagement = higher risk
- *   StabilityScore  = 1 - face_presence                      — lower presence = higher risk
- *   FixationScore   = 1 - normalize(fixation_avg)            — lower fixation = higher risk
- * 
- *   FinalRisk = 0.30*VisionScore + 0.30*EngagementScore + 0.20*StabilityScore + 0.20*FixationScore
- * 
- * @param {Object} metrics - Structured metrics from frontend + temporal features
- * @returns {Object} Risk assessment with component scores
+ * What the camera measured, as plain numbers. No judgement about the child.
+ * @param {Object} metrics - Session metrics from frontend
+ * @returns {Object|null} null when the camera was not used
  */
-export function computeRiskScore(metrics) {
-    const temporalFeatures = extractTemporalFeatures(metrics.attention_series);
-    const noseFeatures = extractTemporalFeatures(metrics.nose_attention_series);
-    const irisFeatures = extractTemporalFeatures(metrics.iris_attention_series);
-
-    // Vision Score: based on attention variance (normalized 0-1)
-    // High variance in attention = scattered gaze = higher risk
-    // Typical variance range: 0 (perfect focus) to ~2500 (max for 0-100 scale)
-    const maxExpectedVariance = 1500;
-    const visionScore = Math.min(1, temporalFeatures.variance / maxExpectedVariance);
-
-    // Engagement Score: fraction of time with attention > 60
-    // Low engagement = higher risk
-    const engagement = (metrics.engagement != null) ? metrics.engagement : temporalFeatures.sustained_attention_ratio;
-    const engagementRisk = 1 - engagement;
-
-    // Stability Score: based on face presence
-    const facePresence = (metrics.face_presence != null) ? metrics.face_presence : 1;
-    const stabilityRisk = 1 - facePresence;
-
-    // Fixation Score: based on average fixation duration
-    // Typical fixation: 1-3 seconds; lower = more scattered
-    const fixationAvg = (metrics.fixation_avg != null) ? metrics.fixation_avg : 1.5;
-    const maxFixation = 3.0; // 3 seconds is "good" sustained fixation
-    const fixationNormalized = Math.min(1, fixationAvg / maxFixation);
-    const fixationRisk = 1 - fixationNormalized;
-
-    // Ensemble risk score (0-100)
-    const rawRisk = (
-        0.30 * visionScore +
-        0.30 * engagementRisk +
-        0.20 * stabilityRisk +
-        0.20 * fixationRisk
-    );
-    const finalRiskScore = Math.round(rawRisk * 100);
-
-    // Determine risk level
-    let riskLevel;
-    if (finalRiskScore > 70) riskLevel = 'High';
-    else if (finalRiskScore > 40) riskLevel = 'Medium';
-    else riskLevel = 'Low';
-
-    // Saccade-based adjustment: very high saccade frequency adds to risk
-    let saccadeAdjustment = 0;
-    if (temporalFeatures.saccade_frequency > 3) {
-        saccadeAdjustment = Math.min(10, Math.round((temporalFeatures.saccade_frequency - 3) * 3));
-    }
-
-    const adjustedRiskScore = Math.min(100, finalRiskScore + saccadeAdjustment);
-
+export function measureCamera(metrics) {
+    if (!(metrics.total_frames > 0)) return null;
+    const fps = metrics.session_duration > 0 ? metrics.total_frames / metrics.session_duration : undefined;
     return {
-        overall_score: adjustedRiskScore,
-        risk_level: riskLevel,
-        component_scores: {
-            vision_risk: parseFloat((visionScore * 100).toFixed(1)),
-            engagement_risk: parseFloat((engagementRisk * 100).toFixed(1)),
-            stability_risk: parseFloat((stabilityRisk * 100).toFixed(1)),
-            fixation_risk: parseFloat((fixationRisk * 100).toFixed(1)),
-            saccade_adjustment: saccadeAdjustment
-        },
-        weights: {
-            vision: 0.30,
-            engagement: 0.30,
-            stability: 0.20,
-            fixation: 0.20
-        },
-        temporal_features: temporalFeatures,
-        nose_features: noseFeatures,
-        iris_features: irisFeatures
+        facing_camera: extractTemporalFeatures(metrics.attention_series, fps).mean, // 0-100 index
+        steady_seconds: metrics.fixation_avg ?? null // null = never measured, not "zero"
     };
 }
 
-
 // ============================================
-// BEHAVIORAL QUESTIONNAIRE FUSION
+// BEHAVIORAL QUESTIONNAIRE
 // ============================================
 
 /**
- * M-CHAT-R/F inspired behavioral questionnaire items.
- * 10 yes/no items covering key developmental markers.
+ * 10 yes/no questions written for this demo.
+ * This is NOT a validated screening test. Phase 2 of the plan replaces it with one.
  */
 export const BEHAVIORAL_QUESTIONNAIRE = [
     {
@@ -365,6 +283,10 @@ export const BEHAVIORAL_QUESTIONNAIRE = [
     }
 ];
 
+// Concerning answers needed before the advice moves from "talk to" to "see" a clinician.
+// A cautious placeholder, not a validated cut-off: a clinician must set the real one.
+const CONCERNS_FOR_HIGH = 3;
+
 /**
  * Score behavioral questionnaire responses.
  * @param {Object} responses - Map of question_id → 'yes'|'no'
@@ -381,7 +303,7 @@ export function scoreBehavioralQuestionnaire(responses) {
 
     for (const item of BEHAVIORAL_QUESTIONNAIRE) {
         const answer = responses[item.id];
-        if (answer === undefined || answer === null) continue;
+        if (answer !== 'yes' && answer !== 'no') continue; // anything else counts as unanswered
 
         totalAnswered++;
         const isRisk = (item.risk_if === 'no' && answer === 'no') ||
@@ -415,65 +337,39 @@ export function scoreBehavioralQuestionnaire(responses) {
         behavior_score: parseFloat(behaviorScore.toFixed(3)),
         risk_count: riskCount,
         total_answered: totalAnswered,
-        domain_severity: domainSeverity,
-        risk_level: behaviorScore > 0.5 ? 'High' : behaviorScore > 0.25 ? 'Moderate' : 'Low'
+        domain_severity: domainSeverity
     };
 }
 
 /**
- * Fuse vision-temporal and behavioral scores into final risk.
- * 
- * FinalRisk = 0.40 * VisionTemporalScore + 0.30 * BehavioralScore + 0.30 * EngagementScore
- * 
- * @param {Object} visionRisk - Risk from computeRiskScore
+ * Decide the screening result.
+ *
+ * Only the caregiver's answers count. The camera measurements have never been
+ * validated against a clinical assessment, so they are stored and shown but
+ * cannot raise, lower or replace the result.
+ *
  * @param {Object|null} behavioralResult - Result from scoreBehavioralQuestionnaire
- * @returns {Object} Fused risk assessment
+ * @returns {Object} { overall_score, risk_level, fusion_mode }
+ *   overall_score is the share of answered questions that raise a concern (0-100),
+ *   or null when there are not enough answers to say anything.
  */
-export function fuseRiskScores(visionRisk, behavioralResult) {
-    const visionTemporalScore = visionRisk.overall_score / 100;
-
-    // Engagement from component scores
-    const engagementRisk = visionRisk.component_scores.engagement_risk / 100;
-
+export function scoreScreening(behavioralResult) {
     if (!behavioralResult) {
-        // No behavioral data — fall back to vision-only scoring
-        return {
-            fused_score: visionRisk.overall_score,
-            risk_level: visionRisk.risk_level,
-            fusion_mode: 'vision_only',
-            components: {
-                vision_temporal: visionRisk.overall_score,
-                behavioral: null,
-                engagement: Math.round(engagementRisk * 100)
-            },
-            weights_used: { vision: 1.0, behavioral: 0, engagement: 0 }
-        };
+        return { overall_score: null, risk_level: 'Not assessed', fusion_mode: 'camera_only' };
     }
 
-    const behavioralScore = behavioralResult.behavior_score;
+    const { risk_count, total_answered } = behavioralResult;
+    const complete = total_answered === BEHAVIORAL_QUESTIONNAIRE.length;
 
-    const fusedRaw = (
-        0.40 * visionTemporalScore +
-        0.30 * behavioralScore +
-        0.30 * engagementRisk
-    );
-
-    const fusedScore = Math.round(fusedRaw * 100);
-    let fusedLevel;
-    if (fusedScore > 70) fusedLevel = 'High';
-    else if (fusedScore > 40) fusedLevel = 'Medium';
-    else fusedLevel = 'Low';
+    // Unanswered questions must never look like reassurance.
+    if (risk_count === 0 && !complete) {
+        return { overall_score: null, risk_level: 'Not assessed', fusion_mode: 'questionnaire' };
+    }
 
     return {
-        fused_score: fusedScore,
-        risk_level: fusedLevel,
-        fusion_mode: 'multimodal',
-        components: {
-            vision_temporal: visionRisk.overall_score,
-            behavioral: Math.round(behavioralScore * 100),
-            engagement: Math.round(engagementRisk * 100)
-        },
-        weights_used: { vision: 0.40, behavioral: 0.30, engagement: 0.30 }
+        overall_score: Math.round((risk_count / total_answered) * 100),
+        risk_level: risk_count >= CONCERNS_FOR_HIGH ? 'High' : risk_count > 0 ? 'Medium' : 'Low',
+        fusion_mode: 'questionnaire'
     };
 }
 
@@ -482,144 +378,51 @@ export function fuseRiskScores(visionRisk, behavioralResult) {
 // ============================================
 
 /**
- * Generate human-readable clinical explanations from metrics.
- * @param {Object} riskResult - Result from computeRiskScore
+ * Describe what was recorded, in plain words.
+ * Camera entries state what was measured and never interpret it.
  * @param {Object} qualityResult - Result from assessSessionQuality
  * @param {Object|null} behavioralResult - Result from scoreBehavioralQuestionnaire
- * @returns {string[]} Array of explanation strings
+ * @returns {Object[]} Array of { icon, type, severity, text }
  */
-export function generateExplanations(riskResult, qualityResult, behavioralResult) {
+export function generateExplanations(qualityResult, behavioralResult) {
     const explanations = [];
-    const { temporal_features, component_scores } = riskResult;
 
-    // Attention variance
-    if (temporal_features.variance > 800) {
-        explanations.push({
-            icon: '🔴',
-            type: 'gaze_variability',
-            severity: 'high',
-            text: `High gaze variability detected (σ²=${temporal_features.variance.toFixed(0)}). Attention patterns are significantly scattered, which may indicate difficulty with sustained visual focus.`
-        });
-    } else if (temporal_features.variance > 400) {
-        explanations.push({
-            icon: '🟡',
-            type: 'gaze_variability',
-            severity: 'moderate',
-            text: `Moderate gaze variability observed (σ²=${temporal_features.variance.toFixed(0)}). Some fluctuation in attention stability noted.`
-        });
-    } else {
-        explanations.push({
-            icon: '🟢',
-            type: 'gaze_variability',
-            severity: 'low',
-            text: `Stable gaze patterns observed (σ²=${temporal_features.variance.toFixed(0)}). Visual attention appears appropriately sustained.`
-        });
-    }
-
-    // Engagement
-    if (component_scores.engagement_risk > 60) {
-        explanations.push({
-            icon: '🔴',
-            type: 'engagement',
-            severity: 'high',
-            text: `Reduced sustained attention detected. Engagement ratio: ${(100 - component_scores.engagement_risk).toFixed(0)}%. Child spent limited time with focused gaze on the stimulus.`
-        });
-    } else if (component_scores.engagement_risk > 35) {
-        explanations.push({
-            icon: '🟡',
-            type: 'engagement',
-            severity: 'moderate',
-            text: `Moderate engagement levels. The child showed intermittent focus during the session.`
-        });
-    }
-
-    // Face presence
-    if (qualityResult.face_presence < 0.70) {
-        explanations.push({
-            icon: '🔴',
-            type: 'face_presence',
-            severity: 'high',
-            text: `Frequent face loss detected (present ${Math.round(qualityResult.face_presence * 100)}% of session). This may indicate avoidance or environmental factors.`
-        });
-    }
-
-    // Fixation
-    if (component_scores.fixation_risk > 60) {
-        explanations.push({
-            icon: '🔴',
-            type: 'fixation',
-            severity: 'high',
-            text: `Limited visual fixation observed. Average fixation duration is below typical range, suggesting rapid gaze shifting.`
-        });
-    } else if (component_scores.fixation_risk > 35) {
-        explanations.push({
-            icon: '🟡',
-            type: 'fixation',
-            severity: 'moderate',
-            text: `Fixation duration is in the moderate range. Some difficulty maintaining sustained focus on single points.`
-        });
-    }
-
-    // Saccade frequency
-    if (temporal_features.saccade_frequency > 4) {
-        explanations.push({
-            icon: '🟡',
-            type: 'saccade',
-            severity: 'moderate',
-            text: `Elevated saccadic movement frequency (${temporal_features.saccade_frequency.toFixed(1)}/sec). Rapid gaze shifts may indicate difficulty settling attention.`
-        });
-    }
-
-    // Trend analysis
-    if (temporal_features.trend_slope < -10) {
-        explanations.push({
-            icon: '🟡',
-            type: 'trend',
-            severity: 'moderate',
-            text: `Declining attention trend observed across the session (Δ${temporal_features.trend_slope.toFixed(1)}). Attention decreased in the second half.`
-        });
-    } else if (temporal_features.trend_slope > 10) {
-        explanations.push({
-            icon: '🟢',
-            type: 'trend',
-            severity: 'positive',
-            text: `Improving attention trend observed (Δ+${temporal_features.trend_slope.toFixed(1)}). Child appeared to settle and focus better over time.`
-        });
-    }
-
-    // Behavioral questionnaire findings
     if (behavioralResult) {
-        if (behavioralResult.risk_level === 'High') {
-            explanations.push({
-                icon: '🔴',
+        const { risk_count, total_answered, domain_severity } = behavioralResult;
+        const areas = Object.entries(domain_severity)
+            .filter(([, v]) => v.risk_ratio > 0)
+            .map(([k]) => k.replace(/_/g, ' '));
+
+        explanations.push(risk_count > 0
+            ? {
+                icon: '📝',
                 type: 'behavioral',
-                severity: 'high',
-                text: `Caregiver questionnaire indicates elevated developmental concerns (${behavioralResult.risk_count}/${behavioralResult.total_answered} risk indicators). Domains: ${Object.entries(behavioralResult.domain_severity).filter(([_, v]) => v.severity !== 'Low').map(([k, _]) => k.replace(/_/g, ' ')).join(', ')}.`
-            });
-        } else if (behavioralResult.risk_level === 'Moderate') {
-            explanations.push({
-                icon: '🟡',
+                severity: risk_count >= CONCERNS_FOR_HIGH ? 'high' : 'moderate',
+                text: `${risk_count} of ${total_answered} answers raise a concern. Areas: ${areas.join(', ')}.`
+            }
+            : {
+                icon: '📝',
                 type: 'behavioral',
-                severity: 'moderate',
-                text: `Caregiver questionnaire shows some areas of concern (${behavioralResult.risk_count}/${behavioralResult.total_answered} risk indicators).`
+                severity: 'info',
+                text: `None of the ${total_answered} answers given raise a concern.`
             });
-        } else {
-            explanations.push({
-                icon: '🟢',
-                type: 'behavioral',
-                severity: 'low',
-                text: `Caregiver responses indicate typical developmental behaviors across domains assessed.`
-            });
-        }
     }
 
-    // Session quality caveat
+    if (!qualityResult.camera_used) return explanations;
+
+    explanations.push({
+        icon: '📷',
+        type: 'camera',
+        severity: 'info',
+        text: `Camera (experimental, not part of the result): a face was visible for ${Math.round(qualityResult.face_presence * 100)}% of the ${Math.round(qualityResult.session_duration)}-second recording.`
+    });
+
     if (!qualityResult.is_reliable) {
         explanations.push({
             icon: '⚠️',
             type: 'quality_warning',
             severity: 'warning',
-            text: `Session quality is ${qualityResult.quality_label.toLowerCase()}. Results should be interpreted with caution. Consider re-screening under optimal conditions.`
+            text: 'The camera recording was poor quality, so its measurements should be ignored.'
         });
     }
 
@@ -631,32 +434,42 @@ export function generateExplanations(riskResult, qualityResult, behavioralResult
 // ============================================
 
 /**
- * Classify patient for triage based on risk score.
- * @param {number} riskScore - 0-100 risk score
+ * Turn a screening result into advice.
+ * Every branch leaves the door open to a clinician: this is an unvalidated
+ * questionnaire, so it can point towards an assessment but never away from one.
+ * @param {string} riskLevel - 'High' | 'Medium' | 'Low' | 'Not assessed'
  * @returns {Object} Triage classification
  */
-export function classifyTriage(riskScore) {
-    if (riskScore > 70) {
-        return {
-            level: 'urgent',
-            color: 'red',
-            label: 'Priority Review',
-            recommendation: 'Recommend specialist consultation within 2 weeks. Share detailed report with developmental pediatrician.'
-        };
-    } else if (riskScore > 40) {
-        return {
-            level: 'monitor',
-            color: 'yellow',
-            label: 'Monitor',
-            recommendation: 'Schedule follow-up screening in 4-6 weeks. Implement suggested therapy activities. Watch for progression.'
-        };
-    } else {
-        return {
-            level: 'routine',
-            color: 'green',
-            label: 'Routine',
-            recommendation: 'Continue developmental monitoring. Re-screen at next developmental milestone or in 3 months.'
-        };
+export function classifyTriage(riskLevel) {
+    switch (riskLevel) {
+        case 'High':
+            return {
+                level: 'urgent',
+                color: 'red',
+                label: 'See a clinician',
+                recommendation: 'Several of your answers raise a concern. Please book a visit with a paediatrician or developmental specialist, and take these answers with you.'
+            };
+        case 'Medium':
+            return {
+                level: 'monitor',
+                color: 'yellow',
+                label: 'Talk to a clinician',
+                recommendation: 'At least one of your answers raises a concern. Please talk it through with your child\'s doctor.'
+            };
+        case 'Low':
+            return {
+                level: 'routine',
+                color: 'blue',
+                label: 'No concerns in these answers',
+                recommendation: 'Your answers did not raise a concern, but this short questionnaire cannot rule anything out. If something worries you, see your child\'s doctor.'
+            };
+        default:
+            return {
+                level: 'incomplete',
+                color: 'gray',
+                label: 'No result',
+                recommendation: 'There is not enough information for a result. The camera alone cannot give one. Please complete the questionnaire, or see your child\'s doctor if something worries you.'
+            };
     }
 }
 
@@ -670,7 +483,8 @@ export function classifyTriage(riskScore) {
  * @returns {Object|null} Regression alert or null
  */
 export function detectRegression(sessions) {
-    if (!sessions || sessions.length < 3) return null;
+    sessions = (sessions || []).filter(s => s.overall_score != null);
+    if (sessions.length < 3) return null;
 
     // Check last 3 sessions for declining trend
     const recent3 = sessions.slice(0, 3); // Newest first
@@ -686,8 +500,8 @@ export function detectRegression(sessions) {
         return {
             type: 'regression',
             severity: delta > 25 ? 'high' : 'moderate',
-            message: `Risk score has increased across the last ${recent3.length} sessions (${scores.reverse().join(' → ')}). This may indicate developmental regression.`,
-            recommendation: 'Consider scheduling a follow-up assessment and discussing with the care team.',
+            message: `More answers raised a concern over the last ${recent3.length} questionnaires (${scores.reverse().join('% → ')}%).`,
+            recommendation: 'Please talk to your child\'s doctor, especially if your child has lost skills they had before.',
             delta: Math.round(delta),
             sessions: recent3.map(s => ({
                 id: s.id,
@@ -696,22 +510,6 @@ export function detectRegression(sessions) {
                 risk: s.risk_level
             }))
         };
-    }
-
-    // Check attention-specific regression
-    const attentionScores = recent3.map(s => s.attention_metric).filter(v => v != null);
-    if (attentionScores.length >= 3) {
-        const attAvg = (attentionScores[1] + attentionScores[2]) / 2;
-        const attDelta = attentionScores[0] - attAvg;
-        if (attDelta < -15) {
-            return {
-                type: 'attention_regression',
-                severity: 'moderate',
-                message: `Attention scores have declined by ${Math.abs(Math.round(attDelta))}% compared to recent sessions.`,
-                recommendation: 'Monitor attention patterns in daily activities. Consider environmental adjustments.',
-                delta: Math.round(attDelta)
-            };
-        }
     }
 
     return null;
@@ -730,38 +528,31 @@ export function runFullAnalysis(sessionData) {
     // 1. Quality Assessment
     const quality = assessSessionQuality(sessionData);
 
-    // 2. Risk Scoring (from structured metrics)
-    const riskResult = computeRiskScore(sessionData);
+    // 2. Camera measurements (never scored)
+    const camera = measureCamera(sessionData);
 
-    // 3. Behavioral Fusion (if questionnaire data provided)
+    // 3. Caregiver's answers
     const behavioralResult = sessionData.questionnaire_responses
         ? scoreBehavioralQuestionnaire(sessionData.questionnaire_responses)
         : null;
 
-    // 4. Fused Score
-    const fusedResult = fuseRiskScores(riskResult, behavioralResult);
+    // 4. Result (questionnaire only)
+    const result = scoreScreening(behavioralResult);
 
     // 5. Explanations
-    const explanations = generateExplanations(riskResult, quality, behavioralResult);
+    const explanations = generateExplanations(quality, behavioralResult);
 
     // 6. Triage
-    const triage = classifyTriage(fusedResult.fused_score);
+    const triage = classifyTriage(result.risk_level);
 
     return {
-        // Core scores
-        overall_score: fusedResult.fused_score,
-        risk_level: fusedResult.risk_level,
-        fusion_mode: fusedResult.fusion_mode,
+        // Result
+        overall_score: result.overall_score,
+        risk_level: result.risk_level,
+        fusion_mode: result.fusion_mode,
 
-        // Component breakdown
-        component_scores: riskResult.component_scores,
-        fusion_components: fusedResult.components,
-        weights: fusedResult.weights_used,
-
-        // Temporal analysis
-        temporal_features: riskResult.temporal_features,
-        nose_features: riskResult.nose_features,
-        iris_features: riskResult.iris_features,
+        // Camera measurements (experimental, not part of the result)
+        camera,
 
         // Quality
         quality,
@@ -774,7 +565,7 @@ export function runFullAnalysis(sessionData) {
         triage,
 
         // Metadata
-        analysis_version: '2.0',
+        analysis_version: '3.0',
         analyzed_at: new Date().toISOString()
     };
 }

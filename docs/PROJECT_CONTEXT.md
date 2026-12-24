@@ -85,14 +85,13 @@ neurobridge/
 │   │   ├── Therapy.jsx        # Personalized therapy plans
 │   │   ├── Progress.jsx       # Longitudinal tracking charts
 │   │   ├── Community.jsx      # Parent support community
-│   │   ├── Clinician.jsx      # Clinician dashboard (password: admin123)
+│   │   ├── Clinician.jsx      # Clinician dashboard (code checked by the server)
 │   │   └── Consent.jsx        # Parental consent flow
 │   └── utils/
 │       ├── mockApi.js         # API proxy layer
 │       └── mockData.js        # Sample data
 ├── package.json
 ├── vite.config.js
-├── tailwind.config.js
 └── node-v22.12.0-linux-x64/   # Local Node.js installation
 ```
 
@@ -174,7 +173,7 @@ npm run dev
 **Access Points:**
 - Frontend: `http://localhost:5173`
 - Backend API: `http://localhost:3001`
-- Clinician Login: Code is `admin123`
+- Clinician Login: the code in `CLINICIAN_ACCESS_CODE` in your `.env`
 
 ---
 
@@ -197,7 +196,7 @@ npm run dev
 
 The project implements the core vision of:
 - ✅ Multimodal data integration (video + behavioral)
-- ✅ Accurate, explainable screening insights
+- ❌ Accurate screening: not validated. The result uses only the caregiver's answers
 - ✅ Clinician-in-the-loop decision support
 - ✅ Longitudinal outcome tracking & gap reduction
 - ✅ Ethical handling of pediatric data (consent flow)

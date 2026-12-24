@@ -7,41 +7,41 @@ const steps = [
         icon: Brain,
         emoji: '🧠',
         title: 'Welcome to NeuroBridge AI',
-        subtitle: 'Your child\'s personalized autism care ecosystem',
-        description: 'NeuroBridge combines AI-powered screening, adaptive therapy games, teleconsultation, and community support — all in one platform designed specifically for your family.',
+        subtitle: 'A demo of support for families, in one place',
+        description: 'Look around, but please use made-up details only. This is a demo: it is not a medical test and other visitors can see what you enter.',
         color: 'from-primary-500 to-blue-600',
         features: [
-            { icon: Eye, text: 'AI-powered developmental screening' },
-            { icon: Gamepad2, text: 'Therapeutic games that adapt to your child' },
-            { icon: Heart, text: 'Safe community of families like yours' },
+            { icon: Eye, text: 'A short questionnaire about development' },
+            { icon: Gamepad2, text: 'Games to play together' },
+            { icon: Heart, text: 'A place for families to talk' },
         ]
     },
     {
         icon: Brain,
         emoji: '📋',
         title: 'Start with a Screening',
-        subtitle: 'Quick, camera-based developmental assessment',
-        description: 'Our AI screening uses your device\'s camera to analyze gaze patterns, engagement, and behavioral markers. It takes just 3–5 minutes and provides clinician-reviewed insights.',
+        subtitle: '10 questions about what your child does',
+        description: 'Your answers suggest whether to talk to a clinician. The questions have not been clinically validated, and nobody reviews your answers. There is also an optional camera experiment, which does not change the result.',
         color: 'from-emerald-500 to-teal-600',
         action: { label: 'Go to Screening', path: '/screening' },
         tips: [
-            '🔒 Camera data stays on your device',
-            '⏱️ Takes only 3–5 minutes',
-            '📊 Results feed into your child\'s progress profile'
+            '🔒 Camera video is not uploaded',
+            '⏱️ Takes a few minutes',
+            '👩‍⚕️ If you are worried, see a doctor whatever the result says'
         ]
     },
     {
         icon: Gamepad2,
         emoji: '🎮',
         title: 'Explore Therapy Games',
-        subtitle: 'Fun activities that build real skills',
-        description: 'Our therapy games target attention, emotion recognition, sequencing, and memory. They adapt to your child\'s level and progress data flows to your clinician automatically.',
+        subtitle: 'Short activities to play together',
+        description: 'The games practise patience, facial expressions, putting things in order, and memory. They have not been tested as a treatment.',
         color: 'from-violet-500 to-purple-600',
         action: { label: 'Browse Games', path: '/games' },
         tips: [
-            '🌟 Games adjust difficulty based on performance',
+            '🌟 Levels change with how your child plays',
             '🔥 Streak tracking keeps motivation high',
-            '👨‍⚕️ Your clinician sees game insights in their dashboard'
+            '🎈 Scores are for fun and say nothing about development'
         ]
     },
     {
