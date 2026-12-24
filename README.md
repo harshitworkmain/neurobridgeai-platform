@@ -141,6 +141,7 @@ This project is built with a modern, decoupled architecture capable of seamless 
 
 1. **Backend settings:** add `JWT_SECRET` and `CLINICIAN_ACCESS_CODE`. Add the VAPID and TURN settings from `.env.example` if you use them.
 2. **Frontend page refresh:** in the static site's **Redirects/Rewrites** tab, add a **Rewrite** from `/*` to `/index.html`. Without it, opening or refreshing a page such as `/screening` gives a 404 ([Render docs](https://render.com/docs/redirects-rewrites)).
+3. **Signed-in app:** above that rule, add **Rewrites** from `/app` and `/app/*` to `/app.html`. This page has a strict Content Security Policy, so set `SUPABASE_URL` and `VITE_API_URL` when building: it may talk only to those two addresses. In the **Headers** tab, add `X-Frame-Options: DENY` and `X-Content-Type-Options: nosniff` for `/*`.
 
 Run all tests with `npm test`. They need no database: the access tests start Postgres in memory.
 

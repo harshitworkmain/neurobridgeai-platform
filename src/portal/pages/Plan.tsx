@@ -4,8 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { get, post, remove } from '../api.ts';
 import { formatDate } from '../i18n.ts';
-import { Button, ButtonLink, Field, Problem, Section, Select, TextArea, Title, useProblem, Waiting } from '../ui.tsx';
-import { useChild } from './Child.tsx';
+import { Check, Flag, Goal as GoalIcon, Plus, Sprout } from 'lucide-react';
+import { Button, Chip, Empty, Field, Problem, Section, Select, TextArea, Title, useProblem, Waiting } from '../ui.tsx';
+import { ChildTop, useChild } from './Child.tsx';
 
 const FEELINGS = ['easy', 'right', 'hard'] as const;
 export type Goal = { id: string; title: string; detail: string; createdAt: string; endedAt: string | null; endReason: 'reached' | 'changed' | 'stopped' | null };
@@ -33,18 +34,18 @@ export function PlanPage() {
     const refresh = () => cache.invalidateQueries({ queryKey: ['child', id, 'plan'] });
     const addGoal = useMutation({ mutationFn: (body: unknown) => post(`/children/${id}/goals`, body), onSuccess: refresh });
     if (!child.data || !plan.data) return <Waiting error={child.error ?? plan.error} retry={refresh} />;
-    const { mine, name } = child.data;
+    const { mine } = child.data;
     const { goals, activities, logs } = plan.data;
     const open = goals.filter(g => !g.endedAt);
     const past = goals.filter(g => g.endedAt);
     return (
         <div className="space-y-6">
-            <ButtonLink look="secondary" to={`/app/children/${id}`}>{t('checkIn.toChild', { name })}</ButtonLink>
+            <ChildTop child={child.data} />
             <Title>{t('plan.title')}</Title>
-            {open.length === 0 && <p>{t(mine ? 'plan.none' : 'plan.noneYet')}</p>}
+            {open.length === 0 && <Empty icon={Sprout}>{t(mine ? 'plan.none' : 'plan.noneYet')}</Empty>}
             {open.map(goal => <GoalCard key={goal.id} childId={id} goal={goal} mine={mine} logs={logs} activities={activities.filter(a => a.goalId === goal.id && !a.endedAt)} onChange={refresh} />)}
             {!mine && (
-                <Section title={t('plan.addGoal')}>
+                <Section title={t('plan.addGoal')} icon={Plus}>
                     <form className="space-y-4" onSubmit={e => {
                         e.preventDefault();
                         const form = e.currentTarget;
@@ -58,8 +59,8 @@ export function PlanPage() {
                 </Section>
             )}
             {past.length > 0 && (
-                <Section title={t('plan.past')}>
-                    <ul className="divide-y divide-slate-300">
+                <Section title={t('plan.past')} icon={Flag}>
+                    <ul className="divide-y divide-slate-200">
                         {past.map(g => <li key={g.id} className="flex justify-between gap-4 py-2"><span>{g.title}</span><span className="text-slate-600">{t(`plan.ends.${g.endReason!}`)}, {formatDate(g.endedAt!)}</span></li>)}
                     </ul>
                 </Section>
@@ -76,17 +77,19 @@ function GoalCard({ childId, goal, activities, logs, mine, onChange }: { childId
     const stop = useMutation({ mutationFn: (activity: string) => remove(`/children/${childId}/activities/${activity}`), onSuccess: onChange });
     const failed = add.error ?? end.error ?? stop.error;
     return (
-        <Section title={goal.title}>
+        <Section title={goal.title} icon={GoalIcon}>
             {goal.detail && <p className="whitespace-pre-line">{goal.detail}</p>}
             <Problem>{failed && problem(failed)}</Problem>
             {activities.length === 0 && <p>{t('plan.noActivities')}</p>}
             <ul className="space-y-4">
                 {activities.map(a => (
-                    <li key={a.id} className="space-y-3 rounded-lg border border-slate-400 p-4">
+                    <li key={a.id} className="space-y-3 rounded-2xl bg-slate-50 p-5">
                         <div className="flex flex-wrap items-start justify-between gap-3">
-                            <span><strong className="block text-lg">{a.title}</strong>{t('plan.week', { done: doneThisWeek(logs, a.id), wanted: a.timesAWeek })}</span>
-                            {!mine && <Button look="danger" disabled={stop.isPending} aria-label={`${t('plan.stopActivity')}: ${a.title}`} onClick={() => stop.mutate(a.id)}>{t('plan.stopActivity')}</Button>}
+                            <h3 className="text-xl font-bold">{a.title}</h3>
+                            {!mine && <Button look="quiet" disabled={stop.isPending} aria-label={`${t('plan.stopActivity')}: ${a.title}`} onClick={() => stop.mutate(a.id)}>{t('plan.stopActivity')}</Button>}
                         </div>
+                        <Week logs={logs.filter(l => l.activityId === a.id)} />
+                        <p>{t('plan.week', { done: doneThisWeek(logs, a.id), wanted: a.timesAWeek })}</p>
                         <LogForm childId={childId} activity={a} onChange={onChange} />
                         <PastPractice logs={logs.filter(l => l.activityId === a.id)} title={a.title} />
                     </li>
@@ -94,7 +97,7 @@ function GoalCard({ childId, goal, activities, logs, mine, onChange }: { childId
             </ul>
             {!mine && (
                 <>
-                    <form className="space-y-4 border-t border-slate-300 pt-4" onSubmit={e => {
+                    <form className="space-y-4 border-t border-slate-200 pt-5" onSubmit={e => {
                         e.preventDefault();
                         const form = e.currentTarget;
                         const data = new FormData(form);
@@ -104,7 +107,7 @@ function GoalCard({ childId, goal, activities, logs, mine, onChange }: { childId
                         <Field label={t('plan.times')} name="timesAWeek" type="number" min={1} max={21} defaultValue={3} required />
                         <Button type="submit" look="secondary" disabled={add.isPending}>{t('plan.addActivity')}</Button>
                     </form>
-                    <div role="group" aria-label={`${t('plan.endGoal')}: ${goal.title}`} className="flex flex-wrap items-center gap-2 border-t border-slate-300 pt-4">
+                    <div role="group" aria-label={`${t('plan.endGoal')}: ${goal.title}`} className="flex flex-wrap items-center gap-2 border-t border-slate-200 pt-5">
                         <span>{t('plan.endGoal')}</span>
                         {(['reached', 'changed', 'stopped'] as const).map(r => <Button key={r} look="secondary" disabled={end.isPending} onClick={() => end.mutate(r)}>{t(`plan.ends.${r}`)}</Button>)}
                     </div>
@@ -113,6 +116,22 @@ function GoalCard({ childId, goal, activities, logs, mine, onChange }: { childId
         </Section>
     );
 }
+
+/** The last seven days with a tick on each day of practice. The sentence below says how many. */
+const Week = ({ logs }: { logs: Log[] }) => (
+    <div aria-hidden className="flex gap-1.5 sm:gap-2">
+        {[6, 5, 4, 3, 2, 1, 0].map(ago => {
+            const day = localDay(ago);
+            const done = logs.some(l => l.doneOn === day);
+            return (
+                <span key={ago} className="flex flex-1 flex-col items-center gap-1 text-sm text-slate-600 sm:flex-none">
+                    <span className={`grid aspect-square w-full max-w-11 place-items-center rounded-xl sm:size-11 ${done ? 'grow bg-primary-700 text-white' : ago ? 'bg-slate-200' : 'bg-white ring-2 ring-inset ring-primary-700'}`}>{done && <Check className="size-5" />}</span>
+                    {formatDate(`${day}T12:00`, { weekday: 'narrow' })}
+                </span>
+            );
+        })}
+    </div>
+);
 
 function LogForm({ childId, activity, onChange }: { childId: string; activity: Activity; onChange: () => void }) {
     const { t } = useTranslation();
@@ -127,7 +146,7 @@ function LogForm({ childId, activity, onChange }: { childId: string; activity: A
     });
     return (
         <details>
-            <summary className="min-h-11 cursor-pointer py-2 font-medium text-primary-800">{t('plan.log')}<span className="sr-only">: {activity.title}</span></summary>
+            <summary className="reveal">{t('plan.log')}<span className="sr-only">: {activity.title}</span></summary>
             <div className="space-y-3">
                 <Problem>{save.error && problem(save.error)}</Problem>
                 <Field label={t('plan.when')} type="date" value={doneOn} min={localDay(6)} max={localDay()} onChange={e => setDoneOn(e.target.value)} />
@@ -136,7 +155,7 @@ function LogForm({ childId, activity, onChange }: { childId: string; activity: A
                     <span>{t('plan.how')}</span>
                     {FEELINGS.map(f => <Button key={f} look="secondary" disabled={save.isPending || !doneOn} onClick={() => save.mutate(f)}>{t(`plan.feelings.${f}`)}</Button>)}
                 </div>
-                <p role="status">{save.isSuccess && t('checkIn.done')}</p>
+                <p role="status">{save.isSuccess && <Chip tone="good" icon={Check}>{t('games.saved')}</Chip>}</p>
             </div>
         </details>
     );
@@ -147,8 +166,8 @@ function PastPractice({ logs, title }: { logs: Log[]; title: string }) {
     if (!logs.length) return null;
     return (
         <details>
-            <summary className="min-h-11 cursor-pointer py-2 font-medium text-primary-800">{t('plan.logs', { n: logs.length })}<span className="sr-only">: {title}</span></summary>
-            <ul className="divide-y divide-slate-300">{logs.slice(0, 30).map(l => <li key={l.id} className="py-2">{formatDate(l.doneOn)}: {t(`plan.feelings.${l.feeling}`)}{l.note && `. ${l.note}`}</li>)}</ul>
+            <summary className="reveal">{t('plan.logs', { n: logs.length })}<span className="sr-only">: {title}</span></summary>
+            <ul className="divide-y divide-slate-200">{logs.slice(0, 30).map(l => <li key={l.id} className="py-2">{formatDate(l.doneOn)}: {t(`plan.feelings.${l.feeling}`)}{l.note && `. ${l.note}`}</li>)}</ul>
         </details>
     );
 }

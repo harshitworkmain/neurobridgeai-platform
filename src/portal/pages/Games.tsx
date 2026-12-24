@@ -1,16 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { AudioLines, BookOpen, Bot, Brain, CalendarClock, Circle, Eye, Flower2, Gauge, Hand, History, Images, Pause, Pencil, Play, RefreshCw, Smile, Sparkles, Star, Timer, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { get } from '../api.ts';
 import { nextLevel, stateAt, type Act, type EndReason, type Game, type GameEvent, type Mode } from '../games/engine.ts';
 import { games, type GameKey } from '../games/index.ts';
-import { countWaiting, keep, sendWaiting, type Round } from '../games/queue.ts';
+import { isWaiting, keep, sendWaiting, type Round } from '../games/queue.ts';
 import { formatDate } from '../i18n.ts';
 import { useMe } from '../session.tsx';
 import { isCalm, useCalm } from '../calm.ts';
-import { Button, ButtonLink, CalmSwitch, Field, Notice, Section, Title, Waiting } from '../ui.tsx';
-import { useChild, useConsents } from './Child.tsx';
+import { Back, Button, ButtonLink, CalmSwitch, Chip, Empty, Field, Notice, Section, Title, Waiting } from '../ui.tsx';
+import { ChildTop, useChild, useConsents } from './Child.tsx';
 
 type SavedRound = Omit<Round, 'events' | 'device'> & { device: Omit<Round['device'], 'calm'> & { calm?: boolean }; gameKey: GameKey; createdAt: string };
 type FullRound = SavedRound & { events: GameEvent[] };
@@ -19,6 +20,13 @@ const ROUNDS_A_DAY = 8;
 const IDLE = 90_000;
 /** Every child gets the same round in Measure mode */
 const MEASURE_SEED = 20_261_224;
+
+/** A picture and a colour for each game, the same on its card and its first screen */
+const covers: Record<GameKey, [LucideIcon, string]> = {
+    memory: [Brain, 'bg-lilac-soft'], day: [CalendarClock, 'bg-sun-200'], bubbles: [Circle, 'bg-sky-soft'], stars: [Star, 'bg-sun-200'], listen: [AudioLines, 'bg-kite-100'],
+    story: [BookOpen, 'bg-leaf-soft'], look: [Eye, 'bg-sky-soft'], copy: [Hand, 'bg-kite-100'], switch: [RefreshCw, 'bg-lilac-soft'], rhyme: [Bot, 'bg-leaf-soft'],
+    names: [Images, 'bg-sun-200'], trace: [Pencil, 'bg-sky-soft'], garden: [Flower2, 'bg-leaf-soft'], mirror: [Smile, 'bg-kite-100']
+};
 
 export function GamesPage() {
     const id = useParams().childId!;
@@ -32,43 +40,53 @@ export function GamesPage() {
     const today = new Date().toDateString();
     const lively = (key: GameKey) => calm && !!(games[key] as Game<unknown>).lively;
     const list = (keys: GameKey[]) => (
-        <ul className="grid gap-3 sm:grid-cols-2">
-            {keys.map(key => (
-                <li key={key} className="space-y-3 rounded-lg border border-slate-400 p-4">
-                    <h3 className="text-lg font-semibold">{t(`games.names.${key}`)}</h3>
-                    <p>{t(`games.how.${key}`)}</p>
-                    <div className="flex gap-2">
-                        <ButtonLink to={`play/${key}/play`} aria-label={`${t('games.play')}: ${t(`games.names.${key}`)}`}>{t('games.play')}</ButtonLink>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {keys.map(key => { const [Icon, tint] = covers[key]; return (
+                <li key={key} className="lift flex flex-col overflow-hidden rounded-3xl bg-white">
+                    <div aria-hidden className={`relative h-28 overflow-hidden ${tint}`}>
+                        <Icon className="absolute -bottom-7 -right-3 size-36 text-white/60" strokeWidth={1.5} /><Icon className="absolute left-5 top-6 size-16 text-slate-900" strokeWidth={1.75} />
+                    </div>
+                    <div className="flex flex-1 flex-col gap-3 p-5">
+                    <div><p className="text-sm font-semibold text-primary-700">{t(`games.skills.${key}`)}</p><h3 className="text-2xl font-bold">{t(`games.names.${key}`)}</h3></div>
+                    <p className="text-slate-600">{t(`games.how.${key}`)}</p>
+                    <div className="mt-auto flex gap-2 pt-2">
+                        <ButtonLink to={`play/${key}/play`} aria-label={`${t('games.play')}: ${t(`games.names.${key}`)}`}><Play aria-hidden className="size-5" />{t('games.play')}</ButtonLink>
                         {!(games[key] as Game<unknown>).unscored && <ButtonLink look="secondary" to={`play/${key}/measure`} aria-label={`${t('games.measure')}: ${t(`games.names.${key}`)}`}>{t('games.measure')}</ButtonLink>}
                     </div>
+                    </div>
                 </li>
-            ))}
+            ); })}
         </ul>
     );
     const keys = Object.keys(games) as GameKey[];
     return (
         <div className="space-y-6">
-            <ButtonLink look="secondary" to={`/app/children/${id}`}>{t('checkIn.toChild', { name: child.data.name })}</ButtonLink>
+            <ChildTop child={child.data} />
             <Title>{t('games.title')}</Title>
             {!allowed && <Notice>{t('games.needsConsent')}</Notice>}
             {rounds.data.filter(r => new Date(r.createdAt).toDateString() === today).length >= ROUNDS_A_DAY && <Notice tone="warning">{t('games.enough')}</Notice>}
             {allowed && (
-                <Section title={t('games.choose')}>
-                    <CalmSwitch />
-                    <p><strong>{t('games.play')}:</strong> {t('games.playText')} <strong>{t('games.measure')}:</strong> {t('games.measureText')}</p>
+                <section aria-labelledby="choose" className="space-y-6">
+                    <div className="lift grid gap-5 rounded-3xl bg-white p-5 sm:p-6 md:grid-cols-3">
+                        <CalmSwitch />
+                        <p className="flex gap-3"><Play aria-hidden className="mt-0.5 size-5 shrink-0 text-primary-700" /><span><strong>{t('games.play')}:</strong> {t('games.playText')}</span></p>
+                        <p className="flex gap-3"><Timer aria-hidden className="mt-0.5 size-5 shrink-0 text-primary-700" /><span><strong>{t('games.measure')}:</strong> {t('games.measureText')}</span></p>
+                    </div>
+                    <h2 id="choose" className="text-3xl font-bold">{t('games.choose')}</h2>
                     {list(keys.filter(k => !lively(k)))}
-                    {calm && <details><summary className="min-h-11 cursor-pointer py-2 font-medium text-primary-800">{t('calm.lively')}</summary>{list(keys.filter(lively))}</details>}
-                </Section>
+                    {calm && <details><summary className="reveal">{t('calm.lively')}</summary>{list(keys.filter(lively))}</details>}
+                </section>
             )}
-            <Section title={t('games.history')}>
-                {rounds.data.length === 0 && <p>{t('games.noHistory')}</p>}
-                <ul className="divide-y divide-slate-300">
+            <Section title={t('games.history')} icon={History}>
+                {rounds.data.length === 0 && <Empty icon={Sparkles}>{t('games.noHistory')}</Empty>}
+                <ul className="divide-y divide-slate-200">
                     {rounds.data.map(r => {
                         const label = t('games.round', { game: t(`games.names.${r.gameKey}`), level: r.level });
                         const when = formatDate(r.startedAt, { dateStyle: 'medium', timeStyle: 'short' });
                         return (
-                            <li key={r.id} className="flex items-center justify-between gap-4 py-3">
-                                <span><strong className="block">{label}</strong>{t(`games.${r.mode}`)}, {t(`games.ends.${r.endReason}`)}, {when}</span>
+                            <li key={r.id} className="flex items-center gap-4 py-3">
+                                <Cover game={r.gameKey} />
+                                <span className="min-w-0 flex-1"><strong className="block">{label}</strong>{t(`games.${r.mode}`)}, {t(`games.ends.${r.endReason}`)}, {when}</span>
                                 <ButtonLink look="secondary" to={`rounds/${r.id}`} aria-label={`${t('games.watch')}: ${label}, ${when}`}>{t('games.watch')}</ButtonLink>
                             </li>
                         );
@@ -77,6 +95,11 @@ export function GamesPage() {
             </Section>
         </div>
     );
+}
+
+function Cover({ game }: { game: GameKey }) {
+    const [Icon, tint] = covers[game];
+    return <span aria-hidden className={`grid size-12 shrink-0 place-items-center rounded-2xl ${tint}`}><Icon className="size-6" /></span>;
 }
 
 export function PlayPage() {
@@ -115,11 +138,14 @@ export function PlayPage() {
         return <Running key={run.n} game={game} mode={mode} childId={childId} accountId={accountId} level={run.level} levelReason={run.levelReason}
             onAgain={start} onSaved={() => cache.invalidateQueries({ queryKey: ['child', childId, 'games'] })} />;
     }
+    const [Icon, tint] = covers[key];
     return (
-        <div className="flex min-h-screen flex-col items-center justify-center gap-8 p-6 text-center">
+        <div className={`relative isolate flex min-h-dvh flex-col items-center justify-center gap-7 overflow-hidden p-6 text-center ${tint}`}>
+            <Icon aria-hidden className="absolute -bottom-[12vmin] -right-[10vmin] -z-10 size-[80vmin] text-white/50" strokeWidth={1} />
+            <span className="grow grid size-32 place-items-center rounded-[2.5rem] bg-white"><Icon aria-hidden className="size-16" strokeWidth={1.75} /></span>
             <Title>{t(`games.names.${key}`)}</Title>
-            <p className="max-w-md text-2xl">{t(`games.how.${key}`)}</p>
-            <Button className="min-h-20 min-w-48 text-2xl" disabled={preparing} onClick={start}>{t('games.start')}</Button>
+            <p className="max-w-md text-2xl leading-snug">{t(`games.how.${key}`)}</p>
+            <Button className="min-h-20 min-w-56 rounded-3xl! text-3xl!" disabled={preparing} onClick={start}>{t('games.start')}</Button>
             <ButtonLink look="secondary" to={`/app/children/${childId}/games`}>{t('games.toGames')}</ButtonLink>
         </div>
     );
@@ -144,14 +170,15 @@ function Running({ game, mode, childId, accountId, level, levelReason, onAgain, 
     const [stopping, setStopping] = useState(false);
     const [sent, setSent] = useState<'no' | 'waiting' | 'yes'>('no');
     // The loop below runs outside React's drawing, so it keeps its own copy of what is going on
-    const live = useRef({ events: [] as GameEvent[], state, start: 0, over: false, lastTouch: 0, frames: 0 });
+    const live = useRef({ events: [] as GameEvent[], ended: null as Round | null, state, start: 0, over: false, lastTouch: 0, frames: 0 });
 
     const finish = (reason: EndReason) => {
         const l = live.current;
         if (l.over) return;
         l.over = true;
         const passed = performance.now() - l.start;
-        keep(accountId, childId, { ...round, events: l.events, endReason: reason, device: { ...round.device, frameMs: l.frames ? Math.round(passed / l.frames * 10) / 10 : null } }, false);
+        l.ended = { ...round, events: l.events, endReason: reason, device: { ...round.device, frameMs: l.frames ? Math.round(passed / l.frames * 10) / 10 : null } };
+        keep(accountId, childId, l.ended, false);
         setStopping(false);
         setEnded(reason);
     };
@@ -203,21 +230,21 @@ function Running({ game, mode, childId, accountId, level, levelReason, onAgain, 
     }, []);
 
     async function answerHelp(helped: boolean | null) {
-        const stored = localStorage.getItem(`neurobridge-round:${accountId}:${round.id}`);
-        if (stored) keep(accountId, childId, { ...JSON.parse(stored).round, helped }, false);
+        keep(accountId, childId, { ...live.current.ended!, helped }, false);
         setSent('waiting');
         await sendWaiting(accountId);
-        if (countWaiting(accountId) === 0) setSent('yes');
+        if (!isWaiting(accountId, round.id)) setSent('yes');
         onSaved();
     }
 
     if (ended) {
         return (
-            <div className="flex min-h-screen flex-col items-center justify-center gap-6 p-6 text-center">
+            <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-sun-100 p-6 text-center">
+                <span className="grow grid size-32 place-items-center rounded-full bg-sun-400"><Star aria-hidden className="size-16 fill-white text-slate-900" strokeWidth={1.5} /></span>
                 <Title>{t('games.wellDone')}</Title>
                 {sent === 'no' ? (
                     <>
-                        <p className="text-lg">{t('games.helped')}</p>
+                        <p className="text-xl">{t('games.helped')}</p>
                         <div className="flex gap-3">
                             <Button look="secondary" onClick={() => answerHelp(true)}>{t('games.yes')}</Button>
                             <Button look="secondary" onClick={() => answerHelp(false)}>{t('games.no')}</Button>
@@ -249,15 +276,15 @@ function StopDialog({ onStop, onCancel }: { onStop: () => void; onCancel: () => 
     const dialog = useRef<HTMLDialogElement>(null);
     useEffect(() => { if (!dialog.current!.open) dialog.current!.showModal(); }, []);
     return (
-        <dialog ref={dialog} onCancel={onCancel} aria-labelledby="stop-title" className="m-auto max-w-sm rounded-2xl p-6 backdrop:bg-black/60">
+        <dialog ref={dialog} onCancel={onCancel} aria-labelledby="stop-title" className="m-auto max-w-sm rounded-3xl p-7 backdrop:bg-black/60">
             <form className="space-y-4" onSubmit={e => {
                 e.preventDefault();
                 if (Number(new FormData(e.currentTarget).get('sum')) === a + b) onStop();
             }}>
-                <h2 id="stop-title" className="text-xl font-semibold">{t('games.stopTitle')}</h2>
+                <h2 id="stop-title" className="text-3xl font-bold">{t('games.stopTitle')}</h2>
                 <p>{t('games.stopText')}</p>
                 <Field label={t('games.sum', { a, b })} name="sum" inputMode="numeric" autoComplete="off" required />
-                <div className="flex gap-3"><Button onClick={onCancel}>{t('games.goOn')}</Button><Button look="danger" type="submit">{t('games.stop')}</Button></div>
+                <div className="flex gap-3"><Button onClick={onCancel}>{t('games.goOn')}</Button><Button look="secondary" type="submit">{t('games.stop')}</Button></div>
             </form>
         </dialog>
     );
@@ -266,7 +293,6 @@ function StopDialog({ onStop, onCancel }: { onStop: () => void; onCancel: () => 
 export function ReplayPage() {
     const { childId, roundId } = useParams() as { childId: string; roundId: string };
     const { t } = useTranslation();
-    const navigate = useNavigate();
     const round = useQuery({ queryKey: ['child', childId, 'games', roundId], queryFn: () => get<FullRound>(`/children/${childId}/games/${roundId}`) });
     const [now, setNow] = useState(0);
     const [playing, setPlaying] = useState(false);
@@ -292,30 +318,30 @@ export function ReplayPage() {
     const measures = Object.entries(game.measures(stateAt(game, r.seed, r.level, events)));
     return (
         <div className="space-y-6">
-            <Button look="secondary" onClick={() => navigate(`/app/children/${childId}/games`)}>{t('games.toGames')}</Button>
+            <Back to={`/app/children/${childId}/games`}>{t('games.toGames')}</Back>
             <Title>{t('games.round', { game: t(`games.names.${r.gameKey}`), level: r.level })}</Title>
-            <p>
+            <p className="flex flex-wrap gap-2">
                 {[t(`games.${r.mode}`), t('games.level', { level: r.level, reason: t(`games.reasons.${r.levelReason as 'first'}`) }), t(`games.ends.${r.endReason}`),
-                    ...(r.device.calm ? [t('calm.wasOn')] : []), t(r.helped === null ? 'games.helpedUnknown' : r.helped ? 'games.helpedYes' : 'games.helpedNo'), formatDate(r.startedAt, { dateStyle: 'medium', timeStyle: 'short' })].join(' · ')}
+                    ...(r.device.calm ? [t('calm.wasOn')] : []), t(r.helped === null ? 'games.helpedUnknown' : r.helped ? 'games.helpedYes' : 'games.helpedNo'), formatDate(r.startedAt, { dateStyle: 'medium', timeStyle: 'short' })].map(x => <Chip key={x}>{x}</Chip>)}
             </p>
-            <Section title={t('games.replay')}>
-                <div inert className="rounded-lg bg-slate-50 p-3"><game.View state={stateAt(game, r.seed, r.level, events, now)} now={now} act={() => {}} replay /></div>
+            <Section title={t('games.replay')} icon={Play}>
+                <div inert className="overflow-hidden rounded-2xl bg-slate-50 p-3"><game.View state={stateAt(game, r.seed, r.level, events, now)} now={now} act={() => {}} replay /></div>
                 <div className="flex flex-wrap items-center gap-4">
                     <Button onClick={() => {
                         if (!running && now >= length) setNow(0);
                         setPlaying(!running);
-                    }}>{t(running ? 'games.pause' : 'games.playReplay')}</Button>
+                    }}>{running ? <Pause aria-hidden className="size-5" /> : <Play aria-hidden className="size-5" />}{t(running ? 'games.pause' : 'games.playReplay')}</Button>
                     <label className="flex flex-1 items-center gap-3">{t('games.time')}
                         <input type="range" min={0} max={length} step={100} value={now} className="min-h-11 flex-1 accent-primary-700" aria-valuetext={t('games.seconds', { n: Math.round(now / 1000) })}
                             onChange={e => { setPlaying(false); setNow(Number(e.target.value)); }} />
                     </label>
                 </div>
             </Section>
-            <Section title={t('games.numbers')}>
-                <p>{t('games.notScore')}</p>
+            <Section title={t('games.numbers')} icon={Gauge}>
+                <p className="text-slate-600">{t('games.notScore')}</p>
                 <dl className="grid gap-3 sm:grid-cols-2">
                     {measures.map(([name, value]) => (
-                        <div key={name} className="flex justify-between gap-4 border-b border-slate-300 py-1"><dt>{t(`games.measures.${name as 'pairs'}`)}</dt><dd className="font-semibold">{value === null ? '—' : Math.round(value)}</dd></div>
+                        <div key={name} className="flex justify-between gap-4 border-b border-slate-200 py-2"><dt>{t(`games.measures.${name as 'pairs'}`)}</dt><dd className="font-semibold">{value === null ? '—' : Math.round(value)}</dd></div>
                     ))}
                 </dl>
             </Section>

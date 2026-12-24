@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { accessible, addChild, codeOf, newPerson, secondStep, signIn } from './helpers.ts';
 
-const shot = (page: Page, name: string) => page.screenshot({ path: test.info().outputPath(`${name}.png`), fullPage: true });
+const shot = (page: Page, name: string) => page.screenshot({ path: test.info().outputPath(`${name}.png`), fullPage: true, animations: 'disabled' });
 
 test('a family adds a child, answers, shares with a clinician and stops sharing', async ({ browser }) => {
     const { page: parent } = await newPerson(browser, 'Asha');
@@ -43,6 +43,10 @@ test('a family adds a child, answers, shares with a clinician and stops sharing'
     await parent.getByRole('link', { name: 'Back to Test Child' }).click();
     await parent.getByRole('link', { name: 'Start the questions' }).click();
     await accessible(parent);
+    await expect(parent.getByRole('link', { name: 'Call 112' })).toBeVisible();
+    await shot(parent, 'before');
+    await parent.getByRole('button', { name: 'Begin' }).click();
+    await accessible(parent);
     await shot(parent, 'question');
     for (let n = 1; n <= 10; n++) {
         await expect(parent.getByText(`Question ${n} of 10`)).toBeVisible();
@@ -82,6 +86,7 @@ test('a skipped question gives no reassurance', async ({ browser }) => {
     await page.getByRole('button', { name: 'Yes, I agree: Store' }).click();
     await page.getByRole('link', { name: 'Back to Kid' }).click();
     await page.getByRole('link', { name: 'Start the questions' }).click();
+    await page.getByRole('button', { name: 'Begin' }).click();
     for (let n = 1; n <= 10; n++) {
         await expect(page.getByText(`Question ${n} of 10`)).toBeVisible();
         await page.getByRole('button', { name: n === 4 ? 'Skip' : 'Yes', exact: true }).click();
@@ -123,4 +128,60 @@ test('the app works in Hindi', async ({ browser }) => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'hi');
     await accessible(page);
     await shot(page, 'hindi');
+});
+
+test('unfinished answers survive a refresh, are stored scrambled, and can be changed', async ({ browser }) => {
+    const { page } = await newPerson(browser, 'Keeper');
+    await addChild(page, 'Refresh');
+    await page.getByRole('button', { name: 'Follow Speech and language' }).click();
+    await page.getByRole('link', { name: 'Review permissions' }).click();
+    await page.getByRole('button', { name: 'Yes, I agree: Store' }).click();
+    await page.getByRole('link', { name: 'Back to Refresh' }).click();
+    await expect(page.getByRole('link', { name: 'Open speech therapy' })).toBeVisible();
+    await page.mouse.move(0, 0);
+    await shot(page, 'overview');
+    await page.getByRole('link', { name: 'Start the questions' }).click();
+    await page.getByRole('button', { name: 'Begin' }).click();
+    for (let n = 1; n <= 3; n++) {
+        await expect(page.getByText(`Question ${n} of 10`)).toBeVisible();
+        await page.getByRole('button', { name: 'Yes', exact: true }).click();
+    }
+    const kept = () => page.evaluate(() => Object.entries(sessionStorage).filter(([k]) => k.startsWith('neurobridge-draft')).map(([, v]) => v));
+    await expect.poll(async () => (await kept()).length).toBeGreaterThan(0);
+    for (const value of await kept()) expect(value).not.toMatch(/answers|yes|Refresh/);
+    await page.waitForTimeout(300);
+    await page.reload();
+    await expect(page.getByText('Question 4 of 10')).toBeVisible();
+    for (let n = 4; n <= 10; n++) {
+        await expect(page.getByText(`Question ${n} of 10`)).toBeVisible();
+        await page.getByRole('button', { name: 'Yes', exact: true }).click();
+    }
+    await expect(page.getByRole('heading', { name: 'Check your answers' })).toBeVisible();
+    await accessible(page);
+    await shot(page, 'review');
+    await page.getByRole('button', { name: /^Change: / }).first().click();
+    await page.getByRole('button', { name: 'No', exact: true }).click();
+    await expect(page.getByRole('listitem').first()).toContainText('No');
+    await page.getByRole('button', { name: 'See the result' }).click();
+    await expect(page.getByRole('heading', { name: 'Your answers are saved' })).toBeVisible();
+    await shot(page, 'result');
+    expect((await kept()).length).toBeLessThanOrEqual(0);
+});
+
+test('forms say what is wrong beside the field, and a lost connection is announced', async ({ browser }) => {
+    const { page } = await newPerson(browser, 'Former');
+    await page.context().setOffline(true);
+    await expect(page.getByText('You are offline.')).toBeVisible();
+    await page.context().setOffline(false);
+    await expect(page.getByText('You are offline.')).toHaveCount(0);
+    await page.getByRole('link', { name: 'Add a child' }).click();
+    await page.getByRole('button', { name: 'Next' }).click();
+    await expect(page.getByRole('alert').filter({ hasText: 'Please fill this in.' })).toBeVisible();
+    await expect(page.getByLabel('Child’s first name')).toBeFocused();
+    await accessible(page);
+    await page.getByLabel('Child’s first name').fill('Kept');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await shot(page, 'wizard');
+    await page.getByRole('button', { name: 'Back', exact: true }).click();
+    await expect(page.getByLabel('Child’s first name')).toHaveValue('Kept');
 });

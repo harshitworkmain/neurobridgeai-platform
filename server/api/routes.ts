@@ -228,7 +228,7 @@ export const routes: Route[] = [
 
     // ---------- Assessments ----------
     get('/instruments/demo-10', undefined, async () => ({
-        validated: false, questions: BEHAVIORAL_QUESTIONNAIRE.map(({ id, text }: { id: string; text: string }) => ({ id, text: { en: text, hi: demoQuestionsHindi[id] } }))
+        validated: false, questions: BEHAVIORAL_QUESTIONNAIRE.map(({ id, text, domain }: Record<'id' | 'text' | 'domain', string>) => ({ id, domain, text: { en: text, hi: demoQuestionsHindi[id] } }))
     })),
     get('/children/:childId/assessments', 'assessments', ({ tx, childId }) => tx
         .select({

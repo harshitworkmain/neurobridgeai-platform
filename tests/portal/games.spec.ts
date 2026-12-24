@@ -247,7 +247,7 @@ test('rhyme and story: a replay stays in the language the child played', async (
     }
     await watch(page, 'Rhyme Train');
     await expect(number(page, 'Right')).toHaveText('8');
-    await page.getByRole('button', { name: 'Back to the games' }).click();
+    await page.getByRole('link', { name: 'Back to the games' }).click();
     await page.getByRole('link', { name: 'Measure: Story Time' }).click();
     await start(page);
     await shot(page, 'story');

@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Mic, Square, Volume2 } from 'lucide-react';
+import { AudioLines, Check, Ear, ListMusic, Mic, Minus, Play, Plus, Square, Star, Volume2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { get, post, remove } from '../api.ts';
 import { formatDate } from '../i18n.ts';
-import { Button, ButtonLink, Field, Notice, Problem, Section, Select, TextArea, Title, useProblem, Waiting } from '../ui.tsx';
-import { useChild, useConsents } from './Child.tsx';
+import { Back, Button, ButtonLink, Chip, Empty, Field, Notice, Problem, Section, Select, Steps, TextArea, Title, useProblem, Waiting } from '../ui.tsx';
+import { ChildTop, useChild, useConsents } from './Child.tsx';
 
 const MARKS = ['right', 'close', 'not_yet', 'unclear'] as const;
 type Mark = typeof MARKS[number];
@@ -33,41 +33,42 @@ export function SpeechPage() {
     const end = useMutation({ mutationFn: (target: string) => remove(`/children/${id}/speech/targets/${target}`), onSuccess: refresh });
     if (!child.data || !consents.data || !speech.data) return <Waiting error={child.error ?? consents.error ?? speech.error} retry={refresh} />;
 
-    const { mine, name } = child.data;
+    const { mine } = child.data;
     const mayRecord = consents.data.find(c => c.purpose === 'voice')?.granted ?? false;
     const { history, targets, recordings } = speech.data;
     const waiting = recordings.filter(r => !r.mark);
     return (
         <div className="space-y-6">
-            <ButtonLink look="secondary" to={`/app/children/${id}`}>{t('checkIn.toChild', { name })}</ButtonLink>
+            <ChildTop child={child.data} />
             <Title>{t('speech.title')}</Title>
-            {!mayRecord && <Notice>{t(mine ? 'speech.needsConsent' : 'speech.waitingConsent')} {mine && <a className="font-semibold underline" href={`/app/children/${id}/sharing`}>{t('child.toConsent')}</a>}</Notice>}
+            {!mayRecord && <Notice>{t(mine ? 'speech.needsConsent' : 'speech.waitingConsent')} {mine && <Link className="font-semibold underline" to={`/app/children/${id}/sharing`}>{t('child.toConsent')}</Link>}</Notice>}
             {history && history.hearing !== 'normal' && <Notice tone="warning">{t('speech.hearingFirst')}</Notice>}
 
             {!mine && waiting.length > 0 && (
                 <Section title={t('speech.toReview', { n: waiting.length })}>
-                    <ul className="divide-y divide-slate-300">{waiting.map(r => <RecordingRow key={r.id} childId={id} recording={r} mine={mine} onChange={refresh} />)}</ul>
+                    <ul className="divide-y divide-slate-200">{waiting.map(r => <RecordingRow key={r.id} childId={id} recording={r} mine={mine} onChange={refresh} />)}</ul>
                 </Section>
             )}
 
-            <Section title={t('speech.targets')}>
+            <Section title={t('speech.targets')} icon={ListMusic}>
                 <Problem>{end.error && problem(end.error)}</Problem>
-                {targets.length === 0 && <p>{t(mine ? 'speech.noTargets' : 'speech.noTargetsYet')}</p>}
+                {targets.length === 0 && <Empty icon={Mic}>{t(mine ? 'speech.noTargets' : 'speech.noTargetsYet')}</Empty>}
                 <ul className="space-y-4">
                     {targets.map(target => {
                         const done = recordings.filter(r => r.targetId === target.id && r.mark && r.mark.mark !== 'unclear');
                         // Newest first, so the first ten are the latest
                         const latest = done.slice(0, 10);
                         return (
-                            <li key={target.id} className="space-y-3 rounded-lg border border-slate-400 p-4">
-                                <h3 className="text-lg font-semibold">{target.title}</h3>
-                                <p>{t(`speech.stages.${target.stage}`)}, {t(`speech.kinds.${target.kind}`)}{target.endedAt && `, ${t('speech.ended')}`}</p>
-                                {target.kind !== 'story' && <p lang={target.language}>{target.items.join(', ')}</p>}
+                            <li key={target.id} className="space-y-3 rounded-2xl bg-slate-50 p-5">
+                                <h3 className="text-2xl font-bold">{target.title}</h3>
+                                <p className="flex flex-wrap gap-2"><Chip tone="good">{t(`speech.stages.${target.stage}`)}</Chip><Chip>{t(`speech.kinds.${target.kind}`)}</Chip>{target.endedAt && <Chip>{t('speech.ended')}</Chip>}</p>
+                                {target.kind !== 'story' && <p lang={target.language} className="text-lg">{target.items.join(', ')}</p>}
+                                {latest.length > 0 && <Marks list={latest.map(r => r.mark!.mark)} />}
                                 <p>{latest.length ? t('speech.progress', { right: latest.filter(r => r.mark!.mark === 'right').length, total: latest.length }) : t('speech.noMarks')}</p>
                                 {!target.endedAt && (
                                     <div className="flex flex-wrap gap-2">
                                         {mayRecord && <ButtonLink to={`practise/${target.id}`} aria-label={`${t('speech.start')}: ${target.title}`}>{t('speech.start')}</ButtonLink>}
-                                        {!mine && <Button look="danger" disabled={end.isPending} aria-label={`${t('speech.end')}: ${target.title}`} onClick={() => end.mutate(target.id)}>{t('speech.end')}</Button>}
+                                        {!mine && <Button look="secondary" disabled={end.isPending} aria-label={`${t('speech.end')}: ${target.title}`} onClick={() => end.mutate(target.id)}>{t('speech.end')}</Button>}
                                     </div>
                                 )}
                             </li>
@@ -77,7 +78,7 @@ export function SpeechPage() {
             </Section>
 
             {!mine && (
-                <Section title={t('speech.add')}>
+                <Section title={t('speech.add')} icon={Plus}>
                     <form className="space-y-4" onSubmit={e => {
                         e.preventDefault();
                         const form = e.currentTarget;
@@ -95,20 +96,20 @@ export function SpeechPage() {
                 </Section>
             )}
 
-            <Section title={t('speech.recordings')}>
+            <Section title={t('speech.recordings')} icon={AudioLines}>
                 <p className="text-slate-600">{t('speech.kept')}</p>
                 {recordings.length === 0 && <p>{t('speech.noRecordings')}</p>}
-                <ul className="divide-y divide-slate-300">
+                <ul className="divide-y divide-slate-200">
                     {recordings.filter(r => mine || r.mark).map(r => <RecordingRow key={r.id} childId={id} recording={r} mine={mine} onChange={refresh} />)}
                 </ul>
             </Section>
 
-            <Section title={t('speech.history')}>
+            <Section title={t('speech.history')} icon={Ear}>
                 {history
                     ? <><p>{t('speech.hearing')}: <strong>{t(`speech.hearingAnswers.${history.hearing}`)}</strong> ({formatDate(history.createdAt)})</p>{history.concerns && <p className="whitespace-pre-line">{history.concerns}</p>}</>
                     : <p>{t('speech.noHistory')}</p>}
                 <details open={mine && !history}>
-                    <summary className="min-h-11 cursor-pointer py-2 font-medium text-primary-800">{t('speech.changeHistory')}</summary>
+                    <summary className="reveal">{t('speech.changeHistory')}</summary>
                     <form className="space-y-4" onSubmit={e => {
                         e.preventDefault();
                         saveHistory.mutate(Object.fromEntries(new FormData(e.currentTarget)));
@@ -123,6 +124,11 @@ export function SpeechPage() {
         </div>
     );
 }
+
+/** The latest marks, oldest first. The sentence below says the same in words. */
+const Marks = ({ list }: { list: Mark[] }) => (
+    <span aria-hidden className="flex gap-1.5">{[...list].reverse().map((m, i) => <span key={i} className={`grid size-8 place-items-center rounded-full ${m === 'right' ? 'bg-primary-700 text-white' : m === 'close' ? 'bg-primary-100 text-primary-900' : 'bg-white ring-2 ring-inset ring-slate-400'}`}>{m === 'right' ? <Check className="size-4" /> : m === 'close' ? <Minus className="size-4" /> : null}</span>)}</span>
+);
 
 function RecordingRow({ childId, recording: r, mine, onChange }: { childId: string; recording: Recording; mine: boolean; onChange: () => void }) {
     const { t } = useTranslation();
@@ -145,13 +151,13 @@ function RecordingRow({ childId, recording: r, mine, onChange }: { childId: stri
                 <span><strong className="block text-lg">{r.item}</strong>
                     {formatDate(r.createdAt, { dateStyle: 'medium', timeStyle: 'short' })}, {t('games.seconds', { n: Math.round(r.durationMs / 1000) })}{r.helped && `, ${t('games.helpedYes')}`}
                 </span>
-                {r.mark && <span className="rounded-lg bg-slate-200 px-3 py-1 font-semibold">{t(`speech.marks.${r.mark.mark}`)}</span>}
+                {r.mark && <Chip tone={r.mark.mark === 'right' ? 'good' : 'plain'}>{t(`speech.marks.${r.mark.mark}`)}</Chip>}
             </div>
-            {mine && r.mark?.note && <p>{t('speech.noteFrom')} {r.mark.note}</p>}
+            {mine && r.mark?.note && <p className="rounded-2xl bg-sun-50 p-4">{t('speech.noteFrom')} {r.mark.note}</p>}
             <Problem>{failed && problem(failed)}</Problem>
             {sound.data
                 ? <audio controls autoPlay src={sound.data} aria-label={`${t('speech.listen')}: ${r.item}`} className="w-full" />
-                : <Button look="secondary" disabled={sound.isPending} aria-label={`${t('speech.listen')}: ${r.item}`} onClick={() => sound.mutate()}>{t('speech.listen')}</Button>}
+                : <Button look="secondary" disabled={sound.isPending} aria-label={`${t('speech.listen')}: ${r.item}`} onClick={() => sound.mutate()}><Play aria-hidden className="size-5" />{t('speech.listen')}</Button>}
             {!mine && (
                 <div className="space-y-3">
                     <Field label={t('speech.note')} value={note} maxLength={1000} onChange={e => setNote(e.target.value)} />
@@ -162,7 +168,7 @@ function RecordingRow({ childId, recording: r, mine, onChange }: { childId: stri
             )}
             {mine && (sure
                 ? <div className="flex flex-wrap items-center gap-3"><span>{t('speech.sure')}</span><Button look="danger" disabled={erase.isPending} onClick={() => erase.mutate()}>{t('speech.erase')}</Button><Button look="secondary" onClick={() => setSure(false)}>{t('app.cancel')}</Button></div>
-                : <Button look="danger" aria-label={`${t('speech.erase')}: ${r.item}`} onClick={() => setSure(true)}>{t('speech.erase')}</Button>)}
+                : <Button look="quiet" aria-label={`${t('speech.erase')}: ${r.item}`} onClick={() => setSure(true)}>{t('speech.erase')}</Button>)}
         </li>
     );
 }
@@ -200,7 +206,7 @@ export function PractisePage() {
     useEffect(() => () => { clearTimeout(timer.current); recorder.current?.stream.getTracks().forEach(track => track.stop()); }, []);
 
     if (!speech.data) return <div className="p-6"><Waiting error={speech.error} retry={speech.refetch} /></div>;
-    const back = <ButtonLink look="secondary" to={`/app/children/${childId}/speech`}>{t('speech.back')}</ButtonLink>;
+    const back = <Back to={`/app/children/${childId}/speech`}>{t('speech.back')}</Back>;
     if (!target) return <div className="space-y-4 p-6"><Problem>{t('error.missing')}</Problem>{back}</div>;
     const item = target.items[at];
 
@@ -243,14 +249,15 @@ export function PractisePage() {
     }
 
     if (!item) {
-        return <div className="flex min-h-screen flex-col items-center justify-center gap-6 p-6 text-center"><Title>{t('games.wellDone')}</Title><p>{t('speech.sent')}</p>{back}</div>;
+        return <div className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-sun-100 p-6 text-center"><span className="grow grid size-32 place-items-center rounded-full bg-sun-400"><Star aria-hidden className="size-16 fill-white text-slate-900" strokeWidth={1.5} /></span><Title>{t('games.wellDone')}</Title><p>{t('speech.sent')}</p>{back}</div>;
     }
     return (
-        <div className="flex min-h-screen flex-col items-center gap-6 p-6 text-center">
-            <div className="self-end">{back}</div>
+        <div className="flex min-h-dvh flex-col items-center gap-7 p-6 text-center">
+            <div className="self-start">{back}</div>
+            <div className="w-full max-w-sm"><Steps at={at} total={target.items.length} /></div>
             <p className="text-slate-600">{t('speech.count', { n: at + 1, total: target.items.length })}</p>
-            <h1 lang={target.language} className="max-w-2xl text-4xl font-bold">{item}</h1>
-            {target.stage === 'practise' && target.kind !== 'story' && !recording && !taken && <Button look="secondary" onClick={model}><Volume2 aria-hidden className="mr-2" />{t('speech.model')}</Button>}
+            <h1 lang={target.language} key={at} className="slide max-w-2xl text-5xl font-bold sm:text-7xl">{item}</h1>
+            {target.stage === 'practise' && target.kind !== 'story' && !recording && !taken && <Button look="secondary" onClick={model}><Volume2 aria-hidden />{t('speech.model')}</Button>}
             <Problem>{micProblem || (save.error && problem(save.error))}</Problem>
             {taken ? (
                 <div className="space-y-5">
@@ -264,9 +271,12 @@ export function PractisePage() {
                 </div>
             ) : (
                 <>
-                    <Button look={recording ? 'danger' : 'primary'} className="min-h-28 min-w-28 flex-col gap-2 rounded-full! text-lg" onClick={recording ? stop : record}>
+                    <div className="relative isolate mt-4">
+                    {recording && <span aria-hidden className="ring-out absolute inset-0 -z-10 rounded-full bg-sun-400" />}
+                    <Button look={recording ? 'sun' : 'primary'} className="size-40 flex-col gap-2 rounded-full! text-xl!" onClick={recording ? stop : record}>
                         {recording ? <Square aria-hidden className="size-10" /> : <Mic aria-hidden className="size-10" />}{t(recording ? 'speech.stop' : 'speech.record')}
                     </Button>
+                    </div>
                     <p role="status">{recording && t('speech.recording')}</p>
                     {!recording && <Button look="secondary" onClick={() => setAt(at + 1)}>{t('checkIn.skip')}</Button>}
                 </>

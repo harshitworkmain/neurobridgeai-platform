@@ -21,6 +21,7 @@ function toApiError(err: unknown): ApiError {
 
 export function createApi(db: Database, verifyToken: VerifyToken, files: FileStore) {
     const api = express.Router();
+    api.use((_req, res, next) => { res.set({ 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'" }); next(); });
     api.use(express.json({ limit: '4mb' }));
 
     const handle = (route: Route) => async (req: Request, res: Response) => {

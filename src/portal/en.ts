@@ -1,6 +1,6 @@
 export const en = {
     app: {
-        name: 'Neurobridge', loading: 'Loading…', skip: 'Skip to content', signOut: 'Sign out', account: 'Account', home: 'Home', back: 'Back',
+        name: 'Neurobridge', loading: 'Loading…', slow: 'This is taking longer than usual. It is still loading, and nothing has been decided or lost.', offline: 'You are offline. What you enter stays on this device until the internet is back.', menu: 'Main menu', parts: 'Parts of this record', next: 'Next', leave: 'Save and leave', skip: 'Skip to content', signOut: 'Sign out', account: 'Account', home: 'Home', back: 'Back',
         save: 'Save', cancel: 'Cancel', testNotice: 'Test version. Use made-up details only, never a real child’s.',
         notConfigured: 'Signing in is not set up on this server yet.', demo: 'See the public demo', notFound: 'We could not find that page.', retry: 'Try again',
         language: 'Language'
@@ -9,6 +9,12 @@ export const en = {
         general: 'Something went wrong. Please try again.', offline: 'We could not reach the server. Check your internet and try again.',
         denied: 'You are not allowed to do this.', missing: 'We could not find that. Check it and try again.', exists: 'This has already been added.',
         invalid: 'Please check what you entered.', busy: 'Too many tries. Wait a minute, then try again.'
+    },
+    welcome: { line: 'Therapy at home and in the clinic, joined up.' },
+    safety: { label: 'Emergency', call: 'Call 112', text: 'If your child cannot breathe well, has a fit, or cannot be woken, do not use this app. Call 112 now.' },
+    check: {
+        missing: 'Please fill this in.', email: 'This does not look like an email address.', short: 'Please use at least {{n}} characters.', code: 'Type the 6 digits from your app.', range: 'Please choose a value that is allowed here.',
+        show: 'Show', hide: 'Hide', showTyped: 'Show what I typed', hideTyped: 'Hide what I typed'
     },
     signIn: {
         title: 'Sign in', email: 'Email', password: 'Password', submit: 'Sign in', toSignUp: 'Create an account', toSignIn: 'I already have an account',
@@ -28,10 +34,14 @@ export const en = {
     },
     home: {
         greeting: 'Hello, {{name}}', children: 'My children', none: 'Add your child to begin.', add: 'Add a child', patients: 'Patients',
+        lead: 'Pick a child to see what comes next.', leadNew: 'Add your child to begin. It takes about a minute.', leadClinic: 'The children whose families gave you access are below.', how: 'How it works',
+        steps: [['Add your child', 'A first name, a birth month and your languages.'], ['Decide what is stored', 'You say yes or no to each thing, and can change your mind.'], ['Play, practise, share', 'Games and practice at home, and only the professionals you choose can see them.']],
+        community: 'Ask other families and professionals. Nobody sees your name.', drafts: 'Attention, learning and movement, waiting for specialists to correct.',
         noPatients: 'No family has given you access yet. Tell them your code: {{code}}.', born: 'Born {{month}}', toReview: '{{n}} recordings to review', lastAnswers: 'Last answers: {{date}}', lastPractice: 'Last practice: {{date}}'
     },
     addChild: {
         title: 'Add a child', name: 'Child’s first name', birthDate: 'Date of birth', birthHint: 'We keep only the month and year.', relationship: 'I am the child’s',
+        askName: 'What is your child’s first name?', askBirth: 'When was {{name}} born?', askRelationship: 'Who are you to {{name}}?', askLanguages: 'Which languages does {{name}} hear at home?',
         languages: 'Languages spoken at home', submit: 'Add child',
         relationships: { mother: 'Mother', father: 'Father', grandparent: 'Grandparent', guardian: 'Guardian', other: 'Other' },
         languageNames: { hi: 'Hindi', en: 'English', bn: 'Bengali', mr: 'Marathi', te: 'Telugu', ta: 'Tamil', gu: 'Gujarati', kn: 'Kannada', ml: 'Malayalam', pa: 'Punjabi', ur: 'Urdu', or: 'Odia' }
@@ -45,6 +55,9 @@ export const en = {
         diagnosis: 'Diagnosis', diagnosedOn: 'Date (if known)', addDiagnosis: 'Record a diagnosis',
         areaNames: { autism: 'Autism', speech: 'Speech and language', attention: 'Attention', learning: 'Learning', movement: 'Movement' }
     },
+    tiles: {
+        games: 'Short games to play together. The therapist can watch each round again.', speech: 'Say words aloud, listen back, and send them to the therapist.', plan: 'Goals, and small things to do at home.', visits: 'Plan visits and read the notes shared with you.', report: 'One page to print or show to a doctor.'
+    },
     advice: {
         urgent: 'Please see a clinician', monitor: 'Talk to a clinician', routine: 'No concerns in these answers', incomplete: 'Not enough answers',
         urgentText: 'Several answers describe things worth checking. Show them to a doctor or a developmental specialist soon. This is not a diagnosis.',
@@ -55,7 +68,14 @@ export const en = {
     checkIn: {
         title: 'Questions about {{name}}', notValidated: 'These are practice questions, not a tested screening tool. Do not use them for a medical decision.',
         progress: 'Question {{n}} of {{total}}', yes: 'Yes', no: 'No', skip: 'Skip', finish: 'See the result', reviewTitle: 'Check your answers', skipped: 'Skipped', change: 'Change',
-        done: 'Saved', toChild: 'Back to {{name}}'
+        begin: 'Begin', carryOn: 'Carry on', startOver: 'Start over', saving: 'Saving…', step: 'step {{n}} of {{total}}', reviewText: 'Change anything that is not right. Nothing is sent until you press the button.',
+        about1: '10 yes or no questions, about 3 minutes', about2: 'You can skip any question', about3: 'You can change every answer before you finish', kept: 'Your answers are kept on this device until you finish.', emergency: 'In an emergency, call 112.',
+        nextTitle: 'What you can do now', nextSteps: ['Write down two or three moments that made you wonder, with the day.', 'Take the summary page to your child’s doctor.', 'If your child loses words or skills they had, see a doctor soon.'],
+        areas: {
+            social_attention: ['Noticing people', 'social attention'], joint_attention: ['Sharing interest in things', 'joint attention'], imaginative_play: ['Pretend play', 'imaginative play'],
+            social_imitation: ['Copying others', 'social imitation'], social_engagement: ['Being with others', 'social engagement'], communication: ['Making themselves understood', 'communication']
+        },
+        done: 'Your answers are saved', toChild: 'Back to {{name}}'
     },
     sharing: {
         title: 'Permissions and sharing', permissions: 'Permissions', allowed: 'You said yes on {{date}}', refused: 'You said no on {{date}}', undecided: 'Not decided yet', read: 'Read the details',
@@ -94,6 +114,7 @@ export const en = {
             switch: 'Put each shape in the right box. Watch out, the rule changes!', rhyme: 'Listen to the word, then touch the one whose sound matches.', names: 'Say the name of every picture, as fast as you can. A grown-up marks it.', trace: 'Start at the green dot and follow the path with your finger.',
             garden: 'Touch the seed and keep holding until the flower opens.', mirror: 'Look at the face and make the same one. There is no right or wrong.'
         },
+        skills: { memory: 'Remembering', day: 'Order of the day', bubbles: 'Aiming', stars: 'Waiting, then acting', listen: 'Listening', story: 'Telling a story', look: 'Following eyes', copy: 'Copying moves', switch: 'Changing rules', rhyme: 'Sounds in words', names: 'Naming things', trace: 'Finger control', garden: 'Patience', mirror: 'Faces and feelings' },
         play: 'Play', measure: 'Measure', playText: 'Gets easier or harder to suit the child.', measureText: 'The same short round for every child, so rounds can be compared.',
         start: 'Start', stop: 'Stop', stopTitle: 'Stop the game?', stopText: 'Grown-ups: type the answer to stop.', sum: 'What is {{a}} + {{b}}?', goOn: 'Keep playing',
         wellDone: 'All done!', helped: 'Did someone help the child?', yes: 'Yes', no: 'No', again: 'Play again', toGames: 'Back to the games', saved: 'Saved.', waiting: 'Saved on this device. It will be sent when the internet is back.',
@@ -159,14 +180,14 @@ export const en = {
     community: {
         title: 'Community', open: 'Open the community', questions: 'Questions', topic: 'Topic', all: 'All topics', none: 'No questions here yet.', ask: 'Ask a question', question: 'Your question', more: 'Tell us more', send: 'Send',
         topics: { daily_life: 'Daily life', speech: 'Speech and language', school: 'School', services: 'Doctors and services', parents: 'Looking after yourself' },
-        rules: 'Nobody sees your name. Do not write a child’s name, school or phone number. A moderator reads every post before others can see it. Answers here are not medical advice.',
+        askText: 'Good questions are short and about one thing.', rules: 'Nobody sees your name. Do not write a child’s name, school or phone number. A moderator reads every post before others can see it. Answers here are not medical advice.',
         emergency: 'In an emergency in India, call 112. If you feel you cannot cope, Tele-MANAS listens day and night on 14416.',
         sent: 'Thank you. A moderator will read it first.', waiting: 'waiting for a moderator', you: 'You', parent: 'A member', professional: 'A clinic professional', replies: '{{n}} answers', back: 'Back to the community',
         answers: 'Answers', noAnswers: 'No answers yet.', answer: 'Answer', yourAnswer: 'Your answer', takeBack: 'Take back', report: 'Report', reason: 'What is wrong with it?', reported: 'Thank you. A moderator will look at it.',
         moderate: 'Posts to check', moderatorRules: 'Hide anything that names or shows a child, sells something, promises a cure, tells people to stop a treatment, or attacks someone.', queueEmpty: 'Nothing to check.', isAnswer: 'An answer', reportedFor: 'Reported:', approve: 'Approve', hide: 'Hide'
     },
     report: {
-        title: 'Summary for {{name}}', open: 'Make a summary', print: 'Print or save as PDF', made: 'Made on {{date}}', notes: 'Notes from visits',
+        title: 'Summary for {{name}}', tab: 'Summary', open: 'Make a summary', print: 'Print or save as PDF', made: 'Made on {{date}}', notes: 'Notes from visits',
         limits: 'This page repeats what was saved in Neurobridge. It is not a diagnosis or a medical report. The questions and games have not been tested as screening tools.'
     },
     drafts: {

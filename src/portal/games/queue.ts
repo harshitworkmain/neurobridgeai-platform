@@ -1,5 +1,6 @@
-/** Rounds wait on this device until the server has them, so a lost connection or a closed page loses nothing. */
+/** Rounds wait on this device, scrambled, until the server has them, so a lost connection or a closed page loses nothing. */
 import { ApiFailure, post } from '../api.ts';
+import { seal, unseal } from '../vault.ts';
 import type { EndReason, GameEvent, Mode } from './engine.ts';
 
 export type Round = {
@@ -13,18 +14,34 @@ const prefix = (accountId: string) => `neurobridge-round:${accountId}:`;
 /** A running round ends itself when idle, so one this old belongs to a page that was closed. */
 const ABANDONED = 5 * 60_000;
 
+const next = new Map<string, Waiting>();
+let writing: Promise<void> | null = null;
+/** Writes one at a time and always the newest, so a slow write never covers a later one. */
+const written = () => writing ??= (async () => {
+    while (next.size) {
+        const [key, item] = next.entries().next().value!;
+        next.delete(key);
+        const sealed = await seal(item).catch(() => null);
+        if (sealed && !next.has(key)) localStorage.setItem(key, sealed);
+    }
+})().finally(() => { writing = null; });
+
 export function keep(accountId: string, childId: string, round: Round, running: boolean) {
-    localStorage.setItem(prefix(accountId) + round.id, JSON.stringify({ childId, round, running, savedAt: Date.now() } satisfies Waiting));
+    next.set(prefix(accountId) + round.id, { childId, round, running, savedAt: Date.now() });
+    void written();
 }
-const waiting = (accountId: string) => Object.keys(localStorage).filter(k => k.startsWith(prefix(accountId)))
-    .map(key => ({ key, ...JSON.parse(localStorage.getItem(key)!) as Waiting }));
-export const countWaiting = (accountId: string) => waiting(accountId).filter(w => !w.running).length;
+const keysOf = (accountId: string) => Object.keys(localStorage).filter(k => k.startsWith(prefix(accountId)));
+export const isWaiting = (accountId: string, roundId: string) => localStorage.getItem(prefix(accountId) + roundId) !== null;
 
 let sending: Promise<void> | null = null;
 /** Sends what is waiting. What cannot be sent now stays for the next try. */
 export function sendWaiting(accountId: string) {
     sending ??= (async () => {
-        for (const { key, childId, round, running, savedAt } of waiting(accountId)) {
+        await written();
+        for (const key of keysOf(accountId)) {
+            const item = await unseal<Waiting>(localStorage.getItem(key));
+            if (!item) { localStorage.removeItem(key); continue; }
+            const { childId, round, running, savedAt } = item;
             if (running && Date.now() - savedAt < ABANDONED) continue;
             try {
                 await post(`/children/${childId}/games`, running ? { ...round, endReason: 'closed' } : round);

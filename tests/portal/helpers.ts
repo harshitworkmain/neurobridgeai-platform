@@ -3,10 +3,14 @@ import { expect, test, type Browser, type Page } from '@playwright/test';
 
 const PASSWORD = 'made-up-test-words';
 let count = 0;
+/** What the built app's own security rules stopped. Nothing should need stopping. */
+const blocked: string[] = [];
+test.afterEach(() => expect(blocked.splice(0)).toEqual([]));
 
 export async function newPerson(browser: Browser, name: string) {
     // baseURL and device settings come from the project
     const page = await (await browser.newContext(test.info().project.use)).newPage();
+    page.on('console', m => { if (/Content.Security.Policy/i.test(m.text())) blocked.push(m.text()); });
     const email = `${name.toLowerCase().replace(/\W/g, '')}${Date.now()}${count++}@example.test`;
     await page.goto('/app');
     await page.getByRole('button', { name: 'Create an account' }).click();
@@ -39,13 +43,19 @@ export async function secondStep(page: Page) {
 export async function addChild(page: Page, name: string) {
     await page.getByRole('link', { name: 'Add a child' }).click();
     await page.getByLabel('Child’s first name').fill(name);
+    await page.getByRole('button', { name: 'Next' }).click();
     await page.getByLabel('Date of birth').fill('2022-05-17');
+    await page.getByRole('button', { name: 'Next' }).click();
+    await page.getByLabel('Mother').check();
+    await page.getByRole('button', { name: 'Next' }).click();
     await page.getByLabel('Hindi').check();
     await page.getByRole('button', { name: 'Add child' }).click();
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
 }
 /** WCAG 2.2 AA rules that a program can check. People still have to check the rest. */
 export async function accessible(page: Page) {
+    // Wait for movement that ends by itself
+    await page.evaluate(() => Promise.all(document.getAnimations().filter(a => a.effect?.getTiming().iterations !== Infinity).map(a => a.finished.catch(() => {}))));
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(violations.map(v => `${v.id}: ${v.nodes.map(n => n.target).join(' | ')}`)).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'no sideways scrolling').toBe(true);

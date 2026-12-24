@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-/** Browser tests for the signed-in app. They start everything they need: npm run test:browser */
+/** Browser tests for the signed-in app, as it is built for the website, security rules included. They start everything they need: npm run test:browser */
 const channel = process.env.PLAYWRIGHT_CHANNEL; // for example msedge, to use an installed browser
 export default defineConfig({
     testDir: './tests/portal',
@@ -20,7 +20,7 @@ export default defineConfig({
     webServer: [
         { command: 'node tests/portal/server.ts', url: 'http://127.0.0.1:3101/ready' },
         {
-            command: 'npx vite --host 127.0.0.1 --port 5183 --strictPort', url: 'http://127.0.0.1:5183',
+            command: 'npx vite build --outDir dist/browser-test --logLevel error && npx vite preview --outDir dist/browser-test --host 127.0.0.1 --port 5183 --strictPort', url: 'http://127.0.0.1:5183/app', timeout: 180_000,
             env: { SUPABASE_URL: 'http://127.0.0.1:3101', SUPABASE_PUBLISHABLE_KEY: 'test', VITE_API_URL: 'http://127.0.0.1:3101' }
         }
     ]

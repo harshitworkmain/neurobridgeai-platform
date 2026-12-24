@@ -4,10 +4,12 @@ import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { get, post, remove, type CareLink, type ConsentDocument, type LogEntry, type Practitioner, type Purpose } from '../api.ts';
 import { formatDate } from '../i18n.ts';
-import { Button, ButtonLink, Field, Notice, Problem, Section, Select, Title, useProblem, Waiting } from '../ui.tsx';
-import { DeleteRecord, useChild, useConsents } from './Child.tsx';
+import { Camera, CircleCheck, CircleDashed, CircleX, FlaskConical, FolderHeart, History, Mic, ShieldCheck, Stethoscope, UserPlus, type LucideIcon } from 'lucide-react';
+import { Button, Chip, Field, Notice, Problem, Section, Select, Title, useProblem, Waiting } from '../ui.tsx';
+import { ChildTop, DeleteRecord, useChild, useConsents } from './Child.tsx';
 
 const purposes: Purpose[] = ['care', 'camera', 'voice', 'research'];
+const pictures: Record<Purpose, LucideIcon> = { care: FolderHeart, camera: Camera, voice: Mic, research: FlaskConical };
 const codeFrom = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     return String(new FormData(event.currentTarget).get('code'));
@@ -46,30 +48,31 @@ export function SharingPage() {
 
     return (
         <div className="space-y-6">
-            <ButtonLink look="secondary" to={`/app/children/${id}`}>{t('checkIn.toChild', { name: child.data.name })}</ButtonLink>
+            <ChildTop child={child.data} />
             <Title>{t('sharing.title')}</Title>
 
-            <Section title={t('sharing.permissions')}>
+            <Section title={t('sharing.permissions')} icon={ShieldCheck}>
                 <Problem>{decide.error && problem(decide.error)}</Problem>
-                <ul className="divide-y divide-slate-300">
+                <ul className="space-y-4">
                     {purposes.map(purpose => {
                         const now = latest(purpose);
+                        const Icon = pictures[purpose];
                         const doc = textFor(purpose);
                         const label = t(`sharing.purposes.${purpose}`);
                         const answer = (granted: boolean) => decide.mutate({ purpose, documentId: doc.id, granted });
                         return doc && (
-                            <li key={purpose} className="space-y-3 py-4">
-                                <h3 className="font-semibold">{label}</h3>
-                                <p>{now ? t(now.granted ? 'sharing.allowed' : 'sharing.refused', { date: formatDate(now.givenAt) }) : t('sharing.undecided')}</p>
+                            <li key={purpose} className="space-y-3 rounded-2xl bg-slate-50 p-5">
+                                <div className="flex items-start gap-4"><span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-white"><Icon aria-hidden className="size-6" /></span><div className="space-y-2"><h3 className="text-xl font-bold">{label}</h3>
+                                <Chip tone={!now ? 'sun' : now.granted ? 'good' : 'plain'} icon={!now ? CircleDashed : now.granted ? CircleCheck : CircleX}>{now ? t(now.granted ? 'sharing.allowed' : 'sharing.refused', { date: formatDate(now.givenAt) }) : t('sharing.undecided')}</Chip></div></div>
                                 <details open={!now}>
-                                    <summary className="min-h-11 cursor-pointer py-2 font-medium text-primary-800">{t('sharing.read')}</summary>
+                                    <summary className="reveal">{t('sharing.read')}</summary>
                                     {doc.locale !== i18n.language && <p className="mb-2">{t('sharing.englishOnly')}</p>}
-                                    <p lang={doc.locale} className="whitespace-pre-line rounded-lg bg-slate-100 p-4">{doc.body}</p>
+                                    <p lang={doc.locale} className="whitespace-pre-line rounded-2xl bg-white p-5">{doc.body}</p>
                                 </details>
                                 <div className="flex flex-wrap gap-2">
                                     {!now?.granted && <Button disabled={decide.isPending} aria-label={`${t('sharing.yes')}: ${label}`} onClick={() => answer(true)}>{t('sharing.yes')}</Button>}
                                     {!now && <Button look="secondary" disabled={decide.isPending} aria-label={`${t('sharing.no')}: ${label}`} onClick={() => answer(false)}>{t('sharing.no')}</Button>}
-                                    {now?.granted && <Button look="danger" disabled={decide.isPending} aria-label={`${t('sharing.withdraw')}: ${label}`} onClick={() => answer(false)}>{t('sharing.withdraw')}</Button>}
+                                    {now?.granted && <Button look="secondary" disabled={decide.isPending} aria-label={`${t('sharing.withdraw')}: ${label}`} onClick={() => answer(false)}>{t('sharing.withdraw')}</Button>}
                                 </div>
                             </li>
                         );
@@ -77,18 +80,18 @@ export function SharingPage() {
                 </ul>
             </Section>
 
-            <Section title={t('sharing.team')}>
+            <Section title={t('sharing.team')} icon={Stethoscope}>
                 <Problem>{(team.error || end.error) && problem(team.error ?? end.error)}</Problem>
                 {team.data?.length === 0 && <p>{t('sharing.noTeam')}</p>}
-                <ul className="divide-y divide-slate-300">
+                <ul className="divide-y divide-slate-200">
                     {team.data?.map(link => (
                         <li key={link.id} className="flex items-center justify-between gap-4 py-3">
                             <span><strong className="block">{link.name}</strong>{link.clinicName}</span>
-                            <Button look="danger" disabled={end.isPending} aria-label={t('sharing.endFor', { name: link.name })} onClick={() => end.mutate(link.id)}>{t('sharing.end')}</Button>
+                            <Button look="secondary" disabled={end.isPending} aria-label={t('sharing.endFor', { name: link.name })} onClick={() => end.mutate(link.id)}>{t('sharing.end')}</Button>
                         </li>
                     ))}
                 </ul>
-                <h3 className="font-semibold">{t('sharing.addTitle')}</h3>
+                <h3 className="border-t border-slate-200 pt-5 text-xl font-bold">{t('sharing.addTitle')}</h3>
                 {!latest('care')?.granted && <Notice>{t('sharing.careNeeded', { purpose: t('sharing.purposes.care') })}</Notice>}
                 <form onSubmit={e => search.mutate(codeFrom(e))} className="space-y-3">
                     <Field label={t('sharing.code')} hint={t('sharing.addText')} name="code" minLength={6} maxLength={20} autoComplete="off" required />
@@ -96,7 +99,7 @@ export function SharingPage() {
                 </form>
                 <Problem>{search.error || give.error ? problem(search.error ?? give.error) : found?.length === 0 && t('sharing.notFound')}</Problem>
                 {found?.map(p => (
-                    <div key={p.clinicId + p.role} className="space-y-3 rounded-lg border border-slate-400 p-4">
+                    <div key={p.clinicId + p.role} className="rise space-y-3 rounded-2xl bg-primary-50 p-5">
                         <p><strong className="block text-lg">{p.name}</strong>{t(`clinic.roles.${p.role}`)}, {p.clinicName}</p>
                         <p>{p.registrationNumber ? t('sharing.registration', { number: p.registrationNumber }) : t('sharing.noRegistration')}</p>
                         <Button disabled={give.isPending} onClick={() => give.mutate(p)}>{t('sharing.confirm', { name: p.name })}</Button>
@@ -104,7 +107,7 @@ export function SharingPage() {
                 ))}
             </Section>
 
-            <Section title={t('sharing.family')}>
+            <Section title={t('sharing.family')} icon={UserPlus}>
                 <Notice tone="warning">{t('sharing.familyText')}</Notice>
                 <form className="space-y-3" onSubmit={e => {
                     const form = e.currentTarget;
@@ -117,11 +120,11 @@ export function SharingPage() {
                 </form>
             </Section>
 
-            <Section title={t('log.title')}>
+            <Section title={t('log.title')} icon={History}>
                 <p className="text-slate-600">{t('log.note')}</p>
                 {log.error && <Problem>{problem(log.error)}</Problem>}
                 {log.data?.length === 0 && <p>{t('log.none')}</p>}
-                <ul className="max-h-96 divide-y divide-slate-300 overflow-y-auto" tabIndex={0} aria-label={t('log.title')}>
+                <ul className="max-h-96 divide-y divide-slate-200 overflow-y-auto" tabIndex={0} aria-label={t('log.title')}>
                     {log.data?.map((entry, i) => {
                         const entities = t('log.entities', { returnObjects: true }) as Record<string, string>;
                         const action = t(`log.${entry.action as 'read'}`);

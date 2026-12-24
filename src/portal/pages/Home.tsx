@@ -1,28 +1,60 @@
-import { useState, type FormEvent } from 'react';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
+import { ArrowRight, Baby, Building2, CalendarDays, Ear, MessagesSquare, Plus, UsersRound, NotebookPen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link, useNavigate } from 'react-router-dom';
-import { get, post, type ChildSummary, type Role } from '../api.ts';
+import { Link } from 'react-router-dom';
+import { get, type ChildSummary, type Role } from '../api.ts';
 import { formatDate } from '../i18n.ts';
-import { ComingVisits } from './Visits.tsx';
 import { useMe } from '../session.tsx';
-import { Button, ButtonLink, Field, Problem, Section, Select, Title, useProblem, Waiting } from '../ui.tsx';
+import { Scene } from '../Scene.tsx';
+import { Avatar, ButtonLink, Chip, Empty, Section, Waiting, Words } from '../ui.tsx';
 
 type Work = { childId: string; toReview: number; lastAnswers: string | null; lastPractice: string | null };
+type ComingVisit = { id: string; childId: string; childName: string; startsAt: string; place: 'clinic' | 'home' | 'phone' };
+export const when = (date: string) => formatDate(date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+/** A small calendar page. The full date is always written beside it. */
+export const DayMark = ({ date }: { date: string }) => (
+    <span aria-hidden className="grid size-16 shrink-0 place-content-center rounded-2xl bg-sun-100 text-center text-sun-900">
+        <span className="text-sm font-semibold leading-tight">{formatDate(date, { month: 'short' })}</span><span className="font-display text-3xl font-bold leading-none">{formatDate(date, { day: 'numeric' })}</span>
+    </span>
+);
+
+/** On the first page. Shows nothing at all when no visit is planned. */
+function ComingVisits() {
+    const { t } = useTranslation();
+    const visits = useQuery({ queryKey: ['appointments'], queryFn: () => get<ComingVisit[]>('/appointments') });
+    if (!visits.data?.length) return null;
+    return (
+        <Section title={t('visits.coming')} icon={CalendarDays}>
+            <ul className="divide-y divide-slate-200">
+                {visits.data.slice(0, 5).map(v => (
+                    <li key={v.id} className="flex flex-wrap items-center gap-4 py-3">
+                        <DayMark date={v.startsAt} />
+                        <span className="min-w-0 flex-1 basis-40"><strong className="block text-lg">{when(v.startsAt)}</strong>{v.childName}, {t(`visits.places.${v.place}`)}</span>
+                        <ButtonLink look="secondary" to={`/app/children/${v.childId}/visits`} aria-label={`${t('visits.open')}: ${v.childName}, ${when(v.startsAt)}`}>{t('visits.open')}</ButtonLink>
+                    </li>
+                ))}
+            </ul>
+        </Section>
+    );
+}
 
 function ChildList({ items, work = [] }: { items: ChildSummary[]; work?: Work[] }) {
     const { t } = useTranslation();
     return (
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-4 md:grid-cols-2">
             {items.map(c => ({ c, w: work.find(x => x.childId === c.id) })).sort((a, b) => (b.w?.toReview ?? 0) - (a.w?.toReview ?? 0)).map(({ c, w }) => (
                 <li key={c.id}>
-                    <Link to={`/app/children/${c.id}`} className="block rounded-lg border border-slate-400 p-4 hover:bg-primary-50">
-                        <span className="block text-lg font-semibold text-primary-800">{c.name}</span>
-                        <span className="text-slate-600">{t('home.born', { month: formatDate(c.birthMonth, { month: 'long', year: 'numeric' }) })}</span>
-                        {c.deleteOn && <span className="block font-semibold text-red-800">{t('erase.on', { date: formatDate(c.deleteOn) })}</span>}
-                        {!!w?.toReview && <span className="block font-semibold text-red-800">{t('home.toReview', { n: w.toReview })}</span>}
-                        {w?.lastAnswers && <span className="block text-slate-600">{t('home.lastAnswers', { date: formatDate(w.lastAnswers) })}</span>}
-                        {w?.lastPractice && <span className="block text-slate-600">{t('home.lastPractice', { date: formatDate(w.lastPractice) })}</span>}
+                    <Link to={`/app/children/${c.id}`} className="lift flex h-full items-center gap-4 rounded-3xl bg-white p-5 ring-1 ring-inset ring-slate-200">
+                        <Avatar id={c.id} name={c.name} />
+                        <span className="min-w-0 flex-1 space-y-1">
+                            <span className="block font-display text-2xl font-bold leading-tight [overflow-wrap:anywhere]">{c.name}</span>
+                            <span className="block text-slate-600">{t('home.born', { month: formatDate(c.birthMonth, { month: 'long', year: 'numeric' }) })}</span>
+                            {c.deleteOn && <Chip tone="sun">{t('erase.on', { date: formatDate(c.deleteOn) })}</Chip>}
+                            {!!w?.toReview && <Chip tone="sun" icon={Ear}>{t('home.toReview', { n: w.toReview })}</Chip>}
+                            {w?.lastAnswers && <span className="block text-sm text-slate-600">{t('home.lastAnswers', { date: formatDate(w.lastAnswers) })}</span>}
+                            {w?.lastPractice && <span className="block text-sm text-slate-600">{t('home.lastPractice', { date: formatDate(w.lastPractice) })}</span>}
+                        </span>
+                        <ArrowRight aria-hidden className="size-6 shrink-0 text-primary-700" />
                     </Link>
                 </li>
             ))}
@@ -41,72 +73,48 @@ export function Home() {
     const { account, roles } = me.data;
     const own = children.data.filter(c => c.mine);
     const patients = children.data.filter(c => !c.mine);
+    const family = own.length > 0 || roles.length === 0;
     return (
-        <div className="space-y-6">
-            <Title>{t('home.greeting', { name: account.displayName })}</Title>
+        <div className="space-y-6 lg:space-y-8">
+            <header className="on-dark relative overflow-hidden rounded-3xl bg-primary-900 text-white sm:min-h-80">
+                <Scene slice="xMidYMid" className="h-56 w-full sm:absolute sm:inset-y-0 sm:right-0 sm:h-full sm:w-[54%] sm:[clip-path:ellipse(100%_130%_at_100%_50%)]" />
+                <div className="relative flex flex-col gap-5 p-6 sm:min-h-80 sm:w-[47%] sm:justify-center sm:py-10 sm:pl-10 sm:pr-4">
+                    <h1 className="text-4xl font-bold sm:text-5xl"><Words text={t('home.greeting', { name: account.displayName })} /></h1>
+                    <p className="text-lg text-primary-100">{t(professional ? 'home.leadClinic' : own.length ? 'home.lead' : 'home.leadNew')}</p>
+                    {family && !own.length && <div><ButtonLink look="sun" to="/app/children/new"><Plus aria-hidden className="size-5" />{t('home.add')}</ButtonLink></div>}
+                </div>
+            </header>
             <ComingVisits />
             {professional && (
-                <Section title={t('home.patients')}>
-                    {patients.length ? <ChildList items={patients} work={work.data} /> : <p>{t('home.noPatients', { code: account.code })}</p>}
-                </Section>
+                <section aria-labelledby="patients" className="space-y-4">
+                    <h2 id="patients" className="text-3xl font-bold">{t('home.patients')}</h2>
+                    {patients.length ? <ChildList items={patients} work={work.data} /> : <Empty icon={UsersRound}>{t('home.noPatients', { code: account.code })}</Empty>}
+                </section>
             )}
             {roles.filter(r => r.role === 'clinic_admin').map(r => (
-                <Section key={r.clinicId} title={r.clinicName}>
+                <Section key={r.clinicId} title={r.clinicName} icon={Building2}>
                     <ButtonLink look="secondary" to={`/app/clinics/${r.clinicId}`}>{t('clinic.manage')}</ButtonLink>
                 </Section>
             ))}
-            {(own.length > 0 || roles.length === 0) && (
-                <Section title={t('home.children')}>
-                    {own.length ? <ChildList items={own} /> : <p>{t('home.none')}</p>}
-                    <ButtonLink look={own.length ? 'secondary' : 'primary'} to="/app/children/new">{t('home.add')}</ButtonLink>
+            {family && own.length > 0 && (
+                <section aria-labelledby="children" className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3"><h2 id="children" className="text-3xl font-bold">{t('home.children')}</h2><ButtonLink look="secondary" to="/app/children/new"><Plus aria-hidden className="size-5" />{t('home.add')}</ButtonLink></div>
+                    <ChildList items={own} />
+                </section>
+            )}
+            {family && !own.length && (
+                <Section title={t('home.how')} icon={Baby}>
+                    <ol className="grid gap-5 md:grid-cols-3">
+                        {(t('home.steps', { returnObjects: true }) as string[][]).map(([title, text], i) => (
+                            <li key={title} className="flex gap-4 md:flex-col"><span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-full bg-sun-200 font-display text-2xl font-bold">{i + 1}</span><span><strong className="block font-display text-xl">{title}</strong><span className="text-slate-600">{text}</span></span></li>
+                        ))}
+                    </ol>
                 </Section>
             )}
-            <div className="flex flex-wrap gap-3">
-                <ButtonLink look="secondary" to="/app/community">{t('community.open')}</ButtonLink>
-                {professional && <ButtonLink look="secondary" to="/app/drafts">{t('drafts.open')}</ButtonLink>}
+            <div className="grid gap-4 sm:grid-cols-2">
+                <div className="flex items-center gap-4 rounded-3xl bg-kite-100 p-5"><MessagesSquare aria-hidden className="size-8 shrink-0" /><div className="space-y-2"><p>{t('home.community')}</p><ButtonLink look="secondary" to="/app/community">{t('community.open')}</ButtonLink></div></div>
+                {professional && <div className="flex items-center gap-4 rounded-3xl bg-lilac-soft p-5"><NotebookPen aria-hidden className="size-8 shrink-0" /><div className="space-y-2"><p>{t('home.drafts')}</p><ButtonLink look="secondary" to="/app/drafts">{t('drafts.open')}</ButtonLink></div></div>}
             </div>
         </div>
-    );
-}
-
-export function AddChild() {
-    const { t } = useTranslation();
-    const problem = useProblem();
-    const navigate = useNavigate();
-    const cache = useQueryClient();
-    const [today] = useState(() => new Date().toLocaleDateString('en-CA'));
-    const save = useMutation({
-        mutationFn: (body: unknown) => post<{ id: string }>('/children', body),
-        onSuccess: async ({ id }) => {
-            await cache.invalidateQueries({ queryKey: ['children'] });
-            navigate(`/app/children/${id}`, { replace: true });
-        }
-    });
-    function submit(event: FormEvent<HTMLFormElement>) {
-        event.preventDefault();
-        const form = new FormData(event.currentTarget);
-        save.mutate({
-            name: form.get('name'), birthDate: form.get('birthDate'), relationship: form.get('relationship'), homeLanguages: form.getAll('languages')
-        });
-    }
-    return (
-        <form onSubmit={submit} className="max-w-xl space-y-5">
-            <Title>{t('addChild.title')}</Title>
-            <Problem>{save.error && problem(save.error)}</Problem>
-            <Field label={t('addChild.name')} name="name" maxLength={100} autoComplete="off" required />
-            <Field label={t('addChild.birthDate')} hint={t('addChild.birthHint')} name="birthDate" type="date" max={today} required />
-            <Select label={t('addChild.relationship')} name="relationship" options={t('addChild.relationships', { returnObjects: true })} />
-            <fieldset>
-                <legend className="mb-1 font-medium">{t('addChild.languages')}</legend>
-                <div className="grid grid-cols-2 gap-x-4 sm:grid-cols-3">
-                    {Object.entries(t('addChild.languageNames', { returnObjects: true })).map(([value, label]) => (
-                        <label key={value} className="flex min-h-11 items-center gap-2">
-                            <input type="checkbox" name="languages" value={value} className="size-5" /> {label}
-                        </label>
-                    ))}
-                </div>
-            </fieldset>
-            <Button type="submit" disabled={save.isPending}>{t('addChild.submit')}</Button>
-        </form>
     );
 }

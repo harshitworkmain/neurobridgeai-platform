@@ -5,8 +5,9 @@ import { get, type CheckIn } from '../api.ts';
 import { stateAt, type Game, type GameEvent } from '../games/engine.ts';
 import { games, type GameKey } from '../games/index.ts';
 import { formatDate } from '../i18n.ts';
-import { Button, ButtonLink, Notice, Section, Title, Waiting } from '../ui.tsx';
-import { Advice, useChild } from './Child.tsx';
+import { Printer } from 'lucide-react';
+import { Button, Notice, Section, Title, Waiting } from '../ui.tsx';
+import { Advice, ChildTop, useChild } from './Child.tsx';
 import { doneThisWeek, usePlan } from './Plan.tsx';
 import { useVisits } from './Visits.tsx';
 
@@ -46,11 +47,8 @@ export function ReportPage() {
     const lists = speech.data.targets.filter(x => !x.endedAt);
     return (
         <div className="space-y-6">
-            <div className="flex flex-wrap gap-3 print:hidden">
-                <ButtonLink look="secondary" to={`/app/children/${id}`}>{t('checkIn.toChild', { name: c.name })}</ButtonLink>
-                <Button onClick={() => window.print()}>{t('report.print')}</Button>
-            </div>
-            <Title>{t('report.title', { name: c.name })}</Title>
+            <ChildTop child={c} />
+            <div className="flex flex-wrap items-end justify-between gap-4"><Title>{t('report.title', { name: c.name })}</Title><Button className="print:hidden" onClick={() => window.print()}><Printer aria-hidden className="size-5" />{t('report.print')}</Button></div>
             <p>{t('home.born', { month: formatDate(c.birthMonth, { month: 'long', year: 'numeric' }) })}. {t('report.made', { date: formatDate(new Date().toISOString()) })}</p>
             <Notice tone="warning">{t('report.limits')}</Notice>
             <Section title={t('child.diagnoses')}><p>{c.diagnoses.map(d => d.diagnosedOn ? `${d.label} (${formatDate(d.diagnosedOn)})` : d.label).join(', ') || t('child.noDiagnoses')}</p></Section>

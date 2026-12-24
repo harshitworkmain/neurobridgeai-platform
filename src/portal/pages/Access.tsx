@@ -4,6 +4,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { QRCodeSVG } from 'qrcode.react';
 import { useTranslation } from 'react-i18next';
 import { post, supabase } from '../api.ts';
+import { MailCheck } from 'lucide-react';
 import { Button, Field, Problem, Title, useProblem } from '../ui.tsx';
 import { useSession } from '../session.tsx';
 
@@ -38,7 +39,8 @@ export function SignIn() {
 
     if (sentTo) {
         return (
-            <div className="space-y-4" role="status">
+            <div className="space-y-5" role="status">
+                <span className="grow grid size-20 place-items-center rounded-3xl bg-sun-200"><MailCheck aria-hidden className="size-9" /></span>
                 <Title>{t('signIn.checkEmail')}</Title>
                 <p>{t(mode === 'up' ? 'signIn.checkEmailText' : 'signIn.forgotSent', { email: sentTo })}</p>
                 <Button look="secondary" onClick={() => { setSentTo(''); setMode('in'); }}>{t('app.back')}</Button>
@@ -47,7 +49,7 @@ export function SignIn() {
     }
     const go = (next: typeof mode) => { setMode(next); setProblem(''); };
     return (
-        <form onSubmit={submit} className="space-y-4">
+        <form onSubmit={submit} className="space-y-6">
             <Title>{t(mode === 'in' ? 'signIn.title' : mode === 'up' ? 'signIn.signUpTitle' : 'signIn.forgotTitle')}</Title>
             <Problem>{problem}</Problem>
             <Field label={t('signIn.email')} name="email" type="email" autoComplete="email" required />
@@ -57,9 +59,9 @@ export function SignIn() {
             <Button type="submit" disabled={busy} className="w-full">
                 {t(mode === 'in' ? 'signIn.submit' : mode === 'up' ? 'signIn.signUpSubmit' : 'signIn.forgotSubmit')}
             </Button>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 border-t border-slate-200 pt-6">
                 <Button look="secondary" onClick={() => go(mode === 'in' ? 'up' : 'in')}>{t(mode === 'in' ? 'signIn.toSignUp' : 'signIn.toSignIn')}</Button>
-                {mode === 'in' && <Button look="secondary" onClick={() => go('forgot')}>{t('signIn.forgot')}</Button>}
+                {mode === 'in' && <Button look="quiet" onClick={() => go('forgot')}>{t('signIn.forgot')}</Button>}
             </div>
         </form>
     );
@@ -75,7 +77,7 @@ export function NewPassword() {
         else endRecovery();
     }
     return (
-        <form onSubmit={submit} className="space-y-4">
+        <form onSubmit={submit} className="space-y-6">
             <Title>{t('signIn.newTitle')}</Title>
             <Problem>{problem}</Problem>
             <Field label={t('signIn.password')} hint={t('signIn.passwordHint')} name="password" type="password" autoComplete="new-password" minLength={12} required />
@@ -93,7 +95,7 @@ export function SetUpAccount() {
         onSuccess: () => cache.invalidateQueries({ queryKey: ['me'] })
     });
     return (
-        <form onSubmit={e => save.mutate(read(e).name)} className="space-y-4">
+        <form onSubmit={e => save.mutate(read(e).name)} className="space-y-6">
             <Title>{t('setUp.title')}</Title>
             <p>{t('setUp.text')}</p>
             <Problem>{save.error && problem(save.error)}</Problem>
@@ -137,12 +139,12 @@ export function SecondStep({ onDone }: { onDone: () => unknown }) {
         }
     }
     return (
-        <form onSubmit={submit} className="space-y-4">
+        <form onSubmit={submit} className="space-y-6">
             <Title>{t(setup ? 'mfa.setUp' : 'mfa.title')}</Title>
             {setup ? (
                 <>
                     <p>{t('mfa.scan')}</p>
-                    <div className="inline-block rounded-lg bg-white p-4"><QRCodeSVG value={setup.uri} size={192} title={t('mfa.setUp')} /></div>
+                    <div className="inline-block rounded-2xl bg-white p-4 ring-1 ring-slate-300"><QRCodeSVG value={setup.uri} size={192} title={t('mfa.setUp')} /></div>
                     <p>{t('mfa.manual')} <code className="break-all font-mono">{setup.secret}</code></p>
                 </>
             ) : <p>{t('mfa.enterText')}</p>}

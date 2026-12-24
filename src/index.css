@@ -14,6 +14,21 @@
   --color-primary-700: #0369a1;
   --color-primary-800: #075985;
   --color-primary-900: #0c4a6e;
+
+  /* Used only by the signed-in app (src/portal/portal.css) */
+  --font-display: 'Inter', system-ui, sans-serif;
+  --color-sun-50: #fff8e8;
+  --color-sun-100: #ffedc4;
+  --color-sun-200: #ffdc92;
+  --color-sun-400: #ffbe3d;
+  --color-sun-700: #8a4b00;
+  --color-sun-900: #4a2800;
+  --color-kite-100: #ffe1dc;
+  --color-kite-300: #f7b1a8;
+  --color-kite-700: #a8322a;
+  --color-sky-soft: #d3e7f5;
+  --color-leaf-soft: #dcecc6;
+  --color-lilac-soft: #e4dcf5;
 }
 
 @layer base {
