@@ -18,7 +18,7 @@ One place where families in India, their therapists and their clinics can plan t
 | Old demo at `/` | Kept for showing. To be switched off or moved before real families join |
 | Attention, learning, movement | Locked drafts until a specialist approves them |
 | Questions, consent texts, stories, rhymes, Hindi | Drafts. No clinician, lawyer or language expert has reviewed them |
-| Machine learning | Attention tournament done, no model passed. Speech not run. No model in the app |
+| Machine learning | Attention and touch tournaments done. Speech not run. No model in the app |
 | Real users | None |
 | Clinic or hospital partner | None |
 
@@ -99,7 +99,7 @@ React 19, Vite 7, Tailwind 4, Express 5, Drizzle, Zod, Node 22.18 or newer. Deta
 
 ## Machine learning
 
-A tournament for each skill: several model families get the same data and split, and one winner serves that skill, if it also works on a study it has never seen. Attention was run first and no model passed. Speech sounds are still to run, with logistic regression, gradient boosting, a CNN, wav2vec2, WavLM and Whisper.
+A tournament for each skill: several model families get the same data and split, and one winner serves that skill, if it also works on a study it has never seen. Attention was run first and no model passed. Touch was second, and its winner is not exact enough to use. Speech sounds are still to run, with logistic regression, gradient boosting, a CNN, wav2vec2, WavLM and Whisper.
 
 | Speech dataset | Speakers | Recordings | Hours |
 |---|---|---|---|
@@ -126,7 +126,19 @@ Attention tournament, 25 December 2026: can reaction times and mistakes tell chi
 | Sensitivity (children with ADHD found) | 51% | 38% |
 | Specificity (children without ADHD cleared) | 86% | 77% |
 
-The other four scored 0.50 to 0.53 on the new study. Never quote the 0.75 without the 0.53. All models, figures and tables are in [ml/results.md](ml/results.md), and the full account is in the [report](ml/attention/report.md).
+The other four scored 0.50 to 0.53 on the new study. Never quote the 0.75 without the 0.53. The full account is in the [attention report](ml/attention/report.md).
+
+Touch tournament, 25 December 2026: can taps and drags tell whether a child is 3, 4, or 5 to 6 years old? Random forest won narrowly, by the rule that prefers the simpler model.
+
+| Random forest | Development | Locked test (new children, same study) |
+|---|---|---|
+| Children | 66 | 23 |
+| AUROC, where 0.50 is guessing (95% interval) | 0.73 (0.65–0.80) | 0.71 (0.56–0.83) |
+| Accuracy, where guessing is about 33% | 55% | 52% |
+
+It separates the youngest from the oldest, but not 4-year-olds (0.49). The more useful result is the table of typical values by age: on a phone, the middle distance of a tap from its target falls from 32 pixels at age 3 to 18 at age 5–6. The full account is in the [touch report](ml/touch/report.md).
+
+Every model, figure and table is in [ml/results.md](ml/results.md).
 
 ### Software, measured on 25 December 2026
 
@@ -158,6 +170,7 @@ These numbers say the software does what it was built to do. They say nothing ab
 | Public datasets only | There is no clinic or hospital partner |
 | One model per skill, no "disorder score" | No public data supports such a score |
 | No ADHD score, risk or label in the app | The attention models failed on a new study |
+| No "touch age" in the app | The touch models guess the age group right only about half the time |
 | Voices stay out of research exports | A voice can identify a child, so families would be asked again |
 
 ## What is left
@@ -188,6 +201,7 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 | Date | What changed |
 |---|---|
+| 25 December 2026 | Touch tournament run and its report, figures and tables added. Not exact enough to use |
 | 25 December 2026 | Attention tournament run and its report, figures and tables added. No model passed |
 | 25 December 2026 | Old demo moved into its own folders, old documents archived, unused files removed, these documents written. Two faults fixed in the demo: opening `/appointments` directly showed the sign-in page, and quick visitors got empty pages |
 | 25 December 2026 | Chance levels and games shown are saved (`548b6a3`) |

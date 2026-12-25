@@ -1,10 +1,11 @@
 # Machine learning results
 
-**One tournament is done: attention. No model passed, so none is used in the app.** Speech sounds have not been run. An empty cell means not run. Add a row for every run, also the poor ones.
+**Two tournaments are done, attention and touch. No model is used in the app.** Speech sounds have not been run. An empty cell means not run. Add a row for every run, also the poor ones.
 
-| Tournament | Winner | Score on the study it learned from | Score on a new study | Used in the app |
+| Tournament | Winner | Score in development | Score on the locked test | Used in the app |
 |---|---|---|---|---|
-| [Attention](#attention-first-tournament-adhd-label-or-not) | Logistic regression | AUROC 0.75 | AUROC 0.53, close to guessing | No |
+| [Attention](#attention-first-tournament-adhd-label-or-not) | Logistic regression | AUROC 0.75 | AUROC 0.53 on a new study, close to guessing | No |
+| [Touch](#touch-first-tournament-which-age-group) | Random forest | AUROC 0.73 | AUROC 0.71 on new children from the same study | No. Not exact enough |
 | [Speech sounds](#speech-sounds-first-tournament-r-sound) | Not run | | | |
 
 ## Attention, first tournament (ADHD label or not)
@@ -53,6 +54,67 @@ The mixed-effects model scored slightly higher in the learning study, but the di
 | Accuracy when allowed to say "not sure" | [not_sure_tradeoff.csv](attention/tables/not_sure_tradeoff.csv) |
 | Checks on age, sex and boys only | [confound_checks.csv](attention/tables/confound_checks.csv) |
 
+## Touch, first tournament (which age group)
+
+Run on 25 December 2026. **Read the [full report](touch/report.md)** and the [plan written before training](touch/protocol.md).
+
+Question: can taps and drags alone tell whether a child is 3, 4, or 5 to 6 years old? Partly. The models separate the youngest from the oldest, but cannot pick out 4-year-olds.
+
+Data: Children's Touch Input, 89 children. 66 for development and 23 locked. Both groups come from the same study, so this does not show that a model works elsewhere. Guessing gives an AUROC of 0.50 and an accuracy of about 33%.
+
+| Contender | Development, AUROC (95% interval) | Locked test, AUROC (95% interval) | Locked test, accuracy | Locked test, macro F1 |
+|---|---|---|---|---|
+| Linear model | 0.73 (0.65–0.80) | 0.70 (0.57–0.83) | 61% | 0.61 |
+| Support vector machine | 0.72 (0.65–0.78) | 0.72 (0.60–0.85) | 52% | 0.49 |
+| **Random forest (winner)** | 0.73 (0.65–0.80) | 0.71 (0.56–0.83) | 52% | 0.52 |
+| Gradient boosting | 0.67 (0.60–0.74) | 0.71 (0.53–0.85) | 48% | 0.46 |
+| Small neural network | 0.77 (0.69–0.84) | 0.72 (0.58–0.86) | 52% | 0.53 |
+
+The small neural network scored highest in development. Random forest is the simplest model whose gap to it could be luck, so it wins, but narrowly. On the locked test the five cannot be told apart.
+
+![AUROC of every model, in development and on the locked test](touch/figures/1_auroc_all_models.png)
+
+**The useful part: typical values by age.** Older children tap closer to the target and drag with less wobble. Middle value of all 89 children, and of 30 adults:
+
+| | Age 3 | Age 4 | Age 5–6 | Adult |
+|---|---|---|---|---|
+| Tap distance from target, phone | 32 px | 23 px | 18 px | 13 px |
+| Tap distance from target, tablet | 37 px | 29 px | 23 px | 18 px |
+| Drag wobble, phone (share of the path) | 7.8% | 5.1% | 3.7% | 3.0% |
+| Drag wobble, tablet (share of the path) | 4.9% | 3.2% | 2.7% | 2.2% |
+
+**What it means for the platform**
+
+- The app must not show a "touch age", a delay or a sign of any condition.
+- Bubble Pop and Trace Trail can show a child's own tap accuracy and steadiness over time.
+- These typical values cannot be shown to families yet. The app's games have other shapes and sizes, so a range must first be checked on them.
+- Ask the authors before using the data in a paid product.
+
+**For the paper**
+
+| Figure | Files |
+|---|---|
+| AUROC of every model | [png](touch/figures/1_auroc_all_models.png), [pdf](touch/figures/1_auroc_all_models.pdf) |
+| ROC curves | [png](touch/figures/2_roc_curves.png), [pdf](touch/figures/2_roc_curves.pdf) |
+| Confusion matrices | [png](touch/figures/3_confusion_matrices.png), [pdf](touch/figures/3_confusion_matrices.pdf) |
+| Winner: ROC by age, calibration, "not sure" | [png](touch/figures/4_winner_detail.png), [pdf](touch/figures/4_winner_detail.pdf) |
+| Typical values by age | [png](touch/figures/5_typical_values_by_age.png), [pdf](touch/figures/5_typical_values_by_age.pdf) |
+| Each measure: link with age, and agreement between phone and tablet | [png](touch/figures/6_measures.png), [pdf](touch/figures/6_measures.pdf) |
+
+| Table | File |
+|---|---|
+| Every metric for every model | [all_metrics.csv](touch/tables/all_metrics.csv) |
+| Confusion matrices | [confusion_matrices.csv](touch/tables/confusion_matrices.csv) |
+| ROC points | [roc_points.csv](touch/tables/roc_points.csv) |
+| Predictions for each child, by study number | [predictions.csv](touch/tables/predictions.csv) |
+| Typical values by age | [typical_values_by_age.csv](touch/tables/typical_values_by_age.csv) |
+| Link with age and agreement between devices | [measures.csv](touch/tables/measures.csv) |
+| Every measure for each person and device | [measures_by_device.csv](touch/tables/measures_by_device.csv) |
+| Accuracy when allowed to say "not sure" | [not_sure_tradeoff.csv](touch/tables/not_sure_tradeoff.csv) |
+| Checks on device, sex, completion and adults | [checks.csv](touch/tables/checks.csv) |
+
+Keep the [dataset's licence notice](touch/DATA_LICENSE.txt) with these files.
+
 ## Speech sounds, first tournament ("r" sound)
 
 Data: PERCEPT-R, split by person. Scores come from the 42 people used to choose the winner.
@@ -82,3 +144,5 @@ Used once.
 | 25 December 2026 | Attention tournament, five models | ds002424, 10 repeats of 5-fold cross-validation split by child. Locked test: ds005899 | Tuned inside each training part. [Code](attention/code/tournament.py), [versions](attention/code/requirements.txt) | Winner 0.75, then 0.53 on the locked test | [Report](attention/report.md) |
 | 25 December 2026 | Attention, trained and tested inside the second study | ds005899, 3 repeats of 5-fold cross-validation | Same models | AUROC 0.41 to 0.59 | Run after the locked test. Did not affect the winner. [Numbers](attention/tables/within_second_study.json) |
 | 25 December 2026 | Attention, comparison of basic measures only, no model | ds003500, 27 children, 12 with ADHD | Block averages | ADHD children were slower (Hedges g 0.99) and made more mistakes (0.86). Their speed did not vary more (-0.41, and the interval includes 0) | [Numbers](attention/tables/third_study.json) |
+| 25 December 2026 | Touch tournament, five models | Children's Touch Input, 66 children, 10 repeats of 5-fold cross-validation split by child. Locked test: 23 other children of the same study | Tuned inside each training part. [Code](touch/code/tournament.py), [versions](touch/code/requirements.txt) | Winner 0.73, then 0.71 on the locked test | [Report](touch/report.md) |
+| 25 December 2026 | Touch, only the measures the app could supply | The 66 development children, 5 repeats | Random forest | AUROC 0.72 | Run after the locked test. Did not affect the winner. [Numbers](touch/tables/checks.csv) |

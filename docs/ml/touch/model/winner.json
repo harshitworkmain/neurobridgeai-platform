@@ -1,0 +1,204 @@
+{
+ "model": "Random forest",
+ "file": "models.joblib (needs code/tournament.py on the Python path)",
+ "output": "chance of age group 3, 4 and 5-6, in that order; not a sign of any difficulty",
+ "inputs": [
+  "tap_time",
+  "tap_miss",
+  "tap_miss_spread",
+  "tap_slide",
+  "double_tap_done",
+  "double_tap_gap",
+  "double_tap_shift",
+  "double_tap_miss",
+  "drag_done",
+  "drag_time",
+  "drag_extra_path",
+  "drag_wobble",
+  "drag_end_miss",
+  "drag_start_miss",
+  "drag_uneven_speed",
+  "drag_pauses",
+  "drag_time_spread",
+  "two_finger_done",
+  "two_finger_time",
+  "two_finger_wobble",
+  "two_finger_extra_path"
+ ],
+ "how_to_compute": "code/features.py",
+ "scaling": {
+  "Smartphone": {
+   "tap_time": {
+    "mean": 2.863754835765798,
+    "sd": 1.9078949669032284
+   },
+   "tap_miss": {
+    "mean": 29.620138002670675,
+    "sd": 20.205569312633195
+   },
+   "tap_miss_spread": {
+    "mean": 18.730969181261695,
+    "sd": 26.074628213975114
+   },
+   "tap_slide": {
+    "mean": 1.0677663679070855,
+    "sd": 1.18609880058741
+   },
+   "double_tap_done": {
+    "mean": 4.454545454545454,
+    "sd": 1.1119188982851387
+   },
+   "double_tap_gap": {
+    "mean": 5.905808569122747,
+    "sd": 0.4576418860964099
+   },
+   "double_tap_shift": {
+    "mean": 29.43753652889039,
+    "sd": 20.890499383108303
+   },
+   "double_tap_miss": {
+    "mean": 26.611182665818344,
+    "sd": 14.5148853228503
+   },
+   "drag_done": {
+    "mean": 4.742424242424242,
+    "sd": 0.535238438903809
+   },
+   "drag_time": {
+    "mean": 7.700709978879295,
+    "sd": 0.4122400584050064
+   },
+   "drag_extra_path": {
+    "mean": 1.1510477391443903,
+    "sd": 0.15683324044370534
+   },
+   "drag_wobble": {
+    "mean": 0.054410241654292604,
+    "sd": 0.025626878171686778
+   },
+   "drag_end_miss": {
+    "mean": 18.400440381691254,
+    "sd": 9.405920321464421
+   },
+   "drag_start_miss": {
+    "mean": 26.646277097263315,
+    "sd": 8.295594910921977
+   },
+   "drag_uneven_speed": {
+    "mean": 0.8292918615575942,
+    "sd": 0.1797706507836745
+   },
+   "drag_pauses": {
+    "mean": 0.011757542717699595,
+    "sd": 0.03101954030971103
+   },
+   "drag_time_spread": {
+    "mean": 0.25660616753534604,
+    "sd": 0.1222556402585668
+   },
+   "two_finger_done": {
+    "mean": 4.015151515151516,
+    "sd": 1.2829344277556611
+   },
+   "two_finger_time": {
+    "mean": 7.868001019085909,
+    "sd": 0.3934542332136871
+   },
+   "two_finger_wobble": {
+    "mean": 0.07332493026073374,
+    "sd": 0.027832048836420528
+   },
+   "two_finger_extra_path": {
+    "mean": 1.1654934160795398,
+    "sd": 0.13530314700470814
+   }
+  },
+  "Tablet": {
+   "tap_time": {
+    "mean": 1.8082717973798526,
+    "sd": 1.9858659539502443
+   },
+   "tap_miss": {
+    "mean": 35.37371539964956,
+    "sd": 25.38368937323085
+   },
+   "tap_miss_spread": {
+    "mean": 23.111168058710444,
+    "sd": 34.97638447320494
+   },
+   "tap_slide": {
+    "mean": 0.8933924755640636,
+    "sd": 1.1621790932702682
+   },
+   "double_tap_done": {
+    "mean": 3.787878787878788,
+    "sd": 1.2467206400442539
+   },
+   "double_tap_gap": {
+    "mean": 5.835525426734707,
+    "sd": 0.5461824007774826
+   },
+   "double_tap_shift": {
+    "mean": 48.9545489290671,
+    "sd": 49.56451055415803
+   },
+   "double_tap_miss": {
+    "mean": 41.80999743704025,
+    "sd": 47.159851004733504
+   },
+   "drag_done": {
+    "mean": 4.409090909090909,
+    "sd": 0.9762924014591392
+   },
+   "drag_time": {
+    "mean": 8.455292012643529,
+    "sd": 0.5286578798190797
+   },
+   "drag_extra_path": {
+    "mean": 1.1478511577766848,
+    "sd": 0.19574847628136927
+   },
+   "drag_wobble": {
+    "mean": 0.03872909904871628,
+    "sd": 0.015590095235402399
+   },
+   "drag_end_miss": {
+    "mean": 32.3551846594061,
+    "sd": 8.110312381590976
+   },
+   "drag_start_miss": {
+    "mean": 28.04554129090175,
+    "sd": 7.4195999471942296
+   },
+   "drag_uneven_speed": {
+    "mean": 1.1453545265684142,
+    "sd": 0.34004547851297295
+   },
+   "drag_pauses": {
+    "mean": 0.01420403232541459,
+    "sd": 0.02064442461866125
+   },
+   "drag_time_spread": {
+    "mean": 0.23723608846098992,
+    "sd": 0.14939254420153716
+   },
+   "two_finger_done": {
+    "mean": 1.4696969696969697,
+    "sd": 1.6381950383525716
+   },
+   "two_finger_time": {
+    "mean": 8.48109032645004,
+    "sd": 0.35937017220604073
+   },
+   "two_finger_wobble": {
+    "mean": 0.035380888504452784,
+    "sd": 0.019707271381700846
+   },
+   "two_finger_extra_path": {
+    "mean": 1.1057864777692816,
+    "sd": 0.06446684736952364
+   }
+  }
+ },
+ "settings": "RandomForestClassifier(max_features=2, min_samples_leaf=5, n_estimators=200,\n                       random_state=2026)"
+}

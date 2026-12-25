@@ -1,0 +1,43 @@
+measure,name,kind,children,r,low,high
+tap_time,Tap: time the finger moved,age,89,-0.5098,-0.639,-0.3208
+tap_time,Tap: time the finger moved,devices,89,0.66,0.4948,0.7808
+tap_miss,Tap: distance from target,age,89,-0.5706,-0.715,-0.4197
+tap_miss,Tap: distance from target,devices,89,0.4296,0.2466,0.5892
+tap_miss_spread,Tap: uneven aim,age,89,-0.5918,-0.7172,-0.4565
+tap_miss_spread,Tap: uneven aim,devices,89,0.2503,0.0333,0.4398
+tap_slide,Tap: finger slides,age,89,-0.58,-0.7118,-0.4107
+tap_slide,Tap: finger slides,devices,89,0.6346,0.4917,0.7629
+double_tap_done,Double tap: number completed,age,89,0.4317,0.269,0.5761
+double_tap_done,Double tap: number completed,devices,89,0.5233,0.348,0.6944
+double_tap_gap,Double tap: gap between taps,age,89,-0.1572,-0.3707,0.0406
+double_tap_gap,Double tap: gap between taps,devices,86,0.5391,0.347,0.6763
+double_tap_shift,Double tap: distance between taps,age,89,-0.5124,-0.6446,-0.3411
+double_tap_shift,Double tap: distance between taps,devices,86,0.4236,0.2148,0.5885
+double_tap_miss,Double tap: distance from target,age,89,-0.5258,-0.6637,-0.3686
+double_tap_miss,Double tap: distance from target,devices,86,0.2552,0.0229,0.4624
+drag_done,Drag: number completed,age,89,0.3749,0.1664,0.5546
+drag_done,Drag: number completed,devices,89,0.4627,0.2414,0.6301
+drag_time,Drag: time,age,89,-0.3752,-0.5535,-0.1934
+drag_time,Drag: time,devices,89,0.7552,0.653,0.831
+drag_extra_path,Drag: extra path,age,89,-0.4906,-0.6595,-0.2964
+drag_extra_path,Drag: extra path,devices,89,0.502,0.3312,0.6572
+drag_wobble,Drag: wobble,age,89,-0.5586,-0.7142,-0.4049
+drag_wobble,Drag: wobble,devices,89,0.3626,0.1369,0.5479
+drag_end_miss,Drag: end distance from target,age,89,-0.4725,-0.6274,-0.2773
+drag_end_miss,Drag: end distance from target,devices,89,0.1847,-0.0199,0.3728
+drag_start_miss,Drag: start distance from target,age,89,-0.5822,-0.693,-0.4415
+drag_start_miss,Drag: start distance from target,devices,89,0.1951,-0.0097,0.4177
+drag_uneven_speed,Drag: uneven speed,age,89,-0.3945,-0.5649,-0.1809
+drag_uneven_speed,Drag: uneven speed,devices,89,0.3572,0.1707,0.5364
+drag_pauses,Drag: pauses,age,89,-0.3135,-0.4887,-0.0839
+drag_pauses,Drag: pauses,devices,89,0.3908,0.221,0.5619
+drag_time_spread,Drag: uneven timing,age,89,0.0121,-0.1879,0.2176
+drag_time_spread,Drag: uneven timing,devices,89,0.0823,-0.1263,0.2599
+two_finger_done,Two fingers: number completed,age,89,0.4201,0.2425,0.6015
+two_finger_done,Two fingers: number completed,devices,89,0.441,0.2585,0.6069
+two_finger_time,Two fingers: time,age,89,-0.134,-0.3594,0.0739
+two_finger_time,Two fingers: time,devices,49,0.5068,0.2806,0.7119
+two_finger_wobble,Two fingers: wobble,age,89,-0.435,-0.6012,-0.2473
+two_finger_wobble,Two fingers: wobble,devices,49,0.3153,0.0599,0.5596
+two_finger_extra_path,Two fingers: extra path,age,89,-0.0867,-0.3082,0.0947
+two_finger_extra_path,Two fingers: extra path,devices,49,0.291,0.011,0.5186
