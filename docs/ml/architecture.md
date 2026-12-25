@@ -1,6 +1,6 @@
 # Machine learning architecture
 
-**Status on 25 December 2026: no model runs in the signed-in app.** The attention tournament is done and no model passed its test on a new study. The touch tournament is done and its winner is not exact enough to use. The speech tournament has not been run. All numbers are in [results.md](results.md). The full reasoning, with sources, is in the [ML plan](https://claude.ai/artifact/T74vJ72n9t28nn5VdfrqeX).
+**Status on 25 December 2026: no model runs in the signed-in app.** The attention tournament is done and no model passed its test on a new study. The touch tournament is done and its winner is not exact enough to use. The dyslexia reading tournament is done for research only, because its winner needs an eye tracker. The speech tournament has not been run. All numbers are in [results.md](results.md). The full reasoning, with sources, is in the [ML plan](https://claude.ai/artifact/T74vJ72n9t28nn5VdfrqeX).
 
 ## What the models are for
 
@@ -26,7 +26,8 @@ flowchart LR
 | Touch skill by age | Linear model, random forest, gradient boosting, SVM, small neural network | Children's Touch Input, ChildCIdb | None as a model. Bubble Pop and Trace Trail can show the child's own accuracy and steadiness | **Done with Children's Touch Input. Not exact enough.** [Report](touch/report.md) |
 | Attention steadiness | Logistic regression, mixed-effects model, random forest, gradient boosting, SVM | OpenNeuro ds002424, ds005899 and ds003500 | None as a model. Star Catcher can show the child's own steadiness | **Done. No model passed.** [Report](attention/report.md) |
 | Story and language | Word-count features, gradient boosting, BERT-type models, small language model | ENNI and Gillam, from TalkBank | Story Time | Planned |
-| Autism gaze, dyslexia reading | Not decided | French eye-tracking set, Saliency4ASD, ETDD70 | None. Research only, because it needs an eye tracker | Not planned |
+| Dyslexia reading | Logistic regression, SVM, random forest, gradient boosting, small neural network, CNN | ETDD70 | None. Research only, because it needs an eye tracker | **Done. Reading time alone did as well.** [Report](dyslexia/report.md) |
+| Autism gaze | Not decided | French eye-tracking set, Saliency4ASD | None. Research only, because it needs an eye tracker | Not planned |
 
 ## Speech sounds: the data
 
@@ -57,6 +58,7 @@ What to watch in PERCEPT-R:
 | Story and language | ENNI and Gillam (TalkBank) | About 1,050 | Non-commercial |
 | Touch skill by age | Children's Touch Input | 89 | BSD licence. The page offers it for research |
 | | ChildCIdb | 438 | Needs a signed form |
+| Dyslexia reading | ETDD70 | 70, of whom 35 with dyslexia | CC BY 4.0, credit the authors |
 | Movement and imitation | MMASD | 32 | Unclear, check first |
 | | DREAM | 61 | Non-commercial, share alike |
 

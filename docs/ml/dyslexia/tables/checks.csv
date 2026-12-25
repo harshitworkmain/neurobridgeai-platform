@@ -1,0 +1,6 @@
+check,auc,auc_low,auc_high,accuracy,macro_f1,log_loss
+Only syllables,0.8962,0.7988,0.968,0.8385,0.8381,0.3956
+Only text,0.9645,0.9165,0.9914,0.8654,0.8653,0.2446
+Only made up words,0.8932,0.7964,0.9639,0.8654,0.8641,0.3981
+Without reading time and number of fixations,0.9388,0.8662,0.9879,0.8692,0.8687,0.3074
+Early-numbered children only,0.9868,0.9473,1.0,0.9394,0.9128,0.21

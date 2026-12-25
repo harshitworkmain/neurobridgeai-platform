@@ -1,0 +1,15 @@
+The files in tables/ and figures/, and the numbers in model/winner.json, are made from:
+
+ETDD70: Eye-Tracking Dyslexia Dataset (2024), by Nicol Dostalova, Roman Svaricek, Jan Sedmidubsky,
+Wolf Culemann, Cenek Sasinka, Pavel Zezula and Jiri Cenek.
+https://doi.org/10.5281/zenodo.13332134
+
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Changes made: the recordings were turned into 14 reading measures per child and task, and models were
+trained on them. The authors did not take part in this work and do not endorse it.
+
+The authors also ask for their paper to be cited: Sedmidubsky, J., Dostalova, N., Svaricek, R., & Culemann, W. (2024).
+ETDD70: Eye-tracking dataset for classification of dyslexia using AI-based methods. In Proceedings of the 17th
+International Conference on Similarity Search and Applications (SISAP), pp. 1-14. Springer.

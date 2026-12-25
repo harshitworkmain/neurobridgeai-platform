@@ -1,11 +1,12 @@
 # Machine learning results
 
-**Two tournaments are done, attention and touch. No model is used in the app.** Speech sounds have not been run. An empty cell means not run. Add a row for every run, also the poor ones.
+**Three tournaments are done: attention, touch and dyslexia reading. No model is used in the app.** Speech sounds have not been run. An empty cell means not run. Add a row for every run, also the poor ones.
 
 | Tournament | Winner | Score in development | Score on the locked test | Used in the app |
 |---|---|---|---|---|
 | [Attention](#attention-first-tournament-adhd-label-or-not) | Logistic regression | AUROC 0.75 | AUROC 0.53 on a new study, close to guessing | No |
 | [Touch](#touch-first-tournament-which-age-group) | Random forest | AUROC 0.73 | AUROC 0.71 on new children from the same study | No. Not exact enough |
+| [Dyslexia reading](#dyslexia-reading-first-tournament-dyslexia-or-not) | Logistic regression | AUROC 0.94 | AUROC 0.78 on new children from the same study | No. Research only, needs an eye tracker |
 | [Speech sounds](#speech-sounds-first-tournament-r-sound) | Not run | | | |
 
 ## Attention, first tournament (ADHD label or not)
@@ -115,6 +116,63 @@ The small neural network scored highest in development. Random forest is the sim
 
 Keep the [dataset's licence notice](touch/DATA_LICENSE.txt) with these files.
 
+## Dyslexia reading, first tournament (dyslexia or not)
+
+Run on 25 December 2026. **Read the [full report](dyslexia/report.md)** and the [plan written before training](dyslexia/protocol.md). Research only.
+
+Question: can eye movements during reading tell children with dyslexia from children without it, and do they add anything to timing the reading? They can to some extent, but **reading time alone did as well.**
+
+Data: [ETDD70](https://doi.org/10.5281/zenodo.13332134) by Dostalova and others, CC BY 4.0. 70 Czech children aged 9–10, half with dyslexia. 52 for development and 18 locked, all from the same study. Guessing gives an AUROC of 0.50 and an accuracy of 50%.
+
+| Contender | Development, AUROC (95% interval) | Locked test, AUROC (95% interval) | Locked test, accuracy | Dyslexia missed | False alarms |
+|---|---|---|---|---|---|
+| **Logistic regression (winner)** | 0.94 (0.88–0.99) | 0.78 (0.52–0.95) | 67% | 4 of 9 | 2 of 9 |
+| Support vector machine | 0.94 (0.87–0.99) | 0.85 (0.64–1.00) | 67% | 3 of 9 | 3 of 9 |
+| Random forest | 0.92 (0.83–0.98) | 0.81 (0.58–0.98) | 72% | 3 of 9 | 2 of 9 |
+| Gradient boosting | 0.91 (0.83–0.97) | 0.83 (0.58–1.00) | 72% | 2 of 9 | 3 of 9 |
+| Small neural network | 0.93 (0.85–0.98) | 0.84 (0.63–0.98) | 78% | 4 of 9 | 0 of 9 |
+| Sequence network (CNN) | 0.93 (0.85–0.98) | 0.86 (0.63–1.00) | 72% | 4 of 9 | 1 of 9 |
+| *Comparison: reading time only* | 0.95 (0.87–1.00) | 0.89 (0.70–1.00) | 72% | 2 of 9 | 3 of 9 |
+
+Logistic regression scored highest in development and is also the simplest. The locked test is too small to rank the models: one child changes the accuracy by about 6 points.
+
+![AUROC of every model and of reading time only, in development and on the locked test](dyslexia/figures/1_auroc_all_models.png)
+
+**Read these scores with care**
+
+- **The task resembles the diagnosis.** The dataset's page says its reading tasks are based on the paper tests used to diagnose dyslexia in the Czech Republic. Slow reading may score well partly for that reason.
+- All children are Czech and aged 9–10. English and Hindi are written differently, so the result may not carry over.
+- The highest child numbers all belong to children with dyslexia. A check found no sign that the winner relies on this, but the check is small.
+
+**What it means for the platform**
+
+- The app must not show a dyslexia score or label. The winner needs an eye tracker, which families do not have.
+- A short timed read-aloud task is a possible later idea. It could show a child's own reading time on texts of matched difficulty. No game does this today.
+
+**For the paper**
+
+| Figure | Files |
+|---|---|
+| AUROC of every model | [png](dyslexia/figures/1_auroc_all_models.png), [pdf](dyslexia/figures/1_auroc_all_models.pdf) |
+| ROC curves | [png](dyslexia/figures/2_roc_curves.png), [pdf](dyslexia/figures/2_roc_curves.pdf) |
+| Confusion matrices | [png](dyslexia/figures/3_confusion_matrices.png), [pdf](dyslexia/figures/3_confusion_matrices.pdf) |
+| Winner: precision and recall, calibration, "not sure" | [png](dyslexia/figures/4_winner_detail.png), [pdf](dyslexia/figures/4_winner_detail.pdf) |
+| Group differences by measure | [png](dyslexia/figures/5_group_differences.png), [pdf](dyslexia/figures/5_group_differences.pdf) |
+| Reading time by task | [png](dyslexia/figures/6_reading_time.png), [pdf](dyslexia/figures/6_reading_time.pdf) |
+
+| Table | File |
+|---|---|
+| Every metric for every model | [all_metrics.csv](dyslexia/tables/all_metrics.csv) |
+| Confusion matrices | [confusion_matrices.csv](dyslexia/tables/confusion_matrices.csv) |
+| ROC points | [roc_points.csv](dyslexia/tables/roc_points.csv) |
+| Predictions for each child, by study number | [predictions.csv](dyslexia/tables/predictions.csv) |
+| Group difference of each measure | [measures.csv](dyslexia/tables/measures.csv) |
+| Every measure for each child and task | [measures_by_task.csv](dyslexia/tables/measures_by_task.csv) |
+| Accuracy when allowed to say "not sure" | [not_sure_tradeoff.csv](dyslexia/tables/not_sure_tradeoff.csv) |
+| Checks on each task, and without reading time | [checks.csv](dyslexia/tables/checks.csv) |
+
+Keep the [credit to the dataset's authors](dyslexia/DATA_LICENSE.txt) with these files.
+
 ## Speech sounds, first tournament ("r" sound)
 
 Data: PERCEPT-R, split by person. Scores come from the 42 people used to choose the winner.
@@ -146,3 +204,5 @@ Used once.
 | 25 December 2026 | Attention, comparison of basic measures only, no model | ds003500, 27 children, 12 with ADHD | Block averages | ADHD children were slower (Hedges g 0.99) and made more mistakes (0.86). Their speed did not vary more (-0.41, and the interval includes 0) | [Numbers](attention/tables/third_study.json) |
 | 25 December 2026 | Touch tournament, five models | Children's Touch Input, 66 children, 10 repeats of 5-fold cross-validation split by child. Locked test: 23 other children of the same study | Tuned inside each training part. [Code](touch/code/tournament.py), [versions](touch/code/requirements.txt) | Winner 0.73, then 0.71 on the locked test | [Report](touch/report.md) |
 | 25 December 2026 | Touch, only the measures the app could supply | The 66 development children, 5 repeats | Random forest | AUROC 0.72 | Run after the locked test. Did not affect the winner. [Numbers](touch/tables/checks.csv) |
+| 25 December 2026 | Dyslexia reading tournament, six models | ETDD70, 52 children, 10 repeats of 5-fold cross-validation split by child. Locked test: 18 other children of the same study | Tuned inside each training part. The CNN used one fixed setting. [Code](dyslexia/code/tournament.py), [versions](dyslexia/code/requirements.txt) | Winner 0.94, then 0.78 on the locked test | [Report](dyslexia/report.md) |
+| 25 December 2026 | Dyslexia, reading time only | Same children and split | Logistic regression on three reading times | 0.95, then 0.89 on the locked test | A planned comparison, not a contender. [Numbers](dyslexia/tables/all_metrics.csv) |

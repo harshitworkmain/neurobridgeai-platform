@@ -1,0 +1,161 @@
+study,model,false_positive_rate,true_positive_rate,threshold
+development,Logistic regression,0.0,0.0,inf
+development,Logistic regression,0.0,0.0385,1.0
+development,Logistic regression,0.0,0.6923,0.8474
+development,Logistic regression,0.0385,0.6923,0.7978
+development,Logistic regression,0.0385,0.8077,0.6825
+development,Logistic regression,0.0769,0.8077,0.4917
+development,Logistic regression,0.0769,0.8846,0.3906
+development,Logistic regression,0.2308,0.8846,0.2272
+development,Logistic regression,0.2308,0.9231,0.2183
+development,Logistic regression,0.2692,0.9231,0.1636
+development,Logistic regression,0.2692,0.9615,0.1602
+development,Logistic regression,0.5385,0.9615,0.1205
+development,Logistic regression,0.5385,1.0,0.1115
+development,Logistic regression,1.0,1.0,0.005
+development,Support vector machine,0.0,0.0,inf
+development,Support vector machine,0.0,0.0385,0.9951
+development,Support vector machine,0.0,0.6538,0.8189
+development,Support vector machine,0.0385,0.6538,0.8087
+development,Support vector machine,0.0385,0.8462,0.5082
+development,Support vector machine,0.0769,0.8462,0.4758
+development,Support vector machine,0.0769,0.8846,0.4551
+development,Support vector machine,0.3462,0.8846,0.1995
+development,Support vector machine,0.3462,0.9231,0.1955
+development,Support vector machine,0.4231,0.9231,0.1767
+development,Support vector machine,0.4231,0.9615,0.1686
+development,Support vector machine,0.5,0.9615,0.1517
+development,Support vector machine,0.5,1.0,0.149
+development,Support vector machine,1.0,1.0,0.041
+development,Random forest,0.0,0.0,inf
+development,Random forest,0.0,0.0385,0.9966
+development,Random forest,0.0,0.5769,0.9293
+development,Random forest,0.0385,0.5769,0.8674
+development,Random forest,0.0385,0.8077,0.6482
+development,Random forest,0.1154,0.8077,0.4769
+development,Random forest,0.1154,0.8462,0.456
+development,Random forest,0.1538,0.8462,0.4223
+development,Random forest,0.1538,0.9231,0.3718
+development,Random forest,0.7308,0.9231,0.0774
+development,Random forest,0.7308,1.0,0.0733
+development,Random forest,1.0,1.0,0.0229
+development,Gradient boosting,0.0,0.0,inf
+development,Gradient boosting,0.0,0.0385,0.9378
+development,Gradient boosting,0.0,0.3846,0.9176
+development,Gradient boosting,0.0385,0.3846,0.9129
+development,Gradient boosting,0.0385,0.8077,0.7624
+development,Gradient boosting,0.1538,0.8077,0.5231
+development,Gradient boosting,0.1538,0.8846,0.4453
+development,Gradient boosting,0.1923,0.8846,0.2361
+development,Gradient boosting,0.1923,0.9231,0.2263
+development,Gradient boosting,0.2692,0.9231,0.219
+development,Gradient boosting,0.2692,0.9615,0.2059
+development,Gradient boosting,0.6923,0.9615,0.087
+development,Gradient boosting,0.6923,1.0,0.0848
+development,Gradient boosting,1.0,1.0,0.061
+development,Small neural network,0.0,0.0,inf
+development,Small neural network,0.0,0.0385,0.9979
+development,Small neural network,0.0,0.6538,0.8781
+development,Small neural network,0.0385,0.6538,0.8574
+development,Small neural network,0.0385,0.8077,0.6795
+development,Small neural network,0.0769,0.8077,0.5594
+development,Small neural network,0.0769,0.8462,0.4837
+development,Small neural network,0.1154,0.8462,0.419
+development,Small neural network,0.1154,0.8846,0.3943
+development,Small neural network,0.2308,0.8846,0.2387
+development,Small neural network,0.2308,0.9231,0.2307
+development,Small neural network,0.5769,0.9231,0.1103
+development,Small neural network,0.5769,0.9615,0.101
+development,Small neural network,0.7308,0.9615,0.0842
+development,Small neural network,0.7308,1.0,0.0829
+development,Small neural network,1.0,1.0,0.0105
+development,Sequence network (CNN),0.0,0.0,inf
+development,Sequence network (CNN),0.0,0.0385,0.9978
+development,Sequence network (CNN),0.0,0.6538,0.7935
+development,Sequence network (CNN),0.0385,0.6538,0.6078
+development,Sequence network (CNN),0.0385,0.7308,0.5866
+development,Sequence network (CNN),0.0769,0.7308,0.5825
+development,Sequence network (CNN),0.0769,0.8462,0.4392
+development,Sequence network (CNN),0.1154,0.8462,0.4171
+development,Sequence network (CNN),0.1154,0.9231,0.399
+development,Sequence network (CNN),0.3846,0.9231,0.2348
+development,Sequence network (CNN),0.3846,0.9615,0.2038
+development,Sequence network (CNN),0.7692,0.9615,0.1004
+development,Sequence network (CNN),0.7692,1.0,0.082
+development,Sequence network (CNN),1.0,1.0,0.0199
+development,Stopwatch only,0.0,0.0,inf
+development,Stopwatch only,0.0,0.0385,0.9989
+development,Stopwatch only,0.0,0.7308,0.7237
+development,Stopwatch only,0.0385,0.7308,0.6157
+development,Stopwatch only,0.0385,0.8077,0.5699
+development,Stopwatch only,0.0769,0.8077,0.5411
+development,Stopwatch only,0.0769,0.9231,0.394
+development,Stopwatch only,0.3462,0.9231,0.2796
+development,Stopwatch only,0.3462,0.9615,0.2711
+development,Stopwatch only,0.7692,0.9615,0.1327
+development,Stopwatch only,0.7692,1.0,0.1138
+development,Stopwatch only,1.0,1.0,0.0518
+locked_test,Logistic regression,0.0,0.0,inf
+locked_test,Logistic regression,0.0,0.1111,0.999
+locked_test,Logistic regression,0.0,0.5556,0.8019
+locked_test,Logistic regression,0.2222,0.5556,0.5176
+locked_test,Logistic regression,0.2222,0.6667,0.4816
+locked_test,Logistic regression,0.4444,0.6667,0.4751
+locked_test,Logistic regression,0.4444,0.7778,0.3663
+locked_test,Logistic regression,0.6667,0.7778,0.3355
+locked_test,Logistic regression,0.6667,1.0,0.0836
+locked_test,Logistic regression,1.0,1.0,0.052
+locked_test,Support vector machine,0.0,0.0,inf
+locked_test,Support vector machine,0.0,0.1111,0.9952
+locked_test,Support vector machine,0.0,0.6667,0.5489
+locked_test,Support vector machine,0.3333,0.6667,0.5101
+locked_test,Support vector machine,0.3333,0.8889,0.3983
+locked_test,Support vector machine,0.6667,0.8889,0.239
+locked_test,Support vector machine,0.6667,1.0,0.1357
+locked_test,Support vector machine,1.0,1.0,0.0611
+locked_test,Random forest,0.0,0.0,inf
+locked_test,Random forest,0.0,0.1111,0.9862
+locked_test,Random forest,0.0,0.5556,0.9276
+locked_test,Random forest,0.1111,0.5556,0.8019
+locked_test,Random forest,0.1111,0.6667,0.6717
+locked_test,Random forest,0.2222,0.6667,0.6066
+locked_test,Random forest,0.2222,0.7778,0.4812
+locked_test,Random forest,0.6667,0.7778,0.2835
+locked_test,Random forest,0.6667,1.0,0.0998
+locked_test,Random forest,1.0,1.0,0.0675
+locked_test,Gradient boosting,0.0,0.0,inf
+locked_test,Gradient boosting,0.0,0.1111,0.9167
+locked_test,Gradient boosting,0.0,0.6667,0.8991
+locked_test,Gradient boosting,0.2222,0.6667,0.8367
+locked_test,Gradient boosting,0.2222,0.7778,0.7393
+locked_test,Gradient boosting,0.6667,0.7778,0.1151
+locked_test,Gradient boosting,0.6667,1.0,0.1073
+locked_test,Gradient boosting,1.0,1.0,0.0827
+locked_test,Small neural network,0.0,0.0,inf
+locked_test,Small neural network,0.0,0.1111,0.9809
+locked_test,Small neural network,0.0,0.5556,0.7251
+locked_test,Small neural network,0.1111,0.5556,0.4987
+locked_test,Small neural network,0.1111,0.6667,0.4935
+locked_test,Small neural network,0.3333,0.6667,0.4689
+locked_test,Small neural network,0.3333,0.8889,0.3926
+locked_test,Small neural network,0.6667,0.8889,0.3218
+locked_test,Small neural network,0.6667,1.0,0.1884
+locked_test,Small neural network,1.0,1.0,0.1229
+locked_test,Sequence network (CNN),0.0,0.0,inf
+locked_test,Sequence network (CNN),0.0,0.1111,0.9382
+locked_test,Sequence network (CNN),0.0,0.4444,0.7273
+locked_test,Sequence network (CNN),0.1111,0.4444,0.7095
+locked_test,Sequence network (CNN),0.1111,0.6667,0.4835
+locked_test,Sequence network (CNN),0.3333,0.6667,0.4117
+locked_test,Sequence network (CNN),0.3333,1.0,0.251
+locked_test,Sequence network (CNN),1.0,1.0,0.0794
+locked_test,Stopwatch only,0.0,0.0,inf
+locked_test,Stopwatch only,0.0,0.1111,0.9827
+locked_test,Stopwatch only,0.0,0.5556,0.8271
+locked_test,Stopwatch only,0.1111,0.5556,0.7298
+locked_test,Stopwatch only,0.1111,0.6667,0.6786
+locked_test,Stopwatch only,0.2222,0.6667,0.6077
+locked_test,Stopwatch only,0.2222,0.7778,0.5819
+locked_test,Stopwatch only,0.3333,0.7778,0.512
+locked_test,Stopwatch only,0.3333,1.0,0.3134
+locked_test,Stopwatch only,1.0,1.0,0.1016

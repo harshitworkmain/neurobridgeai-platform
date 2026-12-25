@@ -1,0 +1,15 @@
+measure,name,g,g_low,g_high,auroc_alone
+jump_length,Jump length,-1.2389,-1.7504,-0.7274,0.1894
+first_landing,Landing place in a word,-0.863,-1.3529,-0.3732,0.2678
+words_skipped,Words skipped,-0.3224,-0.794,0.1491,0.3469
+jump_time,Jump time,0.6446,0.1641,1.1252,0.6784
+rereading_share,Time spent rereading,1.13,0.6255,1.6346,0.7886
+first_fixation,First pause on a word,1.245,0.7331,1.757,0.8114
+jumps_back,Jumps back,1.3056,0.7896,1.8217,0.8163
+words_revisited,Words revisited,1.381,0.8596,1.9024,0.8327
+fixations_per_word,Pauses per word,1.6046,1.0659,2.1432,0.9078
+fixation_length,Average pause length,1.7492,1.1983,2.3001,0.8931
+long_fixations,Very long pauses,1.7493,1.1984,2.3002,0.8931
+fixation_unevenness,Uneven pause length,1.7499,1.199,2.3009,0.8963
+fixations,Number of pauses,1.8109,1.2545,2.3672,0.9118
+reading_time,Reading time,2.0715,1.4907,2.6522,0.9437
