@@ -1,0 +1,33 @@
+study,measure,g,g_low,g_high,icc,icc_low,icc_high,name
+development,median_rt_low,-0.0429,-0.4869,0.4011,0.4182,0.2834,0.525,"Typical reaction time, easier part"
+development,rt_variation_low,0.7274,0.2692,1.1856,0.4399,0.3399,0.5286,"Reaction-time variation, easier part"
+development,missed_low,0.7166,0.2588,1.1744,0.4706,0.3107,0.6174,"Missed answers, easier part"
+development,errors_low,0.7715,0.3116,1.2315,0.5999,0.4625,0.7021,"Wrong answers, easier part"
+development,median_rt_high,-0.4763,-0.9264,-0.0262,0.4545,0.3557,0.5527,"Typical reaction time, harder part"
+development,rt_variation_high,0.8964,0.431,1.3618,0.4577,0.339,0.549,"Reaction-time variation, harder part"
+development,missed_high,0.5571,0.1047,1.0094,0.4372,0.2678,0.5726,"Missed answers, harder part"
+development,errors_high,1.0066,0.5357,1.4774,0.6022,0.5128,0.6732,"Wrong answers, harder part"
+development,load_effect_rt,-0.7618,-1.2213,-0.3022,0.1777,0.0537,0.3067,Slowing on the harder part
+development,load_effect_errors,0.4742,0.0242,0.9242,0.2328,0.1402,0.3192,Extra errors on the harder part
+development,slow_tail,0.2195,-0.2258,0.6647,0.1962,0.1116,0.277,Slow tail
+development,lapses,-0.0436,-0.4876,0.4004,0.1059,0.0428,0.1685,Long lapses
+development,too_fast,0.7339,0.2754,1.1923,0.3711,0.2364,0.5414,Too-fast answers
+development,trial_to_trial,0.8363,0.3736,1.299,0.5369,0.3832,0.6462,Trial-to-trial change
+development,drift,0.0267,-0.4172,0.4707,0.0786,0.013,0.1565,Slowing over a run
+development,slowing_after_error,-0.5322,-0.9839,-0.0806,0.3524,0.2325,0.4458,Slowing after an error
+locked_test,median_rt_low,0.4525,-0.0613,0.9662,0.8609,0.7668,0.9166,"Typical reaction time, easier part"
+locked_test,rt_variation_low,0.0819,-0.4258,0.5895,0.5286,0.3146,0.6816,"Reaction-time variation, easier part"
+locked_test,missed_low,0.1526,-0.3556,0.6608,0.4706,0.128,0.6767,"Missed answers, easier part"
+locked_test,errors_low,-0.1895,-0.6981,0.3191,0.4246,0.0689,0.6488,"Wrong answers, easier part"
+locked_test,median_rt_high,0.5013,-0.0139,1.0165,0.8328,0.7482,0.879,"Typical reaction time, harder part"
+locked_test,rt_variation_high,0.204,-0.3047,0.7128,0.473,0.2059,0.6452,"Reaction-time variation, harder part"
+locked_test,missed_high,0.2384,-0.2708,0.7476,0.5084,0.2734,0.7816,"Missed answers, harder part"
+locked_test,errors_high,0.0628,-0.4448,0.5704,0.4303,0.2022,0.6386,"Wrong answers, harder part"
+locked_test,load_effect_rt,0.0135,-0.494,0.521,0.3168,-0.0975,0.5707,Slowing on the harder part
+locked_test,load_effect_errors,0.2424,-0.2669,0.7516,0.3904,0.0233,0.6677,Extra errors on the harder part
+locked_test,slow_tail,0.3668,-0.1448,0.8784,0.5422,0.3558,0.6801,Slow tail
+locked_test,lapses,0.0635,-0.444,0.5711,0.0697,-0.1538,0.2954,Long lapses
+locked_test,too_fast,0.3694,-0.1423,0.881,-0.0435,-0.1208,-0.0088,Too-fast answers
+locked_test,trial_to_trial,0.1315,-0.3765,0.6395,0.6084,0.4501,0.7463,Trial-to-trial change
+locked_test,drift,0.2746,-0.2352,0.7844,0.1834,-0.1928,0.4735,Slowing over a run
+locked_test,slowing_after_error,0.0404,-0.6366,0.7175,0.3493,-0.2512,0.7468,Slowing after an error

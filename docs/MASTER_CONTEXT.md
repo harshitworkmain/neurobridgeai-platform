@@ -1,0 +1,198 @@
+# Master context
+
+Everything about Neurobridge in one file, for a new teammate, a reviewer or an AI assistant. **As of 25 December 2026.** After each large piece of work, update this page, the date above and the [change log](#change-log).
+
+Contents: [Goal](#goal) · [Status](#status) · [What it can do](#what-it-can-do) · [Games](#games) · [Questions and results](#questions-and-results) · [Architecture](#architecture) · [Data](#data) · [Security and privacy](#security-and-privacy) · [Machine learning](#machine-learning) · [Numbers](#numbers) · [Decisions](#decisions) · [What is left](#what-is-left) · [Words to use](#words-to-use) · [Change log](#change-log)
+
+## Goal
+
+One place where families in India, their therapists and their clinics can plan therapy, practise at home and keep records together. It starts with autism and speech, and can grow to attention, learning and movement. It should be good enough for real patients, and give a research paper.
+
+**It is not** a diagnostic tool, a medical device or an emergency service. Every result says so.
+
+## Status
+
+| Part | Status |
+|---|---|
+| Signed-in app at `/app` | Built and tested automatically. Made-up details only |
+| Old demo at `/` | Kept for showing. To be switched off or moved before real families join |
+| Attention, learning, movement | Locked drafts until a specialist approves them |
+| Questions, consent texts, stories, rhymes, Hindi | Drafts. No clinician, lawyer or language expert has reviewed them |
+| Machine learning | Attention tournament done, no model passed. Speech not run. No model in the app |
+| Real users | None |
+| Clinic or hospital partner | None |
+
+## What it can do
+
+| For | Features |
+|---|---|
+| Families | Add a child, decide each consent, answer ten questions, play 14 games, practise speech, follow a therapy plan, plan visits, video visits, email reminders, timeline, summary to print or send to a hospital (FHIR R4), share with professionals, see who opened the record, delete the record |
+| Clinicians and therapists | Patient list with recordings to review, diagnoses with ICD-11 codes, sign-off on results, replay of every game round, practice lists and marks, goals and activities, visit notes, record of ID checks |
+| Clinic admins | Add and remove staff |
+| Moderators | Approve or hide community posts |
+| Platform owner | Make clinics, choose moderators, encrypted backups, research export, repeat-test numbers |
+
+The app is in English and Hindi, works on phones, has a Calm Mode, and keeps unsent game rounds when the internet drops. The [user guide](user-guide.md) explains every feature.
+
+## Games
+
+Every touch is saved with its time, so a round can be replayed exactly. **Play** adapts the level from 1 to 5. **Measure** uses one fixed level for all children.
+
+| Key | Name | Skill | Numbers it reports |
+|---|---|---|---|
+| `memory` | Memory Match | Remembering | Pairs found, turns, missed a pair already seen, time to first touch |
+| `day` | Day Builder | Order of the day | Right at first try, wrong touches, hints, longest step |
+| `bubbles` | Bubble Pop | Aiming | Popped, missed touches, time to pop, distance from the centre |
+| `stars` | Star Catcher | Waiting, then acting | Stars missed, clouds touched, reaction time and its spread, touches too fast |
+| `listen` | Listen and Find | Listening | Right, repeats asked for, answer time |
+| `story` | Story Time | Telling a story | Parts told, parts in order, time spent telling. A grown-up marks it |
+| `look` | Look Where? | Following eyes | Right, choices, answer time |
+| `copy` | Copy Cat | Copying moves | Copied, partly copied, time to start. A grown-up marks it |
+| `switch` | Switch It | Changing rules | Right, wrong after a change, slowing after a change |
+| `rhyme` | Rhyme Train | Sounds in words | Right, repeats, answer time |
+| `names` | Quick Names | Naming things | Named wrong or missed, pictures a minute. A grown-up marks it |
+| `trace` | Trace Trail | Finger control | Distance from the path, finger lifted, speed and its unevenness |
+| `garden` | Grow a Flower | Patience | Flowers grown, let go too early, time to start |
+| `mirror` | Face Mirror | Faces and feelings | Faces tried. No right or wrong, no Measure mode, and no picture is saved |
+
+**Choosing a level in Play:** 85% right or more goes up one, under 50% goes down one, anything else stays. In 10% of eligible rounds chance picks between that level and its neighbours. The rule's level, the level used and its probability are saved. It never happens in Measure, in a first round or after an unfinished one.
+
+**No game number has been shown to measure a skill reliably yet.** `npm run research:repeat` will test how steady each one is when a child plays again within 30 days.
+
+## Questions and results
+
+Ten yes or no questions written for this project (`demo-10`, version 2; scorer `questionnaire-rules`, version 3). They are **not** M-CHAT-R/F or any other tested tool.
+
+| Answers | Advice |
+|---|---|
+| Three or more raise a concern | Please see a clinician |
+| One or two | Talk to a clinician |
+| None, and all ten answered | No concerns in these answers |
+| None, but some skipped | No result |
+
+The limit of three is a careful guess, not a result of a study. Camera measurements in the old demo never change a result. There is no combined score.
+
+## Architecture
+
+One Node process serves both apps. The signed-in app talks to `/api/v2`, which stores data in Supabase Postgres (Mumbai) and sounds in private storage. Sign-in is Supabase Auth, with an authenticator app as second step for professionals. The server acts as a restricted database role, and Postgres checks every query against row rules. Video goes directly between the two devices.
+
+React 19, Vite 7, Tailwind 4, Express 5, Drizzle, Zod, Node 22.18 or newer. Details and diagrams: [architecture.md](architecture.md).
+
+## Data
+
+33 tables in the schema `app`: people, consents, areas, answers, games, speech, plan, visits, community and an audit log. Each is explained in [data-model.md](data-model.md).
+
+- Names are kept apart from everything else, and only the birth month is stored.
+- Sounds are deleted after 180 days. A deleted record is gone after 14 days.
+- The research export (format 2) leaves out names, dates, typed words and sounds, and keeps each family in either training or testing for good.
+
+## Security and privacy
+
+- A professional needs two-step sign-in, the family's open link, a current clinic role and consent to care, all at once.
+- The family sees who opened the record.
+- The page may load only its own code and talk only to our server and the sign-in service.
+- Unsent rounds and half-filled forms are encrypted on the device.
+- Backups are encrypted and checked by restoring them.
+- Automatic tests call every route as every kind of person and try the same against the database directly.
+
+**Weak spots known today:** the old demo has none of these protections; no outsider has tested the security; the old VAPID and TURN keys were once public and must be replaced; registration numbers of professionals are not checked. See the [risk file](safety/risks.md) and the [breach plan](safety/breach-plan.md).
+
+## Machine learning
+
+A tournament for each skill: several model families get the same data and split, and one winner serves that skill, if it also works on a study it has never seen. Attention was run first and no model passed. Speech sounds are still to run, with logistic regression, gradient boosting, a CNN, wav2vec2, WavLM and Whisper.
+
+| Speech dataset | Speakers | Recordings | Hours |
+|---|---|---|---|
+| PERCEPT-R | 281 | 105,232 | 32.47 |
+| speechocean762 | 250 | 5,000 | 5.6 |
+| UltraSuite | 86 | 14,456 | 37.28 |
+| **Total** | **617** | **124,688** | **75.3** |
+
+Only public datasets are used, because there is no clinic partner. The paper would ask whether a child speech scorer still works on children and recordings it was not trained on, and whether it knows when not to answer. Everything else is in [ml/architecture.md](ml/architecture.md).
+
+## Numbers
+
+### Models
+
+**No model is good enough to use, and none is in the app.**
+
+Attention tournament, 25 December 2026: can reaction times and mistakes tell children with an ADHD label from children without one? Five models were compared, and logistic regression won because close scores go to the simpler model.
+
+| Logistic regression | Study it learned from | New study (locked test) |
+|---|---|---|
+| Children | 79, of whom 35 with ADHD | 61, of whom 26 with ADHD |
+| AUROC, where 0.50 is guessing (95% interval) | 0.75 (0.63–0.85) | 0.53 (0.38–0.68) |
+| Accuracy | 71% | 61%. Always saying "no ADHD" gives 57% |
+| Sensitivity (children with ADHD found) | 51% | 38% |
+| Specificity (children without ADHD cleared) | 86% | 77% |
+
+The other four scored 0.50 to 0.53 on the new study. Never quote the 0.75 without the 0.53. All models, figures and tables are in [ml/results.md](ml/results.md), and the full account is in the [report](ml/attention/report.md).
+
+### Software, measured on 25 December 2026
+
+| What | Result |
+|---|---|
+| Server tests (46 unit, 45 database, 38 API) | 129 of 129 passed |
+| Browser tests of the signed-in app, on desktop and phone, with automatic accessibility checks (WCAG 2.2 AA) | 56 of 56 passed |
+| Browser tests of the old demo | 25 of 25 passed |
+| API routes, each called as every kind of person | 63 |
+| Tables, each with access rules | 33 |
+| Test restore of the development database | 169 rows came back the same. There were no recordings to restore |
+
+These numbers say the software does what it was built to do. They say nothing about whether it helps children.
+
+## Decisions
+
+| Decision | Why |
+|---|---|
+| Postgres on Supabase instead of SQLite | Row rules in the database, sign-in and private files in one free service with a region in India |
+| Access rules in the database, not only in the code | A forgotten check in a route cannot open a record |
+| Old demo kept beside the new app | It can still be shown while the new app grows |
+| The 40/30/30 score of the old demo removed | It mixed camera and answers with weights nobody had tested |
+| Areas added as packs on one child profile | A child can have several difficulties at once |
+| New areas locked until a specialist approves | Wrong advice could harm |
+| No scores and no comparison between children | The games are untested, and a number would be read as a diagnosis |
+| Games rebuilt from saved events | The replay and the numbers cannot disagree |
+| Chance levels in 10% of Play rounds | Otherwise nobody could learn which level would have suited better |
+| Which games were shown is saved | A skipped game looks different from one never seen |
+| Public datasets only | There is no clinic or hospital partner |
+| One model per skill, no "disorder score" | No public data supports such a score |
+| No ADHD score, risk or label in the app | The attention models failed on a new study |
+| Voices stay out of research exports | A voice can identify a child, so families would be asked again |
+
+## What is left
+
+**Before a real family joins** (full list in [running.md](safety/running.md#before-the-first-real-family)):
+
+- Replace the practice questions with a tested tool, which needs a licence, or have a clinician approve another use.
+- Reviews by a clinician, a speech therapist, an occupational therapist, a lawyer and a Hindi expert.
+- Paid hosting in India with backups, email sending, and a relay server for video.
+- New VAPID and TURN keys, and the old demo switched off or moved.
+- A penetration test by outsiders, then a small pilot.
+
+**For research:** an ethics committee's approval, and a study of how steady the game numbers are.
+
+**For machine learning:** the go-ahead for the speech tournament, then a check that no person sits on two sides of the split.
+
+## Words to use
+
+| Say | Not |
+|---|---|
+| Practice questions | Screening test |
+| Answers raise a concern | High risk, positive |
+| What happened in the round | Score |
+| Practice feedback | Diagnosis, detection |
+| Professional, clinician, therapist | Doctor, unless they are one |
+
+## Change log
+
+| Date | What changed |
+|---|---|
+| 25 December 2026 | Attention tournament run and its report, figures and tables added. No model passed |
+| 25 December 2026 | Old demo moved into its own folders, old documents archived, unused files removed, these documents written. Two faults fixed in the demo: opening `/appointments` directly showed the sign-in page, and quick visitors got empty pages |
+| 25 December 2026 | Chance levels and games shown are saved (`548b6a3`) |
+| 25 December 2026 | Video visits, reminders, sign-off, timeline, ID checks, backups, research export, safety documents (`e4bd459`) |
+| 25 December 2026 | New design, one question at a time, strict page rules, encrypted drafts (`309a928`) |
+| 24–25 December 2026 | New database and API, 14 games, speech therapy, plans, visits, community, Calm Mode, record deletion |
+| March 2026 | Old demo, version 2 |
+| January 2026 | First prototype |

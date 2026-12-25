@@ -399,7 +399,9 @@ test('chance may pick a nearby level, the replay says so, and the games shown ar
     expect([body.level, body.ruleLevel, body.levelByChance]).toEqual([1, 2, true]);
     expect(body.levelProbability).toBeCloseTo(0.1 / 3);
     await page.getByRole('link', { name: 'Back to the games' }).click();
-    await page.getByRole('link', { name: /Watch: Day Builder/ }).first().click();
+    const rounds = page.getByRole('link', { name: /Watch: Day Builder/ });
+    await expect(rounds).toHaveCount(2); // the page first shows the list it already had
+    await rounds.first().click();
     await expect(page.getByText('Tried a nearby level by chance instead of level 2')).toBeVisible();
     await accessible(page);
 });

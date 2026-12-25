@@ -1,0 +1,117 @@
+# Machine learning architecture
+
+**Status on 25 December 2026: no model runs in the signed-in app.** The attention tournament is done and no model passed its test on a new study. The speech tournament has not been run. All numbers are in [results.md](results.md). The full reasoning, with sources, is in the [ML plan](https://claude.ai/artifact/T74vJ72n9t28nn5VdfrqeX).
+
+## What the models are for
+
+They give practice feedback and measure progress. **They never diagnose, and there is no combined "disorder score".** No public dataset was recorded on this platform, so none can support a claim about its own users.
+
+```mermaid
+flowchart LR
+  D1[Public datasets] --> T1[Tournament<br/>one per skill]
+  T1 --> W[Winner per skill]
+  W --> X[Final round:<br/>a dataset it has never seen]
+  X --> S[Can it say<br/>not sure?]
+  S --> A[Practice feedback<br/>in the app]
+  D2[Platform's own rounds<br/>after launch, with consent] --> T2[App-data models]
+  T2 --> A
+```
+
+## One head for each skill
+
+| Head | Contenders | Data | Use in the app | Status |
+|---|---|---|---|---|
+| Speech sounds | Logistic regression on audio features, gradient boosting, CNN, wav2vec2, WavLM, Whisper | PERCEPT-R, speechocean762, UltraSuite | Speech practice: right, wrong or not sure | Not run yet |
+| Movement and imitation | Distance matching, random forest, LSTM, temporal CNN, graph network, small transformer | MMASD, DREAM | Copy Cat. The labels name the activity, not whether a move was copied correctly | Planned |
+| Touch skill by age | Linear model, random forest, gradient boosting, SVM, small neural network | Children's Touch Input, ChildCIdb | Bubble Pop, Trace Trail. The labels give only age | Planned |
+| Attention steadiness | Logistic regression, mixed-effects model, random forest, gradient boosting, SVM | OpenNeuro ds002424, ds005899 and ds003500 | None as a model. Star Catcher can show the child's own steadiness | **Done. No model passed.** [Report](attention/report.md) |
+| Story and language | Word-count features, gradient boosting, BERT-type models, small language model | ENNI and Gillam, from TalkBank | Story Time | Planned |
+| Autism gaze, dyslexia reading | Not decided | French eye-tracking set, Saliency4ASD, ETDD70 | None. Research only, because it needs an eye tracker | Not planned |
+
+## Speech sounds: the data
+
+| | PERCEPT-R | speechocean762 | UltraSuite (UXTD, UXSSD, UPX) |
+|---|---|---|---|
+| Speakers | 281 in the paper, 280 on the corpus page, aged 6–24 | 122 children aged 6–15, 128 adults | 86 children: 58 typical, 28 with a speech sound disorder |
+| Recordings | 105,232 | 5,000 | 14,456 |
+| Hours | 32.47 | 5.6, of which children 2.4 | 37.28, of which child speech about 13.2 |
+| Audio size | About 10 GB (estimate) | 0.67 GB (measured) | About 6 GB (estimate); 383 GB with ultrasound |
+| Labels | The "r" sound only, right or wrong. Listeners fully agree on 47,656: 31,106 wrong, 16,550 right | Every sound scored 0–2 by five experts. Children have 40,637 scored sounds, 514 averaging below 0.5 | No right or wrong. Only which children have a disorder |
+| Language | American English | English by Mandarin speakers | English |
+| Licence | CC BY-NC-SA 3.0, as listed by the ChildVox paper | CC BY 4.0 | CC BY-NC 4.0 |
+| Access | Free PhonBank login | Open download | Open, by rsync |
+
+**Total: 617 speakers, 124,688 recordings, 75.3 hours, about 17 GB of audio.** Only PERCEPT-R and speechocean762 can teach right from wrong.
+
+What to watch in PERCEPT-R:
+
+- **The same person may appear in several studies.** The linked tables list 22 studies with 298 entries for about 281 people. The split must follow the person across all of them. This is checked first.
+- **Two kinds of raters.** About 72,000 recordings were rated by online listeners and 33,000 by speech specialists or students. Results are reported for each kind, and the final test leans on the specialists where possible.
+- **Citation.** TalkBank asks for at least one corpus paper, for example Benway et al. 2022 (INTERSPEECH).
+
+## The other heads: the data
+
+| Head | Dataset | Children | Licence or terms |
+|---|---|---|---|
+| Attention steadiness | OpenNeuro ds002424, ds005899, ds003500 | 167, of whom 73 with ADHD | CC0 |
+| Story and language | ENNI and Gillam (TalkBank) | About 1,050 | Non-commercial |
+| Touch skill by age | Children's Touch Input | 89 | Research only |
+| | ChildCIdb | 438 | Needs a signed form |
+| Movement and imitation | MMASD | 32 | Unclear, check first |
+| | DREAM | 61 | Non-commercial, share alike |
+
+**TalkBank's rules** cover PERCEPT-R, ENNI and Gillam: students register through a faculty adviser, nothing goes to an online AI service that stores it, and nothing is used in a commercial product. So these files are processed on a local computer only, never attached to a chat and never put in this folder.
+
+## Proposed split
+
+Proposed, not approved yet.
+
+| Dataset | Use |
+|---|---|
+| PERCEPT-R | By person, about 70/15/15: train on about 197, choose the winner with 42, lock 42 for one final test |
+| speechocean762 | Keeps its official halves |
+| UltraSuite | Not touched until the very end |
+
+The first speech tournament covers the "r" sound only.
+
+## Rules for every tournament
+
+1. **Split by child,** never by recording.
+2. **The final test set is locked and used once,** by the winner.
+3. **Every contender gets the same data, split and effort.** Model size must match the amount of data.
+4. **Close scores are a tie,** and the simpler model wins.
+5. **Accuracy is not enough.** Also report missed cases, false alarms, whether the confidence is honest, results by age and sex, and speed.
+6. **The winner must work on a dataset it has never seen.**
+7. **It must know when not to answer.** Report accuracy against the share of recordings answered.
+8. **Write down every run,** good or bad, in [results.md](results.md).
+
+## Models from the platform's own data
+
+They need real families, their consent to research and an ethics committee's approval, so they come after launch.
+
+| Model | Learns from | Does |
+|---|---|---|
+| Round checker | "Someone helped", unfinished rounds | Leaves out rounds that do not show the child's own play |
+| Personal progress | The same child's Measure rounds | Tells real change from a good or bad day |
+| Level chooser | Whether the next answer was right | Keeps a game neither too easy nor too hard |
+| Break predictor | Whether the child stopped or went idle | Suggests a break before frustration |
+| Play by age | Age in months | Shows how play compares with children of the same age |
+| Play-style map | Hidden parts of the move sequence | One summary the other models can reuse |
+
+The app already saves what they need: every move, the level with its probability, which games were shown, and a fixed train or test side for each family. See the [research export](../data-model.md#research-export).
+
+## The paper
+
+Does a child speech scorer still work on children, accents and recordings it was not trained on, and does it know when not to answer? Recent work mostly trains and tests inside one collection. Using children's data from the platform needs ethics approval first.
+
+## Where things live
+
+- **Datasets never go in this repository.** The licences forbid sharing some of them, and they are too large.
+- **Trained weights** stay out too. Two of the speech datasets are non-commercial, so a model trained on them stays in research or a free demo until the licences are cleared.
+- **Each finished tournament** has its own folder here with the plan, report, figures, tables and code, such as [attention/](attention/report.md).
+- `npm run research:repeat` already measures how steady each game number is. It needs real rounds.
+
+## Data to avoid
+
+- **Autism face photos.** In the largest public set, 99.3% of the autism test images show a child who is also in training.
+- **Questionnaire tables whose label is the total score.** A model only relearns the scoring rule.

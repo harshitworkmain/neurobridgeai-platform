@@ -1,0 +1,11 @@
+study,model,true_positive,false_negative,false_positive,true_negative
+development,Logistic regression,18,17,6,38
+development,Mixed-effects model,19,16,7,37
+development,Support vector machine,20,15,9,35
+development,Random forest,22,13,12,32
+development,Gradient boosting,21,14,11,33
+locked_test,Logistic regression,10,16,8,27
+locked_test,Mixed-effects model,9,17,14,21
+locked_test,Support vector machine,10,16,13,22
+locked_test,Random forest,12,14,16,19
+locked_test,Gradient boosting,10,16,13,22

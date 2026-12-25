@@ -21,9 +21,9 @@ yarn-debug.log*
 yarn-error.log*
 
 # Database (Local SQLite)
-server/neurobridge.db
-server/neurobridge.db-shm
-server/neurobridge.db-wal
+*.db
+*.db-shm
+*.db-wal
 
 # Local copy of the new database (made-up data only)
 .local-db/

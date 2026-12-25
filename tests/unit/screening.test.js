@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { runFullAnalysis, detectRegression, BEHAVIORAL_QUESTIONNAIRE } from '../../server/engines/metricsEngine.js';
-import { createSteadyTracker } from '../../src/utils/steadyGaze.js';
+import { runFullAnalysis, detectRegression, BEHAVIORAL_QUESTIONNAIRE } from '../../server/screening/questionnaire.js';
+import { createSteadyTracker } from '../../src/demo/utils/steadyGaze.js';
 
 const ids = BEHAVIORAL_QUESTIONNAIRE.map(q => q.id);
 /** Answers with the first `concerns` questions raising a concern, and `answered` answered in total. */

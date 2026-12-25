@@ -4,8 +4,8 @@
  */
 import { and, desc, eq, inArray, isNotNull, isNull, ne, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
-import { BEHAVIORAL_QUESTIONNAIRE, runFullAnalysis } from '../engines/metricsEngine.js';
-import { demoQuestionsHindi } from '../engines/demoQuestions.hi.ts';
+import { BEHAVIORAL_QUESTIONNAIRE, runFullAnalysis } from '../screening/questionnaire.js';
+import { demoQuestionsHindi } from '../screening/questionnaire.hi.ts';
 import * as s from '../database/schema.ts';
 import { DAYS_BEFORE_DELETION } from '../database/cleanup.ts';
 import type { FileStore } from '../files.ts';

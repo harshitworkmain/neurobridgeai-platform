@@ -1,0 +1,19 @@
+# Documents
+
+| Read | To learn |
+|---|---|
+| [MASTER_CONTEXT.md](MASTER_CONTEXT.md) | Everything in one place: goal, status, numbers, decisions, what is left |
+| [user-guide.md](user-guide.md) | How families, professionals, admins and moderators use the app |
+| [architecture.md](architecture.md) | How the parts fit together and how records are protected |
+| [data-model.md](data-model.md) | Every table, consent and export file |
+| [developer-guide.md](developer-guide.md) | Setting up, testing, adding a route, a table or a game |
+| [ml/architecture.md](ml/architecture.md) | The planned models, datasets and rules |
+| [ml/results.md](ml/results.md) | Every training result, with the figures and tables for the paper |
+| [ml/attention/report.md](ml/attention/report.md) | The attention tournament in full |
+| [openapi.json](openapi.json) | The API, made from the code |
+| [safety/running.md](safety/running.md) | Backups, monitoring, exports, and the list to finish before real families |
+| [safety/risks.md](safety/risks.md) | What can go wrong and what is built against it |
+| [safety/breach-plan.md](safety/breach-plan.md) | What to do when data may have leaked |
+| [archive/](archive/README.md) | Old documents, kept for history |
+
+After each large piece of work, update the master context and any page the work touched.

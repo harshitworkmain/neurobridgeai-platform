@@ -1,0 +1,47 @@
+{
+ "Logistic regression": {
+  "auc": 0.5241758241758241,
+  "auc_low": 0.378021978021978,
+  "auc_high": 0.6663186813186812,
+  "balanced_accuracy": 0.49523809523809526,
+  "sensitivity": 0.0,
+  "specificity": 0.9904761904761905,
+  "brier": 0.2456982965271508
+ },
+ "Mixed-effects model": {
+  "auc": 0.5,
+  "auc_low": 0.36152930402930405,
+  "auc_high": 0.6457967032967034,
+  "balanced_accuracy": 0.5873626373626374,
+  "sensitivity": 0.3461538461538462,
+  "specificity": 0.8285714285714286,
+  "brier": 0.2656790559688427
+ },
+ "Support vector machine": {
+  "auc": 0.41391941391941395,
+  "auc_low": 0.3060393772893773,
+  "auc_high": 0.5158333333333334,
+  "balanced_accuracy": 0.4472527472527472,
+  "sensitivity": 0.2564102564102564,
+  "specificity": 0.638095238095238,
+  "brier": 0.26245085854241695
+ },
+ "Random forest": {
+  "auc": 0.5505494505494506,
+  "auc_low": 0.4237820512820513,
+  "auc_high": 0.6817765567765566,
+  "balanced_accuracy": 0.5904761904761905,
+  "sensitivity": 0.3333333333333333,
+  "specificity": 0.8476190476190476,
+  "brier": 0.2515964235022016
+ },
+ "Gradient boosting": {
+  "auc": 0.5935897435897436,
+  "auc_low": 0.46808608058608053,
+  "auc_high": 0.7268223443223444,
+  "balanced_accuracy": 0.6016483516483516,
+  "sensitivity": 0.3461538461538461,
+  "specificity": 0.8571428571428571,
+  "brier": 0.24854675781268543
+ }
+}

@@ -1,0 +1,338 @@
+study,model,false_positive_rate,true_positive_rate,threshold
+development,Logistic regression,0.0,0.0,inf
+development,Logistic regression,0.0227,0.0,0.9041
+development,Logistic regression,0.0227,0.1429,0.7589
+development,Logistic regression,0.0682,0.1429,0.7372
+development,Logistic regression,0.0682,0.2286,0.6546
+development,Logistic regression,0.0909,0.2286,0.6539
+development,Logistic regression,0.0909,0.4571,0.5469
+development,Logistic regression,0.1364,0.4571,0.5433
+development,Logistic regression,0.1364,0.5143,0.5041
+development,Logistic regression,0.1818,0.5143,0.4955
+development,Logistic regression,0.1818,0.5429,0.4923
+development,Logistic regression,0.2045,0.5429,0.4907
+development,Logistic regression,0.2045,0.6,0.4836
+development,Logistic regression,0.2273,0.6,0.4835
+development,Logistic regression,0.2273,0.6286,0.4512
+development,Logistic regression,0.25,0.6286,0.4503
+development,Logistic regression,0.25,0.6571,0.4354
+development,Logistic regression,0.2727,0.6571,0.4315
+development,Logistic regression,0.2727,0.6857,0.4207
+development,Logistic regression,0.3409,0.6857,0.4136
+development,Logistic regression,0.3409,0.7429,0.3977
+development,Logistic regression,0.3636,0.7429,0.3865
+development,Logistic regression,0.3636,0.7714,0.3858
+development,Logistic regression,0.3864,0.7714,0.3848
+development,Logistic regression,0.3864,0.8,0.3701
+development,Logistic regression,0.4318,0.8,0.3626
+development,Logistic regression,0.4318,0.8286,0.3596
+development,Logistic regression,0.4545,0.8286,0.3546
+development,Logistic regression,0.4545,0.8571,0.3532
+development,Logistic regression,0.5682,0.8571,0.3163
+development,Logistic regression,0.5682,0.8857,0.3161
+development,Logistic regression,0.5909,0.8857,0.309
+development,Logistic regression,0.5909,0.9143,0.3038
+development,Logistic regression,0.6591,0.9143,0.2886
+development,Logistic regression,0.6591,0.9714,0.284
+development,Logistic regression,0.9545,0.9714,0.2274
+development,Logistic regression,0.9545,1.0,0.219
+development,Logistic regression,1.0,1.0,0.1844
+development,Mixed-effects model,0.0,0.0,inf
+development,Mixed-effects model,0.0227,0.0,0.9728
+development,Mixed-effects model,0.0227,0.1429,0.8522
+development,Mixed-effects model,0.0682,0.1429,0.8176
+development,Mixed-effects model,0.0682,0.2857,0.7451
+development,Mixed-effects model,0.0909,0.2857,0.7089
+development,Mixed-effects model,0.0909,0.4286,0.6409
+development,Mixed-effects model,0.1136,0.4286,0.6271
+development,Mixed-effects model,0.1136,0.4571,0.6212
+development,Mixed-effects model,0.1364,0.4571,0.5863
+development,Mixed-effects model,0.1364,0.5429,0.5527
+development,Mixed-effects model,0.1591,0.5429,0.5192
+development,Mixed-effects model,0.1591,0.5714,0.4964
+development,Mixed-effects model,0.1818,0.5714,0.4916
+development,Mixed-effects model,0.1818,0.6286,0.488
+development,Mixed-effects model,0.25,0.6286,0.4634
+development,Mixed-effects model,0.25,0.6571,0.4438
+development,Mixed-effects model,0.2955,0.6571,0.4396
+development,Mixed-effects model,0.2955,0.6857,0.4315
+development,Mixed-effects model,0.3409,0.6857,0.4219
+development,Mixed-effects model,0.3409,0.7143,0.4073
+development,Mixed-effects model,0.4318,0.7143,0.3436
+development,Mixed-effects model,0.4318,0.8286,0.3275
+development,Mixed-effects model,0.4773,0.8286,0.3201
+development,Mixed-effects model,0.4773,0.8571,0.299
+development,Mixed-effects model,0.5227,0.8571,0.2935
+development,Mixed-effects model,0.5227,0.8857,0.2873
+development,Mixed-effects model,0.6591,0.8857,0.2075
+development,Mixed-effects model,0.6591,0.9714,0.2038
+development,Mixed-effects model,0.7955,0.9714,0.1929
+development,Mixed-effects model,0.7955,1.0,0.1806
+development,Mixed-effects model,1.0,1.0,0.1118
+development,Support vector machine,0.0,0.0,inf
+development,Support vector machine,0.0227,0.0,0.8042
+development,Support vector machine,0.0682,0.0,0.7039
+development,Support vector machine,0.0682,0.0286,0.6889
+development,Support vector machine,0.0909,0.0286,0.6864
+development,Support vector machine,0.0909,0.2,0.6388
+development,Support vector machine,0.1364,0.2,0.6097
+development,Support vector machine,0.1364,0.4571,0.561
+development,Support vector machine,0.1591,0.4571,0.5498
+development,Support vector machine,0.1591,0.5714,0.5365
+development,Support vector machine,0.2045,0.5714,0.5102
+development,Support vector machine,0.2045,0.6,0.4849
+development,Support vector machine,0.2273,0.6,0.4777
+development,Support vector machine,0.2273,0.6286,0.4705
+development,Support vector machine,0.2955,0.6286,0.4414
+development,Support vector machine,0.2955,0.6571,0.4412
+development,Support vector machine,0.3409,0.6571,0.4319
+development,Support vector machine,0.3409,0.7143,0.4185
+development,Support vector machine,0.3636,0.7143,0.4169
+development,Support vector machine,0.3636,0.8,0.4099
+development,Support vector machine,0.3864,0.8,0.4063
+development,Support vector machine,0.3864,0.8286,0.3872
+development,Support vector machine,0.4773,0.8286,0.3817
+development,Support vector machine,0.4773,0.8571,0.3795
+development,Support vector machine,0.5,0.8571,0.3773
+development,Support vector machine,0.5,0.8857,0.3742
+development,Support vector machine,0.6136,0.8857,0.353
+development,Support vector machine,0.6136,0.9429,0.3422
+development,Support vector machine,0.7727,0.9429,0.2835
+development,Support vector machine,0.7727,0.9714,0.2716
+development,Support vector machine,0.7955,0.9714,0.2711
+development,Support vector machine,0.7955,1.0,0.271
+development,Support vector machine,1.0,1.0,0.2048
+development,Random forest,0.0,0.0,inf
+development,Random forest,0.0227,0.0,0.7732
+development,Random forest,0.0682,0.0,0.7454
+development,Random forest,0.0682,0.0286,0.732
+development,Random forest,0.0909,0.0286,0.7185
+development,Random forest,0.0909,0.4,0.6195
+development,Random forest,0.1591,0.4,0.5999
+development,Random forest,0.1591,0.4286,0.5944
+development,Random forest,0.1818,0.4286,0.5928
+development,Random forest,0.1818,0.4857,0.5755
+development,Random forest,0.2273,0.4857,0.5598
+development,Random forest,0.2273,0.6286,0.5111
+development,Random forest,0.2955,0.6286,0.4848
+development,Random forest,0.2955,0.6571,0.4805
+development,Random forest,0.3182,0.6571,0.4634
+development,Random forest,0.3182,0.7429,0.4276
+development,Random forest,0.3409,0.7429,0.4154
+development,Random forest,0.3409,0.7714,0.4124
+development,Random forest,0.4545,0.7714,0.3827
+development,Random forest,0.4545,0.8286,0.3558
+development,Random forest,0.5455,0.8286,0.334
+development,Random forest,0.5455,0.8857,0.3156
+development,Random forest,0.6136,0.8857,0.267
+development,Random forest,0.6136,0.9143,0.2623
+development,Random forest,0.6818,0.9143,0.2428
+development,Random forest,0.6818,0.9429,0.2383
+development,Random forest,0.7045,0.9429,0.2293
+development,Random forest,0.7045,0.9714,0.2144
+development,Random forest,0.9318,0.9714,0.1745
+development,Random forest,0.9318,1.0,0.1613
+development,Random forest,1.0,1.0,0.1304
+development,Gradient boosting,0.0,0.0,inf
+development,Gradient boosting,0.0227,0.0,0.7506
+development,Gradient boosting,0.0909,0.0,0.696
+development,Gradient boosting,0.0909,0.2571,0.6224
+development,Gradient boosting,0.1136,0.2571,0.6151
+development,Gradient boosting,0.1136,0.4286,0.5779
+development,Gradient boosting,0.1364,0.4286,0.5699
+development,Gradient boosting,0.1364,0.4857,0.5643
+development,Gradient boosting,0.2045,0.4857,0.5453
+development,Gradient boosting,0.2045,0.5429,0.5387
+development,Gradient boosting,0.2273,0.5429,0.5264
+development,Gradient boosting,0.2273,0.6,0.5195
+development,Gradient boosting,0.3182,0.6,0.45
+development,Gradient boosting,0.3182,0.6571,0.4398
+development,Gradient boosting,0.3409,0.6571,0.4334
+development,Gradient boosting,0.3409,0.6857,0.4333
+development,Gradient boosting,0.3636,0.6857,0.4316
+development,Gradient boosting,0.3636,0.7714,0.4124
+development,Gradient boosting,0.5,0.7714,0.3805
+development,Gradient boosting,0.5,0.8,0.3789
+development,Gradient boosting,0.5227,0.8,0.3683
+development,Gradient boosting,0.5227,0.8571,0.364
+development,Gradient boosting,0.5909,0.8571,0.3152
+development,Gradient boosting,0.5909,0.9143,0.2952
+development,Gradient boosting,0.8409,0.9143,0.2601
+development,Gradient boosting,0.8409,0.9429,0.2579
+development,Gradient boosting,0.9773,0.9429,0.2291
+development,Gradient boosting,0.9773,0.9714,0.224
+development,Gradient boosting,1.0,0.9714,0.2116
+development,Gradient boosting,1.0,1.0,0.1789
+locked_test,Logistic regression,0.0,0.0,inf
+locked_test,Logistic regression,0.0,0.0385,0.8682
+locked_test,Logistic regression,0.0286,0.0385,0.7716
+locked_test,Logistic regression,0.0286,0.0769,0.7521
+locked_test,Logistic regression,0.0857,0.0769,0.6317
+locked_test,Logistic regression,0.0857,0.1923,0.6058
+locked_test,Logistic regression,0.1143,0.1923,0.5879
+locked_test,Logistic regression,0.1143,0.2308,0.5876
+locked_test,Logistic regression,0.1714,0.2308,0.5714
+locked_test,Logistic regression,0.1714,0.2692,0.556
+locked_test,Logistic regression,0.2,0.2692,0.556
+locked_test,Logistic regression,0.2,0.3846,0.5255
+locked_test,Logistic regression,0.2857,0.3846,0.4877
+locked_test,Logistic regression,0.2857,0.4231,0.4731
+locked_test,Logistic regression,0.4,0.4231,0.4528
+locked_test,Logistic regression,0.4,0.4615,0.4505
+locked_test,Logistic regression,0.4286,0.4615,0.4491
+locked_test,Logistic regression,0.4286,0.5,0.4381
+locked_test,Logistic regression,0.5143,0.5,0.4097
+locked_test,Logistic regression,0.5143,0.5385,0.4093
+locked_test,Logistic regression,0.5429,0.5385,0.3868
+locked_test,Logistic regression,0.5429,0.6154,0.3837
+locked_test,Logistic regression,0.5714,0.6154,0.3825
+locked_test,Logistic regression,0.5714,0.6538,0.3767
+locked_test,Logistic regression,0.6286,0.6538,0.3603
+locked_test,Logistic regression,0.6286,0.6923,0.3596
+locked_test,Logistic regression,0.6857,0.6923,0.3535
+locked_test,Logistic regression,0.6857,0.7308,0.3477
+locked_test,Logistic regression,0.7429,0.7308,0.3396
+locked_test,Logistic regression,0.7429,0.7692,0.3315
+locked_test,Logistic regression,0.8286,0.7692,0.3163
+locked_test,Logistic regression,0.8286,0.8077,0.3111
+locked_test,Logistic regression,0.9143,0.8077,0.3014
+locked_test,Logistic regression,0.9143,0.8462,0.2988
+locked_test,Logistic regression,0.9429,0.8462,0.2983
+locked_test,Logistic regression,0.9429,0.9231,0.2959
+locked_test,Logistic regression,1.0,0.9231,0.2818
+locked_test,Logistic regression,1.0,1.0,0.2186
+locked_test,Mixed-effects model,0.0,0.0,inf
+locked_test,Mixed-effects model,0.0,0.0385,0.8063
+locked_test,Mixed-effects model,0.0286,0.0385,0.7902
+locked_test,Mixed-effects model,0.0286,0.0769,0.7069
+locked_test,Mixed-effects model,0.0857,0.0769,0.6493
+locked_test,Mixed-effects model,0.0857,0.1538,0.6354
+locked_test,Mixed-effects model,0.1143,0.1538,0.6014
+locked_test,Mixed-effects model,0.1143,0.1923,0.5961
+locked_test,Mixed-effects model,0.1429,0.1923,0.5923
+locked_test,Mixed-effects model,0.1429,0.2692,0.5901
+locked_test,Mixed-effects model,0.1714,0.2692,0.5819
+locked_test,Mixed-effects model,0.1714,0.3077,0.5808
+locked_test,Mixed-effects model,0.3429,0.3077,0.5102
+locked_test,Mixed-effects model,0.3429,0.3462,0.5079
+locked_test,Mixed-effects model,0.4286,0.3462,0.4927
+locked_test,Mixed-effects model,0.4286,0.3846,0.4728
+locked_test,Mixed-effects model,0.4571,0.3846,0.471
+locked_test,Mixed-effects model,0.4571,0.4615,0.4185
+locked_test,Mixed-effects model,0.4857,0.4615,0.402
+locked_test,Mixed-effects model,0.4857,0.5385,0.3879
+locked_test,Mixed-effects model,0.5429,0.5385,0.3825
+locked_test,Mixed-effects model,0.5429,0.5769,0.3726
+locked_test,Mixed-effects model,0.5714,0.5769,0.3726
+locked_test,Mixed-effects model,0.5714,0.6154,0.3712
+locked_test,Mixed-effects model,0.6,0.6154,0.3667
+locked_test,Mixed-effects model,0.6,0.7308,0.3429
+locked_test,Mixed-effects model,0.7714,0.7308,0.3106
+locked_test,Mixed-effects model,0.7714,0.7692,0.3089
+locked_test,Mixed-effects model,0.8286,0.7692,0.3007
+locked_test,Mixed-effects model,0.8286,0.8077,0.2977
+locked_test,Mixed-effects model,0.8571,0.8077,0.2956
+locked_test,Mixed-effects model,0.8571,0.8462,0.2919
+locked_test,Mixed-effects model,0.9429,0.8462,0.271
+locked_test,Mixed-effects model,0.9429,0.8846,0.2623
+locked_test,Mixed-effects model,1.0,0.8846,0.2414
+locked_test,Mixed-effects model,1.0,1.0,0.1957
+locked_test,Support vector machine,0.0,0.0,inf
+locked_test,Support vector machine,0.0,0.0385,0.8845
+locked_test,Support vector machine,0.0286,0.0385,0.833
+locked_test,Support vector machine,0.0286,0.0769,0.7923
+locked_test,Support vector machine,0.0571,0.0769,0.739
+locked_test,Support vector machine,0.0571,0.1538,0.6747
+locked_test,Support vector machine,0.0857,0.1538,0.6712
+locked_test,Support vector machine,0.0857,0.2692,0.6056
+locked_test,Support vector machine,0.2,0.2692,0.5898
+locked_test,Support vector machine,0.2,0.3077,0.5865
+locked_test,Support vector machine,0.2286,0.3077,0.5768
+locked_test,Support vector machine,0.2286,0.3846,0.5576
+locked_test,Support vector machine,0.3143,0.3846,0.5122
+locked_test,Support vector machine,0.3714,0.3846,0.5
+locked_test,Support vector machine,0.3714,0.4231,0.4896
+locked_test,Support vector machine,0.4,0.4231,0.4888
+locked_test,Support vector machine,0.4,0.5,0.4815
+locked_test,Support vector machine,0.5714,0.5,0.4113
+locked_test,Support vector machine,0.5714,0.6923,0.3897
+locked_test,Support vector machine,0.6286,0.6923,0.3745
+locked_test,Support vector machine,0.6286,0.7308,0.3713
+locked_test,Support vector machine,0.7429,0.7308,0.3522
+locked_test,Support vector machine,0.7429,0.7692,0.3507
+locked_test,Support vector machine,0.9143,0.7692,0.3129
+locked_test,Support vector machine,0.9143,0.8846,0.3028
+locked_test,Support vector machine,0.9714,0.8846,0.295
+locked_test,Support vector machine,0.9714,0.9615,0.2748
+locked_test,Support vector machine,1.0,0.9615,0.2723
+locked_test,Support vector machine,1.0,1.0,0.2168
+locked_test,Random forest,0.0,0.0,inf
+locked_test,Random forest,0.0286,0.0,0.6782
+locked_test,Random forest,0.0286,0.0385,0.678
+locked_test,Random forest,0.0571,0.0385,0.6737
+locked_test,Random forest,0.0571,0.1154,0.6431
+locked_test,Random forest,0.1143,0.1154,0.6268
+locked_test,Random forest,0.1143,0.1538,0.6228
+locked_test,Random forest,0.1429,0.1538,0.62
+locked_test,Random forest,0.1429,0.1923,0.619
+locked_test,Random forest,0.2286,0.1923,0.6093
+locked_test,Random forest,0.2286,0.2308,0.6068
+locked_test,Random forest,0.2571,0.2308,0.5674
+locked_test,Random forest,0.2571,0.2692,0.5656
+locked_test,Random forest,0.3143,0.2692,0.5465
+locked_test,Random forest,0.3143,0.3077,0.5413
+locked_test,Random forest,0.3429,0.3077,0.5395
+locked_test,Random forest,0.3429,0.4231,0.5346
+locked_test,Random forest,0.4286,0.4231,0.5133
+locked_test,Random forest,0.4286,0.4615,0.5043
+locked_test,Random forest,0.5143,0.4615,0.4717
+locked_test,Random forest,0.5143,0.5,0.4644
+locked_test,Random forest,0.5714,0.5,0.4621
+locked_test,Random forest,0.5714,0.5769,0.4591
+locked_test,Random forest,0.6286,0.5769,0.4533
+locked_test,Random forest,0.6286,0.6154,0.4399
+locked_test,Random forest,0.6571,0.6154,0.4209
+locked_test,Random forest,0.6571,0.7692,0.3853
+locked_test,Random forest,0.6857,0.7692,0.3744
+locked_test,Random forest,0.6857,0.8077,0.3736
+locked_test,Random forest,0.8,0.8077,0.367
+locked_test,Random forest,0.8,0.8462,0.3599
+locked_test,Random forest,0.9143,0.8462,0.3429
+locked_test,Random forest,0.9143,0.9231,0.3325
+locked_test,Random forest,1.0,0.9231,0.2958
+locked_test,Random forest,1.0,1.0,0.2647
+locked_test,Gradient boosting,0.0,0.0,inf
+locked_test,Gradient boosting,0.0286,0.0,0.6769
+locked_test,Gradient boosting,0.0571,0.0,0.6632
+locked_test,Gradient boosting,0.0571,0.1154,0.6466
+locked_test,Gradient boosting,0.1429,0.1154,0.6313
+locked_test,Gradient boosting,0.1429,0.1923,0.623
+locked_test,Gradient boosting,0.1714,0.1923,0.622
+locked_test,Gradient boosting,0.1714,0.2308,0.6149
+locked_test,Gradient boosting,0.3143,0.2308,0.5829
+locked_test,Gradient boosting,0.3143,0.2692,0.5814
+locked_test,Gradient boosting,0.3714,0.2692,0.553
+locked_test,Gradient boosting,0.3714,0.4231,0.4873
+locked_test,Gradient boosting,0.4286,0.4231,0.4615
+locked_test,Gradient boosting,0.4286,0.4615,0.4578
+locked_test,Gradient boosting,0.4857,0.4615,0.4542
+locked_test,Gradient boosting,0.4857,0.5385,0.4513
+locked_test,Gradient boosting,0.5429,0.5385,0.4422
+locked_test,Gradient boosting,0.5429,0.5769,0.4402
+locked_test,Gradient boosting,0.5714,0.5769,0.4402
+locked_test,Gradient boosting,0.5714,0.6154,0.4321
+locked_test,Gradient boosting,0.6,0.6154,0.424
+locked_test,Gradient boosting,0.6,0.6538,0.4151
+locked_test,Gradient boosting,0.6286,0.6538,0.4117
+locked_test,Gradient boosting,0.6286,0.6923,0.396
+locked_test,Gradient boosting,0.6571,0.7308,0.3861
+locked_test,Gradient boosting,0.7429,0.7308,0.3749
+locked_test,Gradient boosting,0.7429,0.7692,0.3691
+locked_test,Gradient boosting,0.7714,0.7692,0.3685
+locked_test,Gradient boosting,0.7714,0.8077,0.3662
+locked_test,Gradient boosting,0.8571,0.8077,0.3362
+locked_test,Gradient boosting,0.8571,0.8462,0.3315
+locked_test,Gradient boosting,0.9429,0.8462,0.3224
+locked_test,Gradient boosting,0.9429,0.9231,0.3185
+locked_test,Gradient boosting,0.9429,1.0,0.3075
+locked_test,Gradient boosting,1.0,1.0,0.2885
