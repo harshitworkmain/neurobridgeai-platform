@@ -1,6 +1,8 @@
 # Machine learning architecture
 
-**Status on 26 December 2026: no model runs in the signed-in app.** The attention tournament is done and no model passed its test on a new study. The touch tournament is done and its winner is not exact enough to use. The dyslexia reading tournament is done for research only, because its winner needs an eye tracker. The story tournament is done, but the app has no typed transcripts to score. The first speech tournament is done: its winner is the best candidate so far, but only to help a therapist, and it has not been tested on children in speech therapy. The movement tournament is done, and its winner names the activity, not how well it was done.
+**Status on 27 December 2026: all six heads run in the signed-in app, as hints for a child's professionals only.** Families do not see them. Four heads (speech, movement, touch, story) can set the one-line summary on the Model notes page. Attention and dyslexia are **advisory only**, because their accuracy is low: they add a remark to the other heads and to the summary and can never raise it by themselves. There is no combined score and no diagnosis. Every head says what it learned from and where it is weak, and gives no answer when it has too little to go on. See [How the heads run in the platform](#how-the-heads-run-in-the-platform).
+
+**The models that learn from the platform's own play data are written but not trained,** because no real family has played. See [own-data.md](own-data.md).
 
 **A second round** of five tournaments is done too. The speech model improved to 91% macro accuracy on new speakers and stays the best candidate, for a therapist only. A movement model names 11 moves, which shows that Copy Cat could check a move one day. A touch model tells a young child from an adult. Dyslexia from language games fails on tablets, and ADHD from EEG is too weak to use. All numbers are in [results.md](results.md). The full reasoning, with sources, is in the [ML plan](https://claude.ai/artifact/T74vJ72n9t28nn5VdfrqeX).
 
@@ -23,13 +25,28 @@ flowchart LR
 
 | Head | Contenders | Data | Use in the app | Status |
 |---|---|---|---|---|
-| Speech sounds | Logistic regression on audio features, recogniser match, gradient boosting, CNN, wav2vec2, WavLM, Whisper | speechocean762. PERCEPT-R and UltraSuite are not used yet | None yet. First, show a therapist which sounds to listen to. Later, speech practice: right, wrong or not sure | **Done with speechocean762. Recogniser match won, also on new children.** [Report](speech/report.md). **Round two: a sequence network (GRU) that hears the whole sentence did better.** [Report](round-2/speech-in-context/report.md). PERCEPT-R not run |
-| Movement and imitation | Logistic regression, distance matching, random forest, LSTM, temporal CNN, graph network, small transformer | DREAM, then MMASD | None. The labels name the activity, not whether a move was copied, so Copy Cat needs the platform's own rounds | **Done with DREAM. Names the activity only.** [Report](movement/report.md). **Round two with MMASD: names 11 moves well.** [Report](round-2/movement-named-moves/report.md) |
-| Touch skill by age | Linear model, random forest, gradient boosting, SVM, small neural network | Children's Touch Input, ChildCIdb | None as a model. Bubble Pop and Trace Trail can show the child's own accuracy and steadiness | **Done with Children's Touch Input. Not exact enough.** [Report](touch/report.md). **Round two: tells a young child from an adult.** [Report](round-2/touch-child-or-adult/report.md) |
-| Attention steadiness | Logistic regression, mixed-effects model, random forest, gradient boosting, SVM | OpenNeuro ds002424, ds005899 and ds003500 | None as a model. Star Catcher can show the child's own steadiness | **Done. No model passed.** [Report](attention/report.md). **Round two with EEG, for the paper only: 70% on new children.** [Report](round-2/attention-eeg/report.md) |
-| Story and language | Logistic regression, word counts, random forest, gradient boosting, sentence embeddings, BERT, small language model | Automated Narrative Analysis. ENNI and Gillam, from TalkBank, are not used yet | None yet. Later, draft scores for Story Time that a therapist confirms, once there is a transcript | **Done with Automated Narrative Analysis. Level with simple models on new children.** [Report](story/report.md) |
-| Dyslexia reading | Logistic regression, SVM, random forest, gradient boosting, small neural network, CNN | ETDD70, then the language games of Rello and others | None. Research only: one needs an eye tracker, and the other is Spanish and fails on tablets | **Done. Reading time alone did as well.** [Report](dyslexia/report.md). **Round two with games: 80% on new children, 57% on tablets.** [Report](round-2/dyslexia-games/report.md) |
+| Speech sounds | Logistic regression on audio features, recogniser match, gradient boosting, CNN, wav2vec2, WavLM, Whisper | speechocean762. PERCEPT-R and UltraSuite are not used yet | Shows a professional which sounds to listen to again. Later, speech practice: right, wrong or not sure | **Done with speechocean762. Recogniser match won, also on new children.** [Report](speech/report.md). **Round two: a sequence network (GRU) that hears the whole sentence did better.** [Report](round-2/speech-in-context/report.md). PERCEPT-R not run |
+| Movement and imitation | Logistic regression, distance matching, random forest, LSTM, temporal CNN, graph network, small transformer | DREAM, then MMASD | In Move Along: does the move the camera saw match the one that was asked | **Done with DREAM. Names the activity only.** [Report](movement/report.md). **Round two with MMASD: names 11 moves well.** [Report](round-2/movement-named-moves/report.md) |
+| Touch skill by age | Linear model, random forest, gradient boosting, SVM, small neural network | Children's Touch Input, ChildCIdb | Hints that a grown-up, not the child, touched the screen in Bubble Pop and Trace Trail | **Done with Children's Touch Input. Not exact enough.** [Report](touch/report.md). **Round two: tells a young child from an adult.** [Report](round-2/touch-child-or-adult/report.md) |
+| Attention steadiness | Logistic regression, mixed-effects model, random forest, gradient boosting, SVM | OpenNeuro ds002424, ds005899 and ds003500 | Advice only, from Star Catcher | **Done. No model passed.** [Report](attention/report.md). **Round two with EEG, for the paper only: 70% on new children.** [Report](round-2/attention-eeg/report.md) |
+| Story and language | Logistic regression, word counts, random forest, gradient boosting, sentence embeddings, BERT, small language model | Automated Narrative Analysis. ENNI and Gillam, from TalkBank, are not used yet | Draft of the story parts in a typed story, for a professional to check | **Done with Automated Narrative Analysis. Level with simple models on new children.** [Report](story/report.md) |
+| Dyslexia reading | Logistic regression, SVM, random forest, gradient boosting, small neural network, CNN | ETDD70, then the language games of Rello and others | Advice only, from Letter Detective, for ages 7 to 17. The eye-tracker model stays research only | **Done. Reading time alone did as well.** [Report](dyslexia/report.md). **Round two with games: 80% on new children, 57% on tablets.** [Report](round-2/dyslexia-games/report.md) |
 | Autism gaze | Not decided | French eye-tracking set, Saliency4ASD | None. Research only, because it needs an eye tracker | Not planned |
+
+## How the heads run in the platform
+
+The trained files are not in the repository. They are copied into the server's `models` folder ([models/README.md](../../models/README.md)), hold only numbers, and each brings worked examples that the server recomputes when it starts. A file whose examples come out differently is refused. A background job reads what the app saved and writes notes, which only professionals linked to the child can read.
+
+| Head | Reads | Counts for the summary | What it says, and its limits |
+|---|---|---|---|
+| Speech sounds | English word and sentence recordings, with the family's consent to voice. Needs the separate service in [ml/speech_service](../../ml/speech_service/README.md) | Yes | Which sounds to listen to again. Learned from Mandarin speakers of English, half of them children. About one flagged sound in four is really wrong |
+| Movement | The new game Move Along: 13 body points from the camera while the child copies a move, with consent to the camera. No picture is saved | Yes | Whether the move it sees is the one that was asked. Learned from 32 children filmed by a room camera. Depth is not measured by a webcam. Data licence is non-commercial: research and demo only |
+| Touch | Taps in Bubble Pop and straight strokes in Trace Trail, on a touch screen | Yes | Whether the touch looks like a young child's or an adult's hand, which hints that a grown-up played. From taps alone it is right about three times in four |
+| Story | A story typed word for word under a Story Time round or by a professional. English, at least 15 words | Yes | Which of seven story parts seem to be there. A draft for a person to check |
+| Attention | Star Catcher rounds, once 30 rounds of 10 children exist at the same level | **Advice only** | Steadiness compared with other children here. On a second study the model was no better than a guess |
+| Dyslexia | The new check Letter Detective (32 questions, Measure mode only), mouse or touch | **Advice only** | Learned from Spanish-speaking children of 7 to 17, so it gives no answer for other ages. Right about three times in four |
+
+Round three looked for two things the platform lacked. A dyslexia model for tablets reached 75% on new children, under the 80% the tournaments ask for, and is what the dyslexia head uses on a touch screen: [report](round-3/dyslexia-tablet/report.md). Eye tracking with an ordinary camera names the right one of nine screen zones 76% of the time on new people, also under the minimum, and is not in the app: [report](round-3/gaze-webcam/report.md).
 
 ## Speech sounds: the data
 
@@ -94,18 +111,16 @@ The first speech tournament covered all English sounds, read by Mandarin speaker
 
 ## Models from the platform's own data
 
-They need real families, their consent to research and an ethics committee's approval, so they come after launch.
+Six models learn from rounds played here, once families who agreed to research have played enough and an ethics committee has approved. The code, its checks and the scheduled cloud run are in place, and the app already uses each model when its file exists: [own-data.md](own-data.md).
 
 | Model | Learns from | Does |
 |---|---|---|
-| Round checker | "Someone helped", unfinished rounds | Leaves out rounds that do not show the child's own play |
+| Round checker | "Someone helped" | Flags rounds that probably do not show the child's own play |
 | Personal progress | The same child's Measure rounds | Tells real change from a good or bad day |
-| Level chooser | Whether the next answer was right | Keeps a game neither too easy nor too hard |
-| Break predictor | Whether the child stopped or went idle | Suggests a break before frustration |
-| Play by age | Age in months | Shows how play compares with children of the same age |
-| Play-style map | Hidden parts of the move sequence | One summary the other models can reuse |
-
-The app already saves what they need: every move, the level with its probability, which games were shown, and a fixed train or test side for each family. See the [research export](../data-model.md#research-export).
+| Level chooser | Whether a level was too hard, about right or too easy | Proposes the next level in place of the rule |
+| Break predictor | Whether the child stopped or went idle | Suggests a break before a round that would be given up |
+| Play by age | Age in months | Shows how play compares with children of the same age here |
+| Play-style map | The numbers of every round | One summary later models can reuse |
 
 ## The paper
 

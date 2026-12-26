@@ -4,6 +4,7 @@ import { deleteOldRecordings, deleteRequestedRecords } from './database/cleanup.
 import type { Database } from './database/session.ts';
 import { canEmail, smtp, supabaseEmails, type EmailOf, type SendEmail } from './email.ts';
 import type { FileStore } from './files.ts';
+import { scoreNew, type Scorer } from './models/score.ts';
 
 const texts = {
     en: (when: string) => ['Reminder: a visit on Neurobridge', `You have a visit on ${when}.\n\nSign in to Neurobridge to see it.\n\nTo stop these emails, open your Account page.`],
@@ -45,7 +46,7 @@ export async function sendVisitReminders(db: Database, emailOf: EmailOf, send: S
     return sent;
 }
 
-export function startJobs(db: Database, files: FileStore) {
+export function startJobs(db: Database, files: FileStore, scorer?: Scorer) {
     const every = (minutes: number, what: string, job: () => Promise<unknown>) => {
         let busy = false;
         const run = async () => {
@@ -59,6 +60,8 @@ export function startJobs(db: Database, files: FileStore) {
     };
     every(24 * 60, 'delete old recordings', () => deleteOldRecordings(db, files));
     every(24 * 60, 'delete a record', () => deleteRequestedRecords(db, files));
+    // Catches what the quick run after each save missed, and reads everything again when a model file changes
+    if (scorer) every(10, 'write model notes', () => scoreNew(db, files, scorer));
     if (canEmail()) {
         const [emailOf, send] = [supabaseEmails(process.env.SUPABASE_URL!, process.env.SUPABASE_SECRET_KEY!), smtp()];
         every(15, 'send reminders', () => sendVisitReminders(db, emailOf, send));

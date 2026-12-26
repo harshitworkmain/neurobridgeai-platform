@@ -1,6 +1,6 @@
 /** The pictures in README.md and docs/, made with invented people. */
 import { fileURLToPath } from 'node:url';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from '../support/quiet.ts';
 import { addChild, codeOf, newPerson, secondStep } from './helpers.ts';
 
 const shot = async (page: Page, name: string) => {

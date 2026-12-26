@@ -217,6 +217,8 @@ export const gameSessions = app.table('game_sessions', {
     ruleLevel: integer(),
     levelByChance: boolean(),
     levelProbability: doublePrecision(),
+    /** Play mode only: the trained model that proposed the level. Empty while the rule chooses. */
+    levelModel: text(),
     seed: integer().notNull(),
     /** By the device's clock. createdAt is when the server received it. */
     startedAt: text().notNull(),
@@ -312,6 +314,46 @@ export const speechMarks = app.table('speech_marks', {
     markedBy: uuid().notNull().references(() => accounts.id),
     createdAt: createdAt()
 }, t => [index().on(t.recordingId, t.id), index().on(t.childId)]);
+
+// ---------- Model notes ----------
+
+export const modelHead = app.enum('model_head', ['speech', 'movement', 'touch', 'story', 'attention', 'dyslexia']);
+export const modelState = app.enum('model_state', ['done', 'waiting', 'no_answer']);
+
+/** A story as the child told it, typed by a grown-up from a Story Time round or a voice recording. A newer text for the same round counts. */
+export const storyTexts = app.table('story_texts', {
+    /** Made by the browser, so sending twice adds nothing */
+    id: uuid().primaryKey(),
+    childId: uuid().notNull().references(() => children.id),
+    sessionId: uuid().references(() => gameSessions.id),
+    recordingId: uuid().references(() => speechRecordings.id),
+    language: text().notNull(),
+    body: text().notNull(),
+    typedBy: uuid().notNull().references(() => accounts.id),
+    createdAt: createdAt()
+}, t => [index().on(t.childId, t.createdAt), check('one_source', sql`num_nonnulls(${t.sessionId}, ${t.recordingId}) <= 1`), check('story_length', sql`char_length(${t.body}) between 1 and 6000`)]);
+
+/**
+ * What a model said about one game round, voice recording or story. Only the server's own job writes here, and only
+ * linked professionals read it. A note is a hint for a person to check, never a diagnosis.
+ */
+export const modelNotes = app.table('model_notes', {
+    id: id(),
+    childId: uuid().notNull().references(() => children.id),
+    head: modelHead().notNull(),
+    /** The round, recording or story that was read */
+    sourceId: uuid().notNull(),
+    /** Which model file answered, and the fingerprint of the head's files and code at that time */
+    model: text().notNull(),
+    modelId: text().notNull(),
+    /** waiting: measured, but the model cannot answer yet. no_answer: too little to go on. */
+    state: modelState().notNull(),
+    output: jsonb().notNull(),
+    /** When the round, recording or story was saved */
+    happenedAt: at().notNull(),
+    createdAt: createdAt(),
+    updatedAt: at().notNull().defaultNow()
+}, t => [unique().on(t.head, t.sourceId), index().on(t.childId, t.head, t.happenedAt)]);
 
 // ---------- Therapy plan ----------
 

@@ -1,0 +1,2335 @@
+part,model,false_alarm_rate,hit_rate,cut_off
+development,Logistic regression,0.0,0.0,1.0
+development,Logistic regression,0.0,0.0084,0.9164
+development,Logistic regression,0.002,0.0084,0.8932
+development,Logistic regression,0.002,0.0252,0.8896
+development,Logistic regression,0.003,0.0252,0.8807
+development,Logistic regression,0.003,0.0588,0.8472
+development,Logistic regression,0.006,0.0588,0.8283
+development,Logistic regression,0.006,0.0756,0.8226
+development,Logistic regression,0.007,0.0756,0.8221
+development,Logistic regression,0.007,0.0924,0.8104
+development,Logistic regression,0.008,0.0924,0.808
+development,Logistic regression,0.008,0.1092,0.8075
+development,Logistic regression,0.011,0.1092,0.7977
+development,Logistic regression,0.011,0.1176,0.7952
+development,Logistic regression,0.012,0.1176,0.7856
+development,Logistic regression,0.012,0.1261,0.7797
+development,Logistic regression,0.013,0.1261,0.7793
+development,Logistic regression,0.013,0.1345,0.7789
+development,Logistic regression,0.014,0.1345,0.7766
+development,Logistic regression,0.014,0.1513,0.7722
+development,Logistic regression,0.015,0.1513,0.7708
+development,Logistic regression,0.015,0.1597,0.7697
+development,Logistic regression,0.0171,0.1597,0.7666
+development,Logistic regression,0.0171,0.1849,0.7595
+development,Logistic regression,0.0181,0.1849,0.7562
+development,Logistic regression,0.0181,0.2101,0.7503
+development,Logistic regression,0.0201,0.2101,0.7479
+development,Logistic regression,0.0201,0.2269,0.7433
+development,Logistic regression,0.0241,0.2269,0.7365
+development,Logistic regression,0.0241,0.2353,0.734
+development,Logistic regression,0.0271,0.2353,0.7314
+development,Logistic regression,0.0271,0.2521,0.7304
+development,Logistic regression,0.0291,0.2521,0.7289
+development,Logistic regression,0.0291,0.2605,0.727
+development,Logistic regression,0.0311,0.2605,0.7223
+development,Logistic regression,0.0311,0.2773,0.7196
+development,Logistic regression,0.0361,0.2773,0.712
+development,Logistic regression,0.0361,0.2857,0.7113
+development,Logistic regression,0.0401,0.2857,0.7043
+development,Logistic regression,0.0401,0.2941,0.7031
+development,Logistic regression,0.0451,0.2941,0.6968
+development,Logistic regression,0.0451,0.3025,0.6944
+development,Logistic regression,0.0461,0.3025,0.6943
+development,Logistic regression,0.0461,0.3109,0.6924
+development,Logistic regression,0.0471,0.3109,0.6914
+development,Logistic regression,0.0471,0.3277,0.6903
+development,Logistic regression,0.0481,0.3277,0.69
+development,Logistic regression,0.0481,0.3361,0.689
+development,Logistic regression,0.0512,0.3361,0.6849
+development,Logistic regression,0.0512,0.3529,0.6828
+development,Logistic regression,0.0562,0.3529,0.6772
+development,Logistic regression,0.0562,0.3697,0.675
+development,Logistic regression,0.0592,0.3697,0.6732
+development,Logistic regression,0.0592,0.3866,0.6724
+development,Logistic regression,0.0612,0.3866,0.6711
+development,Logistic regression,0.0612,0.395,0.6708
+development,Logistic regression,0.0632,0.395,0.661
+development,Logistic regression,0.0632,0.4034,0.6609
+development,Logistic regression,0.0662,0.4034,0.6571
+development,Logistic regression,0.0662,0.4118,0.6571
+development,Logistic regression,0.0732,0.4118,0.6499
+development,Logistic regression,0.0732,0.437,0.6488
+development,Logistic regression,0.0742,0.437,0.6473
+development,Logistic regression,0.0742,0.4454,0.647
+development,Logistic regression,0.0853,0.4454,0.634
+development,Logistic regression,0.0853,0.4538,0.6331
+development,Logistic regression,0.0963,0.4538,0.6253
+development,Logistic regression,0.0963,0.4622,0.6249
+development,Logistic regression,0.0983,0.4622,0.623
+development,Logistic regression,0.0983,0.4706,0.6227
+development,Logistic regression,0.1023,0.4706,0.6205
+development,Logistic regression,0.1023,0.479,0.6198
+development,Logistic regression,0.1063,0.479,0.6168
+development,Logistic regression,0.1063,0.4874,0.6167
+development,Logistic regression,0.1103,0.4874,0.6153
+development,Logistic regression,0.1103,0.4958,0.6153
+development,Logistic regression,0.1174,0.4958,0.6104
+development,Logistic regression,0.1174,0.5042,0.6086
+development,Logistic regression,0.1204,0.5042,0.607
+development,Logistic regression,0.1204,0.5126,0.6058
+development,Logistic regression,0.1264,0.5126,0.5997
+development,Logistic regression,0.1264,0.521,0.5991
+development,Logistic regression,0.1314,0.521,0.5942
+development,Logistic regression,0.1314,0.5294,0.594
+development,Logistic regression,0.1324,0.5294,0.5936
+development,Logistic regression,0.1324,0.5462,0.5905
+development,Logistic regression,0.1464,0.5462,0.5819
+development,Logistic regression,0.1464,0.5546,0.5808
+development,Logistic regression,0.1494,0.5546,0.5793
+development,Logistic regression,0.1494,0.563,0.5792
+development,Logistic regression,0.1505,0.563,0.5792
+development,Logistic regression,0.1505,0.5714,0.5781
+development,Logistic regression,0.1585,0.5714,0.5728
+development,Logistic regression,0.1585,0.5798,0.5688
+development,Logistic regression,0.1595,0.5798,0.5688
+development,Logistic regression,0.1595,0.5882,0.5685
+development,Logistic regression,0.1735,0.5882,0.5614
+development,Logistic regression,0.1735,0.5966,0.5605
+development,Logistic regression,0.1866,0.5966,0.5538
+development,Logistic regression,0.1866,0.605,0.5536
+development,Logistic regression,0.2126,0.605,0.5363
+development,Logistic regression,0.2126,0.6134,0.5357
+development,Logistic regression,0.2227,0.6134,0.5307
+development,Logistic regression,0.2227,0.6218,0.5303
+development,Logistic regression,0.2377,0.6218,0.5201
+development,Logistic regression,0.2377,0.6387,0.5176
+development,Logistic regression,0.2387,0.6387,0.5157
+development,Logistic regression,0.2387,0.6555,0.5151
+development,Logistic regression,0.2467,0.6555,0.5096
+development,Logistic regression,0.2467,0.6639,0.5095
+development,Logistic regression,0.2608,0.6639,0.5043
+development,Logistic regression,0.2608,0.6723,0.5042
+development,Logistic regression,0.2748,0.6723,0.4979
+development,Logistic regression,0.2748,0.6807,0.4975
+development,Logistic regression,0.2849,0.6807,0.4942
+development,Logistic regression,0.2849,0.6891,0.4942
+development,Logistic regression,0.2979,0.6891,0.4886
+development,Logistic regression,0.2979,0.6975,0.4885
+development,Logistic regression,0.3029,0.6975,0.4848
+development,Logistic regression,0.3029,0.7059,0.4846
+development,Logistic regression,0.3049,0.7059,0.4796
+development,Logistic regression,0.3049,0.7143,0.4787
+development,Logistic regression,0.3079,0.7143,0.4783
+development,Logistic regression,0.3079,0.7311,0.477
+development,Logistic regression,0.345,0.7311,0.4537
+development,Logistic regression,0.345,0.7479,0.4533
+development,Logistic regression,0.348,0.7479,0.4505
+development,Logistic regression,0.348,0.7647,0.4498
+development,Logistic regression,0.349,0.7647,0.4493
+development,Logistic regression,0.349,0.7731,0.4485
+development,Logistic regression,0.3531,0.7731,0.4464
+development,Logistic regression,0.3531,0.7815,0.4462
+development,Logistic regression,0.3862,0.7815,0.4249
+development,Logistic regression,0.3862,0.7899,0.4249
+development,Logistic regression,0.3932,0.7899,0.4205
+development,Logistic regression,0.3932,0.7983,0.4205
+development,Logistic regression,0.4042,0.7983,0.4135
+development,Logistic regression,0.4042,0.8067,0.4127
+development,Logistic regression,0.4142,0.8067,0.4099
+development,Logistic regression,0.4142,0.8151,0.4095
+development,Logistic regression,0.4183,0.8151,0.4091
+development,Logistic regression,0.4183,0.8235,0.409
+development,Logistic regression,0.4233,0.8235,0.4059
+development,Logistic regression,0.4233,0.8319,0.4054
+development,Logistic regression,0.4243,0.8319,0.4038
+development,Logistic regression,0.4243,0.8403,0.403
+development,Logistic regression,0.4493,0.8403,0.383
+development,Logistic regression,0.4493,0.8487,0.382
+development,Logistic regression,0.4514,0.8487,0.3777
+development,Logistic regression,0.4514,0.8571,0.3775
+development,Logistic regression,0.4524,0.8571,0.3769
+development,Logistic regression,0.4524,0.8655,0.3759
+development,Logistic regression,0.4865,0.8655,0.3518
+development,Logistic regression,0.4865,0.8739,0.3514
+development,Logistic regression,0.5196,0.8739,0.33
+development,Logistic regression,0.5196,0.8824,0.3289
+development,Logistic regression,0.5286,0.8824,0.3234
+development,Logistic regression,0.5286,0.8908,0.3233
+development,Logistic regression,0.5346,0.8908,0.32
+development,Logistic regression,0.5346,0.8992,0.3191
+development,Logistic regression,0.5476,0.8992,0.3102
+development,Logistic regression,0.5476,0.9076,0.3098
+development,Logistic regression,0.5567,0.9076,0.3002
+development,Logistic regression,0.5567,0.916,0.2999
+development,Logistic regression,0.7202,0.916,0.2141
+development,Logistic regression,0.7202,0.9244,0.2133
+development,Logistic regression,0.7242,0.9244,0.2122
+development,Logistic regression,0.7242,0.9328,0.2115
+development,Logistic regression,0.7312,0.9328,0.209
+development,Logistic regression,0.7312,0.9412,0.2072
+development,Logistic regression,0.7392,0.9412,0.2022
+development,Logistic regression,0.7392,0.9496,0.2018
+development,Logistic regression,0.7673,0.9496,0.1909
+development,Logistic regression,0.7673,0.958,0.1909
+development,Logistic regression,0.8104,0.958,0.1716
+development,Logistic regression,0.8104,0.9664,0.1704
+development,Logistic regression,0.8124,0.9664,0.1698
+development,Logistic regression,0.8124,0.9748,0.1698
+development,Logistic regression,0.8686,0.9748,0.1348
+development,Logistic regression,0.8686,0.9832,0.1341
+development,Logistic regression,0.8987,0.9832,0.122
+development,Logistic regression,0.8987,0.9916,0.1201
+development,Logistic regression,0.992,0.9916,0.0399
+development,Logistic regression,0.992,1.0,0.0373
+development,Logistic regression,1.0,1.0,0.0001
+development,Support vector machine,0.0,0.0,1.0
+development,Support vector machine,0.0,0.0084,0.5788
+development,Support vector machine,0.001,0.0084,0.5142
+development,Support vector machine,0.001,0.0168,0.497
+development,Support vector machine,0.003,0.0168,0.4861
+development,Support vector machine,0.003,0.0672,0.437
+development,Support vector machine,0.005,0.0672,0.4263
+development,Support vector machine,0.005,0.0756,0.4182
+development,Support vector machine,0.006,0.0756,0.4174
+development,Support vector machine,0.006,0.1008,0.4004
+development,Support vector machine,0.008,0.1008,0.3936
+development,Support vector machine,0.008,0.1092,0.3933
+development,Support vector machine,0.01,0.1092,0.3803
+development,Support vector machine,0.01,0.1176,0.3794
+development,Support vector machine,0.012,0.1176,0.3701
+development,Support vector machine,0.012,0.1261,0.3663
+development,Support vector machine,0.013,0.1261,0.3622
+development,Support vector machine,0.013,0.1345,0.3544
+development,Support vector machine,0.014,0.1345,0.3541
+development,Support vector machine,0.014,0.1429,0.3541
+development,Support vector machine,0.015,0.1429,0.3534
+development,Support vector machine,0.015,0.1513,0.3527
+development,Support vector machine,0.0211,0.1513,0.3403
+development,Support vector machine,0.0211,0.1597,0.3371
+development,Support vector machine,0.0221,0.1597,0.337
+development,Support vector machine,0.0221,0.1681,0.3359
+development,Support vector machine,0.0231,0.1681,0.334
+development,Support vector machine,0.0231,0.1849,0.3331
+development,Support vector machine,0.0271,0.1849,0.3284
+development,Support vector machine,0.0271,0.1933,0.328
+development,Support vector machine,0.0321,0.1933,0.3193
+development,Support vector machine,0.0321,0.2017,0.3158
+development,Support vector machine,0.0331,0.2017,0.315
+development,Support vector machine,0.0331,0.2521,0.3027
+development,Support vector machine,0.0361,0.2521,0.3006
+development,Support vector machine,0.0361,0.2605,0.3006
+development,Support vector machine,0.0371,0.2605,0.2989
+development,Support vector machine,0.0371,0.2689,0.297
+development,Support vector machine,0.0411,0.2689,0.2917
+development,Support vector machine,0.0411,0.2857,0.2908
+development,Support vector machine,0.0421,0.2857,0.2891
+development,Support vector machine,0.0421,0.2941,0.2871
+development,Support vector machine,0.0431,0.2941,0.2865
+development,Support vector machine,0.0431,0.3025,0.2844
+development,Support vector machine,0.0441,0.3025,0.2841
+development,Support vector machine,0.0441,0.3109,0.284
+development,Support vector machine,0.0502,0.3109,0.2743
+development,Support vector machine,0.0502,0.3193,0.2743
+development,Support vector machine,0.0602,0.3193,0.2656
+development,Support vector machine,0.0602,0.3277,0.2644
+development,Support vector machine,0.0612,0.3277,0.26
+development,Support vector machine,0.0612,0.3361,0.2599
+development,Support vector machine,0.0622,0.3361,0.2588
+development,Support vector machine,0.0622,0.3445,0.2583
+development,Support vector machine,0.0642,0.3445,0.2552
+development,Support vector machine,0.0642,0.3529,0.2537
+development,Support vector machine,0.0682,0.3529,0.2505
+development,Support vector machine,0.0682,0.3613,0.2484
+development,Support vector machine,0.0782,0.3613,0.2398
+development,Support vector machine,0.0782,0.3697,0.2396
+development,Support vector machine,0.0792,0.3697,0.2392
+development,Support vector machine,0.0792,0.3782,0.2385
+development,Support vector machine,0.0812,0.3782,0.2384
+development,Support vector machine,0.0812,0.3866,0.2383
+development,Support vector machine,0.0822,0.3866,0.238
+development,Support vector machine,0.0822,0.395,0.238
+development,Support vector machine,0.0853,0.395,0.234
+development,Support vector machine,0.0853,0.4118,0.2327
+development,Support vector machine,0.0933,0.4118,0.2231
+development,Support vector machine,0.0933,0.4202,0.2225
+development,Support vector machine,0.0983,0.4202,0.2199
+development,Support vector machine,0.0983,0.4286,0.2194
+development,Support vector machine,0.1013,0.4286,0.2172
+development,Support vector machine,0.1013,0.437,0.2168
+development,Support vector machine,0.1023,0.437,0.2164
+development,Support vector machine,0.1023,0.4538,0.2159
+development,Support vector machine,0.1063,0.4538,0.2132
+development,Support vector machine,0.1063,0.4622,0.2118
+development,Support vector machine,0.1073,0.4622,0.2116
+development,Support vector machine,0.1073,0.4706,0.2111
+development,Support vector machine,0.1103,0.4706,0.2107
+development,Support vector machine,0.1103,0.479,0.2103
+development,Support vector machine,0.1133,0.479,0.2089
+development,Support vector machine,0.1133,0.4958,0.2088
+development,Support vector machine,0.1174,0.4958,0.2059
+development,Support vector machine,0.1174,0.5042,0.2039
+development,Support vector machine,0.1184,0.5042,0.2034
+development,Support vector machine,0.1184,0.5126,0.2019
+development,Support vector machine,0.1264,0.5126,0.1984
+development,Support vector machine,0.1264,0.521,0.1977
+development,Support vector machine,0.1294,0.521,0.1958
+development,Support vector machine,0.1294,0.5294,0.1956
+development,Support vector machine,0.1444,0.5294,0.187
+development,Support vector machine,0.1444,0.5378,0.1869
+development,Support vector machine,0.1464,0.5378,0.1861
+development,Support vector machine,0.1464,0.5546,0.1858
+development,Support vector machine,0.1515,0.5546,0.1843
+development,Support vector machine,0.1515,0.563,0.1841
+development,Support vector machine,0.1545,0.563,0.182
+development,Support vector machine,0.1545,0.5714,0.1813
+development,Support vector machine,0.1595,0.5714,0.1794
+development,Support vector machine,0.1595,0.5798,0.1792
+development,Support vector machine,0.1775,0.5798,0.1688
+development,Support vector machine,0.1775,0.5882,0.1678
+development,Support vector machine,0.2026,0.5882,0.1584
+development,Support vector machine,0.2026,0.5966,0.1584
+development,Support vector machine,0.2036,0.5966,0.1571
+development,Support vector machine,0.2036,0.605,0.1565
+development,Support vector machine,0.2126,0.605,0.1534
+development,Support vector machine,0.2126,0.6134,0.1528
+development,Support vector machine,0.2207,0.6134,0.1462
+development,Support vector machine,0.2207,0.6218,0.1459
+development,Support vector machine,0.2277,0.6218,0.1422
+development,Support vector machine,0.2277,0.6303,0.1418
+development,Support vector machine,0.2297,0.6303,0.1407
+development,Support vector machine,0.2297,0.6387,0.1406
+development,Support vector machine,0.2347,0.6387,0.14
+development,Support vector machine,0.2347,0.6471,0.1396
+development,Support vector machine,0.2457,0.6471,0.1371
+development,Support vector machine,0.2457,0.6555,0.137
+development,Support vector machine,0.2497,0.6555,0.1351
+development,Support vector machine,0.2497,0.6639,0.1342
+development,Support vector machine,0.2528,0.6639,0.1332
+development,Support vector machine,0.2528,0.6723,0.1327
+development,Support vector machine,0.2718,0.6723,0.1285
+development,Support vector machine,0.2718,0.6807,0.1279
+development,Support vector machine,0.2808,0.6807,0.1241
+development,Support vector machine,0.2808,0.6891,0.124
+development,Support vector machine,0.2869,0.6891,0.1219
+development,Support vector machine,0.2869,0.6975,0.1219
+development,Support vector machine,0.2889,0.6975,0.1217
+development,Support vector machine,0.2889,0.7059,0.1215
+development,Support vector machine,0.2909,0.7059,0.1194
+development,Support vector machine,0.2909,0.7143,0.1192
+development,Support vector machine,0.2979,0.7143,0.1165
+development,Support vector machine,0.2979,0.7227,0.1164
+development,Support vector machine,0.3019,0.7227,0.1151
+development,Support vector machine,0.3019,0.7311,0.1142
+development,Support vector machine,0.3029,0.7311,0.1142
+development,Support vector machine,0.3029,0.7395,0.114
+development,Support vector machine,0.3119,0.7395,0.1093
+development,Support vector machine,0.3119,0.7479,0.1084
+development,Support vector machine,0.322,0.7479,0.1064
+development,Support vector machine,0.322,0.7563,0.1063
+development,Support vector machine,0.33,0.7563,0.104
+development,Support vector machine,0.33,0.7647,0.1028
+development,Support vector machine,0.333,0.7647,0.1017
+development,Support vector machine,0.333,0.7731,0.1017
+development,Support vector machine,0.344,0.7731,0.0992
+development,Support vector machine,0.344,0.7815,0.0991
+development,Support vector machine,0.3581,0.7815,0.0958
+development,Support vector machine,0.3581,0.7899,0.0958
+development,Support vector machine,0.3621,0.7899,0.0949
+development,Support vector machine,0.3621,0.7983,0.0948
+development,Support vector machine,0.4002,0.7983,0.0878
+development,Support vector machine,0.4002,0.8067,0.0874
+development,Support vector machine,0.4072,0.8067,0.0863
+development,Support vector machine,0.4072,0.8151,0.0861
+development,Support vector machine,0.4203,0.8151,0.083
+development,Support vector machine,0.4203,0.8319,0.0821
+development,Support vector machine,0.4223,0.8319,0.0817
+development,Support vector machine,0.4223,0.8403,0.0815
+development,Support vector machine,0.4253,0.8403,0.0812
+development,Support vector machine,0.4253,0.8487,0.081
+development,Support vector machine,0.4393,0.8487,0.0779
+development,Support vector machine,0.4393,0.8571,0.0778
+development,Support vector machine,0.4624,0.8571,0.0736
+development,Support vector machine,0.4624,0.8655,0.0735
+development,Support vector machine,0.4734,0.8655,0.0712
+development,Support vector machine,0.4734,0.8739,0.071
+development,Support vector machine,0.4754,0.8739,0.0703
+development,Support vector machine,0.4754,0.8824,0.07
+development,Support vector machine,0.4935,0.8824,0.0641
+development,Support vector machine,0.4935,0.8908,0.064
+development,Support vector machine,0.5286,0.8908,0.0578
+development,Support vector machine,0.5286,0.8992,0.0576
+development,Support vector machine,0.5717,0.8992,0.0507
+development,Support vector machine,0.5717,0.9076,0.0506
+development,Support vector machine,0.5777,0.9076,0.05
+development,Support vector machine,0.5777,0.916,0.05
+development,Support vector machine,0.6349,0.916,0.043
+development,Support vector machine,0.6349,0.9244,0.043
+development,Support vector machine,0.6851,0.9244,0.0373
+development,Support vector machine,0.6851,0.9328,0.0373
+development,Support vector machine,0.6951,0.9328,0.0359
+development,Support vector machine,0.6951,0.9412,0.0356
+development,Support vector machine,0.8455,0.9412,0.0222
+development,Support vector machine,0.8455,0.9496,0.0222
+development,Support vector machine,0.8465,0.9496,0.0221
+development,Support vector machine,0.8465,0.958,0.0221
+development,Support vector machine,0.8806,0.958,0.0191
+development,Support vector machine,0.8806,0.9664,0.019
+development,Support vector machine,0.9308,0.9664,0.0158
+development,Support vector machine,0.9308,0.9748,0.0158
+development,Support vector machine,0.9679,0.9748,0.0127
+development,Support vector machine,0.9679,0.9832,0.0126
+development,Support vector machine,0.9689,0.9832,0.0126
+development,Support vector machine,0.9689,0.9916,0.0125
+development,Support vector machine,0.986,0.9916,0.0098
+development,Support vector machine,0.986,1.0,0.0097
+development,Support vector machine,1.0,1.0,0.0059
+development,Random forest,0.0,0.0,1.0
+development,Random forest,0.0,0.0084,0.6426
+development,Random forest,0.0,0.0252,0.5761
+development,Random forest,0.002,0.0252,0.5487
+development,Random forest,0.002,0.042,0.5353
+development,Random forest,0.003,0.042,0.5249
+development,Random forest,0.003,0.0672,0.4975
+development,Random forest,0.004,0.0672,0.4955
+development,Random forest,0.004,0.0756,0.4932
+development,Random forest,0.005,0.0756,0.4806
+development,Random forest,0.005,0.0924,0.4783
+development,Random forest,0.006,0.0924,0.4779
+development,Random forest,0.006,0.1092,0.4703
+development,Random forest,0.007,0.1092,0.4675
+development,Random forest,0.007,0.1261,0.463
+development,Random forest,0.01,0.1261,0.4559
+development,Random forest,0.01,0.1345,0.4559
+development,Random forest,0.011,0.1345,0.4527
+development,Random forest,0.011,0.1513,0.4477
+development,Random forest,0.014,0.1513,0.4401
+development,Random forest,0.014,0.1597,0.4391
+development,Random forest,0.015,0.1597,0.4337
+development,Random forest,0.015,0.1681,0.4295
+development,Random forest,0.0181,0.1681,0.4218
+development,Random forest,0.0181,0.1933,0.4186
+development,Random forest,0.0251,0.1933,0.4085
+development,Random forest,0.0251,0.2017,0.4084
+development,Random forest,0.0261,0.2017,0.4082
+development,Random forest,0.0261,0.2101,0.4029
+development,Random forest,0.0271,0.2101,0.4024
+development,Random forest,0.0271,0.2185,0.4016
+development,Random forest,0.0281,0.2185,0.4006
+development,Random forest,0.0281,0.2437,0.3947
+development,Random forest,0.0311,0.2437,0.3924
+development,Random forest,0.0311,0.2857,0.3887
+development,Random forest,0.0341,0.2857,0.3858
+development,Random forest,0.0341,0.2941,0.3828
+development,Random forest,0.0381,0.2941,0.377
+development,Random forest,0.0381,0.3109,0.3735
+development,Random forest,0.0421,0.3109,0.3692
+development,Random forest,0.0421,0.3193,0.368
+development,Random forest,0.0461,0.3193,0.3624
+development,Random forest,0.0461,0.3277,0.3602
+development,Random forest,0.0471,0.3277,0.3571
+development,Random forest,0.0471,0.3361,0.3569
+development,Random forest,0.0481,0.3361,0.3555
+development,Random forest,0.0481,0.3445,0.3551
+development,Random forest,0.0512,0.3445,0.3501
+development,Random forest,0.0512,0.3529,0.3479
+development,Random forest,0.0552,0.3529,0.3455
+development,Random forest,0.0552,0.3697,0.344
+development,Random forest,0.0572,0.3697,0.3436
+development,Random forest,0.0572,0.3782,0.3425
+development,Random forest,0.0592,0.3782,0.3423
+development,Random forest,0.0592,0.3866,0.3404
+development,Random forest,0.0602,0.3866,0.3402
+development,Random forest,0.0602,0.4034,0.3382
+development,Random forest,0.0672,0.4034,0.3327
+development,Random forest,0.0672,0.4118,0.3322
+development,Random forest,0.0682,0.4118,0.331
+development,Random forest,0.0682,0.4202,0.3308
+development,Random forest,0.0692,0.4202,0.3304
+development,Random forest,0.0692,0.437,0.329
+development,Random forest,0.0752,0.437,0.3229
+development,Random forest,0.0752,0.4538,0.3209
+development,Random forest,0.0843,0.4538,0.3148
+development,Random forest,0.0843,0.4622,0.3144
+development,Random forest,0.0893,0.4622,0.3123
+development,Random forest,0.0893,0.4706,0.3103
+development,Random forest,0.0943,0.4706,0.3073
+development,Random forest,0.0943,0.479,0.3049
+development,Random forest,0.1053,0.479,0.2946
+development,Random forest,0.1053,0.4874,0.2944
+development,Random forest,0.1063,0.4874,0.2941
+development,Random forest,0.1063,0.4958,0.2925
+development,Random forest,0.1083,0.4958,0.292
+development,Random forest,0.1083,0.5042,0.2914
+development,Random forest,0.1184,0.5042,0.2843
+development,Random forest,0.1184,0.5126,0.2841
+development,Random forest,0.1234,0.5126,0.2812
+development,Random forest,0.1234,0.521,0.281
+development,Random forest,0.1284,0.521,0.277
+development,Random forest,0.1284,0.5294,0.2756
+development,Random forest,0.1354,0.5294,0.273
+development,Random forest,0.1354,0.5378,0.2724
+development,Random forest,0.1364,0.5378,0.2714
+development,Random forest,0.1364,0.5462,0.2709
+development,Random forest,0.1384,0.5462,0.2702
+development,Random forest,0.1384,0.5546,0.27
+development,Random forest,0.1545,0.5546,0.2598
+development,Random forest,0.1545,0.563,0.2583
+development,Random forest,0.1575,0.563,0.2551
+development,Random forest,0.1575,0.5798,0.2546
+development,Random forest,0.1585,0.5798,0.2536
+development,Random forest,0.1585,0.5882,0.2532
+development,Random forest,0.1665,0.5882,0.2506
+development,Random forest,0.1665,0.5966,0.2503
+development,Random forest,0.1695,0.5966,0.2491
+development,Random forest,0.1695,0.6134,0.2488
+development,Random forest,0.1846,0.6134,0.2433
+development,Random forest,0.1846,0.6303,0.2425
+development,Random forest,0.1886,0.6303,0.2399
+development,Random forest,0.1886,0.6387,0.2388
+development,Random forest,0.1896,0.6387,0.2387
+development,Random forest,0.1896,0.6471,0.2386
+development,Random forest,0.1906,0.6471,0.2377
+development,Random forest,0.1906,0.6555,0.2376
+development,Random forest,0.1916,0.6555,0.2366
+development,Random forest,0.1916,0.6639,0.2346
+development,Random forest,0.1926,0.6639,0.2346
+development,Random forest,0.1926,0.6723,0.234
+development,Random forest,0.2066,0.6723,0.2274
+development,Random forest,0.2066,0.6807,0.2272
+development,Random forest,0.2477,0.6807,0.2135
+development,Random forest,0.2477,0.6891,0.2134
+development,Random forest,0.2518,0.6891,0.2114
+development,Random forest,0.2518,0.6975,0.2112
+development,Random forest,0.2538,0.6975,0.2109
+development,Random forest,0.2538,0.7059,0.2107
+development,Random forest,0.2869,0.7059,0.1968
+development,Random forest,0.2869,0.7143,0.1965
+development,Random forest,0.3079,0.7143,0.1869
+development,Random forest,0.3079,0.7311,0.1864
+development,Random forest,0.327,0.7311,0.1782
+development,Random forest,0.327,0.7395,0.1778
+development,Random forest,0.336,0.7395,0.1755
+development,Random forest,0.336,0.7479,0.1755
+development,Random forest,0.346,0.7479,0.1707
+development,Random forest,0.346,0.7563,0.1705
+development,Random forest,0.3611,0.7563,0.1642
+development,Random forest,0.3611,0.7647,0.1641
+development,Random forest,0.3641,0.7647,0.1633
+development,Random forest,0.3641,0.7731,0.1627
+development,Random forest,0.3681,0.7731,0.1614
+development,Random forest,0.3681,0.7815,0.1608
+development,Random forest,0.3771,0.7815,0.1576
+development,Random forest,0.3771,0.7899,0.1572
+development,Random forest,0.3801,0.7899,0.1556
+development,Random forest,0.3801,0.7983,0.1555
+development,Random forest,0.3842,0.7983,0.1539
+development,Random forest,0.3842,0.8067,0.1538
+development,Random forest,0.3882,0.8067,0.1531
+development,Random forest,0.3882,0.8151,0.1531
+development,Random forest,0.3932,0.8151,0.1521
+development,Random forest,0.3932,0.8235,0.1518
+development,Random forest,0.4032,0.8235,0.1461
+development,Random forest,0.4032,0.8403,0.1452
+development,Random forest,0.4082,0.8403,0.1442
+development,Random forest,0.4082,0.8487,0.1441
+development,Random forest,0.4273,0.8487,0.1398
+development,Random forest,0.4273,0.8571,0.1397
+development,Random forest,0.4353,0.8571,0.1382
+development,Random forest,0.4353,0.8655,0.1379
+development,Random forest,0.4453,0.8655,0.1315
+development,Random forest,0.4453,0.8739,0.131
+development,Random forest,0.4504,0.8739,0.1289
+development,Random forest,0.4504,0.8824,0.1286
+development,Random forest,0.4624,0.8824,0.1242
+development,Random forest,0.4624,0.8908,0.1233
+development,Random forest,0.4794,0.8908,0.1192
+development,Random forest,0.4794,0.8992,0.1188
+development,Random forest,0.5717,0.8992,0.0904
+development,Random forest,0.5717,0.9076,0.0903
+development,Random forest,0.5858,0.9076,0.088
+development,Random forest,0.5858,0.916,0.0876
+development,Random forest,0.667,0.916,0.07
+development,Random forest,0.667,0.9244,0.0697
+development,Random forest,0.7071,0.9244,0.0639
+development,Random forest,0.7071,0.9328,0.0639
+development,Random forest,0.7563,0.9328,0.0552
+development,Random forest,0.7563,0.9412,0.0552
+development,Random forest,0.7653,0.9412,0.0545
+development,Random forest,0.7653,0.9496,0.0544
+development,Random forest,0.7823,0.9496,0.0512
+development,Random forest,0.7823,0.958,0.051
+development,Random forest,0.8215,0.958,0.0445
+development,Random forest,0.8215,0.9664,0.0444
+development,Random forest,0.8265,0.9664,0.0437
+development,Random forest,0.8265,0.9748,0.0436
+development,Random forest,0.8917,0.9748,0.0336
+development,Random forest,0.8917,0.9832,0.0335
+development,Random forest,0.9278,0.9832,0.0286
+development,Random forest,0.9278,0.9916,0.0285
+development,Random forest,0.998,0.9916,0.01
+development,Random forest,0.998,1.0,0.0088
+development,Random forest,1.0,1.0,0.0031
+development,Gradient boosting,0.0,0.0,1.0
+development,Gradient boosting,0.0,0.0084,0.9443
+development,Gradient boosting,0.001,0.0084,0.8926
+development,Gradient boosting,0.001,0.0168,0.8916
+development,Gradient boosting,0.002,0.0168,0.8889
+development,Gradient boosting,0.002,0.0504,0.8657
+development,Gradient boosting,0.004,0.0504,0.8417
+development,Gradient boosting,0.004,0.1092,0.8025
+development,Gradient boosting,0.005,0.1092,0.7978
+development,Gradient boosting,0.005,0.1345,0.7903
+development,Gradient boosting,0.007,0.1345,0.7821
+development,Gradient boosting,0.007,0.1429,0.7804
+development,Gradient boosting,0.009,0.1429,0.7679
+development,Gradient boosting,0.009,0.1681,0.7653
+development,Gradient boosting,0.011,0.1681,0.7571
+development,Gradient boosting,0.011,0.1765,0.7571
+development,Gradient boosting,0.014,0.1765,0.7546
+development,Gradient boosting,0.014,0.1849,0.7541
+development,Gradient boosting,0.015,0.1849,0.7537
+development,Gradient boosting,0.015,0.1933,0.7531
+development,Gradient boosting,0.0181,0.1933,0.7357
+development,Gradient boosting,0.0181,0.2017,0.7352
+development,Gradient boosting,0.0191,0.2017,0.7351
+development,Gradient boosting,0.0191,0.2101,0.7309
+development,Gradient boosting,0.0201,0.2101,0.7298
+development,Gradient boosting,0.0201,0.2353,0.7267
+development,Gradient boosting,0.0211,0.2353,0.7258
+development,Gradient boosting,0.0211,0.2437,0.7254
+development,Gradient boosting,0.0261,0.2437,0.718
+development,Gradient boosting,0.0261,0.2689,0.716
+development,Gradient boosting,0.0281,0.2689,0.711
+development,Gradient boosting,0.0281,0.2857,0.7022
+development,Gradient boosting,0.0291,0.2857,0.7015
+development,Gradient boosting,0.0291,0.2941,0.7013
+development,Gradient boosting,0.0311,0.2941,0.6984
+development,Gradient boosting,0.0311,0.3025,0.6972
+development,Gradient boosting,0.0351,0.3025,0.689
+development,Gradient boosting,0.0351,0.3109,0.6868
+development,Gradient boosting,0.0411,0.3109,0.6823
+development,Gradient boosting,0.0411,0.3193,0.6806
+development,Gradient boosting,0.0431,0.3193,0.679
+development,Gradient boosting,0.0431,0.3277,0.6777
+development,Gradient boosting,0.0441,0.3277,0.6771
+development,Gradient boosting,0.0441,0.3361,0.6764
+development,Gradient boosting,0.0461,0.3361,0.6752
+development,Gradient boosting,0.0461,0.3445,0.6747
+development,Gradient boosting,0.0572,0.3445,0.6659
+development,Gradient boosting,0.0572,0.3529,0.6658
+development,Gradient boosting,0.0582,0.3529,0.6642
+development,Gradient boosting,0.0582,0.3613,0.6635
+development,Gradient boosting,0.0622,0.3613,0.6593
+development,Gradient boosting,0.0622,0.3697,0.6592
+development,Gradient boosting,0.0762,0.3697,0.6404
+development,Gradient boosting,0.0762,0.3782,0.6386
+development,Gradient boosting,0.0782,0.3782,0.6357
+development,Gradient boosting,0.0782,0.3866,0.6353
+development,Gradient boosting,0.0853,0.3866,0.632
+development,Gradient boosting,0.0853,0.395,0.6319
+development,Gradient boosting,0.0873,0.395,0.6285
+development,Gradient boosting,0.0873,0.4202,0.6226
+development,Gradient boosting,0.0983,0.4202,0.6063
+development,Gradient boosting,0.0983,0.437,0.6048
+development,Gradient boosting,0.0993,0.437,0.6034
+development,Gradient boosting,0.0993,0.4454,0.6028
+development,Gradient boosting,0.1063,0.4454,0.5946
+development,Gradient boosting,0.1063,0.4622,0.594
+development,Gradient boosting,0.1083,0.4622,0.5911
+development,Gradient boosting,0.1083,0.4706,0.5897
+development,Gradient boosting,0.1133,0.4706,0.5884
+development,Gradient boosting,0.1133,0.479,0.5866
+development,Gradient boosting,0.1184,0.479,0.5797
+development,Gradient boosting,0.1184,0.5042,0.5781
+development,Gradient boosting,0.1344,0.5042,0.5543
+development,Gradient boosting,0.1344,0.521,0.5527
+development,Gradient boosting,0.1354,0.521,0.5522
+development,Gradient boosting,0.1354,0.5294,0.5514
+development,Gradient boosting,0.1364,0.5294,0.5511
+development,Gradient boosting,0.1364,0.5378,0.5506
+development,Gradient boosting,0.1424,0.5378,0.5466
+development,Gradient boosting,0.1424,0.5462,0.5457
+development,Gradient boosting,0.1434,0.5462,0.5457
+development,Gradient boosting,0.1434,0.5546,0.5445
+development,Gradient boosting,0.1595,0.5546,0.5264
+development,Gradient boosting,0.1595,0.563,0.5263
+development,Gradient boosting,0.1675,0.563,0.5189
+development,Gradient boosting,0.1675,0.5714,0.5189
+development,Gradient boosting,0.1876,0.5714,0.4972
+development,Gradient boosting,0.1876,0.5798,0.4917
+development,Gradient boosting,0.1896,0.5798,0.4887
+development,Gradient boosting,0.1896,0.5882,0.4863
+development,Gradient boosting,0.2056,0.5882,0.4729
+development,Gradient boosting,0.2056,0.5966,0.4725
+development,Gradient boosting,0.2136,0.5966,0.4642
+development,Gradient boosting,0.2136,0.605,0.4642
+development,Gradient boosting,0.2237,0.605,0.4603
+development,Gradient boosting,0.2237,0.6134,0.459
+development,Gradient boosting,0.2317,0.6134,0.456
+development,Gradient boosting,0.2317,0.6218,0.4552
+development,Gradient boosting,0.2447,0.6218,0.445
+development,Gradient boosting,0.2447,0.6303,0.4433
+development,Gradient boosting,0.2528,0.6303,0.4336
+development,Gradient boosting,0.2528,0.6387,0.4336
+development,Gradient boosting,0.2538,0.6387,0.4331
+development,Gradient boosting,0.2538,0.6471,0.433
+development,Gradient boosting,0.2578,0.6471,0.4322
+development,Gradient boosting,0.2578,0.6807,0.4297
+development,Gradient boosting,0.2618,0.6807,0.4278
+development,Gradient boosting,0.2618,0.6891,0.4273
+development,Gradient boosting,0.2688,0.6891,0.4226
+development,Gradient boosting,0.2688,0.6975,0.4225
+development,Gradient boosting,0.2818,0.6975,0.4129
+development,Gradient boosting,0.2818,0.7143,0.4118
+development,Gradient boosting,0.2859,0.7143,0.4061
+development,Gradient boosting,0.2859,0.7227,0.4057
+development,Gradient boosting,0.2939,0.7227,0.4031
+development,Gradient boosting,0.2939,0.7311,0.4013
+development,Gradient boosting,0.2979,0.7311,0.4001
+development,Gradient boosting,0.2979,0.7395,0.3999
+development,Gradient boosting,0.3009,0.7395,0.3946
+development,Gradient boosting,0.3009,0.7479,0.3935
+development,Gradient boosting,0.317,0.7479,0.3755
+development,Gradient boosting,0.317,0.7563,0.3735
+development,Gradient boosting,0.323,0.7563,0.3672
+development,Gradient boosting,0.323,0.7647,0.3665
+development,Gradient boosting,0.325,0.7647,0.3626
+development,Gradient boosting,0.325,0.7731,0.3611
+development,Gradient boosting,0.346,0.7731,0.3372
+development,Gradient boosting,0.346,0.7815,0.3367
+development,Gradient boosting,0.347,0.7815,0.3351
+development,Gradient boosting,0.347,0.7899,0.3346
+development,Gradient boosting,0.3641,0.7899,0.3176
+development,Gradient boosting,0.3641,0.7983,0.3175
+development,Gradient boosting,0.3691,0.7983,0.3153
+development,Gradient boosting,0.3691,0.8067,0.3145
+development,Gradient boosting,0.3741,0.8067,0.3079
+development,Gradient boosting,0.3741,0.8151,0.3071
+development,Gradient boosting,0.3952,0.8151,0.292
+development,Gradient boosting,0.3952,0.8319,0.2907
+development,Gradient boosting,0.3982,0.8319,0.2875
+development,Gradient boosting,0.3982,0.8403,0.2856
+development,Gradient boosting,0.4203,0.8403,0.2671
+development,Gradient boosting,0.4203,0.8487,0.2668
+development,Gradient boosting,0.4243,0.8487,0.2629
+development,Gradient boosting,0.4243,0.8571,0.262
+development,Gradient boosting,0.4343,0.8571,0.2555
+development,Gradient boosting,0.4343,0.8655,0.2537
+development,Gradient boosting,0.4674,0.8655,0.229
+development,Gradient boosting,0.4674,0.8739,0.2285
+development,Gradient boosting,0.4915,0.8739,0.2121
+development,Gradient boosting,0.4915,0.8824,0.2119
+development,Gradient boosting,0.5045,0.8824,0.2043
+development,Gradient boosting,0.5045,0.8908,0.2039
+development,Gradient boosting,0.5206,0.8908,0.1976
+development,Gradient boosting,0.5206,0.8992,0.196
+development,Gradient boosting,0.5757,0.8992,0.1665
+development,Gradient boosting,0.5757,0.9076,0.1656
+development,Gradient boosting,0.5978,0.9076,0.1587
+development,Gradient boosting,0.5978,0.916,0.1584
+development,Gradient boosting,0.6098,0.916,0.1537
+development,Gradient boosting,0.6098,0.9244,0.1529
+development,Gradient boosting,0.66,0.9244,0.1304
+development,Gradient boosting,0.66,0.9328,0.1302
+development,Gradient boosting,0.7382,0.9328,0.1049
+development,Gradient boosting,0.7382,0.9412,0.1046
+development,Gradient boosting,0.7472,0.9412,0.0998
+development,Gradient boosting,0.7472,0.9496,0.0998
+development,Gradient boosting,0.7693,0.9496,0.0923
+development,Gradient boosting,0.7693,0.958,0.0921
+development,Gradient boosting,0.8305,0.958,0.0764
+development,Gradient boosting,0.8305,0.9664,0.0763
+development,Gradient boosting,0.8877,0.9664,0.0615
+development,Gradient boosting,0.8877,0.9748,0.0608
+development,Gradient boosting,0.8977,0.9748,0.0583
+development,Gradient boosting,0.8977,0.9832,0.0582
+development,Gradient boosting,0.997,0.9832,0.0244
+development,Gradient boosting,0.997,0.9916,0.0223
+development,Gradient boosting,0.999,0.9916,0.0216
+development,Gradient boosting,0.999,1.0,0.0153
+development,Gradient boosting,1.0,1.0,0.0067
+development,Small neural network,0.0,0.0,1.0
+development,Small neural network,0.001,0.0,0.6496
+development,Small neural network,0.002,0.0,0.568
+development,Small neural network,0.002,0.0168,0.5505
+development,Small neural network,0.004,0.0168,0.5171
+development,Small neural network,0.004,0.0252,0.5065
+development,Small neural network,0.009,0.0252,0.4436
+development,Small neural network,0.009,0.0336,0.4373
+development,Small neural network,0.0271,0.0336,0.38
+development,Small neural network,0.0271,0.042,0.3771
+development,Small neural network,0.0311,0.042,0.3701
+development,Small neural network,0.0311,0.0504,0.3681
+development,Small neural network,0.0371,0.0504,0.3596
+development,Small neural network,0.0371,0.0588,0.3555
+development,Small neural network,0.0411,0.0588,0.3517
+development,Small neural network,0.0411,0.0672,0.3512
+development,Small neural network,0.0522,0.0672,0.3388
+development,Small neural network,0.0522,0.0756,0.3374
+development,Small neural network,0.0612,0.0756,0.331
+development,Small neural network,0.0612,0.084,0.3292
+development,Small neural network,0.0722,0.084,0.3208
+development,Small neural network,0.0722,0.0924,0.3207
+development,Small neural network,0.0752,0.0924,0.3198
+development,Small neural network,0.0752,0.1008,0.3194
+development,Small neural network,0.0782,0.1008,0.3173
+development,Small neural network,0.0782,0.1092,0.3172
+development,Small neural network,0.0873,0.1092,0.313
+development,Small neural network,0.0873,0.1176,0.3124
+development,Small neural network,0.0903,0.1176,0.3112
+development,Small neural network,0.0903,0.1261,0.3109
+development,Small neural network,0.0913,0.1261,0.3107
+development,Small neural network,0.0913,0.1345,0.3095
+development,Small neural network,0.1003,0.1345,0.3049
+development,Small neural network,0.1003,0.1429,0.304
+development,Small neural network,0.1153,0.1429,0.2929
+development,Small neural network,0.1153,0.1513,0.2927
+development,Small neural network,0.1194,0.1513,0.2908
+development,Small neural network,0.1194,0.1597,0.2907
+development,Small neural network,0.1214,0.1597,0.2884
+development,Small neural network,0.1214,0.1681,0.2883
+development,Small neural network,0.1364,0.1681,0.2811
+development,Small neural network,0.1364,0.1765,0.2808
+development,Small neural network,0.1484,0.1765,0.2764
+development,Small neural network,0.1484,0.1849,0.2751
+development,Small neural network,0.1575,0.1849,0.2715
+development,Small neural network,0.1575,0.1933,0.271
+development,Small neural network,0.1665,0.1933,0.2692
+development,Small neural network,0.1665,0.2017,0.2681
+development,Small neural network,0.1685,0.2017,0.2662
+development,Small neural network,0.1685,0.2101,0.2659
+development,Small neural network,0.1765,0.2101,0.2626
+development,Small neural network,0.1765,0.2185,0.2625
+development,Small neural network,0.1785,0.2185,0.262
+development,Small neural network,0.1785,0.2269,0.2618
+development,Small neural network,0.1906,0.2269,0.2582
+development,Small neural network,0.1906,0.2353,0.2576
+development,Small neural network,0.1986,0.2353,0.2556
+development,Small neural network,0.1986,0.2437,0.2551
+development,Small neural network,0.2086,0.2437,0.2501
+development,Small neural network,0.2086,0.2521,0.2498
+development,Small neural network,0.2106,0.2521,0.2495
+development,Small neural network,0.2106,0.2605,0.2495
+development,Small neural network,0.2187,0.2605,0.2482
+development,Small neural network,0.2187,0.2689,0.2479
+development,Small neural network,0.2197,0.2689,0.2478
+development,Small neural network,0.2197,0.2773,0.2478
+development,Small neural network,0.2257,0.2773,0.2467
+development,Small neural network,0.2257,0.2857,0.2463
+development,Small neural network,0.2277,0.2857,0.2451
+development,Small neural network,0.2277,0.2941,0.245
+development,Small neural network,0.2287,0.2941,0.2449
+development,Small neural network,0.2287,0.3025,0.2446
+development,Small neural network,0.2427,0.3025,0.2407
+development,Small neural network,0.2427,0.3109,0.2398
+development,Small neural network,0.2558,0.3109,0.2373
+development,Small neural network,0.2558,0.3193,0.2369
+development,Small neural network,0.2678,0.3193,0.2337
+development,Small neural network,0.2678,0.3277,0.2331
+development,Small neural network,0.2748,0.3277,0.2305
+development,Small neural network,0.2748,0.3361,0.2305
+development,Small neural network,0.2778,0.3361,0.2296
+development,Small neural network,0.2778,0.3445,0.2296
+development,Small neural network,0.2808,0.3445,0.2285
+development,Small neural network,0.2808,0.3529,0.2282
+development,Small neural network,0.2979,0.3529,0.2242
+development,Small neural network,0.2979,0.3613,0.224
+development,Small neural network,0.323,0.3613,0.2173
+development,Small neural network,0.323,0.3697,0.2171
+development,Small neural network,0.328,0.3697,0.216
+development,Small neural network,0.328,0.3782,0.2156
+development,Small neural network,0.331,0.3782,0.2151
+development,Small neural network,0.331,0.3866,0.2149
+development,Small neural network,0.332,0.3866,0.2149
+development,Small neural network,0.332,0.395,0.2148
+development,Small neural network,0.34,0.395,0.2126
+development,Small neural network,0.34,0.4034,0.212
+development,Small neural network,0.347,0.4034,0.2094
+development,Small neural network,0.347,0.4202,0.2087
+development,Small neural network,0.3541,0.4202,0.2073
+development,Small neural network,0.3541,0.4286,0.2072
+development,Small neural network,0.3741,0.4286,0.2028
+development,Small neural network,0.3741,0.437,0.2024
+development,Small neural network,0.3771,0.437,0.202
+development,Small neural network,0.3771,0.4454,0.2019
+development,Small neural network,0.3852,0.4454,0.1984
+development,Small neural network,0.3852,0.4538,0.1977
+development,Small neural network,0.3892,0.4538,0.197
+development,Small neural network,0.3892,0.4622,0.197
+development,Small neural network,0.3902,0.4622,0.1967
+development,Small neural network,0.3902,0.4706,0.1967
+development,Small neural network,0.3962,0.4706,0.1959
+development,Small neural network,0.3962,0.479,0.1953
+development,Small neural network,0.3982,0.479,0.1945
+development,Small neural network,0.3982,0.4874,0.1945
+development,Small neural network,0.3992,0.4874,0.1944
+development,Small neural network,0.3992,0.4958,0.1944
+development,Small neural network,0.4052,0.4958,0.1936
+development,Small neural network,0.4052,0.5042,0.1936
+development,Small neural network,0.4062,0.5042,0.1935
+development,Small neural network,0.4062,0.5126,0.1929
+development,Small neural network,0.4092,0.5126,0.1923
+development,Small neural network,0.4092,0.521,0.1917
+development,Small neural network,0.4102,0.521,0.1917
+development,Small neural network,0.4102,0.5462,0.191
+development,Small neural network,0.4363,0.5462,0.1853
+development,Small neural network,0.4363,0.563,0.1852
+development,Small neural network,0.4433,0.563,0.1832
+development,Small neural network,0.4433,0.5714,0.1829
+development,Small neural network,0.4453,0.5714,0.1823
+development,Small neural network,0.4453,0.5798,0.1822
+development,Small neural network,0.4483,0.5798,0.1813
+development,Small neural network,0.4483,0.5882,0.1813
+development,Small neural network,0.4504,0.5882,0.1812
+development,Small neural network,0.4504,0.5966,0.1809
+development,Small neural network,0.4514,0.5966,0.1803
+development,Small neural network,0.4514,0.605,0.1801
+development,Small neural network,0.4554,0.605,0.1795
+development,Small neural network,0.4554,0.6134,0.1794
+development,Small neural network,0.4574,0.6134,0.1781
+development,Small neural network,0.4574,0.6218,0.1776
+development,Small neural network,0.4875,0.6218,0.1717
+development,Small neural network,0.4875,0.6303,0.1714
+development,Small neural network,0.4985,0.6303,0.1687
+development,Small neural network,0.4985,0.6387,0.1686
+development,Small neural network,0.5005,0.6387,0.1677
+development,Small neural network,0.5005,0.6471,0.1668
+development,Small neural network,0.5135,0.6471,0.165
+development,Small neural network,0.5135,0.6555,0.1646
+development,Small neural network,0.5376,0.6555,0.1607
+development,Small neural network,0.5376,0.6639,0.1605
+development,Small neural network,0.5456,0.6639,0.1592
+development,Small neural network,0.5456,0.6723,0.1587
+development,Small neural network,0.5527,0.6723,0.1578
+development,Small neural network,0.5527,0.6891,0.1575
+development,Small neural network,0.5747,0.6891,0.1537
+development,Small neural network,0.5747,0.6975,0.1536
+development,Small neural network,0.5777,0.6975,0.1529
+development,Small neural network,0.5777,0.7059,0.1527
+development,Small neural network,0.5807,0.7059,0.1526
+development,Small neural network,0.5807,0.7143,0.1526
+development,Small neural network,0.5827,0.7143,0.152
+development,Small neural network,0.5827,0.7227,0.152
+development,Small neural network,0.5868,0.7227,0.1512
+development,Small neural network,0.5868,0.7311,0.1509
+development,Small neural network,0.5938,0.7311,0.1491
+development,Small neural network,0.5938,0.7395,0.149
+development,Small neural network,0.6018,0.7395,0.1469
+development,Small neural network,0.6018,0.7479,0.1468
+development,Small neural network,0.6068,0.7479,0.1457
+development,Small neural network,0.6068,0.7563,0.1456
+development,Small neural network,0.6128,0.7563,0.1443
+development,Small neural network,0.6128,0.7647,0.1439
+development,Small neural network,0.6309,0.7647,0.14
+development,Small neural network,0.6309,0.7731,0.1399
+development,Small neural network,0.6359,0.7731,0.139
+development,Small neural network,0.6359,0.7815,0.139
+development,Small neural network,0.675,0.7815,0.1303
+development,Small neural network,0.675,0.7899,0.1301
+development,Small neural network,0.683,0.7899,0.128
+development,Small neural network,0.683,0.7983,0.1279
+development,Small neural network,0.6851,0.7983,0.1274
+development,Small neural network,0.6851,0.8067,0.1273
+development,Small neural network,0.6891,0.8067,0.1261
+development,Small neural network,0.6891,0.8151,0.1259
+development,Small neural network,0.7001,0.8151,0.1244
+development,Small neural network,0.7001,0.8235,0.124
+development,Small neural network,0.7101,0.8235,0.1212
+development,Small neural network,0.7101,0.8403,0.1209
+development,Small neural network,0.7172,0.8403,0.1188
+development,Small neural network,0.7172,0.8487,0.1187
+development,Small neural network,0.7322,0.8487,0.1162
+development,Small neural network,0.7322,0.8571,0.1162
+development,Small neural network,0.7332,0.8571,0.1158
+development,Small neural network,0.7332,0.8655,0.1155
+development,Small neural network,0.7422,0.8655,0.1139
+development,Small neural network,0.7422,0.8739,0.1137
+development,Small neural network,0.7593,0.8739,0.1093
+development,Small neural network,0.7593,0.8824,0.1092
+development,Small neural network,0.7633,0.8824,0.1084
+development,Small neural network,0.7633,0.8908,0.1083
+development,Small neural network,0.7683,0.8908,0.1076
+development,Small neural network,0.7683,0.8992,0.1069
+development,Small neural network,0.7753,0.8992,0.1044
+development,Small neural network,0.7753,0.9076,0.104
+development,Small neural network,0.7793,0.9076,0.1035
+development,Small neural network,0.7793,0.916,0.1035
+development,Small neural network,0.7924,0.916,0.101
+development,Small neural network,0.7924,0.9244,0.1008
+development,Small neural network,0.8124,0.9244,0.0956
+development,Small neural network,0.8124,0.9328,0.0955
+development,Small neural network,0.8395,0.9328,0.0878
+development,Small neural network,0.8395,0.9412,0.0876
+development,Small neural network,0.8455,0.9412,0.0863
+development,Small neural network,0.8455,0.9496,0.0861
+development,Small neural network,0.8495,0.9496,0.0847
+development,Small neural network,0.8495,0.958,0.0842
+development,Small neural network,0.8536,0.958,0.0836
+development,Small neural network,0.8536,0.9748,0.0826
+development,Small neural network,0.8997,0.9748,0.0692
+development,Small neural network,0.8997,0.9832,0.069
+development,Small neural network,0.9368,0.9832,0.0588
+development,Small neural network,0.9368,0.9916,0.0588
+development,Small neural network,0.9569,0.9916,0.0521
+development,Small neural network,0.9569,1.0,0.0517
+development,Small neural network,1.0,1.0,0.0001
+development,Question transformer,0.0,0.0,1.0
+development,Question transformer,0.0,0.0084,0.911
+development,Question transformer,0.0,0.0168,0.9101
+development,Question transformer,0.003,0.0168,0.9079
+development,Question transformer,0.003,0.0252,0.9072
+development,Question transformer,0.006,0.0252,0.9039
+development,Question transformer,0.006,0.0588,0.9017
+development,Question transformer,0.007,0.0588,0.9017
+development,Question transformer,0.007,0.0756,0.9009
+development,Question transformer,0.009,0.0756,0.9005
+development,Question transformer,0.009,0.084,0.9001
+development,Question transformer,0.01,0.084,0.8993
+development,Question transformer,0.01,0.0924,0.8992
+development,Question transformer,0.011,0.0924,0.8992
+development,Question transformer,0.011,0.1176,0.8969
+development,Question transformer,0.014,0.1176,0.8897
+development,Question transformer,0.014,0.1513,0.8794
+development,Question transformer,0.015,0.1513,0.8786
+development,Question transformer,0.015,0.1681,0.8754
+development,Question transformer,0.0181,0.1681,0.856
+development,Question transformer,0.0181,0.1765,0.8533
+development,Question transformer,0.0191,0.1765,0.8525
+development,Question transformer,0.0191,0.1849,0.8429
+development,Question transformer,0.0241,0.1849,0.837
+development,Question transformer,0.0241,0.1933,0.8355
+development,Question transformer,0.0331,0.1933,0.8289
+development,Question transformer,0.0331,0.2185,0.8255
+development,Question transformer,0.0341,0.2185,0.825
+development,Question transformer,0.0341,0.2353,0.8184
+development,Question transformer,0.0371,0.2353,0.8168
+development,Question transformer,0.0371,0.2437,0.8167
+development,Question transformer,0.0431,0.2437,0.813
+development,Question transformer,0.0431,0.2605,0.8124
+development,Question transformer,0.0481,0.2605,0.8103
+development,Question transformer,0.0481,0.2689,0.8094
+development,Question transformer,0.0491,0.2689,0.8093
+development,Question transformer,0.0491,0.2857,0.8086
+development,Question transformer,0.0552,0.2857,0.8056
+development,Question transformer,0.0552,0.2941,0.8056
+development,Question transformer,0.0562,0.2941,0.8054
+development,Question transformer,0.0562,0.3025,0.8047
+development,Question transformer,0.0642,0.3025,0.8006
+development,Question transformer,0.0642,0.3109,0.7999
+development,Question transformer,0.0662,0.3109,0.7983
+development,Question transformer,0.0662,0.3193,0.7976
+development,Question transformer,0.0682,0.3193,0.7955
+development,Question transformer,0.0682,0.3277,0.7954
+development,Question transformer,0.0692,0.3277,0.7949
+development,Question transformer,0.0692,0.3361,0.7948
+development,Question transformer,0.0702,0.3361,0.7943
+development,Question transformer,0.0702,0.3529,0.7934
+development,Question transformer,0.0742,0.3529,0.7908
+development,Question transformer,0.0742,0.3613,0.7908
+development,Question transformer,0.0752,0.3613,0.7904
+development,Question transformer,0.0752,0.3697,0.7892
+development,Question transformer,0.0812,0.3697,0.7855
+development,Question transformer,0.0812,0.3866,0.7847
+development,Question transformer,0.0822,0.3866,0.7847
+development,Question transformer,0.0822,0.395,0.7841
+development,Question transformer,0.0853,0.395,0.7821
+development,Question transformer,0.0853,0.4034,0.7808
+development,Question transformer,0.0893,0.4034,0.7786
+development,Question transformer,0.0893,0.4202,0.7761
+development,Question transformer,0.0963,0.4202,0.7731
+development,Question transformer,0.0963,0.4286,0.7714
+development,Question transformer,0.0983,0.4286,0.7711
+development,Question transformer,0.0983,0.437,0.7705
+development,Question transformer,0.1033,0.437,0.766
+development,Question transformer,0.1033,0.4454,0.7655
+development,Question transformer,0.1043,0.4454,0.7653
+development,Question transformer,0.1043,0.4538,0.7648
+development,Question transformer,0.1053,0.4538,0.7647
+development,Question transformer,0.1053,0.4622,0.7632
+development,Question transformer,0.1093,0.4622,0.7604
+development,Question transformer,0.1093,0.4706,0.7599
+development,Question transformer,0.1113,0.4706,0.759
+development,Question transformer,0.1113,0.479,0.7588
+development,Question transformer,0.1143,0.479,0.7576
+development,Question transformer,0.1143,0.4874,0.7572
+development,Question transformer,0.1153,0.4874,0.7571
+development,Question transformer,0.1153,0.4958,0.7568
+development,Question transformer,0.1163,0.4958,0.7564
+development,Question transformer,0.1163,0.5042,0.7526
+development,Question transformer,0.1184,0.5042,0.7476
+development,Question transformer,0.1184,0.5294,0.7457
+development,Question transformer,0.1354,0.5294,0.728
+development,Question transformer,0.1354,0.5378,0.7275
+development,Question transformer,0.1464,0.5378,0.7156
+development,Question transformer,0.1464,0.5462,0.7148
+development,Question transformer,0.1484,0.5462,0.714
+development,Question transformer,0.1484,0.5546,0.7111
+development,Question transformer,0.1525,0.5546,0.7066
+development,Question transformer,0.1525,0.563,0.7052
+development,Question transformer,0.1585,0.563,0.6982
+development,Question transformer,0.1585,0.5714,0.6946
+development,Question transformer,0.1595,0.5714,0.6936
+development,Question transformer,0.1595,0.5798,0.6874
+development,Question transformer,0.1605,0.5798,0.6838
+development,Question transformer,0.1605,0.5882,0.6837
+development,Question transformer,0.1685,0.5882,0.6739
+development,Question transformer,0.1685,0.5966,0.672
+development,Question transformer,0.1755,0.5966,0.6649
+development,Question transformer,0.1755,0.605,0.6573
+development,Question transformer,0.1785,0.605,0.6542
+development,Question transformer,0.1785,0.6134,0.6527
+development,Question transformer,0.1815,0.6134,0.6429
+development,Question transformer,0.1815,0.6218,0.6427
+development,Question transformer,0.1886,0.6218,0.6341
+development,Question transformer,0.1886,0.6303,0.6249
+development,Question transformer,0.1946,0.6303,0.6206
+development,Question transformer,0.1946,0.6387,0.6205
+development,Question transformer,0.2036,0.6387,0.6103
+development,Question transformer,0.2036,0.6471,0.6084
+development,Question transformer,0.2076,0.6471,0.5984
+development,Question transformer,0.2076,0.6555,0.5972
+development,Question transformer,0.2106,0.6555,0.5944
+development,Question transformer,0.2106,0.6639,0.5919
+development,Question transformer,0.2116,0.6639,0.5911
+development,Question transformer,0.2116,0.6723,0.5895
+development,Question transformer,0.2126,0.6723,0.5893
+development,Question transformer,0.2126,0.6807,0.5882
+development,Question transformer,0.2166,0.6807,0.5846
+development,Question transformer,0.2166,0.6891,0.5826
+development,Question transformer,0.2337,0.6891,0.5624
+development,Question transformer,0.2337,0.6975,0.5614
+development,Question transformer,0.2397,0.6975,0.5513
+development,Question transformer,0.2397,0.7059,0.5493
+development,Question transformer,0.2578,0.7059,0.5229
+development,Question transformer,0.2578,0.7143,0.5227
+development,Question transformer,0.2598,0.7143,0.5221
+development,Question transformer,0.2598,0.7227,0.5207
+development,Question transformer,0.2708,0.7227,0.5019
+development,Question transformer,0.2708,0.7311,0.5017
+development,Question transformer,0.2859,0.7311,0.4825
+development,Question transformer,0.2859,0.7395,0.4817
+development,Question transformer,0.2899,0.7395,0.4768
+development,Question transformer,0.2899,0.7479,0.4754
+development,Question transformer,0.2939,0.7479,0.4655
+development,Question transformer,0.2939,0.7563,0.4651
+development,Question transformer,0.2949,0.7563,0.463
+development,Question transformer,0.2949,0.7647,0.4621
+development,Question transformer,0.3079,0.7647,0.4296
+development,Question transformer,0.3079,0.7731,0.429
+development,Question transformer,0.3139,0.7731,0.4227
+development,Question transformer,0.3139,0.7815,0.4218
+development,Question transformer,0.319,0.7815,0.4092
+development,Question transformer,0.319,0.7983,0.4038
+development,Question transformer,0.32,0.7983,0.4031
+development,Question transformer,0.32,0.8067,0.3997
+development,Question transformer,0.331,0.8067,0.3818
+development,Question transformer,0.331,0.8151,0.3815
+development,Question transformer,0.3651,0.8151,0.3329
+development,Question transformer,0.3651,0.8235,0.3311
+development,Question transformer,0.3992,0.8235,0.2979
+development,Question transformer,0.3992,0.8319,0.2974
+development,Question transformer,0.4072,0.8319,0.2876
+development,Question transformer,0.4072,0.8403,0.286
+development,Question transformer,0.4183,0.8403,0.279
+development,Question transformer,0.4183,0.8487,0.2781
+development,Question transformer,0.4203,0.8487,0.278
+development,Question transformer,0.4203,0.8571,0.2776
+development,Question transformer,0.4594,0.8571,0.244
+development,Question transformer,0.4594,0.8655,0.2432
+development,Question transformer,0.4855,0.8655,0.2258
+development,Question transformer,0.4855,0.8739,0.2252
+development,Question transformer,0.5035,0.8739,0.2161
+development,Question transformer,0.5035,0.8908,0.2154
+development,Question transformer,0.5336,0.8908,0.1991
+development,Question transformer,0.5336,0.8992,0.1989
+development,Question transformer,0.6169,0.8992,0.1713
+development,Question transformer,0.6169,0.9076,0.1712
+development,Question transformer,0.7352,0.9076,0.1518
+development,Question transformer,0.7352,0.916,0.1518
+development,Question transformer,0.8465,0.916,0.1367
+development,Question transformer,0.8465,0.9244,0.1365
+development,Question transformer,0.8606,0.9244,0.1341
+development,Question transformer,0.8606,0.9328,0.1339
+development,Question transformer,0.8626,0.9328,0.1338
+development,Question transformer,0.8626,0.9412,0.1337
+development,Question transformer,0.8776,0.9412,0.13
+development,Question transformer,0.8776,0.9496,0.13
+development,Question transformer,0.8837,0.9496,0.1292
+development,Question transformer,0.8837,0.958,0.1291
+development,Question transformer,0.9137,0.958,0.1235
+development,Question transformer,0.9137,0.9664,0.1234
+development,Question transformer,0.9288,0.9664,0.1199
+development,Question transformer,0.9288,0.9748,0.1195
+development,Question transformer,0.9318,0.9748,0.1194
+development,Question transformer,0.9318,0.9832,0.1191
+development,Question transformer,0.9589,0.9832,0.1147
+development,Question transformer,0.9589,0.9916,0.1146
+development,Question transformer,0.9789,0.9916,0.1071
+development,Question transformer,0.9789,1.0,0.1067
+development,Question transformer,1.0,1.0,0.0884
+development,Blend of three,0.0,0.0,1.0
+development,Blend of three,0.0,0.0084,0.9418
+development,Blend of three,0.0,0.0168,0.9149
+development,Blend of three,0.002,0.0168,0.9084
+development,Blend of three,0.002,0.042,0.9059
+development,Blend of three,0.003,0.042,0.8954
+development,Blend of three,0.003,0.0504,0.8931
+development,Blend of three,0.004,0.0504,0.8914
+development,Blend of three,0.004,0.0756,0.8775
+development,Blend of three,0.007,0.0756,0.8634
+development,Blend of three,0.007,0.1345,0.8497
+development,Blend of three,0.008,0.1345,0.8483
+development,Blend of three,0.008,0.1513,0.8427
+development,Blend of three,0.009,0.1513,0.8381
+development,Blend of three,0.009,0.1681,0.8356
+development,Blend of three,0.015,0.1681,0.8244
+development,Blend of three,0.015,0.1765,0.8234
+development,Blend of three,0.016,0.1765,0.8202
+development,Blend of three,0.016,0.1849,0.8198
+development,Blend of three,0.0181,0.1849,0.8172
+development,Blend of three,0.0181,0.1933,0.8151
+development,Blend of three,0.0201,0.1933,0.8131
+development,Blend of three,0.0201,0.2269,0.8063
+development,Blend of three,0.0231,0.2269,0.8045
+development,Blend of three,0.0231,0.2521,0.798
+development,Blend of three,0.0241,0.2521,0.7974
+development,Blend of three,0.0241,0.2605,0.7973
+development,Blend of three,0.0251,0.2605,0.7959
+development,Blend of three,0.0251,0.2689,0.7954
+development,Blend of three,0.0271,0.2689,0.7945
+development,Blend of three,0.0271,0.2773,0.7925
+development,Blend of three,0.0301,0.2773,0.7879
+development,Blend of three,0.0301,0.2857,0.7876
+development,Blend of three,0.0351,0.2857,0.7816
+development,Blend of three,0.0351,0.2941,0.7809
+development,Blend of three,0.0371,0.2941,0.7808
+development,Blend of three,0.0371,0.3025,0.7802
+development,Blend of three,0.0401,0.3025,0.779
+development,Blend of three,0.0401,0.3109,0.7789
+development,Blend of three,0.0481,0.3109,0.7759
+development,Blend of three,0.0481,0.3277,0.7744
+development,Blend of three,0.0512,0.3277,0.773
+development,Blend of three,0.0512,0.3361,0.7727
+development,Blend of three,0.0522,0.3361,0.7719
+development,Blend of three,0.0522,0.3529,0.7663
+development,Blend of three,0.0532,0.3529,0.7646
+development,Blend of three,0.0532,0.3613,0.7642
+development,Blend of three,0.0572,0.3613,0.7579
+development,Blend of three,0.0572,0.3782,0.757
+development,Blend of three,0.0582,0.3782,0.7569
+development,Blend of three,0.0582,0.3866,0.7544
+development,Blend of three,0.0622,0.3866,0.7527
+development,Blend of three,0.0622,0.395,0.7519
+development,Blend of three,0.0642,0.395,0.748
+development,Blend of three,0.0642,0.4118,0.7435
+development,Blend of three,0.0662,0.4118,0.7422
+development,Blend of three,0.0662,0.4202,0.7416
+development,Blend of three,0.0682,0.4202,0.7398
+development,Blend of three,0.0682,0.4286,0.7362
+development,Blend of three,0.0722,0.4286,0.7327
+development,Blend of three,0.0722,0.437,0.7306
+development,Blend of three,0.0782,0.437,0.7256
+development,Blend of three,0.0782,0.4454,0.725
+development,Blend of three,0.0853,0.4454,0.7123
+development,Blend of three,0.0853,0.4538,0.7118
+development,Blend of three,0.0903,0.4538,0.7085
+development,Blend of three,0.0903,0.4706,0.7058
+development,Blend of three,0.0933,0.4706,0.7041
+development,Blend of three,0.0933,0.479,0.7038
+development,Blend of three,0.0973,0.479,0.6989
+development,Blend of three,0.0973,0.4874,0.6969
+development,Blend of three,0.0993,0.4874,0.6912
+development,Blend of three,0.0993,0.4958,0.6903
+development,Blend of three,0.1063,0.4958,0.6856
+development,Blend of three,0.1063,0.5042,0.6847
+development,Blend of three,0.1103,0.5042,0.6785
+development,Blend of three,0.1103,0.5126,0.6773
+development,Blend of three,0.1113,0.5126,0.6768
+development,Blend of three,0.1113,0.521,0.6745
+development,Blend of three,0.1184,0.521,0.6708
+development,Blend of three,0.1184,0.5294,0.6704
+development,Blend of three,0.1194,0.5294,0.6677
+development,Blend of three,0.1194,0.5378,0.6669
+development,Blend of three,0.1414,0.5378,0.6473
+development,Blend of three,0.1414,0.5462,0.6453
+development,Blend of three,0.1434,0.5462,0.644
+development,Blend of three,0.1434,0.563,0.6421
+development,Blend of three,0.1464,0.563,0.6412
+development,Blend of three,0.1464,0.5798,0.6397
+development,Blend of three,0.1535,0.5798,0.6337
+development,Blend of three,0.1535,0.5966,0.6322
+development,Blend of three,0.1695,0.5966,0.6182
+development,Blend of three,0.1695,0.605,0.6163
+development,Blend of three,0.1705,0.605,0.6162
+development,Blend of three,0.1705,0.6134,0.6153
+development,Blend of three,0.1725,0.6134,0.6133
+development,Blend of three,0.1725,0.6218,0.6124
+development,Blend of three,0.1785,0.6218,0.6054
+development,Blend of three,0.1785,0.6303,0.6051
+development,Blend of three,0.1805,0.6303,0.6045
+development,Blend of three,0.1805,0.6387,0.6029
+development,Blend of three,0.1846,0.6387,0.6024
+development,Blend of three,0.1846,0.6471,0.6012
+development,Blend of three,0.1856,0.6471,0.6012
+development,Blend of three,0.1856,0.6555,0.6006
+development,Blend of three,0.1996,0.6555,0.5924
+development,Blend of three,0.1996,0.6639,0.5923
+development,Blend of three,0.2096,0.6639,0.5827
+development,Blend of three,0.2096,0.6723,0.5823
+development,Blend of three,0.2929,0.6723,0.5158
+development,Blend of three,0.2929,0.6891,0.5133
+development,Blend of three,0.2959,0.6891,0.5126
+development,Blend of three,0.2959,0.6975,0.5116
+development,Blend of three,0.2979,0.6975,0.5112
+development,Blend of three,0.2979,0.7059,0.511
+development,Blend of three,0.3079,0.7059,0.5037
+development,Blend of three,0.3079,0.7143,0.503
+development,Blend of three,0.3089,0.7143,0.5021
+development,Blend of three,0.3089,0.7227,0.5018
+development,Blend of three,0.325,0.7227,0.4912
+development,Blend of three,0.325,0.7311,0.4912
+development,Blend of three,0.326,0.7311,0.4909
+development,Blend of three,0.326,0.7395,0.4902
+development,Blend of three,0.338,0.7395,0.4835
+development,Blend of three,0.338,0.7479,0.483
+development,Blend of three,0.341,0.7479,0.4813
+development,Blend of three,0.341,0.7563,0.481
+development,Blend of three,0.3561,0.7563,0.4666
+development,Blend of three,0.3561,0.7647,0.4665
+development,Blend of three,0.3581,0.7647,0.4648
+development,Blend of three,0.3581,0.7815,0.4625
+development,Blend of three,0.3661,0.7815,0.4598
+development,Blend of three,0.3661,0.7899,0.4571
+development,Blend of three,0.3781,0.7899,0.4497
+development,Blend of three,0.3781,0.7983,0.4488
+development,Blend of three,0.3811,0.7983,0.4458
+development,Blend of three,0.3811,0.8067,0.4443
+development,Blend of three,0.3952,0.8067,0.4321
+development,Blend of three,0.3952,0.8151,0.4307
+development,Blend of three,0.3962,0.8151,0.4307
+development,Blend of three,0.3962,0.8319,0.43
+development,Blend of three,0.4012,0.8319,0.4261
+development,Blend of three,0.4012,0.8487,0.4247
+development,Blend of three,0.4062,0.8487,0.4231
+development,Blend of three,0.4062,0.8571,0.4229
+development,Blend of three,0.4162,0.8571,0.4122
+development,Blend of three,0.4162,0.8655,0.4099
+development,Blend of three,0.4243,0.8655,0.4011
+development,Blend of three,0.4243,0.8739,0.4011
+development,Blend of three,0.4383,0.8739,0.3894
+development,Blend of three,0.4383,0.8824,0.3889
+development,Blend of three,0.4413,0.8824,0.3868
+development,Blend of three,0.4413,0.8908,0.3832
+development,Blend of three,0.5186,0.8908,0.3301
+development,Blend of three,0.5186,0.8992,0.3294
+development,Blend of three,0.5727,0.8992,0.301
+development,Blend of three,0.5727,0.9076,0.3009
+development,Blend of three,0.652,0.9076,0.2684
+development,Blend of three,0.652,0.916,0.2684
+development,Blend of three,0.653,0.916,0.2665
+development,Blend of three,0.653,0.9244,0.2661
+development,Blend of three,0.665,0.9244,0.2621
+development,Blend of three,0.665,0.9328,0.2618
+development,Blend of three,0.7192,0.9328,0.2453
+development,Blend of three,0.7192,0.9412,0.2449
+development,Blend of three,0.7523,0.9412,0.2376
+development,Blend of three,0.7523,0.9496,0.2366
+development,Blend of three,0.7823,0.9496,0.2274
+development,Blend of three,0.7823,0.958,0.2273
+development,Blend of three,0.8345,0.958,0.2137
+development,Blend of three,0.8345,0.9664,0.2135
+development,Blend of three,0.8405,0.9664,0.2126
+development,Blend of three,0.8405,0.9748,0.2125
+development,Blend of three,0.9107,0.9748,0.1903
+development,Blend of three,0.9107,0.9832,0.1902
+development,Blend of three,0.997,0.9832,0.1542
+development,Blend of three,0.997,1.0,0.15
+development,Blend of three,1.0,1.0,0.1398
+development,Gradient boosting with desktop children added,0.0,0.0,1.0
+development,Gradient boosting with desktop children added,0.001,0.0,0.9172
+development,Gradient boosting with desktop children added,0.001,0.0252,0.8846
+development,Gradient boosting with desktop children added,0.002,0.0252,0.8792
+development,Gradient boosting with desktop children added,0.002,0.0756,0.82
+development,Gradient boosting with desktop children added,0.003,0.0756,0.8143
+development,Gradient boosting with desktop children added,0.003,0.0924,0.8106
+development,Gradient boosting with desktop children added,0.006,0.0924,0.8019
+development,Gradient boosting with desktop children added,0.006,0.1092,0.7927
+development,Gradient boosting with desktop children added,0.009,0.1092,0.7877
+development,Gradient boosting with desktop children added,0.009,0.1597,0.7742
+development,Gradient boosting with desktop children added,0.01,0.1597,0.769
+development,Gradient boosting with desktop children added,0.01,0.1681,0.7681
+development,Gradient boosting with desktop children added,0.011,0.1681,0.7659
+development,Gradient boosting with desktop children added,0.011,0.1933,0.7566
+development,Gradient boosting with desktop children added,0.0181,0.1933,0.741
+development,Gradient boosting with desktop children added,0.0181,0.2101,0.7371
+development,Gradient boosting with desktop children added,0.0191,0.2101,0.7265
+development,Gradient boosting with desktop children added,0.0191,0.2185,0.7257
+development,Gradient boosting with desktop children added,0.0221,0.2185,0.7141
+development,Gradient boosting with desktop children added,0.0221,0.2269,0.7106
+development,Gradient boosting with desktop children added,0.0241,0.2269,0.7101
+development,Gradient boosting with desktop children added,0.0241,0.2353,0.7081
+development,Gradient boosting with desktop children added,0.0311,0.2353,0.6972
+development,Gradient boosting with desktop children added,0.0311,0.2521,0.6917
+development,Gradient boosting with desktop children added,0.0331,0.2521,0.6857
+development,Gradient boosting with desktop children added,0.0331,0.2605,0.6822
+development,Gradient boosting with desktop children added,0.0381,0.2605,0.6732
+development,Gradient boosting with desktop children added,0.0381,0.2689,0.6727
+development,Gradient boosting with desktop children added,0.0411,0.2689,0.6665
+development,Gradient boosting with desktop children added,0.0411,0.2773,0.6662
+development,Gradient boosting with desktop children added,0.0421,0.2773,0.6627
+development,Gradient boosting with desktop children added,0.0421,0.2857,0.6625
+development,Gradient boosting with desktop children added,0.0431,0.2857,0.6614
+development,Gradient boosting with desktop children added,0.0431,0.2941,0.6581
+development,Gradient boosting with desktop children added,0.0461,0.2941,0.6565
+development,Gradient boosting with desktop children added,0.0461,0.3109,0.6555
+development,Gradient boosting with desktop children added,0.0471,0.3109,0.6547
+development,Gradient boosting with desktop children added,0.0471,0.3193,0.6533
+development,Gradient boosting with desktop children added,0.0502,0.3193,0.6457
+development,Gradient boosting with desktop children added,0.0502,0.3277,0.6445
+development,Gradient boosting with desktop children added,0.0522,0.3277,0.6436
+development,Gradient boosting with desktop children added,0.0522,0.3361,0.6423
+development,Gradient boosting with desktop children added,0.0652,0.3361,0.6283
+development,Gradient boosting with desktop children added,0.0652,0.3529,0.6234
+development,Gradient boosting with desktop children added,0.0662,0.3529,0.6221
+development,Gradient boosting with desktop children added,0.0662,0.3613,0.6207
+development,Gradient boosting with desktop children added,0.0702,0.3613,0.6126
+development,Gradient boosting with desktop children added,0.0702,0.3866,0.6099
+development,Gradient boosting with desktop children added,0.0782,0.3866,0.5959
+development,Gradient boosting with desktop children added,0.0782,0.395,0.5935
+development,Gradient boosting with desktop children added,0.0802,0.395,0.5839
+development,Gradient boosting with desktop children added,0.0802,0.4034,0.5827
+development,Gradient boosting with desktop children added,0.0822,0.4034,0.5813
+development,Gradient boosting with desktop children added,0.0822,0.4118,0.58
+development,Gradient boosting with desktop children added,0.0843,0.4118,0.5792
+development,Gradient boosting with desktop children added,0.0843,0.4202,0.579
+development,Gradient boosting with desktop children added,0.0853,0.4202,0.5775
+development,Gradient boosting with desktop children added,0.0853,0.4286,0.5766
+development,Gradient boosting with desktop children added,0.0983,0.4286,0.5598
+development,Gradient boosting with desktop children added,0.0983,0.4454,0.5569
+development,Gradient boosting with desktop children added,0.1103,0.4454,0.543
+development,Gradient boosting with desktop children added,0.1103,0.4538,0.5427
+development,Gradient boosting with desktop children added,0.1184,0.4538,0.5333
+development,Gradient boosting with desktop children added,0.1184,0.4622,0.5319
+development,Gradient boosting with desktop children added,0.1204,0.4622,0.5297
+development,Gradient boosting with desktop children added,0.1204,0.4706,0.5293
+development,Gradient boosting with desktop children added,0.1214,0.4706,0.5254
+development,Gradient boosting with desktop children added,0.1214,0.479,0.5236
+development,Gradient boosting with desktop children added,0.1234,0.479,0.5226
+development,Gradient boosting with desktop children added,0.1234,0.4874,0.5213
+development,Gradient boosting with desktop children added,0.1264,0.4874,0.5182
+development,Gradient boosting with desktop children added,0.1264,0.4958,0.5162
+development,Gradient boosting with desktop children added,0.1294,0.4958,0.5148
+development,Gradient boosting with desktop children added,0.1294,0.5042,0.5144
+development,Gradient boosting with desktop children added,0.1354,0.5042,0.5038
+development,Gradient boosting with desktop children added,0.1354,0.521,0.503
+development,Gradient boosting with desktop children added,0.1374,0.521,0.5008
+development,Gradient boosting with desktop children added,0.1374,0.5294,0.4996
+development,Gradient boosting with desktop children added,0.1384,0.5294,0.4994
+development,Gradient boosting with desktop children added,0.1384,0.5378,0.4992
+development,Gradient boosting with desktop children added,0.1434,0.5378,0.4893
+development,Gradient boosting with desktop children added,0.1434,0.5462,0.4858
+development,Gradient boosting with desktop children added,0.1505,0.5462,0.4793
+development,Gradient boosting with desktop children added,0.1505,0.563,0.4761
+development,Gradient boosting with desktop children added,0.1645,0.563,0.4565
+development,Gradient boosting with desktop children added,0.1645,0.5714,0.4559
+development,Gradient boosting with desktop children added,0.1655,0.5714,0.4559
+development,Gradient boosting with desktop children added,0.1655,0.5798,0.4553
+development,Gradient boosting with desktop children added,0.1765,0.5798,0.4439
+development,Gradient boosting with desktop children added,0.1765,0.5882,0.4438
+development,Gradient boosting with desktop children added,0.1785,0.5882,0.44
+development,Gradient boosting with desktop children added,0.1785,0.5966,0.4393
+development,Gradient boosting with desktop children added,0.1805,0.5966,0.4379
+development,Gradient boosting with desktop children added,0.1805,0.605,0.4375
+development,Gradient boosting with desktop children added,0.1836,0.605,0.4366
+development,Gradient boosting with desktop children added,0.1836,0.6134,0.4366
+development,Gradient boosting with desktop children added,0.1866,0.6134,0.4353
+development,Gradient boosting with desktop children added,0.1866,0.6218,0.4344
+development,Gradient boosting with desktop children added,0.2006,0.6218,0.416
+development,Gradient boosting with desktop children added,0.2006,0.6303,0.4142
+development,Gradient boosting with desktop children added,0.2046,0.6303,0.4117
+development,Gradient boosting with desktop children added,0.2046,0.6387,0.4106
+development,Gradient boosting with desktop children added,0.2277,0.6387,0.3943
+development,Gradient boosting with desktop children added,0.2277,0.6555,0.3907
+development,Gradient boosting with desktop children added,0.2447,0.6555,0.3735
+development,Gradient boosting with desktop children added,0.2447,0.6639,0.3732
+development,Gradient boosting with desktop children added,0.2467,0.6639,0.3715
+development,Gradient boosting with desktop children added,0.2467,0.6723,0.3709
+development,Gradient boosting with desktop children added,0.2538,0.6723,0.3601
+development,Gradient boosting with desktop children added,0.2538,0.6807,0.3585
+development,Gradient boosting with desktop children added,0.2668,0.6807,0.3477
+development,Gradient boosting with desktop children added,0.2668,0.6975,0.3432
+development,Gradient boosting with desktop children added,0.2798,0.6975,0.3328
+development,Gradient boosting with desktop children added,0.2798,0.7059,0.331
+development,Gradient boosting with desktop children added,0.2808,0.7059,0.3309
+development,Gradient boosting with desktop children added,0.2808,0.7143,0.3308
+development,Gradient boosting with desktop children added,0.2939,0.7143,0.3188
+development,Gradient boosting with desktop children added,0.2939,0.7227,0.3181
+development,Gradient boosting with desktop children added,0.2949,0.7227,0.318
+development,Gradient boosting with desktop children added,0.2949,0.7311,0.3166
+development,Gradient boosting with desktop children added,0.3019,0.7311,0.3117
+development,Gradient boosting with desktop children added,0.3019,0.7395,0.3114
+development,Gradient boosting with desktop children added,0.3069,0.7395,0.3047
+development,Gradient boosting with desktop children added,0.3069,0.7479,0.2989
+development,Gradient boosting with desktop children added,0.3159,0.7479,0.2927
+development,Gradient boosting with desktop children added,0.3159,0.7563,0.2922
+development,Gradient boosting with desktop children added,0.318,0.7563,0.2901
+development,Gradient boosting with desktop children added,0.318,0.7647,0.2899
+development,Gradient boosting with desktop children added,0.319,0.7647,0.2899
+development,Gradient boosting with desktop children added,0.319,0.7731,0.2898
+development,Gradient boosting with desktop children added,0.328,0.7731,0.28
+development,Gradient boosting with desktop children added,0.328,0.7815,0.2796
+development,Gradient boosting with desktop children added,0.341,0.7815,0.2709
+development,Gradient boosting with desktop children added,0.341,0.7899,0.2701
+development,Gradient boosting with desktop children added,0.3501,0.7899,0.2631
+development,Gradient boosting with desktop children added,0.3501,0.7983,0.2611
+development,Gradient boosting with desktop children added,0.3902,0.7983,0.2306
+development,Gradient boosting with desktop children added,0.3902,0.8151,0.2294
+development,Gradient boosting with desktop children added,0.4092,0.8151,0.2173
+development,Gradient boosting with desktop children added,0.4092,0.8235,0.2167
+development,Gradient boosting with desktop children added,0.4183,0.8235,0.2118
+development,Gradient boosting with desktop children added,0.4183,0.8319,0.2113
+development,Gradient boosting with desktop children added,0.4273,0.8319,0.2035
+development,Gradient boosting with desktop children added,0.4273,0.8403,0.2012
+development,Gradient boosting with desktop children added,0.4333,0.8403,0.1974
+development,Gradient boosting with desktop children added,0.4333,0.8487,0.197
+development,Gradient boosting with desktop children added,0.4343,0.8487,0.1953
+development,Gradient boosting with desktop children added,0.4343,0.8571,0.1942
+development,Gradient boosting with desktop children added,0.4393,0.8571,0.1917
+development,Gradient boosting with desktop children added,0.4393,0.8655,0.1901
+development,Gradient boosting with desktop children added,0.4644,0.8655,0.1731
+development,Gradient boosting with desktop children added,0.4644,0.8739,0.1729
+development,Gradient boosting with desktop children added,0.4945,0.8739,0.1596
+development,Gradient boosting with desktop children added,0.4945,0.8824,0.1589
+development,Gradient boosting with desktop children added,0.5436,0.8824,0.1347
+development,Gradient boosting with desktop children added,0.5436,0.8908,0.1347
+development,Gradient boosting with desktop children added,0.5637,0.8908,0.128
+development,Gradient boosting with desktop children added,0.5637,0.8992,0.1279
+development,Gradient boosting with desktop children added,0.5838,0.8992,0.1183
+development,Gradient boosting with desktop children added,0.5838,0.9076,0.1182
+development,Gradient boosting with desktop children added,0.681,0.9076,0.089
+development,Gradient boosting with desktop children added,0.681,0.916,0.089
+development,Gradient boosting with desktop children added,0.6901,0.916,0.0863
+development,Gradient boosting with desktop children added,0.6901,0.9244,0.0863
+development,Gradient boosting with desktop children added,0.7011,0.9244,0.082
+development,Gradient boosting with desktop children added,0.7011,0.9328,0.0817
+development,Gradient boosting with desktop children added,0.7051,0.9328,0.0806
+development,Gradient boosting with desktop children added,0.7051,0.9412,0.0804
+development,Gradient boosting with desktop children added,0.7402,0.9412,0.072
+development,Gradient boosting with desktop children added,0.7402,0.9496,0.072
+development,Gradient boosting with desktop children added,0.7462,0.9496,0.0707
+development,Gradient boosting with desktop children added,0.7462,0.958,0.0703
+development,Gradient boosting with desktop children added,0.7904,0.958,0.0616
+development,Gradient boosting with desktop children added,0.7904,0.9664,0.0616
+development,Gradient boosting with desktop children added,0.8235,0.9664,0.0551
+development,Gradient boosting with desktop children added,0.8235,0.9748,0.0549
+development,Gradient boosting with desktop children added,0.9519,0.9748,0.0295
+development,Gradient boosting with desktop children added,0.9519,0.9832,0.0288
+development,Gradient boosting with desktop children added,0.9769,0.9832,0.0219
+development,Gradient boosting with desktop children added,0.9769,0.9916,0.0219
+development,Gradient boosting with desktop children added,0.986,0.9916,0.0197
+development,Gradient boosting with desktop children added,0.986,1.0,0.0195
+development,Gradient boosting with desktop children added,1.0,1.0,0.0081
+development,"Age, sex and languages only",0.0,0.0,1.0
+development,"Age, sex and languages only",0.0,0.0084,0.8941
+development,"Age, sex and languages only",0.002,0.0084,0.8888
+development,"Age, sex and languages only",0.002,0.0168,0.8851
+development,"Age, sex and languages only",0.003,0.0168,0.8805
+development,"Age, sex and languages only",0.003,0.0588,0.8594
+development,"Age, sex and languages only",0.004,0.0588,0.8561
+development,"Age, sex and languages only",0.004,0.0756,0.8482
+development,"Age, sex and languages only",0.006,0.0756,0.848
+development,"Age, sex and languages only",0.006,0.084,0.8469
+development,"Age, sex and languages only",0.007,0.084,0.8465
+development,"Age, sex and languages only",0.007,0.0924,0.8451
+development,"Age, sex and languages only",0.011,0.0924,0.8403
+development,"Age, sex and languages only",0.011,0.1176,0.8366
+development,"Age, sex and languages only",0.012,0.1176,0.8357
+development,"Age, sex and languages only",0.012,0.1261,0.8353
+development,"Age, sex and languages only",0.014,0.1261,0.8342
+development,"Age, sex and languages only",0.014,0.1429,0.8314
+development,"Age, sex and languages only",0.016,0.1429,0.8293
+development,"Age, sex and languages only",0.016,0.1597,0.8289
+development,"Age, sex and languages only",0.0191,0.1597,0.8272
+development,"Age, sex and languages only",0.0191,0.1681,0.8256
+development,"Age, sex and languages only",0.0231,0.1681,0.8184
+development,"Age, sex and languages only",0.0231,0.1933,0.8141
+development,"Age, sex and languages only",0.0241,0.1933,0.8055
+development,"Age, sex and languages only",0.0251,0.2017,0.8044
+development,"Age, sex and languages only",0.0301,0.2017,0.7135
+development,"Age, sex and languages only",0.0341,0.2017,0.6999
+development,"Age, sex and languages only",0.0381,0.2017,0.689
+development,"Age, sex and languages only",0.0401,0.2017,0.6732
+development,"Age, sex and languages only",0.0431,0.2017,0.6711
+development,"Age, sex and languages only",0.0431,0.2101,0.6706
+development,"Age, sex and languages only",0.0461,0.2101,0.668
+development,"Age, sex and languages only",0.0461,0.2185,0.6669
+development,"Age, sex and languages only",0.0471,0.2185,0.6663
+development,"Age, sex and languages only",0.0491,0.2185,0.6661
+development,"Age, sex and languages only",0.0491,0.2269,0.666
+development,"Age, sex and languages only",0.0512,0.2269,0.6633
+development,"Age, sex and languages only",0.0512,0.2353,0.6605
+development,"Age, sex and languages only",0.0522,0.2353,0.6603
+development,"Age, sex and languages only",0.0532,0.2437,0.658
+development,"Age, sex and languages only",0.0542,0.2437,0.6571
+development,"Age, sex and languages only",0.0562,0.2437,0.6571
+development,"Age, sex and languages only",0.0612,0.2437,0.6515
+development,"Age, sex and languages only",0.0612,0.2605,0.6495
+development,"Age, sex and languages only",0.0642,0.2605,0.6436
+development,"Age, sex and languages only",0.0652,0.2689,0.6432
+development,"Age, sex and languages only",0.0682,0.2689,0.6393
+development,"Age, sex and languages only",0.0682,0.2773,0.6392
+development,"Age, sex and languages only",0.0712,0.2773,0.6366
+development,"Age, sex and languages only",0.0732,0.2773,0.6349
+development,"Age, sex and languages only",0.0742,0.2857,0.6311
+development,"Age, sex and languages only",0.0742,0.2941,0.628
+development,"Age, sex and languages only",0.0752,0.2941,0.628
+development,"Age, sex and languages only",0.0772,0.2941,0.6275
+development,"Age, sex and languages only",0.0812,0.2941,0.6216
+development,"Age, sex and languages only",0.0812,0.3025,0.6214
+development,"Age, sex and languages only",0.0853,0.3025,0.6158
+development,"Age, sex and languages only",0.0873,0.3025,0.6148
+development,"Age, sex and languages only",0.0903,0.3025,0.6122
+development,"Age, sex and languages only",0.0933,0.3025,0.6091
+development,"Age, sex and languages only",0.0973,0.3025,0.6077
+development,"Age, sex and languages only",0.1043,0.3025,0.6043
+development,"Age, sex and languages only",0.1063,0.3025,0.6041
+development,"Age, sex and languages only",0.1063,0.3109,0.6037
+development,"Age, sex and languages only",0.1073,0.3109,0.6033
+development,"Age, sex and languages only",0.1103,0.3109,0.6024
+development,"Age, sex and languages only",0.1103,0.3193,0.6019
+development,"Age, sex and languages only",0.1214,0.3193,0.5965
+development,"Age, sex and languages only",0.1234,0.3193,0.596
+development,"Age, sex and languages only",0.1374,0.3193,0.5916
+development,"Age, sex and languages only",0.1374,0.3277,0.5914
+development,"Age, sex and languages only",0.1394,0.3277,0.5904
+development,"Age, sex and languages only",0.1394,0.3361,0.5902
+development,"Age, sex and languages only",0.1424,0.3361,0.5885
+development,"Age, sex and languages only",0.1444,0.3361,0.5885
+development,"Age, sex and languages only",0.1454,0.3361,0.5885
+development,"Age, sex and languages only",0.1454,0.3445,0.5884
+development,"Age, sex and languages only",0.1474,0.3445,0.5878
+development,"Age, sex and languages only",0.1484,0.3445,0.5878
+development,"Age, sex and languages only",0.1484,0.3529,0.5878
+development,"Age, sex and languages only",0.1565,0.3529,0.5867
+development,"Age, sex and languages only",0.1585,0.3529,0.5862
+development,"Age, sex and languages only",0.1605,0.3529,0.5857
+development,"Age, sex and languages only",0.1625,0.3529,0.5855
+development,"Age, sex and languages only",0.1635,0.3529,0.5853
+development,"Age, sex and languages only",0.1645,0.3613,0.5852
+development,"Age, sex and languages only",0.1665,0.3613,0.5846
+development,"Age, sex and languages only",0.1685,0.3613,0.5845
+development,"Age, sex and languages only",0.1695,0.3697,0.5844
+development,"Age, sex and languages only",0.1725,0.3697,0.5839
+development,"Age, sex and languages only",0.1745,0.3697,0.5839
+development,"Age, sex and languages only",0.1755,0.3697,0.5838
+development,"Age, sex and languages only",0.1775,0.3697,0.583
+development,"Age, sex and languages only",0.1795,0.3697,0.5827
+development,"Age, sex and languages only",0.1805,0.3782,0.5822
+development,"Age, sex and languages only",0.1846,0.3782,0.581
+development,"Age, sex and languages only",0.1866,0.3782,0.5804
+development,"Age, sex and languages only",0.1876,0.3782,0.5803
+development,"Age, sex and languages only",0.1896,0.3782,0.5802
+development,"Age, sex and languages only",0.1896,0.3866,0.5796
+development,"Age, sex and languages only",0.1906,0.3866,0.5794
+development,"Age, sex and languages only",0.1926,0.3866,0.5787
+development,"Age, sex and languages only",0.1936,0.3866,0.5787
+development,"Age, sex and languages only",0.1966,0.3866,0.5786
+development,"Age, sex and languages only",0.1996,0.3866,0.5769
+development,"Age, sex and languages only",0.2016,0.3866,0.5768
+development,"Age, sex and languages only",0.2036,0.3866,0.5765
+development,"Age, sex and languages only",0.2056,0.3866,0.5762
+development,"Age, sex and languages only",0.2086,0.3866,0.576
+development,"Age, sex and languages only",0.2106,0.3866,0.5748
+development,"Age, sex and languages only",0.2116,0.395,0.5747
+development,"Age, sex and languages only",0.2146,0.395,0.574
+development,"Age, sex and languages only",0.2146,0.4034,0.5733
+development,"Age, sex and languages only",0.2217,0.4034,0.5729
+development,"Age, sex and languages only",0.2227,0.4118,0.5725
+development,"Age, sex and languages only",0.2267,0.4118,0.5707
+development,"Age, sex and languages only",0.2287,0.4118,0.5702
+development,"Age, sex and languages only",0.2317,0.4118,0.5696
+development,"Age, sex and languages only",0.2347,0.4118,0.5688
+development,"Age, sex and languages only",0.2377,0.4118,0.5683
+development,"Age, sex and languages only",0.2407,0.4118,0.5675
+development,"Age, sex and languages only",0.2427,0.4118,0.5674
+development,"Age, sex and languages only",0.2457,0.4202,0.5673
+development,"Age, sex and languages only",0.2467,0.4286,0.5671
+development,"Age, sex and languages only",0.2477,0.4286,0.5666
+development,"Age, sex and languages only",0.2477,0.437,0.5663
+development,"Age, sex and languages only",0.2487,0.437,0.5662
+development,"Age, sex and languages only",0.2518,0.437,0.5656
+development,"Age, sex and languages only",0.2598,0.437,0.5638
+development,"Age, sex and languages only",0.2618,0.437,0.5636
+development,"Age, sex and languages only",0.2658,0.437,0.563
+development,"Age, sex and languages only",0.2678,0.437,0.5624
+development,"Age, sex and languages only",0.2678,0.4454,0.5621
+development,"Age, sex and languages only",0.2698,0.4454,0.562
+development,"Age, sex and languages only",0.2708,0.4454,0.5618
+development,"Age, sex and languages only",0.2708,0.4538,0.561
+development,"Age, sex and languages only",0.2718,0.4538,0.561
+development,"Age, sex and languages only",0.2718,0.4622,0.5609
+development,"Age, sex and languages only",0.2728,0.479,0.5607
+development,"Age, sex and languages only",0.2778,0.479,0.5592
+development,"Age, sex and languages only",0.2798,0.479,0.5581
+development,"Age, sex and languages only",0.2839,0.479,0.5556
+development,"Age, sex and languages only",0.2859,0.479,0.555
+development,"Age, sex and languages only",0.2859,0.4874,0.5549
+development,"Age, sex and languages only",0.2889,0.4874,0.5544
+development,"Age, sex and languages only",0.2889,0.4958,0.5542
+development,"Age, sex and languages only",0.2909,0.4958,0.554
+development,"Age, sex and languages only",0.2969,0.4958,0.5523
+development,"Age, sex and languages only",0.2969,0.5042,0.5523
+development,"Age, sex and languages only",0.2979,0.5042,0.5517
+development,"Age, sex and languages only",0.2999,0.5042,0.5517
+development,"Age, sex and languages only",0.3009,0.5042,0.5516
+development,"Age, sex and languages only",0.3009,0.5126,0.551
+development,"Age, sex and languages only",0.3029,0.521,0.5507
+development,"Age, sex and languages only",0.3029,0.5294,0.5506
+development,"Age, sex and languages only",0.3049,0.5294,0.5504
+development,"Age, sex and languages only",0.3069,0.5294,0.5492
+development,"Age, sex and languages only",0.3079,0.5294,0.549
+development,"Age, sex and languages only",0.3089,0.5378,0.5487
+development,"Age, sex and languages only",0.3109,0.5378,0.5486
+development,"Age, sex and languages only",0.3119,0.5378,0.5485
+development,"Age, sex and languages only",0.3119,0.5462,0.5478
+development,"Age, sex and languages only",0.3149,0.5462,0.5472
+development,"Age, sex and languages only",0.317,0.5462,0.5471
+development,"Age, sex and languages only",0.321,0.5462,0.5446
+development,"Age, sex and languages only",0.323,0.5546,0.5445
+development,"Age, sex and languages only",0.325,0.5546,0.5433
+development,"Age, sex and languages only",0.326,0.563,0.5433
+development,"Age, sex and languages only",0.328,0.563,0.5432
+development,"Age, sex and languages only",0.331,0.563,0.5422
+development,"Age, sex and languages only",0.333,0.563,0.5422
+development,"Age, sex and languages only",0.334,0.5714,0.5415
+development,"Age, sex and languages only",0.335,0.5714,0.5409
+development,"Age, sex and languages only",0.335,0.5798,0.5409
+development,"Age, sex and languages only",0.337,0.5798,0.54
+development,"Age, sex and languages only",0.338,0.5882,0.5389
+development,"Age, sex and languages only",0.343,0.5882,0.5377
+development,"Age, sex and languages only",0.344,0.5966,0.5376
+development,"Age, sex and languages only",0.347,0.5966,0.5347
+development,"Age, sex and languages only",0.349,0.5966,0.5342
+development,"Age, sex and languages only",0.349,0.605,0.5337
+development,"Age, sex and languages only",0.3501,0.6134,0.5329
+development,"Age, sex and languages only",0.3531,0.6134,0.5293
+development,"Age, sex and languages only",0.3541,0.6218,0.5287
+development,"Age, sex and languages only",0.3551,0.6218,0.5284
+development,"Age, sex and languages only",0.3551,0.6387,0.5247
+development,"Age, sex and languages only",0.3581,0.6387,0.5216
+development,"Age, sex and languages only",0.3601,0.6555,0.5147
+development,"Age, sex and languages only",0.3651,0.6555,0.5034
+development,"Age, sex and languages only",0.3651,0.6639,0.4825
+development,"Age, sex and languages only",0.3661,0.6639,0.4803
+development,"Age, sex and languages only",0.3661,0.6723,0.4774
+development,"Age, sex and languages only",0.3721,0.6723,0.4578
+development,"Age, sex and languages only",0.3852,0.6723,0.4449
+development,"Age, sex and languages only",0.3872,0.6723,0.444
+development,"Age, sex and languages only",0.3882,0.6723,0.4425
+development,"Age, sex and languages only",0.3882,0.6807,0.4422
+development,"Age, sex and languages only",0.3912,0.6807,0.4389
+development,"Age, sex and languages only",0.3942,0.6807,0.4385
+development,"Age, sex and languages only",0.3952,0.6807,0.4374
+development,"Age, sex and languages only",0.3972,0.6807,0.4367
+development,"Age, sex and languages only",0.4002,0.6807,0.4348
+development,"Age, sex and languages only",0.4022,0.6807,0.4347
+development,"Age, sex and languages only",0.4042,0.6807,0.4339
+development,"Age, sex and languages only",0.4102,0.6807,0.4334
+development,"Age, sex and languages only",0.4173,0.6807,0.429
+development,"Age, sex and languages only",0.4183,0.6891,0.4286
+development,"Age, sex and languages only",0.4213,0.6891,0.4285
+development,"Age, sex and languages only",0.4233,0.6891,0.4283
+development,"Age, sex and languages only",0.4293,0.6891,0.4264
+development,"Age, sex and languages only",0.4313,0.6891,0.4262
+development,"Age, sex and languages only",0.4343,0.6891,0.4256
+development,"Age, sex and languages only",0.4363,0.6891,0.4255
+development,"Age, sex and languages only",0.4463,0.6891,0.4237
+development,"Age, sex and languages only",0.4483,0.6891,0.4237
+development,"Age, sex and languages only",0.4504,0.6891,0.4234
+development,"Age, sex and languages only",0.4504,0.6975,0.423
+development,"Age, sex and languages only",0.4534,0.6975,0.4227
+development,"Age, sex and languages only",0.4554,0.6975,0.4223
+development,"Age, sex and languages only",0.4564,0.6975,0.4221
+development,"Age, sex and languages only",0.4584,0.7059,0.422
+development,"Age, sex and languages only",0.4604,0.7059,0.4211
+development,"Age, sex and languages only",0.4664,0.7059,0.4207
+development,"Age, sex and languages only",0.4674,0.7059,0.4202
+development,"Age, sex and languages only",0.4694,0.7059,0.4192
+development,"Age, sex and languages only",0.4794,0.7059,0.4166
+development,"Age, sex and languages only",0.4824,0.7059,0.4164
+development,"Age, sex and languages only",0.4835,0.7059,0.4164
+development,"Age, sex and languages only",0.4875,0.7059,0.4163
+development,"Age, sex and languages only",0.4965,0.7059,0.4145
+development,"Age, sex and languages only",0.4985,0.7059,0.4142
+development,"Age, sex and languages only",0.5005,0.7059,0.4141
+development,"Age, sex and languages only",0.5025,0.7059,0.4131
+development,"Age, sex and languages only",0.5035,0.7059,0.413
+development,"Age, sex and languages only",0.5035,0.7143,0.4129
+development,"Age, sex and languages only",0.5105,0.7143,0.412
+development,"Age, sex and languages only",0.5135,0.7143,0.412
+development,"Age, sex and languages only",0.5155,0.7143,0.4117
+development,"Age, sex and languages only",0.5186,0.7143,0.4115
+development,"Age, sex and languages only",0.5256,0.7143,0.4098
+development,"Age, sex and languages only",0.5276,0.7143,0.4094
+development,"Age, sex and languages only",0.5296,0.7143,0.4089
+development,"Age, sex and languages only",0.5296,0.7227,0.4088
+development,"Age, sex and languages only",0.5316,0.7227,0.4085
+development,"Age, sex and languages only",0.5336,0.7227,0.4083
+development,"Age, sex and languages only",0.5376,0.7227,0.4074
+development,"Age, sex and languages only",0.5396,0.7227,0.4073
+development,"Age, sex and languages only",0.5476,0.7227,0.4063
+development,"Age, sex and languages only",0.5496,0.7227,0.4062
+development,"Age, sex and languages only",0.5527,0.7227,0.4058
+development,"Age, sex and languages only",0.5547,0.7227,0.4058
+development,"Age, sex and languages only",0.5557,0.7227,0.4056
+development,"Age, sex and languages only",0.5557,0.7311,0.4056
+development,"Age, sex and languages only",0.5687,0.7311,0.4019
+development,"Age, sex and languages only",0.5697,0.7395,0.4012
+development,"Age, sex and languages only",0.5727,0.7395,0.4
+development,"Age, sex and languages only",0.5757,0.7395,0.3999
+development,"Age, sex and languages only",0.5777,0.7395,0.3993
+development,"Age, sex and languages only",0.5777,0.7479,0.3992
+development,"Age, sex and languages only",0.5787,0.7479,0.3988
+development,"Age, sex and languages only",0.5807,0.7563,0.3986
+development,"Age, sex and languages only",0.5827,0.7563,0.3982
+development,"Age, sex and languages only",0.5848,0.7563,0.3981
+development,"Age, sex and languages only",0.5868,0.7563,0.398
+development,"Age, sex and languages only",0.5888,0.7563,0.3977
+development,"Age, sex and languages only",0.5918,0.7563,0.3974
+development,"Age, sex and languages only",0.5938,0.7563,0.3974
+development,"Age, sex and languages only",0.5948,0.7563,0.3972
+development,"Age, sex and languages only",0.5968,0.7563,0.3967
+development,"Age, sex and languages only",0.5978,0.7563,0.3967
+development,"Age, sex and languages only",0.5998,0.7563,0.3967
+development,"Age, sex and languages only",0.6038,0.7563,0.3954
+development,"Age, sex and languages only",0.6038,0.7647,0.3951
+development,"Age, sex and languages only",0.6058,0.7731,0.3947
+development,"Age, sex and languages only",0.6068,0.7731,0.3947
+development,"Age, sex and languages only",0.6108,0.7731,0.3942
+development,"Age, sex and languages only",0.6148,0.7731,0.3933
+development,"Age, sex and languages only",0.6169,0.7815,0.3931
+development,"Age, sex and languages only",0.6189,0.7815,0.3929
+development,"Age, sex and languages only",0.6199,0.7899,0.3918
+development,"Age, sex and languages only",0.6209,0.7899,0.3916
+development,"Age, sex and languages only",0.6209,0.8067,0.3911
+development,"Age, sex and languages only",0.6299,0.8067,0.3894
+development,"Age, sex and languages only",0.6319,0.8067,0.3891
+development,"Age, sex and languages only",0.6329,0.8067,0.389
+development,"Age, sex and languages only",0.6329,0.8235,0.3886
+development,"Age, sex and languages only",0.6369,0.8235,0.3882
+development,"Age, sex and languages only",0.6409,0.8235,0.3877
+development,"Age, sex and languages only",0.6419,0.8235,0.3875
+development,"Age, sex and languages only",0.6439,0.8235,0.3875
+development,"Age, sex and languages only",0.6479,0.8235,0.3867
+development,"Age, sex and languages only",0.6499,0.8235,0.3867
+development,"Age, sex and languages only",0.664,0.8235,0.3819
+development,"Age, sex and languages only",0.664,0.8319,0.3815
+development,"Age, sex and languages only",0.666,0.8319,0.3801
+development,"Age, sex and languages only",0.667,0.8403,0.3797
+development,"Age, sex and languages only",0.668,0.8403,0.3793
+development,"Age, sex and languages only",0.671,0.8403,0.3793
+development,"Age, sex and languages only",0.672,0.8403,0.3791
+development,"Age, sex and languages only",0.672,0.8487,0.3786
+development,"Age, sex and languages only",0.674,0.8487,0.378
+development,"Age, sex and languages only",0.676,0.8487,0.3779
+development,"Age, sex and languages only",0.68,0.8487,0.377
+development,"Age, sex and languages only",0.682,0.8487,0.377
+development,"Age, sex and languages only",0.683,0.8487,0.3765
+development,"Age, sex and languages only",0.683,0.8571,0.3763
+development,"Age, sex and languages only",0.6851,0.8571,0.3761
+development,"Age, sex and languages only",0.6871,0.8655,0.3757
+development,"Age, sex and languages only",0.6881,0.8655,0.3756
+development,"Age, sex and languages only",0.6901,0.8655,0.3754
+development,"Age, sex and languages only",0.6931,0.8655,0.3748
+development,"Age, sex and languages only",0.6941,0.8739,0.3748
+development,"Age, sex and languages only",0.7001,0.8739,0.3728
+development,"Age, sex and languages only",0.7021,0.8739,0.3727
+development,"Age, sex and languages only",0.7051,0.8739,0.3718
+development,"Age, sex and languages only",0.7061,0.8824,0.3717
+development,"Age, sex and languages only",0.7071,0.8824,0.3716
+development,"Age, sex and languages only",0.7091,0.8908,0.3716
+development,"Age, sex and languages only",0.7222,0.8908,0.3658
+development,"Age, sex and languages only",0.7242,0.8908,0.3658
+development,"Age, sex and languages only",0.7272,0.8908,0.3651
+development,"Age, sex and languages only",0.7292,0.8908,0.365
+development,"Age, sex and languages only",0.7372,0.8908,0.3625
+development,"Age, sex and languages only",0.7392,0.8908,0.3621
+development,"Age, sex and languages only",0.7402,0.8992,0.3621
+development,"Age, sex and languages only",0.7452,0.8992,0.3606
+development,"Age, sex and languages only",0.7452,0.9076,0.36
+development,"Age, sex and languages only",0.7462,0.9076,0.3595
+development,"Age, sex and languages only",0.7503,0.9076,0.3586
+development,"Age, sex and languages only",0.7513,0.9076,0.3583
+development,"Age, sex and languages only",0.7533,0.9076,0.3581
+development,"Age, sex and languages only",0.7563,0.9076,0.3576
+development,"Age, sex and languages only",0.7583,0.9076,0.357
+development,"Age, sex and languages only",0.7623,0.9076,0.356
+development,"Age, sex and languages only",0.7623,0.916,0.3557
+development,"Age, sex and languages only",0.7763,0.916,0.3488
+development,"Age, sex and languages only",0.7783,0.916,0.3483
+development,"Age, sex and languages only",0.7793,0.916,0.3471
+development,"Age, sex and languages only",0.7813,0.916,0.3467
+development,"Age, sex and languages only",0.7854,0.916,0.3456
+development,"Age, sex and languages only",0.7874,0.916,0.3443
+development,"Age, sex and languages only",0.7894,0.916,0.3433
+development,"Age, sex and languages only",0.7934,0.916,0.3429
+development,"Age, sex and languages only",0.7954,0.916,0.342
+development,"Age, sex and languages only",0.7974,0.916,0.3413
+development,"Age, sex and languages only",0.8024,0.916,0.3366
+development,"Age, sex and languages only",0.8044,0.9244,0.3363
+development,"Age, sex and languages only",0.8054,0.9244,0.3359
+development,"Age, sex and languages only",0.8054,0.9328,0.3351
+development,"Age, sex and languages only",0.8114,0.9328,0.3308
+development,"Age, sex and languages only",0.8134,0.9328,0.3302
+development,"Age, sex and languages only",0.8144,0.9328,0.33
+development,"Age, sex and languages only",0.8185,0.9328,0.329
+development,"Age, sex and languages only",0.8195,0.9328,0.3279
+development,"Age, sex and languages only",0.8215,0.9328,0.3261
+development,"Age, sex and languages only",0.8245,0.9328,0.3236
+development,"Age, sex and languages only",0.8265,0.9328,0.3236
+development,"Age, sex and languages only",0.8265,0.9412,0.3215
+development,"Age, sex and languages only",0.8275,0.9412,0.3211
+development,"Age, sex and languages only",0.8295,0.9412,0.3201
+development,"Age, sex and languages only",0.8315,0.9412,0.3194
+development,"Age, sex and languages only",0.8315,0.9496,0.3194
+development,"Age, sex and languages only",0.8335,0.9496,0.316
+development,"Age, sex and languages only",0.8335,0.9664,0.3032
+development,"Age, sex and languages only",0.8345,0.9664,0.3031
+development,"Age, sex and languages only",0.8375,0.9664,0.3021
+development,"Age, sex and languages only",0.8415,0.9664,0.2954
+development,"Age, sex and languages only",0.8435,0.9664,0.2953
+development,"Age, sex and languages only",0.8455,0.9664,0.2942
+development,"Age, sex and languages only",0.8475,0.9664,0.2927
+development,"Age, sex and languages only",0.8485,0.9664,0.2892
+development,"Age, sex and languages only",0.8485,0.9748,0.2888
+development,"Age, sex and languages only",0.8516,0.9748,0.2808
+development,"Age, sex and languages only",0.8526,0.9832,0.2784
+development,"Age, sex and languages only",0.8616,0.9832,0.187
+development,"Age, sex and languages only",0.8616,0.9916,0.1768
+development,"Age, sex and languages only",0.8626,0.9916,0.1703
+development,"Age, sex and languages only",0.8626,1.0,0.1678
+development,"Age, sex and languages only",0.8857,1.0,0.1006
+development,"Age, sex and languages only",0.8877,1.0,0.1005
+development,"Age, sex and languages only",0.8927,1.0,0.0895
+development,"Age, sex and languages only",0.8947,1.0,0.0881
+development,"Age, sex and languages only",0.8997,1.0,0.0728
+development,"Age, sex and languages only",0.9017,1.0,0.0704
+development,"Age, sex and languages only",0.9198,1.0,0.0281
+development,"Age, sex and languages only",0.9238,1.0,0.0261
+development,"Age, sex and languages only",0.9258,1.0,0.0256
+development,"Age, sex and languages only",0.9278,1.0,0.0253
+development,"Age, sex and languages only",0.9348,1.0,0.0234
+development,"Age, sex and languages only",0.9368,1.0,0.0233
+development,"Age, sex and languages only",0.9478,1.0,0.0209
+development,"Age, sex and languages only",0.9519,1.0,0.0205
+development,"Age, sex and languages only",0.9559,1.0,0.02
+development,"Age, sex and languages only",0.9579,1.0,0.0197
+development,"Age, sex and languages only",0.9609,1.0,0.0195
+development,"Age, sex and languages only",0.9669,1.0,0.0177
+development,"Age, sex and languages only",0.9689,1.0,0.0175
+development,"Age, sex and languages only",0.9729,1.0,0.0171
+development,"Age, sex and languages only",0.9769,1.0,0.0164
+development,"Age, sex and languages only",0.9809,1.0,0.0155
+development,"Age, sex and languages only",0.9829,1.0,0.0154
+development,"Age, sex and languages only",1.0,1.0,0.0053
+locked_test,Logistic regression,0.0,0.0,1.0
+locked_test,Logistic regression,0.0,0.0345,0.8736
+locked_test,Logistic regression,0.004,0.0345,0.8448
+locked_test,Logistic regression,0.004,0.1034,0.828
+locked_test,Logistic regression,0.008,0.1034,0.8142
+locked_test,Logistic regression,0.008,0.1379,0.7853
+locked_test,Logistic regression,0.012,0.1379,0.7695
+locked_test,Logistic regression,0.012,0.2759,0.7377
+locked_test,Logistic regression,0.02,0.2759,0.7202
+locked_test,Logistic regression,0.02,0.3448,0.7105
+locked_test,Logistic regression,0.024,0.3448,0.709
+locked_test,Logistic regression,0.024,0.4483,0.6962
+locked_test,Logistic regression,0.044,0.4483,0.6815
+locked_test,Logistic regression,0.044,0.4828,0.6804
+locked_test,Logistic regression,0.064,0.4828,0.6731
+locked_test,Logistic regression,0.064,0.5172,0.673
+locked_test,Logistic regression,0.072,0.5172,0.6653
+locked_test,Logistic regression,0.072,0.5517,0.6646
+locked_test,Logistic regression,0.128,0.5517,0.617
+locked_test,Logistic regression,0.128,0.5862,0.6169
+locked_test,Logistic regression,0.132,0.5862,0.6099
+locked_test,Logistic regression,0.132,0.6207,0.6067
+locked_test,Logistic regression,0.144,0.6207,0.5997
+locked_test,Logistic regression,0.144,0.6552,0.592
+locked_test,Logistic regression,0.168,0.6552,0.568
+locked_test,Logistic regression,0.168,0.6897,0.5638
+locked_test,Logistic regression,0.184,0.6897,0.5579
+locked_test,Logistic regression,0.184,0.7241,0.5538
+locked_test,Logistic regression,0.24,0.7241,0.528
+locked_test,Logistic regression,0.24,0.7586,0.5231
+locked_test,Logistic regression,0.276,0.7586,0.5075
+locked_test,Logistic regression,0.276,0.7931,0.5066
+locked_test,Logistic regression,0.316,0.7931,0.4798
+locked_test,Logistic regression,0.316,0.8276,0.4774
+locked_test,Logistic regression,0.348,0.8276,0.4622
+locked_test,Logistic regression,0.348,0.8621,0.4602
+locked_test,Logistic regression,0.476,0.8621,0.3975
+locked_test,Logistic regression,0.476,0.8966,0.3919
+locked_test,Logistic regression,0.54,0.8966,0.3662
+locked_test,Logistic regression,0.54,0.931,0.3636
+locked_test,Logistic regression,0.66,0.931,0.2888
+locked_test,Logistic regression,0.66,0.9655,0.2886
+locked_test,Logistic regression,0.772,0.9655,0.2314
+locked_test,Logistic regression,0.772,1.0,0.23
+locked_test,Logistic regression,1.0,1.0,0.0398
+locked_test,Support vector machine,0.0,0.0,1.0
+locked_test,Support vector machine,0.004,0.0,0.5851
+locked_test,Support vector machine,0.004,0.069,0.5524
+locked_test,Support vector machine,0.008,0.069,0.5438
+locked_test,Support vector machine,0.008,0.1379,0.5
+locked_test,Support vector machine,0.008,0.2414,0.4057
+locked_test,Support vector machine,0.012,0.2414,0.4038
+locked_test,Support vector machine,0.012,0.2759,0.3773
+locked_test,Support vector machine,0.02,0.2759,0.3413
+locked_test,Support vector machine,0.02,0.3103,0.3366
+locked_test,Support vector machine,0.088,0.3103,0.2646
+locked_test,Support vector machine,0.088,0.3448,0.2636
+locked_test,Support vector machine,0.092,0.3448,0.2626
+locked_test,Support vector machine,0.092,0.4138,0.2561
+locked_test,Support vector machine,0.096,0.4138,0.2528
+locked_test,Support vector machine,0.096,0.4483,0.2476
+locked_test,Support vector machine,0.104,0.4483,0.2462
+locked_test,Support vector machine,0.104,0.4828,0.2408
+locked_test,Support vector machine,0.116,0.4828,0.2267
+locked_test,Support vector machine,0.116,0.5172,0.2227
+locked_test,Support vector machine,0.128,0.5172,0.2143
+locked_test,Support vector machine,0.128,0.5517,0.2139
+locked_test,Support vector machine,0.136,0.5517,0.2083
+locked_test,Support vector machine,0.136,0.5862,0.2033
+locked_test,Support vector machine,0.144,0.5862,0.1868
+locked_test,Support vector machine,0.144,0.6552,0.1832
+locked_test,Support vector machine,0.16,0.6552,0.1721
+locked_test,Support vector machine,0.16,0.6897,0.1711
+locked_test,Support vector machine,0.272,0.6897,0.1253
+locked_test,Support vector machine,0.272,0.7241,0.125
+locked_test,Support vector machine,0.324,0.7241,0.106
+locked_test,Support vector machine,0.324,0.7931,0.1003
+locked_test,Support vector machine,0.44,0.7931,0.0727
+locked_test,Support vector machine,0.44,0.8276,0.0719
+locked_test,Support vector machine,0.448,0.8276,0.071
+locked_test,Support vector machine,0.448,0.8966,0.0702
+locked_test,Support vector machine,0.472,0.8966,0.0665
+locked_test,Support vector machine,0.472,0.931,0.0665
+locked_test,Support vector machine,0.696,0.931,0.0364
+locked_test,Support vector machine,0.696,0.9655,0.0363
+locked_test,Support vector machine,0.72,0.9655,0.0348
+locked_test,Support vector machine,0.72,1.0,0.0346
+locked_test,Support vector machine,1.0,1.0,0.0064
+locked_test,Random forest,0.0,0.0,1.0
+locked_test,Random forest,0.0,0.0345,0.6607
+locked_test,Random forest,0.004,0.0345,0.5714
+locked_test,Random forest,0.004,0.069,0.5634
+locked_test,Random forest,0.008,0.069,0.5033
+locked_test,Random forest,0.008,0.1034,0.4944
+locked_test,Random forest,0.02,0.1034,0.4487
+locked_test,Random forest,0.02,0.1724,0.422
+locked_test,Random forest,0.028,0.1724,0.408
+locked_test,Random forest,0.028,0.2414,0.3878
+locked_test,Random forest,0.032,0.2414,0.3794
+locked_test,Random forest,0.032,0.2759,0.3748
+locked_test,Random forest,0.036,0.2759,0.3746
+locked_test,Random forest,0.036,0.3448,0.3579
+locked_test,Random forest,0.044,0.3448,0.3508
+locked_test,Random forest,0.044,0.4138,0.3436
+locked_test,Random forest,0.048,0.4138,0.3397
+locked_test,Random forest,0.048,0.4483,0.3389
+locked_test,Random forest,0.06,0.4483,0.3323
+locked_test,Random forest,0.06,0.4828,0.3317
+locked_test,Random forest,0.072,0.4828,0.3215
+locked_test,Random forest,0.072,0.5172,0.3182
+locked_test,Random forest,0.084,0.5172,0.298
+locked_test,Random forest,0.084,0.5517,0.2963
+locked_test,Random forest,0.128,0.5517,0.2746
+locked_test,Random forest,0.128,0.5862,0.2712
+locked_test,Random forest,0.136,0.5862,0.2672
+locked_test,Random forest,0.136,0.6207,0.2644
+locked_test,Random forest,0.168,0.6207,0.2424
+locked_test,Random forest,0.168,0.6552,0.2414
+locked_test,Random forest,0.172,0.6552,0.2306
+locked_test,Random forest,0.172,0.6897,0.2303
+locked_test,Random forest,0.236,0.6897,0.2155
+locked_test,Random forest,0.236,0.7241,0.2152
+locked_test,Random forest,0.284,0.7241,0.1957
+locked_test,Random forest,0.284,0.7586,0.1954
+locked_test,Random forest,0.3,0.7586,0.1912
+locked_test,Random forest,0.3,0.7931,0.1903
+locked_test,Random forest,0.368,0.7931,0.1654
+locked_test,Random forest,0.368,0.8276,0.1626
+locked_test,Random forest,0.384,0.8276,0.157
+locked_test,Random forest,0.384,0.8621,0.1563
+locked_test,Random forest,0.5,0.8621,0.1225
+locked_test,Random forest,0.5,0.8966,0.1217
+locked_test,Random forest,0.716,0.8966,0.0702
+locked_test,Random forest,0.716,0.931,0.0696
+locked_test,Random forest,0.84,0.931,0.0444
+locked_test,Random forest,0.84,0.9655,0.0428
+locked_test,Random forest,0.852,0.9655,0.0428
+locked_test,Random forest,0.852,1.0,0.0421
+locked_test,Random forest,1.0,1.0,0.0
+locked_test,Gradient boosting,0.0,0.0,1.0
+locked_test,Gradient boosting,0.0,0.0345,0.8971
+locked_test,Gradient boosting,0.0,0.1034,0.8531
+locked_test,Gradient boosting,0.032,0.1034,0.7519
+locked_test,Gradient boosting,0.032,0.2069,0.7489
+locked_test,Gradient boosting,0.036,0.2069,0.7386
+locked_test,Gradient boosting,0.036,0.3103,0.7245
+locked_test,Gradient boosting,0.06,0.3103,0.6889
+locked_test,Gradient boosting,0.06,0.3448,0.6886
+locked_test,Gradient boosting,0.072,0.3448,0.6858
+locked_test,Gradient boosting,0.072,0.3793,0.679
+locked_test,Gradient boosting,0.108,0.3793,0.6535
+locked_test,Gradient boosting,0.108,0.4138,0.648
+locked_test,Gradient boosting,0.112,0.4483,0.6471
+locked_test,Gradient boosting,0.128,0.4483,0.6372
+locked_test,Gradient boosting,0.128,0.4828,0.6357
+locked_test,Gradient boosting,0.132,0.4828,0.6326
+locked_test,Gradient boosting,0.132,0.5172,0.6323
+locked_test,Gradient boosting,0.14,0.5172,0.6214
+locked_test,Gradient boosting,0.14,0.5517,0.6058
+locked_test,Gradient boosting,0.148,0.5517,0.6015
+locked_test,Gradient boosting,0.148,0.6552,0.6006
+locked_test,Gradient boosting,0.164,0.6552,0.5878
+locked_test,Gradient boosting,0.164,0.6897,0.5815
+locked_test,Gradient boosting,0.168,0.6897,0.5732
+locked_test,Gradient boosting,0.176,0.6897,0.5732
+locked_test,Gradient boosting,0.188,0.6897,0.5672
+locked_test,Gradient boosting,0.188,0.7241,0.5662
+locked_test,Gradient boosting,0.228,0.7241,0.5244
+locked_test,Gradient boosting,0.228,0.7586,0.5217
+locked_test,Gradient boosting,0.272,0.7586,0.4706
+locked_test,Gradient boosting,0.272,0.7931,0.4586
+locked_test,Gradient boosting,0.288,0.7931,0.4262
+locked_test,Gradient boosting,0.288,0.8276,0.4157
+locked_test,Gradient boosting,0.368,0.8276,0.3626
+locked_test,Gradient boosting,0.368,0.8621,0.3623
+locked_test,Gradient boosting,0.576,0.8621,0.2057
+locked_test,Gradient boosting,0.576,0.8966,0.2047
+locked_test,Gradient boosting,0.724,0.8966,0.1516
+locked_test,Gradient boosting,0.724,0.931,0.1509
+locked_test,Gradient boosting,0.74,0.931,0.1465
+locked_test,Gradient boosting,0.74,0.9655,0.1423
+locked_test,Gradient boosting,0.744,0.9655,0.1417
+locked_test,Gradient boosting,0.744,1.0,0.1413
+locked_test,Gradient boosting,1.0,1.0,0.0586
+locked_test,Small neural network,0.0,0.0,1.0
+locked_test,Small neural network,0.0,0.0345,0.4483
+locked_test,Small neural network,0.0,0.069,0.4067
+locked_test,Small neural network,0.004,0.069,0.3714
+locked_test,Small neural network,0.004,0.1034,0.3586
+locked_test,Small neural network,0.02,0.1034,0.3515
+locked_test,Small neural network,0.02,0.1379,0.3302
+locked_test,Small neural network,0.044,0.1379,0.3002
+locked_test,Small neural network,0.044,0.1724,0.2966
+locked_test,Small neural network,0.048,0.1724,0.296
+locked_test,Small neural network,0.048,0.2759,0.2915
+locked_test,Small neural network,0.056,0.2759,0.284
+locked_test,Small neural network,0.056,0.3103,0.2791
+locked_test,Small neural network,0.072,0.3103,0.2736
+locked_test,Small neural network,0.072,0.3793,0.273
+locked_test,Small neural network,0.124,0.3793,0.241
+locked_test,Small neural network,0.124,0.4138,0.2378
+locked_test,Small neural network,0.224,0.4138,0.2081
+locked_test,Small neural network,0.224,0.4483,0.2076
+locked_test,Small neural network,0.268,0.4483,0.1913
+locked_test,Small neural network,0.268,0.4828,0.1905
+locked_test,Small neural network,0.3,0.4828,0.1826
+locked_test,Small neural network,0.3,0.5517,0.1802
+locked_test,Small neural network,0.316,0.5517,0.1752
+locked_test,Small neural network,0.316,0.5862,0.1749
+locked_test,Small neural network,0.324,0.5862,0.1735
+locked_test,Small neural network,0.324,0.6207,0.1713
+locked_test,Small neural network,0.364,0.6207,0.168
+locked_test,Small neural network,0.364,0.6552,0.1671
+locked_test,Small neural network,0.42,0.6552,0.1493
+locked_test,Small neural network,0.42,0.6897,0.1486
+locked_test,Small neural network,0.424,0.6897,0.1479
+locked_test,Small neural network,0.424,0.7241,0.1475
+locked_test,Small neural network,0.448,0.7241,0.1375
+locked_test,Small neural network,0.448,0.7586,0.1365
+locked_test,Small neural network,0.484,0.7586,0.1269
+locked_test,Small neural network,0.484,0.7931,0.1258
+locked_test,Small neural network,0.496,0.7931,0.1219
+locked_test,Small neural network,0.496,0.8276,0.1215
+locked_test,Small neural network,0.616,0.8276,0.085
+locked_test,Small neural network,0.616,0.8621,0.0835
+locked_test,Small neural network,0.676,0.8621,0.0739
+locked_test,Small neural network,0.676,0.8966,0.0732
+locked_test,Small neural network,0.716,0.8966,0.0605
+locked_test,Small neural network,0.716,0.931,0.06
+locked_test,Small neural network,0.784,0.931,0.0465
+locked_test,Small neural network,0.784,0.9655,0.0464
+locked_test,Small neural network,0.82,0.9655,0.0429
+locked_test,Small neural network,0.82,1.0,0.0426
+locked_test,Small neural network,1.0,1.0,0.0035
+locked_test,Question transformer,0.0,0.0,1.0
+locked_test,Question transformer,0.0,0.0345,0.9066
+locked_test,Question transformer,0.012,0.0345,0.9017
+locked_test,Question transformer,0.012,0.1379,0.9009
+locked_test,Question transformer,0.02,0.1379,0.8993
+locked_test,Question transformer,0.02,0.1724,0.8964
+locked_test,Question transformer,0.024,0.1724,0.8959
+locked_test,Question transformer,0.024,0.2414,0.892
+locked_test,Question transformer,0.04,0.2414,0.8649
+locked_test,Question transformer,0.04,0.2759,0.8476
+locked_test,Question transformer,0.044,0.2759,0.8433
+locked_test,Question transformer,0.044,0.3103,0.8404
+locked_test,Question transformer,0.048,0.3103,0.8314
+locked_test,Question transformer,0.048,0.3448,0.8245
+locked_test,Question transformer,0.052,0.3448,0.8225
+locked_test,Question transformer,0.052,0.3793,0.8174
+locked_test,Question transformer,0.056,0.3793,0.8141
+locked_test,Question transformer,0.056,0.4138,0.8058
+locked_test,Question transformer,0.084,0.4138,0.7853
+locked_test,Question transformer,0.084,0.4483,0.7786
+locked_test,Question transformer,0.112,0.4483,0.7675
+locked_test,Question transformer,0.112,0.4828,0.765
+locked_test,Question transformer,0.144,0.4828,0.7336
+locked_test,Question transformer,0.144,0.5172,0.7326
+locked_test,Question transformer,0.152,0.5172,0.7196
+locked_test,Question transformer,0.152,0.5517,0.7166
+locked_test,Question transformer,0.196,0.5517,0.6608
+locked_test,Question transformer,0.196,0.5862,0.6608
+locked_test,Question transformer,0.208,0.5862,0.6399
+locked_test,Question transformer,0.208,0.6207,0.6342
+locked_test,Question transformer,0.244,0.6207,0.6016
+locked_test,Question transformer,0.244,0.6552,0.6009
+locked_test,Question transformer,0.248,0.6552,0.5969
+locked_test,Question transformer,0.248,0.6897,0.5904
+locked_test,Question transformer,0.324,0.6897,0.4089
+locked_test,Question transformer,0.324,0.7241,0.4034
+locked_test,Question transformer,0.372,0.7241,0.3235
+locked_test,Question transformer,0.372,0.7586,0.3224
+locked_test,Question transformer,0.376,0.7586,0.3221
+locked_test,Question transformer,0.376,0.7931,0.3207
+locked_test,Question transformer,0.436,0.7931,0.263
+locked_test,Question transformer,0.436,0.8276,0.2534
+locked_test,Question transformer,0.64,0.8276,0.1579
+locked_test,Question transformer,0.64,0.8621,0.1571
+locked_test,Question transformer,0.672,0.8621,0.1513
+locked_test,Question transformer,0.672,0.8966,0.1499
+locked_test,Question transformer,0.76,0.8966,0.1423
+locked_test,Question transformer,0.76,0.931,0.1419
+locked_test,Question transformer,0.808,0.931,0.1358
+locked_test,Question transformer,0.808,0.9655,0.1358
+locked_test,Question transformer,0.964,0.9655,0.1165
+locked_test,Question transformer,0.964,1.0,0.1161
+locked_test,Question transformer,1.0,1.0,0.1056
+locked_test,Blend of three,0.0,0.0,1.0
+locked_test,Blend of three,0.0,0.0345,0.9329
+locked_test,Blend of three,0.0,0.069,0.9133
+locked_test,Blend of three,0.008,0.069,0.8927
+locked_test,Blend of three,0.008,0.1034,0.8507
+locked_test,Blend of three,0.012,0.1034,0.8459
+locked_test,Blend of three,0.012,0.1724,0.8403
+locked_test,Blend of three,0.016,0.1724,0.8368
+locked_test,Blend of three,0.016,0.2069,0.8339
+locked_test,Blend of three,0.024,0.2069,0.8205
+locked_test,Blend of three,0.024,0.2414,0.8152
+locked_test,Blend of three,0.032,0.2414,0.809
+locked_test,Blend of three,0.032,0.5172,0.7722
+locked_test,Blend of three,0.092,0.5172,0.7212
+locked_test,Blend of three,0.092,0.5517,0.719
+locked_test,Blend of three,0.136,0.5517,0.6687
+locked_test,Blend of three,0.136,0.5862,0.6637
+locked_test,Blend of three,0.144,0.5862,0.6626
+locked_test,Blend of three,0.144,0.6207,0.6623
+locked_test,Blend of three,0.164,0.6207,0.6504
+locked_test,Blend of three,0.164,0.6897,0.6497
+locked_test,Blend of three,0.168,0.6897,0.6289
+locked_test,Blend of three,0.168,0.7241,0.6288
+locked_test,Blend of three,0.264,0.7241,0.5494
+locked_test,Blend of three,0.264,0.7586,0.5469
+locked_test,Blend of three,0.292,0.7586,0.5222
+locked_test,Blend of three,0.292,0.8276,0.5205
+locked_test,Blend of three,0.38,0.8276,0.4584
+locked_test,Blend of three,0.38,0.8621,0.4578
+locked_test,Blend of three,0.504,0.8621,0.3836
+locked_test,Blend of three,0.504,0.8966,0.3814
+locked_test,Blend of three,0.568,0.8966,0.3348
+locked_test,Blend of three,0.568,0.931,0.3331
+locked_test,Blend of three,0.712,0.931,0.2587
+locked_test,Blend of three,0.712,0.9655,0.2574
+locked_test,Blend of three,0.756,0.9655,0.2378
+locked_test,Blend of three,0.756,1.0,0.236
+locked_test,Blend of three,1.0,1.0,0.1466
+locked_test,Gradient boosting with desktop children added,0.0,0.0,1.0
+locked_test,Gradient boosting with desktop children added,0.0,0.0345,0.9032
+locked_test,Gradient boosting with desktop children added,0.0,0.1034,0.8681
+locked_test,Gradient boosting with desktop children added,0.012,0.1034,0.8003
+locked_test,Gradient boosting with desktop children added,0.012,0.1724,0.7785
+locked_test,Gradient boosting with desktop children added,0.028,0.1724,0.7567
+locked_test,Gradient boosting with desktop children added,0.028,0.3103,0.7369
+locked_test,Gradient boosting with desktop children added,0.052,0.3103,0.6992
+locked_test,Gradient boosting with desktop children added,0.052,0.3448,0.6851
+locked_test,Gradient boosting with desktop children added,0.056,0.3448,0.6836
+locked_test,Gradient boosting with desktop children added,0.056,0.4138,0.6724
+locked_test,Gradient boosting with desktop children added,0.068,0.4138,0.6693
+locked_test,Gradient boosting with desktop children added,0.068,0.4828,0.6594
+locked_test,Gradient boosting with desktop children added,0.088,0.4828,0.6402
+locked_test,Gradient boosting with desktop children added,0.088,0.5172,0.6339
+locked_test,Gradient boosting with desktop children added,0.104,0.5172,0.6197
+locked_test,Gradient boosting with desktop children added,0.104,0.5517,0.6157
+locked_test,Gradient boosting with desktop children added,0.108,0.5517,0.6136
+locked_test,Gradient boosting with desktop children added,0.108,0.5862,0.5993
+locked_test,Gradient boosting with desktop children added,0.14,0.5862,0.5311
+locked_test,Gradient boosting with desktop children added,0.14,0.6207,0.5308
+locked_test,Gradient boosting with desktop children added,0.176,0.6207,0.4805
+locked_test,Gradient boosting with desktop children added,0.176,0.6552,0.4784
+locked_test,Gradient boosting with desktop children added,0.204,0.6552,0.4403
+locked_test,Gradient boosting with desktop children added,0.204,0.6897,0.4401
+locked_test,Gradient boosting with desktop children added,0.232,0.6897,0.4145
+locked_test,Gradient boosting with desktop children added,0.232,0.7241,0.4145
+locked_test,Gradient boosting with desktop children added,0.252,0.7241,0.3995
+locked_test,Gradient boosting with desktop children added,0.252,0.7586,0.3973
+locked_test,Gradient boosting with desktop children added,0.288,0.7586,0.3637
+locked_test,Gradient boosting with desktop children added,0.288,0.7931,0.363
+locked_test,Gradient boosting with desktop children added,0.388,0.7931,0.2607
+locked_test,Gradient boosting with desktop children added,0.388,0.8276,0.256
+locked_test,Gradient boosting with desktop children added,0.436,0.8276,0.2233
+locked_test,Gradient boosting with desktop children added,0.436,0.8621,0.2216
+locked_test,Gradient boosting with desktop children added,0.52,0.8621,0.1639
+locked_test,Gradient boosting with desktop children added,0.52,0.8966,0.1614
+locked_test,Gradient boosting with desktop children added,0.636,0.8966,0.1203
+locked_test,Gradient boosting with desktop children added,0.636,0.931,0.1197
+locked_test,Gradient boosting with desktop children added,0.68,0.931,0.1044
+locked_test,Gradient boosting with desktop children added,0.68,0.9655,0.1017
+locked_test,Gradient boosting with desktop children added,0.952,0.9655,0.0369
+locked_test,Gradient boosting with desktop children added,0.952,1.0,0.0355
+locked_test,Gradient boosting with desktop children added,1.0,1.0,0.0157
+locked_test,"Age, sex and languages only",0.0,0.0,1.0
+locked_test,"Age, sex and languages only",0.004,0.0345,0.919
+locked_test,"Age, sex and languages only",0.012,0.069,0.9167
+locked_test,"Age, sex and languages only",0.012,0.1034,0.9149
+locked_test,"Age, sex and languages only",0.024,0.1034,0.8799
+locked_test,"Age, sex and languages only",0.024,0.1379,0.8765
+locked_test,"Age, sex and languages only",0.028,0.2069,0.8509
+locked_test,"Age, sex and languages only",0.04,0.2069,0.8507
+locked_test,"Age, sex and languages only",0.052,0.2414,0.8215
+locked_test,"Age, sex and languages only",0.112,0.4138,0.6958
+locked_test,"Age, sex and languages only",0.188,0.4138,0.5866
+locked_test,"Age, sex and languages only",0.304,0.4828,0.5593
+locked_test,"Age, sex and languages only",0.348,0.5862,0.5418
+locked_test,"Age, sex and languages only",0.356,0.5862,0.5046
+locked_test,"Age, sex and languages only",0.404,0.6207,0.457
+locked_test,"Age, sex and languages only",0.476,0.6897,0.4278
+locked_test,"Age, sex and languages only",0.54,0.7241,0.3988
+locked_test,"Age, sex and languages only",0.608,0.7931,0.393
+locked_test,"Age, sex and languages only",0.66,0.8276,0.3879
+locked_test,"Age, sex and languages only",0.724,0.8966,0.3857
+locked_test,"Age, sex and languages only",0.764,0.8966,0.3415
+locked_test,"Age, sex and languages only",0.772,0.8966,0.3343
+locked_test,"Age, sex and languages only",0.776,0.8966,0.3087
+locked_test,"Age, sex and languages only",0.852,0.931,0.293
+locked_test,"Age, sex and languages only",0.86,0.931,0.2481
+locked_test,"Age, sex and languages only",0.868,0.931,0.227
+locked_test,"Age, sex and languages only",0.888,0.931,0.0508
+locked_test,"Age, sex and languages only",0.916,0.931,0.0469
+locked_test,"Age, sex and languages only",0.928,0.931,0.0283
+locked_test,"Age, sex and languages only",1.0,1.0,0.0156

@@ -10,6 +10,10 @@ import { connect } from './database/connect.ts';
 import { addDemo, startDemo } from './demo/index.js';
 import { folderFiles, supabaseFiles } from './files.ts';
 import { startJobs } from './jobs.ts';
+import { verified } from './models/heads.ts';
+import { readModels } from './models/portable.ts';
+import { scoreSoon } from './models/score.ts';
+import { speechService } from './models/speech.ts';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -24,8 +28,13 @@ app.use(rateLimit({ windowMs: 60000, max: 300, skip: req => req.path.startsWith(
 const { DATABASE_URL, SUPABASE_URL, SUPABASE_SECRET_KEY } = process.env;
 function startApi(database, files) {
     // Higher than the demo's, because everyone at a clinic can share one internet address
-    app.use('/api/v2', rateLimit({ windowMs: 60000, max: 600, standardHeaders: true, legacyHeaders: false }), createApi(database, supabaseTokens(SUPABASE_URL), files));
-    startJobs(database, files);
+    // The trained models. A head whose file is missing stays off, and the app says so.
+    const scorer = { shelf: verified(readModels()), speech: speechService() };
+    for (const { file, why } of scorer.shelf.refused) console.warn(`The model file ${file} is not used: ${why}`);
+    console.log(`Models ready: ${[...new Set(scorer.shelf.models.map(m => m.head)), ...(scorer.speech ? ['speech'] : [])].join(', ') || 'none'} (folder ${scorer.shelf.folder})`);
+    app.use('/api/v2', rateLimit({ windowMs: 60000, max: 600, standardHeaders: true, legacyHeaders: false }),
+        createApi(database, supabaseTokens(SUPABASE_URL), files, { shelf: scorer.shelf, speech: Boolean(scorer.speech) }, scoreSoon(database, files, scorer)));
+    startJobs(database, files, scorer);
 }
 if (process.env.LOCAL_DATABASE && SUPABASE_URL) {
     const { openLocalDatabase } = await import('./database/local.ts');

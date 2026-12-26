@@ -1,0 +1,411 @@
+[
+ {
+  "file": "000440035.wav",
+  "age": 6,
+  "wrong_by_experts": 1,
+  "words": [
+   {
+    "word": "three",
+    "sounds": [
+     {
+      "sound": "TH",
+      "start": 0.64,
+      "end": 0.78,
+      "chance_wrong": 0.012156788259744644,
+      "wrong_by_experts": 1
+     },
+     {
+      "sound": "R",
+      "start": 0.78,
+      "end": 0.88,
+      "chance_wrong": 0.002007036469876766,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "IY",
+      "start": 0.88,
+      "end": 1.1,
+      "chance_wrong": 0.0005530682392418385,
+      "wrong_by_experts": 0
+     }
+    ]
+   },
+   {
+    "word": "six",
+    "sounds": [
+     {
+      "sound": "S",
+      "start": 1.1,
+      "end": 1.38,
+      "chance_wrong": 0.00039266073144972324,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "IH",
+      "start": 1.38,
+      "end": 1.52,
+      "chance_wrong": 0.00038200875860638916,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "K",
+      "start": 1.52,
+      "end": 1.64,
+      "chance_wrong": 0.0005370259750634432,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "S",
+      "start": 1.64,
+      "end": 1.88,
+      "chance_wrong": 0.0006311580073088408,
+      "wrong_by_experts": 0
+     }
+    ]
+   },
+   {
+    "word": "four",
+    "sounds": [
+     {
+      "sound": "F",
+      "start": 1.88,
+      "end": 2.08,
+      "chance_wrong": 0.0003979621978942305,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "AO",
+      "start": 2.08,
+      "end": 2.34,
+      "chance_wrong": 0.0011616037227213383,
+      "wrong_by_experts": 0
+     }
+    ]
+   },
+   {
+    "word": "six",
+    "sounds": [
+     {
+      "sound": "S",
+      "start": 2.34,
+      "end": 2.62,
+      "chance_wrong": 0.0004190480103716254,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "IH",
+      "start": 2.62,
+      "end": 2.78,
+      "chance_wrong": 0.00030076864641159773,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "K",
+      "start": 2.78,
+      "end": 2.9,
+      "chance_wrong": 0.00029381783679127693,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "S",
+      "start": 2.9,
+      "end": 3.0,
+      "chance_wrong": 0.0003664940013550222,
+      "wrong_by_experts": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "file": "000240010.wav",
+  "age": 25,
+  "wrong_by_experts": 0,
+  "words": [
+   {
+    "word": "it",
+    "sounds": [
+     {
+      "sound": "IH",
+      "start": 0.54,
+      "end": 0.66,
+      "chance_wrong": 0.0003558215103112161,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "T",
+      "start": 0.66,
+      "end": 0.74,
+      "chance_wrong": 0.00028052058769389987,
+      "wrong_by_experts": 0
+     }
+    ]
+   },
+   {
+    "word": "was",
+    "sounds": [
+     {
+      "sound": "W",
+      "start": 0.74,
+      "end": 0.8,
+      "chance_wrong": 0.00024864680017344654,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "AH",
+      "start": 0.8,
+      "end": 0.86,
+      "chance_wrong": 0.0002464165445417166,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "Z",
+      "start": 0.86,
+      "end": 0.94,
+      "chance_wrong": 0.0002424307313049212,
+      "wrong_by_experts": 0
+     }
+    ]
+   },
+   {
+    "word": "good",
+    "sounds": [
+     {
+      "sound": "G",
+      "start": 0.94,
+      "end": 1.04,
+      "chance_wrong": 0.0002429877786198631,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "UH",
+      "start": 1.04,
+      "end": 1.12,
+      "chance_wrong": 0.0004406858060974628,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "D",
+      "start": 1.12,
+      "end": 1.22,
+      "chance_wrong": 0.00028026895597577095,
+      "wrong_by_experts": 0
+     }
+    ]
+   },
+   {
+    "word": "for",
+    "sounds": [
+     {
+      "sound": "F",
+      "start": 1.22,
+      "end": 1.28,
+      "chance_wrong": 0.00027840930852107704,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "AO",
+      "start": 1.28,
+      "end": 1.36,
+      "chance_wrong": 0.00048502502613700926,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "R",
+      "start": 1.36,
+      "end": 1.44,
+      "chance_wrong": 0.00037000415613874793,
+      "wrong_by_experts": 0
+     }
+    ]
+   },
+   {
+    "word": "me",
+    "sounds": [
+     {
+      "sound": "M",
+      "start": 1.44,
+      "end": 1.5,
+      "chance_wrong": 0.0002821721718646586,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "IY",
+      "start": 1.5,
+      "end": 1.58,
+      "chance_wrong": 0.0003559906908776611,
+      "wrong_by_experts": 0
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "file": "050170099.wav",
+  "age": 10,
+  "wrong_by_experts": 4,
+  "words": [
+   {
+    "word": "my",
+    "sounds": [
+     {
+      "sound": "M",
+      "start": 0.46,
+      "end": 0.56,
+      "chance_wrong": 0.000374319264665246,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "AY",
+      "start": 0.56,
+      "end": 0.66,
+      "chance_wrong": 0.00042499860865063965,
+      "wrong_by_experts": 0
+     }
+    ]
+   },
+   {
+    "word": "song",
+    "sounds": [
+     {
+      "sound": "S",
+      "start": 0.66,
+      "end": 0.8,
+      "chance_wrong": 0.00042007252341136336,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "AH",
+      "start": 0.8,
+      "end": 0.98,
+      "chance_wrong": 0.003087108489125967,
+      "wrong_by_experts": 1
+     },
+     {
+      "sound": "NG",
+      "start": 0.98,
+      "end": 1.18,
+      "chance_wrong": 0.0012132099363952875,
+      "wrong_by_experts": 1
+     }
+    ]
+   },
+   {
+    "word": "my",
+    "sounds": [
+     {
+      "sound": "M",
+      "start": 1.18,
+      "end": 1.28,
+      "chance_wrong": 0.00031690526520833373,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "AY",
+      "start": 1.28,
+      "end": 1.38,
+      "chance_wrong": 0.00045333433081395924,
+      "wrong_by_experts": 0
+     }
+    ]
+   },
+   {
+    "word": "song",
+    "sounds": [
+     {
+      "sound": "S",
+      "start": 1.38,
+      "end": 1.54,
+      "chance_wrong": 0.00039667467353865504,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "AH",
+      "start": 1.54,
+      "end": 1.7,
+      "chance_wrong": 0.002832640428096056,
+      "wrong_by_experts": 1
+     },
+     {
+      "sound": "NG",
+      "start": 1.7,
+      "end": 2.02,
+      "chance_wrong": 0.001703009009361267,
+      "wrong_by_experts": 1
+     }
+    ]
+   },
+   {
+    "word": "and",
+    "sounds": [
+     {
+      "sound": "AE",
+      "start": 2.02,
+      "end": 2.34,
+      "chance_wrong": 0.0003235213225707412,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "N",
+      "start": 2.34,
+      "end": 2.46,
+      "chance_wrong": 0.0005639002192765474,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "D",
+      "start": 2.46,
+      "end": 2.66,
+      "chance_wrong": 0.0016596829518675804,
+      "wrong_by_experts": 0
+     }
+    ]
+   },
+   {
+    "word": "all",
+    "sounds": [
+     {
+      "sound": "AO",
+      "start": 2.66,
+      "end": 2.84,
+      "chance_wrong": 0.0028679894749075174,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "L",
+      "start": 2.84,
+      "end": 2.9,
+      "chance_wrong": 0.009197553619742393,
+      "wrong_by_experts": 0
+     }
+    ]
+   },
+   {
+    "word": "that",
+    "sounds": [
+     {
+      "sound": "DH",
+      "start": 2.9,
+      "end": 2.98,
+      "chance_wrong": 0.001353152678348124,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "AE",
+      "start": 2.98,
+      "end": 3.14,
+      "chance_wrong": 0.006309750955551863,
+      "wrong_by_experts": 0
+     },
+     {
+      "sound": "T",
+      "start": 3.14,
+      "end": 3.32,
+      "chance_wrong": 0.001309629064053297,
+      "wrong_by_experts": 0
+     }
+    ]
+   }
+  ]
+ }
+]

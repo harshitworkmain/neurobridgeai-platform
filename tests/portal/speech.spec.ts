@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../support/quiet.ts';
 import { accessible, addChild, codeOf, newPerson, secondStep } from './helpers.ts';
 
 test('one full cycle: background, list, recording, review, and deleting the sound', async ({ browser }) => {

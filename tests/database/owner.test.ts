@@ -132,6 +132,9 @@ test('a research export holds only families who agree now, and nothing that name
     assert.equal((out['rounds.jsonl'][0] as { events: object[] }).events.length, 2);
     const { ruleLevel, levelByChance, levelProbability } = out['rounds.jsonl'][0] as Record<string, unknown>;
     assert.deepEqual([ruleLevel, levelByChance, levelProbability], [3, true, 0.1 / 3]);
+    // Minutes since the child's round before, in place of a time of day
+    const gaps = (out['rounds.jsonl'] as { child: string; gapMinutes: number | null }[]);
+    assert.ok(gaps.every((r, i) => (r.gapMinutes === null) === !gaps.slice(0, i).some(x => x.child === r.child)));
     const menus = out['menus.jsonl'] as { byFamily: boolean; shown: string[]; moved: string[]; chosen: string }[];
     assert.equal(menus.length, 4);
     assert.equal(menus.filter(m => m.byFamily).length, 2);

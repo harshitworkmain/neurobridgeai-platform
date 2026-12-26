@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { AudioLines, BookOpen, Bot, Brain, CalendarClock, Circle, Eye, Flower2, Gauge, Hand, History, Images, Moon, Pause, Pencil, Play, RefreshCw, Smile, Sparkles, Star, Timer, type LucideIcon } from 'lucide-react';
+import { AudioLines, BookOpen, Bot, Brain, CalendarClock, Circle, Eye, Flower2, Gauge, Hand, History, Images, Moon, PersonStanding, Pause, Pencil, Play, RefreshCw, Smile, Sparkles, SpellCheck, Star, Timer, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { get, post } from '../api.ts';
+import { StoryBox } from '../StoryBox.tsx';
+import { chances, checkerInputs, centile, pauseInputs, proposeLevel, realChange, suggestsBreak, tableRow, withModel, type OwnModels, type Past } from '../games/own.ts';
 import { nextLevel, stateAt, withChance, type Act, type Chosen, type EndReason, type Game, type GameEvent, type Mode } from '../games/engine.ts';
 import { games, type GameKey } from '../games/index.ts';
 import { isWaiting, keep, sendWaiting, type Round } from '../games/queue.ts';
@@ -13,10 +15,14 @@ import { isCalm, useCalm } from '../calm.ts';
 import { Back, Button, ButtonLink, CalmSwitch, Chip, Empty, Field, Notice, Section, Title, Waiting } from '../ui.tsx';
 import { ChildTop, useChild, useConsents } from './Child.tsx';
 
-type Choice = Omit<Chosen, 'ruleLevel' | 'levelByChance' | 'levelProbability'> & Pick<Round, 'ruleLevel' | 'levelByChance' | 'levelProbability'>;
+type Choice = Omit<Chosen, 'ruleLevel' | 'levelByChance' | 'levelProbability'> & Pick<Round, 'ruleLevel' | 'levelByChance' | 'levelProbability' | 'levelModel'>;
 type SavedRound = Omit<Round, 'events' | 'device'> & { device: Omit<Round['device'], 'calm'> & { calm?: boolean }; gameKey: GameKey; createdAt: string };
 type FullRound = SavedRound & { events: GameEvent[] };
 const useRounds = (childId: string) => useQuery({ queryKey: ['child', childId, 'games'], queryFn: () => get<SavedRound[]>(`/children/${childId}/games`) });
+/** Models that learned from play on this platform. A server without them answers with empty lists, and the hand-written rules decide. */
+const useOwn = () => useQuery({ queryKey: ['own-models'], queryFn: async () => (await get<{ own: OwnModels }>('/models')).own, staleTime: 3_600_000, retry: false });
+/** As the training rows count age: whole months of 30.4375 days */
+const monthsOld = (birthMonth: string, at: string | number = Date.now()) => Math.floor((new Date(at).getTime() - new Date(birthMonth).getTime()) / (86_400_000 * 30.4375));
 const ROUNDS_A_DAY = 8;
 const playedToday = (rounds: SavedRound[] = []) => { const today = new Date().toDateString(); return rounds.filter(r => new Date(r.createdAt).toDateString() === today).length; };
 const IDLE = 90_000;
@@ -27,7 +33,7 @@ const MEASURE_SEED = 20_261_224;
 const covers: Record<GameKey, [LucideIcon, string]> = {
     memory: [Brain, 'bg-lilac-soft'], day: [CalendarClock, 'bg-sun-200'], bubbles: [Circle, 'bg-sky-soft'], stars: [Star, 'bg-sun-200'], listen: [AudioLines, 'bg-kite-100'],
     story: [BookOpen, 'bg-leaf-soft'], look: [Eye, 'bg-sky-soft'], copy: [Hand, 'bg-kite-100'], switch: [RefreshCw, 'bg-lilac-soft'], rhyme: [Bot, 'bg-leaf-soft'],
-    names: [Images, 'bg-sun-200'], trace: [Pencil, 'bg-sky-soft'], garden: [Flower2, 'bg-leaf-soft'], mirror: [Smile, 'bg-kite-100']
+    names: [Images, 'bg-sun-200'], trace: [Pencil, 'bg-sky-soft'], garden: [Flower2, 'bg-leaf-soft'], mirror: [Smile, 'bg-kite-100'], letters: [SpellCheck, 'bg-lilac-soft'], moves: [PersonStanding, 'bg-sky-soft']
 };
 
 /** Saves which games the page shows, and which one is then chosen. A lost note is no harm, so nobody hears of a failure. */
@@ -73,8 +79,8 @@ export function GamesPage() {
                     <div><p className="text-sm font-semibold text-primary-700">{t(`games.skills.${key}`)}</p><h3 className="text-2xl font-bold">{t(`games.names.${key}`)}</h3></div>
                     <p className="text-slate-600">{t(`games.how.${key}`)}</p>
                     <div className="mt-auto flex gap-2 pt-2">
-                        <ButtonLink to={`play/${key}/play`} onClick={() => choose(key, 'play')} aria-label={`${t('games.play')}: ${t(`games.names.${key}`)}`}><Play aria-hidden className="size-5" />{t('games.play')}</ButtonLink>
-                        {!(games[key] as Game<unknown>).unscored && <ButtonLink look="secondary" to={`play/${key}/measure`} onClick={() => choose(key, 'measure')} aria-label={`${t('games.measure')}: ${t(`games.names.${key}`)}`}>{t('games.measure')}</ButtonLink>}
+                        {!(games[key] as Game<unknown>).measureOnly && <ButtonLink to={`play/${key}/play`} onClick={() => choose(key, 'play')} aria-label={`${t('games.play')}: ${t(`games.names.${key}`)}`}><Play aria-hidden className="size-5" />{t('games.play')}</ButtonLink>}
+                        {!(games[key] as Game<unknown>).unscored && <ButtonLink look={(games[key] as Game<unknown>).measureOnly ? 'primary' : 'secondary'} to={`play/${key}/measure`} onClick={() => choose(key, 'measure')} aria-label={`${t('games.measure')}: ${t(`games.names.${key}`)}`}>{t('games.measure')}</ButtonLink>}
                     </div>
                     </div>
                 </li>
@@ -137,7 +143,12 @@ export function PlayPage() {
     /** A grown-up allowed more for today */
     const [more, setMore] = useState(false);
     const [asking, setAsking] = useState(false);
-    if (!game || (mode !== 'play' && (mode !== 'measure' || game.unscored))) return <div className="p-6"><Waiting error={new Error('unknown game')} /></div>;
+    /** The break model thinks the next round would be given up */
+    const [tired, setTired] = useState(false);
+    const own = useOwn();
+    const child = useChild(childId);
+    const ageMonths = child.data ? monthsOld(child.data.birthMonth) : null;
+    if (!game || (mode === 'play' ? game.measureOnly : mode !== 'measure' || game.unscored)) return <div className="p-6"><Waiting error={new Error('unknown game')} /></div>;
 
     async function chooseLevel(): Promise<Choice> {
         if (mode === 'measure') return { level: game!.measureLevel, levelReason: 'measure', ruleLevel: null, levelByChance: null, levelProbability: null };
@@ -147,7 +158,15 @@ export function PlayPage() {
             const last = list.find(r => r.gameKey === key && r.mode === 'play' && r.gameVersion === game!.version);
             if (!last) return withChance(nextLevel());
             const full = await get<FullRound>(`/children/${childId}/games/${last.id}`);
-            return withChance(nextLevel({ unscored: game!.unscored, level: full.level, finished: full.endReason === 'finished', success: game!.success(stateAt(game!, full.seed, full.level, full.events)) }));
+            const success = game!.success(stateAt(game!, full.seed, full.level, full.events));
+            const rule = nextLevel({ unscored: game!.unscored, level: full.level, finished: full.endReason === 'finished', success });
+            // A trained model for this game proposes the level instead, where it was judged better than the rule on families it had not seen
+            const model = own.data?.level.find(m => m.variant === key);
+            if (model && ageMonths !== null && full.endReason === 'finished' && !game!.unscored) {
+                const played = list.filter(r => r.gameKey === key && r.mode === 'play' && r.gameVersion === game!.version).length;
+                return withModel(model.id, rule, proposeLevel(model, rule.level, { level: full.level, success }, played, ageMonths));
+            }
+            return withChance(rule);
         } catch {
             return withChance({ level: 1, levelReason: 'offline' });
         }
@@ -159,6 +178,14 @@ export function PlayPage() {
         setPreparing(true);
         const chosen = await chooseLevel();
         setPreparing(false);
+        if (!more && own.data?.pause && ageMonths !== null) {
+            const past: Past[] = (cache.getQueryData<SavedRound[]>(['child', childId, 'games']) ?? [])
+                .map(r => ({ game: r.gameKey, mode: r.mode, level: r.level, finished: r.endReason === 'finished', at: new Date(r.createdAt).getTime() / 60_000 })).reverse();
+            if (suggestsBreak(own.data.pause, pauseInputs(past, Date.now() / 60_000, { game: key, mode, level: chosen.level }, ageMonths))) {
+                setTired(true);
+                return setRun(null);
+            }
+        }
         setRun({ choice: chosen, n: (run?.n ?? 0) + 1 });
     }
     if (run) {
@@ -166,15 +193,15 @@ export function PlayPage() {
             onAgain={start} onSaved={() => cache.invalidateQueries({ queryKey: ['child', childId, 'games'] })} />;
     }
     const [Icon, tint] = covers[key];
-    if (enough) {
+    if (enough || tired) {
         return (
             <div className="flex min-h-dvh flex-col items-center justify-center gap-7 bg-sun-100 p-6 text-center">
                 <span className="grow grid size-32 place-items-center rounded-full bg-sun-400"><Moon aria-hidden className="size-16" strokeWidth={1.5} /></span>
                 <Title>{t('games.breakTitle')}</Title>
-                <p className="max-w-md text-2xl leading-snug">{t('games.breakText')}</p>
+                <p className="max-w-md text-2xl leading-snug">{t(enough ? 'games.breakText' : 'games.restText')}</p>
                 <ButtonLink to={`/app/children/${childId}/games`}>{t('games.toGames')}</ButtonLink>
                 <Button look="quiet" onClick={() => setAsking(true)}>{t('games.more')}</Button>
-                {asking && <GrownUp title={t('games.more')} text={t('games.moreText')} yes={t('games.allow')} no={t('app.cancel')} onYes={() => { setAsking(false); setMore(true); }} onNo={() => setAsking(false)} />}
+                {asking && <GrownUp title={t('games.more')} text={t('games.moreText')} yes={t('games.allow')} no={t('app.cancel')} onYes={() => { setAsking(false); setMore(true); setTired(false); }} onNo={() => setAsking(false)} />}
             </div>
         );
     }
@@ -337,6 +364,16 @@ export function ReplayPage() {
     const [playing, setPlaying] = useState(false);
     const events = round.data?.events ?? [];
     const length = (events.at(-1)?.t ?? 0) + 500;
+    // For the child's professionals: how this round compares, once models have learned from play on this platform
+    const own = useOwn();
+    const child = useChild(childId);
+    const list = useRounds(childId);
+    const mine = (x: { mode: Mode; endReason: string; helped: boolean | null }) => x.mode === 'measure' && x.endReason === 'finished' && x.helped !== true;
+    const compare = !!child.data && !child.data.mine && !!round.data && mine(round.data) ? own.data?.tables ?? null : null;
+    const firstId = compare ? list.data?.filter(x => x.gameKey === round.data!.gameKey && x.gameVersion === round.data!.gameVersion && mine(x)).at(-1)?.id : undefined;
+    const first = useQuery({
+        queryKey: ['child', childId, 'games', firstId], queryFn: () => get<FullRound>(`/children/${childId}/games/${firstId}`), enabled: !!firstId && firstId !== roundId
+    });
 
     useEffect(() => {
         if (!playing) return;
@@ -354,14 +391,26 @@ export function ReplayPage() {
     if (!round.data) return <Waiting error={round.error} retry={round.refetch} />;
     const r = round.data;
     const game = games[r.gameKey] as Game<unknown>;
-    const measures = Object.entries(game.measures(stateAt(game, r.seed, r.level, events)));
+    const state = stateAt(game, r.seed, r.level, events);
+    const measures = Object.entries(game.measures(state));
+    const age = child.data ? monthsOld(child.data.birthMonth, r.startedAt) : null;
+    const before = first.data && first.data.id !== r.id ? game.measures(stateAt(game, first.data.seed, first.data.level, first.data.events)) : null;
+    const compared = (name: string, value: number | null) => {
+        if (!compare || value === null || age === null) return [];
+        const among = tableRow(compare.age, game, name), steady = tableRow(compare.progress, game, name);
+        const n = among ? centile(among, age, value) : null;
+        const change = steady && typeof before?.[name] === 'number' ? realChange(steady, before[name], value) : null;
+        return [...(n === null ? [] : [t('own.age', { n })]), ...(change ? [t(`own.change.${change}`)] : [])];
+    };
+    const maybeHelped = !!child.data && !child.data.mine && r.helped === null && !!own.data?.checker && age !== null
+        && suggestsBreak(own.data.checker, checkerInputs(events, { level: r.level, success: game.unscored ? null : game.success(state), touch: r.device.touch }, age));
     return (
         <div className="space-y-6">
             <Back to={`/app/children/${childId}/games`}>{t('games.toGames')}</Back>
             <Title>{t('games.round', { game: t(`games.names.${r.gameKey}`), level: r.level })}</Title>
             <p className="flex flex-wrap gap-2">
                 {[t(`games.${r.mode}`), t('games.level', { level: r.level, reason: t(`games.reasons.${r.levelReason as 'first'}`) }), t(`games.ends.${r.endReason}`),
-                    ...(r.ruleLevel && r.level !== r.ruleLevel ? [t('games.byChance', { level: r.ruleLevel })] : []), ...(r.device.calm ? [t('calm.wasOn')] : []), t(r.helped === null ? 'games.helpedUnknown' : r.helped ? 'games.helpedYes' : 'games.helpedNo'), formatDate(r.startedAt, { dateStyle: 'medium', timeStyle: 'short' })].map(x => <Chip key={x}>{x}</Chip>)}
+                    ...(!r.levelModel && r.ruleLevel && r.level !== r.ruleLevel ? [t('games.byChance', { level: r.ruleLevel })] : []), ...(maybeHelped ? [t('own.maybeHelped')] : []), ...(r.device.calm ? [t('calm.wasOn')] : []), t(r.helped === null ? 'games.helpedUnknown' : r.helped ? 'games.helpedYes' : 'games.helpedNo'), formatDate(r.startedAt, { dateStyle: 'medium', timeStyle: 'short' })].map(x => <Chip key={x}>{x}</Chip>)}
             </p>
             <Section title={t('games.replay')} icon={Play}>
                 <div inert className="overflow-hidden rounded-2xl bg-slate-50 p-3"><game.View state={stateAt(game, r.seed, r.level, events, now)} now={now} act={() => {}} replay /></div>
@@ -376,13 +425,18 @@ export function ReplayPage() {
                     </label>
                 </div>
             </Section>
+            {r.gameKey === 'story' && <Section title={t('games.storyType')} icon={BookOpen}><StoryBox childId={childId} sessionId={roundId} /></Section>}
             <Section title={t('games.numbers')} icon={Gauge}>
                 <p className="text-slate-600">{t('games.notScore')}</p>
                 <dl className="grid gap-3 sm:grid-cols-2">
                     {measures.map(([name, value]) => (
-                        <div key={name} className="flex justify-between gap-4 border-b border-slate-200 py-2"><dt>{t(`games.measures.${name as 'pairs'}`)}</dt><dd className="font-semibold">{value === null ? '—' : Math.round(value)}</dd></div>
+                        <div key={name} className="flex flex-wrap justify-between gap-x-4 border-b border-slate-200 py-2">
+                            <dt>{t(`games.measures.${name as 'pairs'}`)}</dt><dd className="font-semibold">{value === null ? '—' : Math.round(value)}</dd>
+                            {compared(name, value).map(line => <dd key={line} className="basis-full text-sm text-slate-600" data-compared>{line}</dd>)}
+                        </div>
                     ))}
                 </dl>
+                {compare && <p className="text-sm text-slate-600">{t('own.note')}</p>}
             </Section>
         </div>
     );

@@ -1,0 +1,18 @@
+# Python 3.13, CPU only
+numpy==2.5.5
+pandas==3.1.2
+scipy==1.18.1
+scikit-learn==1.10.0
+torch==2.16.0
+torchvision==0.29.2
+mediapipe==1.5.0
+opencv-python-headless==5.1.0
+av==19.1.0
+remotezip
+matplotlib==3.11.2
+joblib==1.6.0
+safetensors==0.8.0
+onnx==1.24.0
+onnxruntime==1.32.0
+# system packages for MediaPipe: libegl1 libgles2 libgl1
+# MediaPipe model: face_landmarker.task (float16, version 1) from storage.googleapis.com/mediapipe-models

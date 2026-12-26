@@ -66,9 +66,16 @@ erDiagram
 
 | Table | Holds |
 |---|---|
-| `game_sessions` | One round: game, version, mode, level, why that level, its probability, seed, how it ended, whether someone helped, the device |
+| `game_sessions` | One round: game, version, mode, level, why that level, its probability, the model that proposed it if one did, seed, how it ended, whether someone helped, the device |
 | `game_events` | Every touch and change in the round, with milliseconds |
 | `game_menus` | Which games were shown, in what order, and which was chosen |
+| `story_texts` | What a child said in a story, typed word for word by a guardian under a Story Time round or by a professional. Changing the text adds a new row |
+
+### Model notes
+
+| Table | Holds |
+|---|---|
+| `model_notes` | What one model noticed in one round, recording or story: the model, its file's fingerprint, and the answer or why there is none. Written only by the server's own job. Read only by professionals linked to the child, with consent to voice for speech and to the camera for movement |
 
 ### Speech
 
@@ -116,17 +123,19 @@ erDiagram
 
 ## Research export
 
-`npm run research:export` writes format 2. It covers only children whose family agrees at that moment to both care and research.
+`npm run research:export` writes format 3. It covers only children whose family agrees at that moment to both care and research.
 
 | File | One line per |
 |---|---|
 | `children.jsonl` | Child: code, family code, train or test side, languages, areas, hearing, diagnosis codes |
 | `answers.jsonl` | Set of answers with its result and reviews |
-| `rounds.jsonl` | Game round with every event |
+| `rounds.jsonl` | Game round with every event, and the minutes since the child's round before in place of a time |
 | `menus.jsonl` | Visit to the games page |
 | `speech.jsonl` | Mark on a recording. No sound |
 | `practice.jsonl` | Home practice |
 | `manifest.json` | The version, the approval number, and a checksum for each file |
+
+`npm run research:features` turns an export into one row of numbers for each round, which is what the models that learn from play are trained on: see [ml/own-data.md](ml/own-data.md).
 
 About 20% of families are in the test side for good, and brothers and sisters are always on the same side. [Running Neurobridge](safety/running.md#research-exports) explains the rules.
 

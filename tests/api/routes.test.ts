@@ -16,10 +16,23 @@ import { routes } from '../../server/api/routes.ts';
 import { deleteOldRecordings, deleteRequestedRecords } from '../../server/database/cleanup.ts';
 import { memoryFiles } from '../../server/files.ts';
 import type { Database } from '../../server/database/session.ts';
+import { scoreNew, scoreSoon, type Scorer } from '../../server/models/score.ts';
+import { fixtures, LONG_STORY, shelfOf, yesNo } from '../support/models.ts';
+import { bubbleRound, lettersRound, movesRound, steadyStars, traceRound } from '../support/rounds.ts';
 
 const SUPABASE = 'https://test.supabase.co';
 const db = drizzle(new PGlite(), { schema: s, casing: 'snake_case' }) as unknown as Database;
 const files = memoryFiles();
+/** Made-up models, and a stand-in for the speech service that cannot score the word "key" */
+const heard: string[] = [];
+const scorer: Scorer = {
+    shelf: shelfOf(fixtures()),
+    speech: async (_sound, _mimeType, text) => {
+        heard.push(text);
+        return text === 'key' ? null : { model: 'made up', modelId: 'speech-1', cut: 0.5, words: [{ word: text, sounds: [{ sound: 'k', start: 0, end: 0.1, chance: 0.9 }, { sound: 't', start: 0.2, end: 0.3, chance: 0.1 }] }] };
+    }
+};
+const savedFor: string[] = [];
 let server: Server;
 let base: string;
 let key: CryptoKey;
@@ -61,6 +74,8 @@ const round = (extra = {}) => ({
     events: [{ t: 0, type: 'start', data: {} }, { t: 3000, type: 'hide', data: {} }, { t: 3500, type: 'tap', data: { card: 2, x: 0.5, y: 0.4 } }], ...extra
 });
 
+const story = (extra = {}) => ({ id: randomUUID(), sessionId: null, recordingId: null, language: 'en', body: LONG_STORY, ...extra });
+const phone = { width: 380, height: 800, pixelRatio: 2, touch: true, language: 'en', frameMs: 16.7 };
 const menu = (extra = {}) => ({ id: randomUUID(), shown: ['memory', 'day'], moved: ['bubbles'], calm: true, openedAt: new Date().toISOString(), chosen: null, chosenMode: null, ...extra });
 
 const SOUND = Buffer.alloc(200, 7).toString('base64');
@@ -86,6 +101,7 @@ const bodies: Record<string, () => unknown> = {
     'post /children/:childId/assessments': () => visit(),
     'post /children/:childId/games': () => round(),
     'post /children/:childId/game-menus': () => menu(),
+    'post /children/:childId/stories': () => story(),
     'post /children/:childId/speech/history': () => ({ hearing: 'not_done', concerns: '' }),
     'post /children/:childId/speech/targets': target,
     'post /children/:childId/speech/recordings': () => recording(randomUUID()),
@@ -114,7 +130,7 @@ before(async () => {
     const keys = createLocalJWKSet({ keys: [{ ...await exportJWK(pair.publicKey), kid: 'test', alg: 'ES256' }] });
 
     const app = express();
-    app.use('/api/v2', createApi(db, supabaseTokens(SUPABASE, keys), files));
+    app.use('/api/v2', createApi(db, supabaseTokens(SUPABASE, keys), files, { shelf: scorer.shelf, speech: true }, id => savedFor.push(id)));
     await new Promise<void>(done => { server = app.listen(0, '127.0.0.1', () => done()); });
     base = `http://127.0.0.1:${(server.address() as { port: number }).port}/api/v2`;
 
@@ -463,6 +479,201 @@ test('community: nothing shows before a moderator approves it, and nobody learns
     await db.delete(s.moderators);
 });
 
+/** Lets the models read what is new, as the background job does. */
+const notesOf = async (who: Person, child: string) => {
+    const { heads, overall } = await ok(who, 'get', `/children/${child}/model-notes`);
+    return { overall, ...Object.fromEntries(heads.map((h: any) => [h.head, h])) } as Record<string, any>;
+};
+
+test('each model reads its own source and writes a note, which only a linked professional can read', async () => {
+    const { parentA, parentB, clinician } = people;
+    const child = await sharedChild(), at = `/children/${child}`;
+    const play = (gameKey: string, level: number, events: unknown[], extra = {}) =>
+        ok(parentA, 'post', `${at}/games`, round({ gameKey, level, seed: 5, mode: 'measure', levelReason: 'measure', device: phone, events, ...extra }));
+    savedFor.length = 0;
+    // The reading model learned from children of 7 to 17, so this child is nine for as long as this test runs
+    const nine = new Date(Date.now() - 9.5 * 365.25 * 86_400_000).toISOString().slice(0, 8) + '01';
+    await db.update(s.children).set({ birthMonth: nine }).where(eq(s.children.id, child));
+    await play('bubbles', 2, bubbleRound(5, 2, 0.05));
+    await play('trace', 1, traceRound(5), { mode: 'play', levelReason: 'first' });
+    await play('stars', 2, steadyStars(5, 2));
+    await play('letters', 3, lettersRound(5, 3, 2));
+    await play('memory', 1, round().events);
+    await ok(parentA, 'post', `${at}/stories`, story());
+    await ok(parentA, 'post', `${at}/stories`, story({ language: 'hi', body: 'एक था राजा' }));
+    assert.deepEqual(savedFor, Array(7).fill(child), 'the job is told at once which child has something new');
+
+    // Two touch rounds, one attention round that waits, one reading round and two stories. Memory Match feeds no model.
+    assert.equal(await scoreNew(db, files, scorer, { childId: child }), 6);
+    assert.equal(await scoreNew(db, files, scorer, { childId: child }), 0, 'nothing is read twice');
+    assert.equal((await call(parentA, 'get', `${at}/model-notes`)).status, 403);
+    assert.equal((await call(parentB, 'get', `${at}/model-notes`)).status, 404);
+
+    const n = await notesOf(clinician, child);
+    assert.deepEqual(n.touch.notes.map((x: any) => [x.state, x.model, x.output.flagged]).sort(), [['done', 'phone drags', true], ['done', 'phone taps', true]]);
+    assert.deepEqual([n.touch.signal, n.touch.advisory, n.touch.ready], ['some', false, true]);
+    assert.deepEqual(n.attention.notes.map((x: any) => x.state), ['waiting'], 'too few children have played this level');
+    assert.deepEqual([n.attention.signal, n.attention.advisory], ['unknown', true]);
+    assert.deepEqual([n.dyslexia.notes[0].output.flagged, n.dyslexia.notes[0].model, n.dyslexia.signal, n.dyslexia.advisory], [true, 'tablet games and age', 'some', true]);
+    assert.deepEqual(n.story.notes.map((x: any) => [x.state, x.output.reason ?? x.output.words]).sort(), [['done', LONG_STORY.match(/[A-Za-z']+/g)!.length], ['no_answer', 'language']]);
+    assert.deepEqual(n.story.models.length, 7);
+    assert.deepEqual([n.movement.notes, n.speech.notes, n.speech.ready], [[], [], true]);
+    // Touch alone sets the level. Reading only adds its remark, to the heads it speaks to and to the overall line.
+    assert.deepEqual(n.overall, { level: 'watch', first: ['touch'], advisory: ['dyslexia'] });
+    assert.deepEqual([n.speech.remarks, n.story.remarks, n.touch.remarks], [['dyslexia'], ['dyslexia'], []]);
+    assert.ok((await ok(parentA, 'get', `${at}/access-log`)).some((l: any) => l.entity === 'model notes' && l.action === 'read'), 'the family sees that the notes were opened');
+
+    // Someone helped: the advisory heads say nothing about that round. Play mode is not the same for every child.
+    await play('stars', 2, steadyStars(6, 2), { seed: 6, helped: true });
+    await play('letters', 3, lettersRound(5, 3), { mode: 'play', levelReason: 'first' });
+    await play('letters', 3, lettersRound(5, 3, 0, 10), { endReason: 'stopped' });
+    assert.equal(await scoreNew(db, files, scorer, { childId: child }), 3);
+    const after = await notesOf(clinician, child);
+    assert.deepEqual(after.attention.notes.map((x: any) => x.output.reason ?? x.state).sort(), ['helped', 'waiting']);
+    assert.deepEqual(after.dyslexia.notes.map((x: any) => x.output.reason ?? x.state).sort(), ['done', 'not_finished', 'not_finished']);
+
+    // Other model files: the notes of that head are made again, one for each round as before
+    const changed = { ...scorer, shelf: shelfOf([...fixtures(), yesNo('touch', 'phone both', { tap_miss_w: 1, drag_wobble: 1 })]) };
+    assert.equal(await scoreNew(db, files, changed, { childId: child }), 2);
+    assert.equal((await notesOf(clinician, child)).touch.notes.length, 2);
+    assert.equal(await scoreNew(db, files, scorer, { childId: child }), 2);
+
+    // No model file, no note. And nothing is read after the family stops agreeing to care.
+    await play('bubbles', 2, bubbleRound(7, 2, 0.9), { seed: 7 });
+    assert.equal(await scoreNew(db, files, { shelf: shelfOf([]), speech: null }, { childId: child }), 0);
+    await ok(parentA, 'post', `${at}/consents`, { purpose: 'care', documentId: docs.care, granted: false });
+    assert.equal(await scoreNew(db, files, scorer, { childId: child }), 0);
+    await ok(parentA, 'post', `${at}/consents`, { purpose: 'care', documentId: docs.care, granted: true });
+    assert.equal(await scoreNew(db, files, scorer, { childId: child }), 1);
+    assert.deepEqual((await notesOf(clinician, child)).touch.facts, { notes: 3, flagged: 2 });
+
+    // At four, the child's real age, the reading model says nothing
+    await db.update(s.children).set({ birthMonth: '2022-05-01' }).where(eq(s.children.id, child));
+    await play('letters', 3, lettersRound(8, 3, 2), { seed: 8 });
+    assert.equal(await scoreNew(db, files, scorer, { childId: child }), 1);
+    assert.equal((await notesOf(clinician, child)).dyslexia.notes[0].output.reason, 'age');
+});
+
+test('body points and voices reach a model only with the family’s consent to the camera and to recording', async () => {
+    const { parentA, clinician } = people;
+    const child = await sharedChild(), at = `/children/${child}`;
+    const consent = (purpose: string, granted: boolean) => ok(parentA, 'post', `${at}/consents`, { purpose, documentId: docs[purpose], granted });
+    const moves = () => round({ gameKey: 'moves', level: 3, seed: 5, mode: 'measure', levelReason: 'measure', device: phone, events: movesRound(5, 3, ['copied', 'not', 'partly', 'copied'], [0, 2]).events });
+    const types = async (id: string) => new Set((await ok(parentA, 'get', `${at}/games/${id}`)).events.map((e: any) => e.type));
+
+    // Without consent to the camera the body points are not even stored
+    const before = moves();
+    await ok(parentA, 'post', `${at}/games`, before);
+    assert.deepEqual([...await types(before.id)].sort(), ['camera', 'mark', 'shown']);
+    assert.equal(await scoreNew(db, files, scorer, { childId: child }), 0);
+    await consent('camera', true);
+    const withCamera = moves();
+    await ok(parentA, 'post', `${at}/games`, withCamera);
+    assert.ok((await types(withCamera.id)).has('pose'));
+    assert.equal(await scoreNew(db, files, scorer, { childId: child }), 2);
+    const { movement } = await notesOf(clinician, child);
+    assert.deepEqual(movement.notes.map((x: any) => x.output.reason ?? x.output.followed).sort(), [2, 'no_camera']);
+    assert.deepEqual(movement.notes.find((x: any) => x.state === 'done').output.moves.map((m: any) => [m.mark, m.seen]), [['copied', 'squat'], ['not', null], ['partly', 'squat'], ['copied', null]]);
+    await consent('camera', false);
+    assert.deepEqual((await notesOf(clinician, child)).movement.notes, [], 'withdrawn: the notes about the body are closed at once');
+    await ok(parentA, 'post', `${at}/games`, moves());
+    assert.equal(await scoreNew(db, files, scorer, { childId: child }), 0);
+
+    // Speech: English words only, and only while the family agrees to recording
+    heard.length = 0;
+    await consent('voice', true);
+    const { id: targetId } = await ok(clinician, 'post', `${at}/speech/targets`, target());
+    const { id: hindi } = await ok(clinician, 'post', `${at}/speech/targets`, { ...target(), language: 'hi', items: ['कमल'] });
+    await ok(parentA, 'post', `${at}/speech/recordings`, recording(targetId));
+    await ok(parentA, 'post', `${at}/speech/recordings`, recording(targetId, { item: 'key' }));
+    await ok(parentA, 'post', `${at}/speech/recordings`, recording(hindi, { item: 'कमल' }));
+    assert.equal(await scoreNew(db, files, scorer, { childId: child }), 2);
+    assert.deepEqual(heard.sort(), ['cat', 'key']);
+    assert.equal(await scoreNew(db, files, scorer, { childId: child }), 0, 'a recording is sent to the model once');
+    const { speech, overall } = await notesOf(clinician, child);
+    assert.deepEqual(speech.notes.map((x: any) => x.output.reason ?? x.output.flagged).sort(), [[{ word: 'cat', sound: 'k', chance: 0.9 }], 'too_few'].sort());
+    assert.deepEqual([speech.signal, speech.facts.sounds, overall.level, overall.first], ['some', [{ sound: 'k', times: 1 }], 'watch', ['speech']]);
+    await consent('voice', false);
+    assert.deepEqual((await notesOf(clinician, child)).speech.notes, []);
+    // The speech service is switched off or cannot be reached: nothing is written, and the job does not fail for the other heads
+    await consent('voice', true);
+    await ok(parentA, 'post', `${at}/speech/recordings`, recording(targetId));
+    assert.equal(await scoreNew(db, files, { ...scorer, speech: null }, { childId: child }), 0);
+    await assert.rejects(scoreNew(db, files, { ...scorer, speech: () => Promise.reject(new Error('no answer')) }, { childId: child }));
+    assert.equal(await scoreNew(db, files, scorer, { childId: child }), 1, 'tried again later');
+});
+
+test('attention speaks only once thirty rounds of ten children are there, and even then it cannot set the overall line', async () => {
+    const { parentA, clinician } = people;
+    const stars = (seed: number, wobble: number) => round({ gameKey: 'stars', level: 4, seed, mode: 'measure', levelReason: 'measure', device: phone, events: steadyStars(seed, 4, 380, wobble) });
+    const watched = await sharedChild();
+    for (let i = 0; i < 3; i++) await ok(parentA, 'post', `/children/${watched}/games`, stars(20 + i, 150));
+    for (let child = 0; child < 9; child++) {
+        const { id } = await ok(parentA, 'post', '/children', bodies['post /children']());
+        await ok(parentA, 'post', `/children/${id}/consents`, { purpose: 'care', documentId: docs.care, granted: true });
+        for (let i = 0; i < 3; i++) await ok(parentA, 'post', `/children/${id}/games`, stars(child * 3 + i, 20));
+        if (child === 7) {
+            await scoreNew(db, files, scorer);
+            assert.deepEqual((await notesOf(clinician, watched)).attention.notes.map((x: any) => x.state), ['waiting', 'waiting', 'waiting'], '27 rounds of nine children');
+        }
+    }
+    await scoreNew(db, files, scorer);
+    const n = await notesOf(clinician, watched);
+    assert.deepEqual(n.attention.notes.map((x: any) => [x.state, x.output.above, x.output.reference]), Array(3).fill(['done', true, { rounds: 30, children: 10 }]));
+    assert.deepEqual([n.attention.signal, n.attention.facts], ['some', { notes: 3, above: 3 }]);
+    assert.deepEqual(n.overall, { level: 'unknown', first: [], advisory: ['attention'] });
+    assert.deepEqual([n.touch.remarks, n.movement.remarks, n.dyslexia.remarks, n.speech.remarks], [['attention'], ['attention'], ['attention'], []]);
+    const counts = (await db.execute(sql`select state, count(*)::int as n from app.model_notes m join app.game_sessions g on g.id = m.source_id where m.head = 'attention' and g.level = 4 group by state`) as unknown as { rows: unknown[] }).rows;
+    assert.deepEqual(counts, [{ state: 'done', n: 30 }]);
+});
+
+test('a typed story: from a Story Time round of the same child or from a visit, saved once', async () => {
+    const { parentA, clinician } = people;
+    const child = await sharedChild(), at = `/children/${child}`;
+    const told = round({ gameKey: 'story' }), other = round();
+    await ok(parentA, 'post', `${at}/games`, told);
+    await ok(parentA, 'post', `${at}/games`, other);
+    const first = story({ sessionId: told.id });
+    assert.deepEqual(await ok(parentA, 'post', `${at}/stories`, first), { saved: true });
+    assert.deepEqual(await ok(parentA, 'post', `${at}/stories`, { ...first, body: 'Changed' }), { saved: false });
+    await ok(clinician, 'post', `${at}/stories`, story());
+    assert.equal((await call(parentA, 'post', `${at}/stories`, story({ sessionId: other.id }))).status, 403, 'not a Story Time round');
+    const elsewhere = round({ gameKey: 'story' });
+    await ok(parentA, 'post', `/children/${await sharedChild()}/games`, elsewhere);
+    assert.equal((await call(parentA, 'post', `${at}/stories`, story({ sessionId: elsewhere.id }))).status, 403, 'another child’s round');
+    assert.equal((await call(parentA, 'post', `${at}/stories`, story({ sessionId: told.id, recordingId: randomUUID() }))).status, 400);
+    assert.equal((await call(parentA, 'post', `${at}/stories`, story({ body: '   ' }))).status, 400);
+    assert.equal((await call(parentA, 'post', `${at}/stories`, story({ body: 'x'.repeat(6001) }))).status, 400);
+    const list = await ok(parentA, 'get', `${at}/stories`);
+    assert.deepEqual(list.map((x: any) => [x.sessionId, x.body, x.typedBy]).sort(), [[null, LONG_STORY, clinician.id], [told.id, LONG_STORY, parentA.id]].sort());
+});
+
+test('the list of models says which run on this server, and nothing about a child', async () => {
+    const { heads, refused, own } = await ok(people.parentB, 'get', '/models');
+    // No model has learned from play on this platform yet, so the app keeps to its hand-written rules
+    assert.deepEqual(own, { level: [], pause: null, checker: null, tables: null });
+    assert.deepEqual(heads.map((h: any) => [h.head, h.advisory, h.ready]),
+        [['speech', false, true], ['movement', false, true], ['touch', false, true], ['story', false, true], ['attention', true, true], ['dyslexia', true, true]]);
+    assert.equal(refused, 0);
+});
+
+test('a round keeps which model proposed its level, and such a round must also keep the rule’s level', async () => {
+    const r = round({ level: 2, ruleLevel: 3, levelByChance: false, levelProbability: 0.8, levelModel: 'level-chooser-3' });
+    await ok(people.parentA, 'post', `/children/${childA}/games`, r);
+    assert.equal((await ok(people.parentA, 'get', `/children/${childA}/games/${r.id}`)).levelModel, 'level-chooser-3');
+    assert.notEqual((await call(people.parentA, 'post', `/children/${childA}/games`, round({ levelModel: 'level-chooser-3' }))).status, 200);
+});
+
+test('a note is written a moment after something is saved, one run at a time', async () => {
+    const child = await sharedChild();
+    const soon = scoreSoon(db, files, scorer);
+    await ok(people.parentA, 'post', `/children/${child}/stories`, story());
+    soon(child);
+    soon(child);
+    await new Promise(done => setTimeout(done, 600));
+    assert.equal((await notesOf(people.clinician, child)).story.notes.length, 1);
+});
+
 test('a parent deletes a record: closed at once, gone after 14 days, and any guardian can stop it', async () => {
     const { parentA, parentB, clinician } = people;
     const child = await sharedChild();
@@ -479,6 +690,7 @@ test('a parent deletes a record: closed at once, gone after 14 days, and any gua
         await ok(clinician, 'post', `${to}/guardian-checks`, { guardianId: parentA.id, document: 'aadhaar' });
         await ok(parentA, 'post', `${to}/games`, round());
         await ok(parentA, 'post', `${to}/game-menus`, menu());
+        await ok(parentA, 'post', `${to}/stories`, story());
         await ok(parentA, 'post', `${to}/speech/history`, { hearing: 'normal', concerns: '' });
         await ok(clinician, 'post', `${to}/diagnoses`, bodies['post /children/:childId/diagnoses']());
         const r = recording((await ok(clinician, 'post', `${to}/speech/targets`, target())).id);
@@ -490,6 +702,7 @@ test('a parent deletes a record: closed at once, gone after 14 days, and any gua
         const { id: visitId } = await ok(clinician, 'post', `${to}/appointments`, bodies['post /children/:childId/appointments']());
         await ok(clinician, 'post', `${to}/appointments/${visitId}/notes`, { body: 'x', forFamily: true });
     }
+    assert.ok(await scoreNew(db, files, scorer) >= 2, 'the models wrote a note about each story');
     const tables = (await db.execute(sql`select table_name from information_schema.columns where table_schema = 'app' and column_name = 'child_id' and table_name <> 'audit_log'`) as unknown as { rows: { table_name: string }[] }).rows.map(r => r.table_name);
     const rowsAbout = async (id: string) => Object.fromEntries(await Promise.all(tables.map(async name =>
         [name, (await db.execute(sql`select count(*)::int as n from app.${sql.identifier(name)} where child_id = ${id}`) as unknown as { rows: { n: number }[] }).rows[0].n])));
@@ -503,10 +716,14 @@ test('a parent deletes a record: closed at once, gone after 14 days, and any gua
     assert.equal((await call(parentA, 'post', `${at}/games`, round())).status, 403);
     assert.ok(Math.abs(Date.parse((await ok(parentB, 'get', at)).deleteOn) - Date.now() - 14 * 86_400_000) < 60_000);
     assert.equal(await deleteRequestedRecords(db, files), 0, 'the wait is not over');
+    // The models leave a record alone while it waits to be deleted
+    await db.delete(s.modelNotes).where(eq(s.modelNotes.childId, child));
+    assert.equal(await scoreNew(db, files, scorer, { childId: child }), 0);
 
     // The other parent stops it, and everything works as before
     await ok(parentB, 'delete', `${at}/deletion`);
     assert.equal((await ok(clinician, 'get', at)).deleteOn, null);
+    assert.ok(await scoreNew(db, files, scorer, { childId: child }) >= 1);
     assert.deepEqual(await rowsAbout(child), full);
 
     await ok(parentA, 'post', `${at}/deletion`, {});

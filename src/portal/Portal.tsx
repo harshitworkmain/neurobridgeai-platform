@@ -24,7 +24,7 @@ const parts = {
     add: () => import('./pages/AddChild.tsx'), checkIn: () => import('./pages/CheckIn.tsx'), sharing: () => import('./pages/Sharing.tsx'), games: () => import('./pages/Games.tsx'),
     speech: () => import('./pages/Speech.tsx'), plan: () => import('./pages/Plan.tsx'), visits: () => import('./pages/Visits.tsx'), report: () => import('./pages/Report.tsx'),
     call: () => import('./pages/Call.tsx'), timeline: () => import('./pages/Timeline.tsx'), result: () => import('./pages/Result.tsx'),
-    community: () => import('./pages/Community.tsx'), areas: () => import('./pages/Areas.tsx'), settings: () => import('./pages/Settings.tsx')
+    community: () => import('./pages/Community.tsx'), areas: () => import('./pages/Areas.tsx'), settings: () => import('./pages/Settings.tsx'), models: () => import('./pages/Models.tsx')
 };
 const AddChild = lazy(() => parts.add().then(m => ({ default: m.AddChild })));
 const CheckInPage = lazy(() => parts.checkIn().then(m => ({ default: m.CheckInPage })));
@@ -45,6 +45,7 @@ const QuestionPage = lazy(() => parts.community().then(m => ({ default: m.Questi
 const ModerationPage = lazy(() => parts.community().then(m => ({ default: m.ModerationPage })));
 const DraftAreasPage = lazy(() => parts.areas().then(m => ({ default: m.DraftAreasPage })));
 const AccountPage = lazy(() => parts.settings().then(m => ({ default: m.AccountPage })));
+const ModelsPage = lazy(() => parts.models().then(m => ({ default: m.ModelsPage })));
 const ClinicPage = lazy(() => parts.settings().then(m => ({ default: m.ClinicPage })));
 
 const queries = new QueryClient({
@@ -196,6 +197,7 @@ function Gate() {
                     <Route path="/app/children/:childId/timeline" element={<TimelinePage />} />
                     <Route path="/app/children/:childId/results/:visitId" element={<ResultPage />} />
                     <Route path="/app/children/:childId/report" element={<ReportPage />} />
+                    <Route path="/app/children/:childId/models" element={<ModelsPage />} />
                     <Route path="/app/community" element={<CommunityPage />} />
                     <Route path="/app/community/:postId" element={<QuestionPage />} />
                     <Route path="/app/moderation" element={<ModerationPage />} />

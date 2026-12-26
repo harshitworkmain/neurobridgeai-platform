@@ -1,0 +1,135 @@
+/**
+ * Small models that run inside this server: a row of numbers goes in, chances come out.
+ * Nothing is trained here. The files are made by the training runs and hold only numbers, so opening one cannot run code.
+ * Every file brings a few worked examples, and a file whose examples do not come out the same is refused.
+ */
+import { createHash } from 'node:crypto';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { z } from 'zod';
+import { ageDistance, chances, type OwnModels, type Raw, type Tables } from '../../src/portal/games/own.ts';
+
+export { chances, type Raw };
+
+export const HEADS = ['speech', 'movement', 'touch', 'story', 'attention', 'dyslexia'] as const;
+export type Head = typeof HEADS[number];
+/** Heads that are not accurate enough to stand alone. They only add a remark to the other heads and to the overall picture. */
+export const ADVISORY: readonly Head[] = ['attention', 'dyslexia'];
+
+const row = z.array(z.number());
+const file = z.looseObject({
+    format: z.literal(1),
+    head: z.string(),
+    variant: z.string().min(1).max(80),
+    kind: z.enum(['logistic', 'softmax']),
+    inputs: z.array(z.string().min(1)).min(1),
+    /** Used when an input is missing */
+    fill: row,
+    mean: row,
+    scale: row,
+    classes: z.array(z.union([z.string(), z.number()])).min(2),
+    /** Set when some classes never occurred in training. The chances then come in this order, and none is below `floor`. */
+    all_classes: z.array(z.union([z.string(), z.number()])).optional(),
+    coef: z.array(row).min(1),
+    intercept: row,
+    cut: z.number().nullish(),
+    floor: z.number().nullish(),
+    trained_on: z.string(),
+    scores: z.record(z.string(), z.unknown()).optional(),
+    examples: z.array(z.looseObject({ raw: z.record(z.string(), z.number().nullable()).optional(), proba: row })).min(1)
+});
+export type Portable = z.infer<typeof file> & { id: string };
+
+/** How many of the inputs were really measured, so a result can say what it rests on. */
+export const known = (model: Portable, raw: Raw) => model.inputs.filter(name => Number.isFinite(raw[name] as number)).length;
+
+export const TOLERANCE = 1e-6;
+export function largestGap(a: number[], b: number[]) {
+    return a.length === b.length ? Math.max(...a.map((v, i) => Math.abs(v - b[i]))) : Infinity;
+}
+
+/** Reads one file. Throws with a reason a person can act on. */
+export function parseModel(text: string): Portable {
+    const model = file.parse(JSON.parse(text));
+    const n = model.inputs.length;
+    const rows = model.kind === 'logistic' ? 1 : model.classes.length;
+    if ([model.fill, model.mean, model.scale].some(list => list.length !== n)) throw new Error('fill, mean and scale must have one number for each input');
+    if (model.coef.length !== rows || model.intercept.length !== rows || model.coef.some(c => c.length !== n)) throw new Error('coef and intercept do not fit the inputs and classes');
+    if (model.kind === 'logistic' && model.classes.length !== 2) throw new Error('a logistic model has two classes');
+    if (model.all_classes && (model.kind !== 'softmax' || model.classes.some(name => !model.all_classes!.includes(name)))) throw new Error('all_classes must hold every class of a softmax model');
+    const withId = { ...model, id: createHash('sha256').update(text).digest('hex').slice(0, 12) };
+    // Examples that name the inputs are checked here. A head with its own raw material, such as a story or a pose, checks the others.
+    for (const [i, example] of model.examples.entries()) {
+        if (!example.raw) continue;
+        const gap = largestGap(chances(withId, example.raw), example.proba);
+        if (!(gap <= TOLERANCE)) throw new Error(`example ${i + 1} comes out differently (by ${gap})`);
+    }
+    return withId;
+}
+
+const text = z.string().min(1).max(80), count = z.int().min(0);
+const tablesFile = z.looseObject({
+    format: z.literal(1), head: z.literal('own-tables'), kind: z.literal('tables'), trained_on: z.string(),
+    progress: z.array(z.strictObject({ game: text, gameVersion: count, measure: text, pairs: count, icc: z.number(), error: z.number().min(0), practice: z.number() })),
+    age: z.array(z.strictObject({
+        game: text, gameVersion: count, measure: text, children: count, ages: z.tuple([z.number(), z.number()]), centre: z.number(), width: z.number().positive(),
+        mean: row.min(1).max(3), spread: row.min(1).max(2)
+    })),
+    maps: z.array(z.strictObject({ game: text, gameVersion: count, rounds: count, inputs: z.array(text).min(1), mean: row, scale: row, parts: z.array(row).min(1), kept: row })),
+    /** Worked examples of the comparison with children of the same age */
+    examples: z.array(z.strictObject({ game: text, gameVersion: count, measure: text, ageMonths: z.number(), value: z.number(), distance: z.number() }))
+});
+
+/** The tables of the models that learn from the platform's own play data. Checked like the other files: the examples must come out the same. */
+export function parseTables(text: string): Tables & { id: string } {
+    const { progress, age, maps, examples } = tablesFile.parse(JSON.parse(text));
+    if (maps.some(m => [m.mean, m.scale, ...m.parts].some(list => list.length !== m.inputs.length) || m.kept.length !== m.parts.length)) throw new Error('a map does not fit its inputs');
+    if (age.length && !examples.length) throw new Error('the comparison by age has no worked example');
+    for (const [i, example] of examples.entries()) {
+        const made = age.find(r => r.game === example.game && r.gameVersion === example.gameVersion && r.measure === example.measure);
+        const distance = made && ageDistance(made, example.ageMonths, example.value);
+        if (typeof distance !== 'number' || !(Math.abs(distance - example.distance) <= TOLERANCE)) throw new Error(`example ${i + 1} comes out differently`);
+    }
+    return { progress, age, maps, id: createHash('sha256').update(text).digest('hex').slice(0, 12) };
+}
+
+export type Shelf = { models: Portable[]; refused: { file: string; why: string }[]; folder: string; tables?: Tables & { id: string } };
+
+/** Every model file in the folder and the folders inside it. A file that cannot be trusted is left out and named. */
+export function readModels(folder = process.env.MODELS_DIR || 'models', madeUp = false): Shelf {
+    const shelf: Shelf = { models: [], refused: [], folder };
+    if (!existsSync(folder)) return shelf;
+    for (const name of readdirSync(folder, { recursive: true, encoding: 'utf8' }).sort()) {
+        if (!name.endsWith('.json')) continue;
+        try {
+            const text = readFileSync(join(folder, name), 'utf8');
+            const about = JSON.parse(text) as { kind?: string; simulated?: boolean } | null;
+            // The training code is tried out on made-up children. What it makes then must never reach a real child.
+            if (about?.simulated && !madeUp) throw new Error('made from made-up data, to test the training code only');
+            if (about?.kind === 'tables') {
+                if (shelf.tables) throw new Error('there is a file with tables already');
+                shelf.tables = parseTables(text);
+                continue;
+            }
+            const model = parseModel(text);
+            if (!(HEADS as readonly string[]).includes(model.head) && !model.head.startsWith('own-')) throw new Error(`unknown head "${model.head}"`);
+            shelf.models.push(model);
+        } catch (err) {
+            shelf.refused.push({ file: name, why: err instanceof z.ZodError ? 'not in the model file format' : (err as Error).message });
+        }
+    }
+    return shelf;
+}
+
+export const pick = (shelf: Shelf, head: string, fits: (m: Portable) => boolean = () => true) => shelf.models.filter(m => m.head === head && fits(m));
+
+/** The files that learned from the platform's own play data, as the app needs them. All empty until a training run has made them. */
+export function ownModels(shelf: Shelf): OwnModels {
+    const numbers = ({ id, variant, kind, inputs, fill, mean, scale, classes, all_classes, coef, intercept, cut, floor }: Portable) =>
+        ({ id, variant, kind, inputs, fill, mean, scale, classes, all_classes, coef, intercept, cut, floor });
+    const { progress = [], age = [], maps = [] } = shelf.tables ?? {};
+    return {
+        level: pick(shelf, 'own-level').map(numbers), pause: pick(shelf, 'own-break').map(numbers)[0] ?? null, checker: pick(shelf, 'own-round-checker').map(numbers)[0] ?? null,
+        tables: shelf.tables ? { progress, age, maps } : null
+    };
+}

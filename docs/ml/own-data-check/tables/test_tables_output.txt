@@ -1,0 +1,14 @@
+test_a_sitting_ends_after_half_an_hour_without_a_round (own_data.test_tables.Tables.test_a_sitting_ends_after_half_an_hour_without_a_round) ... ok
+test_age_takes_each_childs_first_own_measure_round (own_data.test_tables.Tables.test_age_takes_each_childs_first_own_measure_round) ... ok
+test_every_round_tells_whether_it_was_given_up (own_data.test_tables.Tables.test_every_round_tells_whether_it_was_given_up) ... ok
+test_levels_are_learned_from_finished_play_rounds_the_child_played_alone (own_data.test_tables.Tables.test_levels_are_learned_from_finished_play_rounds_the_child_played_alone) ... ok
+test_made_up_rows_are_marked_and_read_back (own_data.test_tables.Tables.test_made_up_rows_are_marked_and_read_back) ... ok
+test_pairs_are_the_first_measure_round_and_the_next_within_thirty_days (own_data.test_tables.Tables.test_pairs_are_the_first_measure_round_and_the_next_within_thirty_days) ... ok
+test_steadiness_matches_the_servers_sums (own_data.test_tables.Tables.test_steadiness_matches_the_servers_sums) ... ok
+test_the_limits_are_those_of_the_apps_rule (own_data.test_tables.Tables.test_the_limits_are_those_of_the_apps_rule) ... ok
+test_who_helped_is_learned_only_from_rounds_with_an_answer (own_data.test_tables.Tables.test_who_helped_is_learned_only_from_rounds_with_an_answer) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.034s
+
+OK

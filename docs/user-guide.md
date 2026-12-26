@@ -43,12 +43,15 @@ These are practice questions, not a tested screening tool. If something worries 
 
 ### Play the games
 
-There are 14 short games. **Play** gets easier or harder to suit the child. **Measure** is the same short round for every child, so your therapist can compare one round with the next.
+There are 16 short games. **Play** gets easier or harder to suit the child. **Measure** is the same short round for every child, so your therapist can compare one round with the next.
 
 - To stop, a grown-up answers a small sum.
 - After 8 rounds in a day the app suggests a break. A grown-up can allow more.
 - At the end, say whether someone helped the child. That matters to the therapist.
 - Without internet, rounds wait on the device and are sent later.
+- **Letter Detective** is a check of 32 short questions about letters and sounds, the same for every child.
+- **Move Along** shows a move to copy. If you agree to the camera, it follows 13 points of the body while your child copies. No picture is saved or sent.
+- After **Story Time**, you can type what your child said, word for word, under the round. It helps the therapist.
 
 **Calm Mode** (Account page) gives softer colours, less movement and no voice until you press the button, and moves the livelier games out of the way.
 
@@ -97,10 +100,21 @@ Your home page then lists your patients, with recordings waiting for review and 
 | Record a diagnosis | The child's page |
 | Agree or disagree with a result | The result |
 | Watch any game round again and read its numbers | Games, then Past rounds |
+| Read what the models noticed | The child's page, then Model notes |
 | Add practice lists, listen and mark | Speech and language |
 | Add goals and home activities | Therapy plan |
 | Plan visits, hold video visits, write notes for yourself or the family | Visits |
 | Record that you saw a guardian's ID | The child's page |
+
+### Model notes
+
+Six computer models read the games, recordings and typed stories and leave notes for you. The family does not see them.
+
+- They are **hints to check, never a diagnosis**. Each one says what it learned from and where it is weak.
+- The line at the top comes from speech, movement, touch and story only. **Attention and reading are advice only**: they are not accurate enough to count, so they add a remark at most.
+- A model gives no answer when it has too little to go on, and says why.
+- You can type a story you heard at a visit under Story on that page.
+
 
 The numbers from a game describe one round. They are not a score, they are not compared with other children, and they cannot show a condition.
 

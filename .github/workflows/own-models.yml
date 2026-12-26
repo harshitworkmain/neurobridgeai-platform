@@ -1,0 +1,54 @@
+# Trains the models that learn from the platform's own play data, on GitHub's machines and never on a person's computer.
+# It does nothing until the three settings below exist, and it makes no model that has too little data: see ml/own_data/gates.py.
+# What comes out is a folder to download. A person reads report.md and only then copies the folder `own` into the server's models folder.
+name: Train models from play data
+on:
+  schedule:
+    - cron: '0 2 * * 1' # Mondays, 02:00 UTC
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: own-models
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      # Repository secrets: the database as its owner, and the key that turns children into codes (the same one every time)
+      DATABASE_URL: ${{ secrets.RESEARCH_DATABASE_URL }}
+      RESEARCH_KEY: ${{ secrets.RESEARCH_KEY }}
+      # Repository variable: the ethics committee's approval number. Without an approval, nothing may be learned from children's data.
+      RESEARCH_APPROVAL: ${{ vars.RESEARCH_APPROVAL }}
+    steps:
+      - id: ready
+        run: |
+          if [ -n "$DATABASE_URL" ] && [ -n "$RESEARCH_KEY" ] && [ -n "$RESEARCH_APPROVAL" ]; then echo "yes=true" >> "$GITHUB_OUTPUT"
+          else echo "Not set up yet (RESEARCH_DATABASE_URL, RESEARCH_KEY, RESEARCH_APPROVAL), so nothing was done." >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/checkout@v4
+        if: steps.ready.outputs.yes
+      - uses: actions/setup-node@v4
+        if: steps.ready.outputs.yes
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        if: steps.ready.outputs.yes
+        with:
+          python-version: '3.12'
+      - name: Export, turn into numbers, train
+        if: steps.ready.outputs.yes
+        run: |
+          npm ci
+          pip install -r ml/own_data/requirements.txt
+          # Only families who agreed to research, without names, dates or free text. It stays on this machine, which is thrown away afterwards.
+          npm run research:export -- "$RUNNER_TEMP/export" "$RESEARCH_APPROVAL"
+          npm run research:features -- "$RUNNER_TEMP/export" "$RUNNER_TEMP/features"
+          cd ml && python -m own_data.train "$RUNNER_TEMP/features" "$RUNNER_TEMP/models"
+          cat "$RUNNER_TEMP/models/report.md" >> "$GITHUB_STEP_SUMMARY"
+      # Only numbers of fitted models and the report. No row of any child leaves the machine.
+      - uses: actions/upload-artifact@v4
+        if: steps.ready.outputs.yes
+        with:
+          name: own-models
+          path: ${{ runner.temp }}/models
+          retention-days: 30

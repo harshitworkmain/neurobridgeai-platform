@@ -58,3 +58,12 @@ playwright-report
 backups/
 exports/
 *.nbbackup
+
+# Trained model files and the browser's body tracker are fetched, never committed
+models/*
+!models/README.md
+ml/speech_service/gru.safetensors
+ml/speech_service/test/
+public/pose/
+__pycache__/
+*.pyc

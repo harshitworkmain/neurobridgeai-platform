@@ -11,7 +11,7 @@
 
 ## What it does
 
-- **Fourteen short games** that adapt to the child. Every round can be watched again by the therapist.
+- **Sixteen short games** that adapt to the child. Every round can be watched again by the therapist.
 - **Speech practice:** the therapist makes a list, the child records it, the therapist listens and marks it.
 - **Therapy plan** with goals and small things to do at home.
 - **Visits** in person, by phone or by video, with notes and email reminders.
@@ -57,7 +57,7 @@ npm run dev
 | [Architecture](docs/architecture.md) | How the parts fit together |
 | [Data model](docs/data-model.md) | What is stored, and for how long |
 | [Developer guide](docs/developer-guide.md) | Setting up, testing, extending, hosting |
-| [Machine learning](docs/ml/architecture.md) | Models, datasets and rules. No model is used in the app |
+| [Machine learning](docs/ml/architecture.md) | Models, datasets and rules. Six models give hints to professionals, never a diagnosis |
 | [Machine learning results](docs/ml/results.md) | Every training result so far |
 | [Safety](docs/safety/running.md) | Running it, [risks](docs/safety/risks.md) and the [plan for a data breach](docs/safety/breach-plan.md) |
 

@@ -61,7 +61,8 @@ export const en = {
         areaNames: { autism: 'Autism', speech: 'Speech and language', attention: 'Attention', learning: 'Learning', movement: 'Movement' }
     },
     tiles: {
-        games: 'Short games to play together. The therapist can watch each round again.', speech: 'Say words aloud, listen back, and send them to the therapist.', plan: 'Goals, and small things to do at home.', visits: 'Plan visits and read the notes shared with you.', report: 'One page to print or show to a doctor.'
+        games: 'Short games to play together. The therapist can watch each round again.', speech: 'Say words aloud, listen back, and send them to the therapist.', plan: 'Goals, and small things to do at home.', visits: 'Plan visits and read the notes shared with you.', report: 'One page to print or show to a doctor.',
+        models: 'What the computer models noticed in the games, recordings and stories. Hints for you to check, never a diagnosis. The family does not see them.'
     },
     advice: {
         urgent: 'Please see a clinician', monitor: 'Talk to a clinician', routine: 'No concerns in these answers', incomplete: 'Not enough answers',
@@ -102,7 +103,7 @@ export const en = {
             'speech therapy': 'speech therapy', 'a voice recording': 'a voice recording', speech_histories: 'the speech background', speech_targets: 'a practice list', speech_recordings: 'a voice recording', speech_marks: 'a mark',
             'therapy plan': 'the therapy plan', appointments: 'visits', goals: 'a goal', activities: 'an activity', activity_logs: 'home practice', visit_notes: 'a visit note',
             games: 'game rounds', game_sessions: 'a game round', guardians: 'the family', care_links: 'access', child_packs: 'an area', diagnoses: 'a diagnosis',
-            timeline: 'the timeline', result_reviews: 'a sign-off', guardian_checks: 'an ID check', research: 'results for research'
+            timeline: 'the timeline', result_reviews: 'a sign-off', guardian_checks: 'an ID check', research: 'results for research', story_texts: 'a typed story', stories: 'typed stories', 'model notes': 'the model notes'
         }
     },
     clinic: {
@@ -112,22 +113,23 @@ export const en = {
     calm: { section: 'Sound and movement', title: 'Calm Mode', text: 'Softer colours, less movement, and no voice until you press the button.', lively: 'Livelier games', wasOn: 'Calm Mode was on' },
     games: {
         title: 'Games', choose: 'Choose a game', history: 'Past rounds', noHistory: 'No rounds yet.', notScore: 'These numbers describe one round. They are not a test result and cannot show a condition.',
-        names: { memory: 'Memory Match', day: 'Day Builder', bubbles: 'Bubble Pop', stars: 'Star Catcher', listen: 'Listen and Find', story: 'Story Time', look: 'Look Where?', copy: 'Copy Cat', switch: 'Switch It', rhyme: 'Rhyme Train', names: 'Quick Names', trace: 'Trace Trail', garden: 'Grow a Flower', mirror: 'Face Mirror' },
+        names: { memory: 'Memory Match', day: 'Day Builder', bubbles: 'Bubble Pop', stars: 'Star Catcher', listen: 'Listen and Find', story: 'Story Time', look: 'Look Where?', copy: 'Copy Cat', switch: 'Switch It', rhyme: 'Rhyme Train', names: 'Quick Names', trace: 'Trace Trail', garden: 'Grow a Flower', mirror: 'Face Mirror', letters: 'Letter Detective', moves: 'Move Along' },
         how: {
             memory: 'Look at the pictures. When they hide, find the two that are the same.', day: 'Touch what happens first in the day, then what comes next.',
             bubbles: 'Touch the bubbles to pop them.', stars: 'Touch when you see a star. Do not touch the cloud.', listen: 'Listen, then touch the right shape.',
             story: 'Listen to the story, then tell it yourself. A grown-up marks the parts.', look: 'What is the face looking at? Touch it.', copy: 'Watch the move, then do the same. A grown-up marks it.',
             switch: 'Put each shape in the right box. Watch out, the rule changes!', rhyme: 'Listen to the word, then touch the one whose sound matches.', names: 'Say the name of every picture, as fast as you can. A grown-up marks it.', trace: 'Start at the green dot and follow the path with your finger.',
-            garden: 'Touch the seed and keep holding until the flower opens.', mirror: 'Look at the face and make the same one. There is no right or wrong.'
+            garden: 'Touch the seed and keep holding until the flower opens.', mirror: 'Look at the face and make the same one. There is no right or wrong.',
+            letters: 'Find, fix and build letters and words before the time runs out.', moves: 'Watch the move, then do the same with your whole body. A grown-up marks it.'
         },
-        skills: { memory: 'Remembering', day: 'Order of the day', bubbles: 'Aiming', stars: 'Waiting, then acting', listen: 'Listening', story: 'Telling a story', look: 'Following eyes', copy: 'Copying moves', switch: 'Changing rules', rhyme: 'Sounds in words', names: 'Naming things', trace: 'Finger control', garden: 'Patience', mirror: 'Faces and feelings' },
+        skills: { memory: 'Remembering', day: 'Order of the day', bubbles: 'Aiming', stars: 'Waiting, then acting', listen: 'Listening', story: 'Telling a story', look: 'Following eyes', copy: 'Copying moves', switch: 'Changing rules', rhyme: 'Sounds in words', names: 'Naming things', trace: 'Finger control', garden: 'Patience', mirror: 'Faces and feelings', letters: 'Letters and words', moves: 'Whole-body moves' },
         play: 'Play', measure: 'Measure', playText: 'Gets easier or harder to suit the child.', measureText: 'The same short round for every child, so rounds can be compared.',
         start: 'Start', stop: 'Stop', stopTitle: 'Stop the game?', stopText: 'Grown-ups: type the answer to stop.', sum: 'What is {{a}} + {{b}}?', goOn: 'Keep playing',
         wellDone: 'All done!', helped: 'Did someone help the child?', yes: 'Yes', no: 'No', again: 'Play again', toGames: 'Back to the games', saved: 'Saved.', waiting: 'Saved on this device. It will be sent when the internet is back.',
-        enough: 'That is a lot of rounds for one day. A break may be a good idea.', breakTitle: 'Time for a break', breakText: 'You played a lot today. The games will be here tomorrow.', more: 'Grown-ups: play more today', moreText: 'Type the answer to allow more rounds today.', allow: 'Allow', needsConsent: 'The family must first agree to storing answers.',
+        enough: 'That is a lot of rounds for one day. A break may be a good idea.', breakTitle: 'Time for a break', breakText: 'You played a lot today. The games will be here tomorrow.', restText: 'This looks like a good moment for a break. The games will be here later.', more: 'Grown-ups: play more today', moreText: 'Type the answer to allow more rounds today.', allow: 'Allow', needsConsent: 'The family must first agree to storing answers.',
         numbers: 'What happened', round: '{{game}}, level {{level}}', watch: 'Watch', replay: 'Replay', playReplay: 'Play', pause: 'Pause', time: 'Time', seconds: '{{n}} seconds',
         ends: { finished: 'Finished', stopped: 'Stopped early', idle: 'Ended after a long pause', closed: 'The page was closed' },
-        reasons: { more: 'one step on after a finished round', first: 'first round', easy: 'last round was easy', hard: 'last round was hard', right: 'last round was about right', top: 'highest level', bottom: 'lowest level', 'not-finished': 'last round was not finished', offline: 'last round not available', measure: 'same for every child' },
+        reasons: { more: 'one step on after a finished round', first: 'first round', easy: 'last round was easy', hard: 'last round was hard', right: 'last round was about right', top: 'highest level', bottom: 'lowest level', 'not-finished': 'last round was not finished', offline: 'last round not available', measure: 'same for every child', model: 'proposed by a model that learned from play here' },
         byChance: 'Tried a nearby level by chance instead of level {{level}}',
         level: 'Level {{level}} ({{reason}})', helpedYes: 'Someone helped', helpedNo: 'Played alone', helpedUnknown: 'Help not recorded',
         card: 'Card {{n}}', dayPlaced: 'The day so far', bubbleBoard: 'Bubbles', starBoard: 'Touch when a star appears',
@@ -144,6 +146,18 @@ export const en = {
         storyNext: 'Next', storyTell: 'Now you tell it', storyYourTurn: 'Now you tell the story!', storyAdult: 'Grown-ups: touch each part when the child tells it. Other words with the same meaning are fine.', storyDone: 'Story finished',
         seed: 'Seed. Touch and hold', feelings: { happy: 'Happy', sad: 'Sad', surprised: 'Surprised', calm: 'Calm', angry: 'Angry', scared: 'Scared', sleepy: 'Sleepy', silly: 'Silly' }, showMe: 'Show my face too', yourFace: 'Your face', nextFace: 'Next',
         mirrorNote: 'The camera is only a mirror. No picture is saved or sent.', noCamera: 'We cannot use the camera. You can play without it.',
+        letters: {
+            question: 'Question {{n}} of {{of}}', english: 'The letters and words are in English.', timeLeft: 'Time left', soFar: 'Your answer so far',
+            how: {
+                letterNames: 'Listen. Touch every letter you hear.', syllables: 'Listen. Touch every one that sounds like it.', words: 'Listen. Touch every word you hear.', visual: 'Touch every one that looks the same.',
+                madeUp: 'Listen to the made-up word. Touch every one that matches.', fixLetter: 'One letter in this word is wrong. Touch it.', findError: 'One word is wrong. Touch it.',
+                rearrange: 'Touch the parts in the right order.', memory: 'Remember the letters. When they hide, touch them in the same order.', dictation: 'Listen. Spell the word, letter by letter.'
+            }
+        },
+        moveNames: { armSwing: 'Swing your arms', bodySwing: 'Sway from side to side', chest: 'Open your arms wide', squat: 'Squat down', clap: 'Clap your hands', frog: 'Crouch like a frog', tree: 'Stand like a tree', twist: 'Twist your body' },
+        movesSeen: 'What the camera followed', yourBody: 'You, in the camera', movesCamera: 'Turn the camera on', movesCameraOn: 'The camera follows 13 points of the body. No picture is saved or sent.',
+        movesNote: 'With the camera on, the app can follow the move too. Only 13 points of the body are saved, never a picture.', noTracker: 'This device cannot follow the body. You can play without the camera.',
+        storyType: 'Type what the child said', storyTypeText: 'Type the story word for word, in the child’s own words. A model then describes its parts for the child’s professionals.', storyLanguage: 'Language of the story', storyWords: 'The story', storySave: 'Save the story', storySaved: 'Saved.', storyTyped: 'Stories typed so far: {{n}}',
         measures: {
             pairsFound: 'Pairs found', pairs: 'Pairs', turns: 'Turns', avoidableMistakes: 'Missed a pair already seen', firstTapMs: 'Time to first touch (ms)',
             steps: 'Steps', rightFirstTry: 'Right at first try', wrongTaps: 'Wrong touches', hints: 'Hints shown', longestStepMs: 'Longest step (ms)',
@@ -156,7 +170,8 @@ export const en = {
             pictures: 'Pictures', namedWrong: 'Named wrong or missed', namingMs: 'Time to name all (ms)', picturesAMinute: 'Pictures a minute',
             movesShown: 'Turns', copied: 'Copied', partly: 'Partly copied', movesInARow: 'Moves in a row', meanStartMs: 'Average time to start (ms)', words: 'Words answered',
             storyParts: 'Parts of the story', partsTold: 'Parts told', partsInOrder: 'Parts told in order', tellingMs: 'Time spent telling (ms)',
-            flowersGrown: 'Flowers grown', flowers: 'Flowers', holdMs: 'Time to hold each (ms)', letGoEarly: 'Let go too early', facesTried: 'Faces tried', sawThemselves: 'Camera used as a mirror (1 = yes)'
+            flowersGrown: 'Flowers grown', flowers: 'Flowers', holdMs: 'Time to hold each (ms)', letGoEarly: 'Let go too early', facesTried: 'Faces tried', sawThemselves: 'Camera used as a mirror (1 = yes)',
+            questionsDone: 'Questions done', touches: 'Touches', wrong: 'Wrong', secondsEach: 'Seconds for each question', differentMoves: 'Different moves', movesFollowed: 'Moves followed by the camera'
         }
     },
     speech: {
@@ -249,6 +264,44 @@ export const en = {
                 missing: ['A tested parent questionnaire, with permission to use it.', 'Exercises chosen by an occupational therapist.', 'A specialist’s approval.']
             }
         }
+    },
+    own: {
+        note: 'The small lines compare this round with other children and with this child’s first Measure round. They come from models that learned from play on this platform. They are hints to check, not results.',
+        age: 'Higher than for {{n}} of 100 children of this age here',
+        change: { more: 'Clearly higher than in the first Measure round', less: 'Clearly lower than in the first Measure round', same: 'About the same as in the first Measure round: within a child’s usual ups and downs' },
+        maybeHelped: 'A model thinks someone may have helped'
+    },
+    models: {
+        tab: 'Model notes', title: 'Model notes', open: 'Open the model notes', text: 'Computer models read the games, recordings and stories, and write down what they notice. This is not a diagnosis, and no specialist has checked these models. Only this child’s professionals see this page.',
+        overall: 'Overall', levels: { look: 'Something stands out. Look first at: {{heads}}.', watch: 'Something small stands out in: {{heads}}.', nothing: 'Nothing stands out so far.', unknown: 'The models have nothing to go on yet.' },
+        also: 'Advice only: {{heads}} also stood out. It does not change the line above.', and: ', ',
+        heads: { speech: 'Speech sounds', movement: 'Copying moves', touch: 'Touch', story: 'Story telling', attention: 'Attention', dyslexia: 'Reading' },
+        from: {
+            speech: 'From voice recordings of English words and sentences.', movement: 'From Move Along, with the camera on.', touch: 'From Bubble Pop and Trace Trail on a phone or tablet.',
+            story: 'From stories typed in English.', attention: 'From Star Catcher, beside other children on this platform at the same level.', dyslexia: 'From Letter Detective.'
+        },
+        limits: {
+            speech: 'Trained on children and adults in China reading English sentences aloud, not on children in speech therapy. About one of four sounds it points to is really wrong. It helps a therapist choose what to listen to first, and is never a mark.', movement: 'Trained on one study of 32 children in therapy, filmed by a camera in the room. It has never been tried on this app’s camera.',
+            touch: 'Learned from children of 3 to 6 years and from adults. It tells a young child’s hand from an adult’s, and says nothing about skill or about older children. From taps alone it is right about three times in four.', story: 'Trained on 413 children in the USA telling one picture story. A draft for a person to check.',
+            attention: 'On a new study it was no better than a guess, so it counts for very little.', dyslexia: 'Trained on Spanish-speaking children of 7 to 17 years playing a Spanish game, where it was right for about three children in four. The English questions here have never been tested.'
+        },
+        advisory: 'Advice only', advisoryText: 'This model is less exact, so it never sets the overall line. It can only add a remark.', notReady: 'This server has no model for this yet.',
+        signals: { clear: 'Stands out', some: 'Stands out a little', none: 'Nothing stands out', unknown: 'Nothing to go on yet' }, remark: 'The {{head}} model also noticed something, which can colour this.',
+        facts: {
+            touch: 'In {{flagged}} of the last {{notes}} rounds the touch looked like an adult’s hand. A grown-up may have played or helped.', speech: 'Sounds to listen to first: {{sounds}}.', speechNone: 'No sound stood out in the last {{notes}} recordings.',
+            story: 'The newest story seems to miss: {{parts}}.', storyNone: 'The newest story seems to have every part.', movement: 'In {{other}} of {{moves}} moves the camera saw another move than the one asked.',
+            attention: 'In {{above}} of the last {{notes}} rounds the answers were less steady than those of most children at the same level.', dyslexiaYes: 'The newest round looked like the rounds of children with dyslexia in the study.', dyslexiaNo: 'The newest round did not look unusual.'
+        },
+        notes: 'Latest notes', none: 'No notes yet.', trained: 'Model: {{model}}', waiting: 'Waiting until enough children have played this level',
+        reasons: {
+            no_model: 'No model for this on the server', not_touch: 'Not played on a touch screen', too_few: 'Too little to go on', not_finished: 'Not finished in Measure mode', language: 'Only English can be read',
+            too_short: 'The story is too short', no_camera: 'The camera did not follow the body', helped: 'Someone helped the child', no_service: 'The speech model is not running', age: 'The model learned only from children of 7 to 17 years'
+        },
+        lines: {
+            touch: 'Adult’s hand: {{percent}}% chance (cut-off {{cut}}%)', attention: 'Score {{percent}}% (cut-off {{cut}}%), beside {{rounds}} rounds of {{children}} children', dyslexia: 'Chance {{percent}}% (cut-off {{cut}}%). {{right}} right and {{wrong}} wrong touches.',
+            story: '{{words}} words. Found: {{found}}. Not found: {{missing}}.', movement: '{{matched}} of {{followed}} moves seen as asked', speech: '{{flagged}} of {{sounds}} sounds to listen to. {{list}}', nothing: 'none'
+        },
+        parts: { Char: 'Character', Sett: 'Setting', IE: 'Problem', Plan: 'Plan', Act: 'Action', Con: 'Ending', ENP: 'Describing phrases' }, addStory: 'Add a story'
     },
     account: {
         title: 'Account', yourCode: 'Your code', codeText: 'Give this to a family or clinic that wants to add you.', reminders: 'Reminders',

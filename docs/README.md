@@ -7,7 +7,9 @@
 | [architecture.md](architecture.md) | How the parts fit together and how records are protected |
 | [data-model.md](data-model.md) | Every table, consent and export file |
 | [developer-guide.md](developer-guide.md) | Setting up, testing, adding a route, a table or a game |
-| [ml/architecture.md](ml/architecture.md) | The planned models, datasets and rules |
+| [ml/architecture.md](ml/architecture.md) | The models, how they run in the app, datasets and rules |
+| [ml/own-data.md](ml/own-data.md) | The models that will learn from play on the platform itself |
+| [ml/own-data-check/README.md](ml/own-data-check/README.md) | The check of those models on made-up children |
 | [ml/results.md](ml/results.md) | Every training result, with the figures and tables for the paper |
 | [ml/attention/report.md](ml/attention/report.md) | The attention tournament in full |
 | [ml/touch/report.md](ml/touch/report.md) | The touch tournament in full |
@@ -20,6 +22,8 @@
 | [ml/round-2/touch-child-or-adult/report.md](ml/round-2/touch-child-or-adult/report.md) | Round two: child or adult, from touch |
 | [ml/round-2/dyslexia-games/report.md](ml/round-2/dyslexia-games/report.md) | Round two: dyslexia, from language games |
 | [ml/round-2/attention-eeg/report.md](ml/round-2/attention-eeg/report.md) | Round two: attention, from EEG (paper only) |
+| [ml/round-3/dyslexia-tablet/report.md](ml/round-3/dyslexia-tablet/report.md) | Round three: dyslexia, from games on a tablet |
+| [ml/round-3/gaze-webcam/report.md](ml/round-3/gaze-webcam/report.md) | Round three: where someone looks, from an ordinary camera |
 | [openapi.json](openapi.json) | The API, made from the code |
 | [safety/running.md](safety/running.md) | Backups, monitoring, exports, and the list to finish before real families |
 | [safety/risks.md](safety/risks.md) | What can go wrong and what is built against it |

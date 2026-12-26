@@ -1,0 +1,8 @@
+model,gap_low,gap_high
+Ridge on eye and head measures,0.088,0.1931
+Gradient boosting on measures,0.1113,0.2321
+Small neural network on measures,0.1986,0.3084
+Ridge on image-network features,0.2802,0.4217
+Small CNN on the eyes,-0.0044,0.0837
+Three-stream CNN (eyes and face),0.0254,0.1175
+Blend of two,0.0,0.0

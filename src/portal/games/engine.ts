@@ -19,7 +19,7 @@ export const press = (answer: (event: Touch) => void) => ({
 export type ViewProps<S> = { state: S; now: number; act: Act; replay: boolean };
 
 export type Game<S> = {
-    key: 'memory' | 'day' | 'bubbles' | 'stars' | 'listen' | 'story' | 'look' | 'copy' | 'switch' | 'rhyme' | 'names' | 'trace' | 'garden' | 'mirror';
+    key: 'memory' | 'day' | 'bubbles' | 'stars' | 'listen' | 'story' | 'look' | 'copy' | 'switch' | 'rhyme' | 'names' | 'trace' | 'garden' | 'mirror' | 'letters' | 'moves';
     /** Raise this whenever a change could alter a result */
     version: number;
     /** The level every child gets in Measure mode */
@@ -43,7 +43,12 @@ export type Game<S> = {
     lively?: boolean;
     /** Practice that the app cannot judge, so it has no Measure mode and no right or wrong */
     unscored?: boolean;
+    /** A check that is the same for every child, so it has no Play mode */
+    measureOnly?: boolean;
 };
+
+/** A game's rules without its picture. The server reads rounds with these. */
+export type Logic<S> = Omit<Game<S>, 'View'>;
 
 /** The same seed always gives the same numbers (mulberry32). */
 export function randomFrom(seed: number) {
@@ -72,7 +77,7 @@ export function spread(list: number[]) {
 }
 
 /** Every event up to a moment gives the picture at that moment. */
-export function stateAt<S>(game: Game<S>, seed: number, level: number, events: GameEvent[], now = Infinity): S {
+export function stateAt<S>(game: Pick<Game<S>, 'start' | 'apply'>, seed: number, level: number, events: GameEvent[], now = Infinity): S {
     let state = game.start(seed, level);
     for (const event of events) {
         if (event.t > now) break;
@@ -91,7 +96,7 @@ export function nextLevel(last?: { level: number; success: number; finished: boo
     return { level: last.level, levelReason: 'right' };
 }
 
-const CHANCE_SHARE = 0.1;
+export const CHANCE_SHARE = 0.1;
 export type Chosen = { level: number; levelReason: string; ruleLevel: number; levelByChance: boolean; levelProbability: number };
 /**
  * In a tenth of the Play rounds chance picks between the rule's level and its neighbours. Without that, nobody could ever learn

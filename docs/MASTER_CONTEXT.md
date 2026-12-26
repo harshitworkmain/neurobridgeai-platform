@@ -18,7 +18,7 @@ One place where families in India, their therapists and their clinics can plan t
 | Old demo at `/` | Kept for showing. To be switched off or moved before real families join |
 | Attention, learning, movement | Locked drafts until a specialist approves them |
 | Questions, consent texts, stories, rhymes, Hindi | Drafts. No clinician, lawyer or language expert has reviewed them |
-| Machine learning | Six tournaments done: attention, touch, dyslexia reading, story, speech sounds, movement. Five more done in round two. Speech on children in therapy not tested. No model in the app |
+| Machine learning | Three rounds of tournaments done. All six heads now run in the app as hints for professionals: speech, movement, touch and story count for the summary, attention and dyslexia are advice only. Not tested on children in therapy. Models that learn from the platform's own play are written, not trained |
 | Real users | None |
 | Clinic or hospital partner | None |
 
@@ -26,8 +26,8 @@ One place where families in India, their therapists and their clinics can plan t
 
 | For | Features |
 |---|---|
-| Families | Add a child, decide each consent, answer ten questions, play 14 games, practise speech, follow a therapy plan, plan visits, video visits, email reminders, timeline, summary to print or send to a hospital (FHIR R4), share with professionals, see who opened the record, delete the record |
-| Clinicians and therapists | Patient list with recordings to review, diagnoses with ICD-11 codes, sign-off on results, replay of every game round, practice lists and marks, goals and activities, visit notes, record of ID checks |
+| Families | Add a child, decide each consent, answer ten questions, play 16 games, type what the child said in Story Time, practise speech, follow a therapy plan, plan visits, video visits, email reminders, timeline, summary to print or send to a hospital (FHIR R4), share with professionals, see who opened the record, delete the record |
+| Clinicians and therapists | Patient list with recordings to review, diagnoses with ICD-11 codes, sign-off on results, replay of every game round, model notes (what six models noticed, as hints to check), practice lists and marks, goals and activities, visit notes, record of ID checks |
 | Clinic admins | Add and remove staff |
 | Moderators | Approve or hide community posts |
 | Platform owner | Make clinics, choose moderators, encrypted backups, research export, repeat-test numbers |
@@ -54,8 +54,12 @@ Every touch is saved with its time, so a round can be replayed exactly. **Play**
 | `trace` | Trace Trail | Finger control | Distance from the path, finger lifted, speed and its unevenness |
 | `garden` | Grow a Flower | Patience | Flowers grown, let go too early, time to start |
 | `mirror` | Face Mirror | Faces and feelings | Faces tried. No right or wrong, no Measure mode, and no picture is saved |
+| `letters` | Letter Detective | Letters and sounds | Questions done, touches, right, wrong. A check of 32 questions, Measure mode only |
+| `moves` | Move Along | Copying whole-body moves | Copied, partly copied, moves the camera followed. A grown-up marks it. The camera is optional and saves 13 body points, never a picture |
 
 **Choosing a level in Play:** 85% right or more goes up one, under 50% goes down one, anything else stays. In 10% of eligible rounds chance picks between that level and its neighbours. The rule's level, the level used and its probability are saved. It never happens in Measure, in a first round or after an unfinished one.
+
+Once a model has learned from play on this platform and passed its check, it proposes the level in place of the rule, and another may suggest a break. Neither exists yet: see [ml/own-data.md](ml/own-data.md).
 
 **No game number has been shown to measure a skill reliably yet.** `npm run research:repeat` will test how steady each one is when a child plays again within 30 days.
 
@@ -80,17 +84,18 @@ React 19, Vite 7, Tailwind 4, Express 5, Drizzle, Zod, Node 22.18 or newer. Deta
 
 ## Data
 
-33 tables in the schema `app`: people, consents, areas, answers, games, speech, plan, visits, community and an audit log. Each is explained in [data-model.md](data-model.md).
+35 tables in the schema `app`: people, consents, areas, answers, games, typed stories, speech, model notes, plan, visits, community and an audit log. Each is explained in [data-model.md](data-model.md).
 
 - Names are kept apart from everything else, and only the birth month is stored.
 - Sounds are deleted after 180 days. A deleted record is gone after 14 days.
-- The research export (format 2) leaves out names, dates, typed words and sounds, and keeps each family in either training or testing for good.
+- The research export (format 3) leaves out names, dates, typed words and sounds, and keeps each family in either training or testing for good.
 
 ## Security and privacy
 
 - A professional needs two-step sign-in, the family's open link, a current clinic role and consent to care, all at once.
 - The family sees who opened the record.
-- The page may load only its own code and talk only to our server and the sign-in service.
+- The page may load only its own code and talk only to our server and the sign-in service. The body tracker for Move Along runs in the page, so no camera picture leaves the device.
+- Model notes are written only by the server's own job and read only by professionals linked to the child. Notes from speech need the family's consent to voice, notes from movement their consent to the camera.
 - Unsent rounds and half-filled forms are encrypted on the device.
 - Backups are encrypted and checked by restoring them.
 - Automatic tests call every route as every kind of person and try the same against the database directly.
@@ -101,7 +106,11 @@ React 19, Vite 7, Tailwind 4, Express 5, Drizzle, Zod, Node 22.18 or newer. Deta
 
 A tournament for each skill: several model families get the same data and split, and one winner serves that skill, if it also works on a study it has never seen. Attention was run first and no model passed. Touch was second, and its winner is not exact enough to use. Dyslexia reading was third, for research only. Story was fourth: its winner was level with the simple models on new children, and the app has no typed transcripts to score. Speech sounds were fifth: the winner held up on new speakers and new children, and is the best candidate for the app, but only to help a therapist. Movement was sixth: its winner names the activity, not how well it was done. The speech test on children in therapy, with PERCEPT-R, is still to run.
 
-A second round asked sharper questions, with a target of 90% macro accuracy (the average of the share of each class named correctly). Speech, movement and touch reached it on their locked tests. Dyslexia from language games and ADHD from EEG did not. No winner has yet held up on a second study, so none is in the app.
+A second round asked sharper questions, with a target of 90% macro accuracy (the average of the share of each class named correctly). Speech, movement and touch reached it on their locked tests. Dyslexia from language games and ADHD from EEG did not. No winner has yet held up on a second study.
+
+A third round looked for what the platform lacked: a dyslexia model for tablets (75% on new children, under the 80% minimum) and eye tracking with an ordinary camera (76% on new people, under the minimum, not in the app).
+
+**Since 27 December 2026 all six heads run in the app,** as hints for a child's professionals and never for the family. Speech, movement, touch and story can set the one-line summary. Attention and dyslexia are advice only, because their accuracy is low. Each note says what the model learned from and where it is weak. How each head gets its input is in [ml/architecture.md](ml/architecture.md#how-the-heads-run-in-the-platform).
 
 | Speech dataset | Speakers | Recordings | Hours |
 |---|---|---|---|
@@ -116,7 +125,7 @@ Only public datasets are used, because there is no clinic partner. The paper wou
 
 ### Models
 
-**No model is in the app.** The speech model is the closest, as a help for therapists. It is not ready to judge a child's speech.
+**The six heads are in the app as hints for professionals. None is ready to judge a child,** and the numbers below are why.
 
 Attention tournament, 25 December 2026: can reaction times and mistakes tell children with an ADHD label from children without one? Five models were compared, and logistic regression won because close scores go to the simpler model.
 
@@ -195,15 +204,15 @@ Round two, 26 December 2026, by macro accuracy, where guessing between two class
 
 Every model, figure and table is in [ml/results.md](ml/results.md).
 
-### Software, measured on 25 December 2026
+### Software, measured on 27 December 2026
 
 | What | Result |
 |---|---|
-| Server tests (46 unit, 45 database, 38 API) | 129 of 129 passed |
-| Browser tests of the signed-in app, on desktop and phone, with automatic accessibility checks (WCAG 2.2 AA) | 56 of 56 passed |
-| Browser tests of the old demo | 25 of 25 passed |
-| API routes, each called as every kind of person | 63 |
-| Tables, each with access rules | 33 |
+| Server tests (79 unit, 47 database, 45 API) | 171 of 171 passed |
+| Browser tests of the signed-in app, on desktop and phone, with automatic accessibility checks (WCAG 2.2 AA) | 60 of 60 passed, on the cloud machine with Chromium 159 |
+| Browser tests of the old demo | 25 of 25 passed on 25 December. Not run again since |
+| API routes, each called as every kind of person | 67 |
+| Tables, each with access rules | 35 |
 | Test restore of the development database | 169 rows came back the same. There were no recordings to restore |
 
 These numbers say the software does what it was built to do. They say nothing about whether it helps children.
@@ -225,11 +234,15 @@ These numbers say the software does what it was built to do. They say nothing ab
 | Public datasets only | There is no clinic or hospital partner |
 | One model per skill, no "disorder score" | No public data supports such a score |
 | No ADHD score, risk or label in the app | The attention models failed on a new study, and EEG reached only 70% on new children |
+| Attention and dyslexia are advice only | Pranay's decision of 26 December 2026: their accuracy is low, so they may add a remark to the other heads and the summary and never raise it alone |
+| Model notes go to professionals, not families | A hint from a weak model needs someone who can check it |
+| The trained files stay out of the repository | Several come from data that may not be passed on, and a file is checked against its own worked examples when the server starts |
+| Play-data models are trained on the cloud, by schedule, and held back unless they pass a check | No training on a personal computer, and a model no better than the hand-written rule should not replace it |
 | No "touch age" in the app | The touch models guess the age group right only about half the time |
-| No dyslexia score or label in the app | One winner needs an eye tracker. The other uses Spanish games and falls to 57% on tablets |
+| No dyslexia score or label in the app | One winner needs an eye tracker. The others learned from Spanish-speaking children and are right about three times in four |
 | No language disorder score or label in the app | The story data has no diagnosis, and the model agreed with the rater less than a second human did |
 | No model tells a child that a sound was wrong | Only 24% of the first speech model's flags on children were right, and 20% of the second's |
-| The movement models stay in research | Their data is treated as non-commercial, and they name the activity or the move, not how well it was done |
+| The movement model is for research and demo only | Its data is treated as non-commercial, and it names the move, not how well it was done |
 | The child-or-adult touch model may only flag a round | It knows who is probably playing, not what a child can do |
 | Voices stay out of research exports | A voice can identify a child, so families would be asked again |
 
@@ -245,7 +258,7 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 **For research:** an ethics committee's approval, and a study of how steady the game numbers are.
 
-**For machine learning:** a review of the results of both rounds, then a free PhonBank login through a faculty adviser for PERCEPT-R, which has children in speech therapy. The first check there is that no person sits on two sides of the split.
+**For machine learning:** try Move Along with a real camera and the speech service with real children's recordings, real play data before any play-data model can be trained, a review of the results of all rounds, then a free PhonBank login through a faculty adviser for PERCEPT-R, which has children in speech therapy. The first check there is that no person sits on two sides of the split.
 
 ## Words to use
 
@@ -261,6 +274,8 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 | Date | What changed |
 |---|---|
+| 27 December 2026 | The check of the play-data models on made-up children is saved in `docs/ml/own-data-check/`, and the results page lists round three and which model each head uses. Browser tests are silent: they no longer read the games aloud on the machine they run on |
+| 27 December 2026 | All six heads run in the app as hints for professionals, with attention and dyslexia advisory only. Two new games (Letter Detective, Move Along), typed stories, the Model notes page, a speech scoring service. Round three added (dyslexia on tablets, camera eye tracking). The models that learn from the platform's own play, their checks and a scheduled cloud run are written and tested on made-up children |
 | 26 December 2026 | Second round of five tournaments added with reports, figures and tables: speech in context, named moves, child or adult, dyslexia games, EEG. None is used in the app |
 | 26 December 2026 | Speech sounds and movement tournaments run and their reports, figures and tables added. Neither is used in the app |
 | 26 December 2026 | Story tournament (run on 25 December) added with its report, figures and tables. Not used in the app |

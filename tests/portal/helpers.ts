@@ -1,5 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test, type Browser, type Page } from '@playwright/test';
+import { expect, test, type Browser, type Page } from '../support/quiet.ts';
 
 const PASSWORD = 'made-up-test-words';
 let count = 0;
@@ -40,11 +40,11 @@ export async function secondStep(page: Page) {
     await page.getByLabel('6-digit code').fill('123456');
     await page.getByRole('button', { name: 'Confirm' }).click();
 }
-export async function addChild(page: Page, name: string) {
+export async function addChild(page: Page, name: string, born = '2022-05-17') {
     await page.getByRole('link', { name: 'Add a child' }).click();
     await page.getByLabel('Child’s first name').fill(name);
     await page.getByRole('button', { name: 'Next' }).click();
-    await page.getByLabel('Date of birth').fill('2022-05-17');
+    await page.getByLabel('Date of birth').fill(born);
     await page.getByRole('button', { name: 'Next' }).click();
     await page.getByLabel('Mother').check();
     await page.getByRole('button', { name: 'Next' }).click();

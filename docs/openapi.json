@@ -1383,7 +1383,9 @@
                       "names",
                       "trace",
                       "garden",
-                      "mirror"
+                      "mirror",
+                      "letters",
+                      "moves"
                     ]
                   },
                   "gameVersion": {
@@ -1431,6 +1433,17 @@
                         "type": "number",
                         "exclusiveMinimum": 0,
                         "maximum": 1
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "levelModel": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 80
                       },
                       {
                         "type": "null"
@@ -1677,7 +1690,9 @@
                         "names",
                         "trace",
                         "garden",
-                        "mirror"
+                        "mirror",
+                        "letters",
+                        "moves"
                       ]
                     }
                   },
@@ -1700,7 +1715,9 @@
                         "names",
                         "trace",
                         "garden",
-                        "mirror"
+                        "mirror",
+                        "letters",
+                        "moves"
                       ]
                     }
                   },
@@ -1730,7 +1747,9 @@
                           "names",
                           "trace",
                           "garden",
-                          "mirror"
+                          "mirror",
+                          "letters",
+                          "moves"
                         ]
                       },
                       {
@@ -2260,6 +2279,181 @@
           },
           "404": {
             "description": "Not there, or not for this person: the answer is the same"
+          }
+        }
+      }
+    },
+    "/children/{childId}/stories": {
+      "get": {
+        "tags": [
+          "stories"
+        ],
+        "description": "The family sees in its access log that someone opened: stories.",
+        "parameters": [
+          {
+            "name": "childId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Done"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Not allowed"
+          },
+          "404": {
+            "description": "Not there, or not for this person: the answer is the same"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "stories"
+        ],
+        "parameters": [
+          {
+            "name": "childId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                  },
+                  "sessionId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "recordingId": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "format": "uuid",
+                        "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "language": {
+                    "type": "string",
+                    "pattern": "^[a-z]{2,3}$"
+                  },
+                  "body": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 6000
+                  }
+                },
+                "required": [
+                  "id",
+                  "sessionId",
+                  "recordingId",
+                  "language",
+                  "body"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Done"
+          },
+          "400": {
+            "description": "A field is missing or wrong; `fields` names it"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Not allowed"
+          },
+          "404": {
+            "description": "Not there, or not for this person: the answer is the same"
+          }
+        }
+      }
+    },
+    "/children/{childId}/model-notes": {
+      "get": {
+        "tags": [
+          "model-notes"
+        ],
+        "description": "The family sees in its access log that someone opened: model notes.",
+        "parameters": [
+          {
+            "name": "childId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Done"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Not allowed"
+          },
+          "404": {
+            "description": "Not there, or not for this person: the answer is the same"
+          }
+        }
+      }
+    },
+    "/models": {
+      "get": {
+        "tags": [
+          "models"
+        ],
+        "responses": {
+          "200": {
+            "description": "Done"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Not allowed"
           }
         }
       }

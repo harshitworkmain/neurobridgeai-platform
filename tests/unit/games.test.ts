@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { nextLevel, randomFrom, stateAt, withChance, type Game, type GameEvent } from '../../src/portal/games/engine.ts';
 import { all, COLORS, STORIES, telling, WORDS } from '../support/games.ts';
+import { poseData } from '../../src/portal/games/moves.logic.ts';
+import { body, lettersPlan, lettersRound } from '../support/rounds.ts';
 
 const { memory, day, bubbles, stars, listen, look, copy, switch: switchIt, rhyme, names, trace, story, garden, mirror } = all;
 const at = (t: number, type: string, data: GameEvent['data'] = {}): GameEvent => ({ t, type, data });
@@ -277,4 +279,78 @@ test('chance never touches a first round, a round after an unfinished one, or a 
     for (const levelReason of ['first', 'not-finished', 'offline']) {
         assert.deepEqual(withChance({ level: 2, levelReason }, () => 0), { level: 2, levelReason, ruleLevel: 2, levelByChance: false, levelProbability: 1 });
     }
+});
+
+test('letters: 32 questions, each with its own time, and a touch counts as right or wrong', () => {
+    const { letters } = all;
+    assert.equal(lettersPlan.length, 32);
+    assert.deepEqual(lettersPlan.reduce<Record<string, number>>((n, p) => ({ ...n, [p.group]: (n[p.group] ?? 0) + 1 }), {}),
+        { letterNames: 4, syllables: 5, words: 4, visual: 4, madeUp: 4, fixLetter: 2, findError: 3, rearrange: 3, memory: 1, dictation: 2 });
+    assert.equal(letters.measureOnly, true);
+    let s = letters.start(5, 3);
+    // Nothing counts before the child says go
+    assert.deepEqual(letters.apply(s, at(100, 'tap', { tile: 0 })), s);
+    s = letters.apply(s, at(1000, 'go'));
+    const item = s.item!, right = item.tiles.indexOf(item.target!), wrong = item.tiles.findIndex(x => x !== item.target);
+    s = letters.apply(s, at(1500, 'tap', { tile: right }));
+    s = letters.apply(s, at(1600, 'tap', { tile: right }));
+    s = letters.apply(s, at(2000, 'tap', { tile: wrong }));
+    s = letters.apply(s, at(2100, 'tap', { tile: 99 }));
+    assert.deepEqual(s.counts, [{ clicks: 2, hits: 1, misses: 1 }], 'a tile already found and a tile that is not there count for nothing');
+    assert.deepEqual(letters.next!(s), { at: 1000 + 25_000, type: 'time' });
+    s = letters.apply(s, at(26_000, 'time'));
+    assert.deepEqual([s.at, s.started, s.item], [1, null, null]);
+    assert.equal(letters.next!(s), null, 'the clock waits for the next go');
+});
+
+test('letters: every question can be finished, a finished item is followed by a new one, and the same seed gives the same items', () => {
+    const { letters } = all;
+    const events = lettersRound(5, 3);
+    const s = stateAt(letters, 5, 3, events);
+    assert.ok(letters.done(s));
+    assert.equal(s.counts.length, 32);
+    assert.ok(s.counts.every(c => c.hits >= 2 && c.misses === 0), 'a script that knows the answers gets every question right');
+    assert.equal(letters.success(s), 1);
+    assert.deepEqual(letters.measures(s), { questionsDone: 32, touches: s.counts.reduce((n, c) => n + c.clicks, 0), right: s.counts.reduce((n, c) => n + c.hits, 0), wrong: 0, secondsEach: 25 });
+    assert.deepEqual(stateAt(letters, 5, 3, lettersRound(5, 3)), s);
+    const half = stateAt(letters, 5, 3, lettersRound(5, 3, 2));
+    assert.ok(Math.abs(letters.success(half) - 0.5) < 0.1);
+    assert.equal(letters.done(stateAt(letters, 5, 3, lettersRound(5, 3, 0, 10))), false);
+});
+
+test('letters: the letters to remember can only be touched once they are hidden', () => {
+    const { letters } = all;
+    const memory = lettersPlan.findIndex(p => p.group === 'memory');
+    const events = lettersRound(5, 3, 0, memory);
+    let s = stateAt(letters, 5, 3, events);
+    const t = events.at(-1)!.t + 500;
+    s = letters.apply(s, at(t, 'go'));
+    const first = s.item!.tiles.indexOf(s.item!.need![0]);
+    assert.equal(letters.apply(s, at(t + 100, 'tap', { tile: first })).counts.at(-1)!.clicks, 0);
+    const hide = letters.next!(s)!;
+    assert.equal(hide.type, 'hide');
+    s = letters.apply(s, at(hide.at, 'hide'));
+    assert.deepEqual(letters.apply(s, at(hide.at + 100, 'tap', { tile: first })).counts.at(-1), { clicks: 1, hits: 1, misses: 0 });
+});
+
+test('moves: the move is shown first, the camera only counts while the child copies, and "again" starts the turn afresh', () => {
+    const { moves } = all;
+    let s = moves.start(5, 3);
+    assert.equal(s.turns.length, 4);
+    assert.ok(s.turns.every((m, i) => i === 0 || m !== s.turns[i - 1]), 'never the same move twice in a row');
+    const pose = (t: number) => at(t, 'pose', poseData(body(0.1), 0.5, 0.4, 0.2));
+    // Before the move was shown nothing counts
+    assert.deepEqual(moves.apply(s, pose(100)), s);
+    assert.deepEqual(moves.apply(s, at(100, 'mark', { result: 'copied' })), s);
+    const shown = moves.next!(s)!;
+    assert.deepEqual(shown, { at: 4800, type: 'shown' });
+    s = moves.apply(s, at(shown.at, 'shown'));
+    s = moves.apply(s, pose(5000));
+    s = moves.apply(s, at(5100, 'pose', { hx: 1, hy: 1, hs: 1 }));
+    s = moves.apply(s, pose(shown.at + 8001));
+    assert.equal(s.poses[0].length, 1, 'a pose without its points, or after the eight seconds, is left out');
+    assert.deepEqual(s.poses[0][0].points[5], [0.3, -0.1, 0]);
+    s = moves.apply(s, at(9000, 'again'));
+    assert.deepEqual([s.poses[0].length, s.shown, moves.next!(s)], [0, null, { at: 9000 + 4800, type: 'shown' }]);
+    assert.deepEqual(moves.apply(moves.apply(s, at(13_800, 'shown')), at(14_000, 'mark', { result: 'perfect' })).at, 0, 'only the three marks count');
 });

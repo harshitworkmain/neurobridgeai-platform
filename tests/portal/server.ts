@@ -12,6 +12,8 @@ import { supabaseTokens } from '../../server/api/auth.ts';
 import { openLocalDatabase } from '../../server/database/local.ts';
 import { memoryFiles } from '../../server/files.ts';
 import * as s from '../../server/database/schema.ts';
+import { scoreNew, scoreSoon } from '../../server/models/score.ts';
+import { fixtures, shelfOf } from '../support/models.ts';
 
 const PORT = 3101;
 const URL = `http://127.0.0.1:${PORT}`;
@@ -74,7 +76,12 @@ auth.post('/factors/:id/verify', async (req, res) => {
 const app = express();
 app.use(cors());
 app.use('/auth/v1', auth);
-app.use('/api/v2', createApi(db, supabaseTokens(URL, createLocalJWKSet({ keys: [{ ...await exportJWK(publicKey), kid: 'test', alg: 'ES256' }] })), memoryFiles()));
+// Made-up models stand in for the trained ones, which are not in the repository
+const files = memoryFiles(), scorer = { shelf: shelfOf(fixtures()), speech: null };
+app.use('/api/v2', createApi(db, supabaseTokens(URL, createLocalJWKSet({ keys: [{ ...await exportJWK(publicKey), kid: 'test', alg: 'ES256' }] })), files,
+    { shelf: scorer.shelf, speech: false }, scoreSoon(db, files, scorer)));
+// What the background job does every ten minutes
+app.post('/test/score', async (_req, res) => void res.json({ written: await scoreNew(db, files, scorer) }));
 // What the platform owner does with `npm run clinic:create`
 app.post('/test/clinic/:code', async (req, res) => {
     const [admin] = await db.select().from(s.accounts).where(eq(s.accounts.code, req.params.code));

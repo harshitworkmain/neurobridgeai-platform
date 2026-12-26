@@ -23,7 +23,9 @@
     "backup:restore": "node server/database/backup.ts restore",
     "research:export": "node server/research/export.ts",
     "research:repeat": "node server/research/repeat.ts",
+    "research:features": "node server/research/features.ts",
     "docs:api": "node server/api/describe.ts",
+    "pose:files": "node ml/pose-files.mjs",
     "test:browser": "playwright test -c playwright.portal.config.ts",
     "docs:pictures": "playwright test -c tests/portal/pictures.config.ts",
     "test:demo": "playwright test -c playwright.demo.config.js"

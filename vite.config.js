@@ -11,7 +11,10 @@ const toApp = server => {
 }
 const origin = url => { try { return new URL(url).origin } catch { return '' } }
 
-/** The built app may load only its own files and talk only to our server and the sign-in service. */
+/**
+ * The built app may load only its own files and talk only to our server and the sign-in service.
+ * 'wasm-unsafe-eval' lets it run the body tracker of Move Along, a compiled program that is one of its own files. It allows no other code.
+ */
 const signedInApp = env => ({
   name: 'signed-in-app',
   configureServer: toApp,
@@ -21,7 +24,7 @@ const signedInApp = env => ({
     handler(html, ctx) {
       if (ctx.server || !ctx.path.endsWith('app.html')) return html
       const reach = ["'self'", origin(env.SUPABASE_URL), origin(env.VITE_API_URL || 'http://localhost:3001')].filter(Boolean).join(' ')
-      const policy = `default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src ${reach}; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'`
+      const policy = `default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src ${reach}; manifest-src 'self'; form-action 'self'; base-uri 'none'; object-src 'none'`
       return html.replace('<meta charset="UTF-8" />', `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${policy}" />`)
     }
   }

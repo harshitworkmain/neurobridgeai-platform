@@ -32,7 +32,7 @@ const outsiders = {
 
 const childTables = [
     s.childIdentities, s.guardians, s.careLinks, s.consents, s.childPacks, s.diagnoses, s.assessments, s.assessmentResults, s.resultReviews, s.guardianChecks, s.gameSessions, s.gameEvents, s.gameMenus,
-    s.speechHistories, s.speechTargets, s.speechRecordings, s.speechMarks,
+    s.speechHistories, s.speechTargets, s.speechRecordings, s.speechMarks, s.storyTexts, s.modelNotes,
     s.goals, s.activities, s.activityLogs, s.appointments, s.visitNotes, s.auditLog
 ];
 
@@ -72,6 +72,8 @@ const play = (who: Caller, childId: string, sessionId: string = randomUUID()) =>
 const menu = (who: Caller, childId: string) => ({ id: randomUUID(), childId, shown: ['memory'], moved: ['bubbles'], calm: true, openedAt: '2026-01-01T00:00:00Z', recordedBy: who.accountId });
 const roundA = randomUUID();
 const soundA = randomUUID();
+const storyOf = (who: Caller, extra = {}) => ({ id: randomUUID(), childId: childA, language: 'en', body: 'Once there was an alien.', typedBy: who.accountId, ...extra });
+const noteOf = (head: 'touch' | 'speech' | 'movement', sourceId: string) => ({ childId: childA, head, sourceId, model: 'test', modelId: 'test', state: 'done' as const, output: {}, happenedAt: new Date() });
 let targetA: string, resultA: string;
 const signOff = (who: Caller) => ({ childId: childA, resultId: resultA, verdict: 'agree' as const, reviewedBy: who.accountId });
 const idCheck = (who: Caller) => ({ childId: childA, guardianId: parentA.accountId, clinicId, document: 'passport' as const, checkedBy: who.accountId });
@@ -132,6 +134,9 @@ before(async () => {
     await as(parentA, tx => tx.insert(s.speechRecordings).values(sound(parentA, target.id)));
     await as(clinician, tx => tx.insert(s.speechMarks).values({ childId: childA, recordingId: soundA, mark: 'right', markedBy: clinician.accountId }));
     targetA = target.id;
+    await as(parentA, tx => tx.insert(s.storyTexts).values(storyOf(parentA)));
+    // Written by the server's own job, which works outside the server role
+    await db.insert(s.modelNotes).values([noteOf('touch', roundA), noteOf('speech', soundA), noteOf('movement', roundA)]);
     await as(clinician, async tx => {
         const [goal] = await tx.insert(s.goals).values({ childId: childA, title: 'x', createdBy: clinician.accountId }).returning();
         const [activity] = await tx.insert(s.activities).values({ childId: childA, goalId: goal.id, title: 'x', timesAWeek: 1, createdBy: clinician.accountId }).returning();
@@ -163,7 +168,9 @@ test('parents and linked professionals can read the record', async () => {
         await as(who, async tx => {
             assert.equal((await tx.select().from(s.children)).length, 1);
             for (const table of childTables.filter(t => t !== s.auditLog)) {
-                assert.ok((await tx.select().from(table)).length > 0, getTableName(table));
+                // What the models noticed is for the professionals: a family sees none of it
+                const none = table === s.modelNotes && who === parentA;
+                assert.equal((await tx.select().from(table)).length > 0, !none, getTableName(table));
             }
         });
     }
@@ -196,6 +203,8 @@ for (const [name, who] of Object.entries(outsiders)) {
         await refused(as(who, tx => tx.insert(s.speechTargets).values(speechTarget(who))));
         await refused(as(who, tx => tx.insert(s.speechRecordings).values(sound(who, targetA, randomUUID()))));
         await refused(as(who, tx => tx.insert(s.speechMarks).values({ childId: childA, recordingId: soundA, mark: 'right', markedBy: me })));
+        await refused(as(who, tx => tx.insert(s.storyTexts).values(storyOf(who))));
+        await refused(as(who, tx => tx.insert(s.modelNotes).values(noteOf('touch', randomUUID()))));
         assert.equal(await changed(who, tx => tx.update(s.speechRecordings).set({ deletedAt: new Date() }).where(eq(s.speechRecordings.id, soundA)).returning()), 0);
         await refused(as(who, tx => tx.insert(s.goals).values({ childId: childA, title: 'x', createdBy: me })));
         await refused(as(who, tx => tx.insert(s.activities).values({ childId: childA, goalId: goalA, title: 'x', timesAWeek: 1, createdBy: me })));
@@ -340,4 +349,49 @@ test('community posts cannot approve themselves, hide their author’s job or be
     await refused(as(parentA, tx => tx.update(s.communityPosts).set({ approvedAt: new Date() })));
     await refused(as(parentA, tx => tx.insert(s.moderators).values({ accountId: parentA.accountId })));
     assert.equal((await as(parentB, tx => tx.select().from(s.communityPosts))).length, 0);
+});
+
+test('model notes are written only by the server’s own job and read only by linked professionals', async () => {
+    for (const who of [parentA, clinician, therapist]) {
+        await refused(as(who, tx => tx.insert(s.modelNotes).values(noteOf('touch', randomUUID()))));
+        await refused(as(who, tx => tx.update(s.modelNotes).set({ output: { changed: true } })));
+        await refused(as(who, tx => tx.delete(s.modelNotes)));
+    }
+    const heads = async (who: Caller) => (await as(who, tx => tx.select().from(s.modelNotes))).map(n => n.head).sort();
+    assert.deepEqual(await heads(parentA), []);
+    assert.deepEqual(await heads(clinician), ['movement', 'speech', 'touch']);
+    // A note about a voice or about body points is closed as soon as the family takes back that consent
+    await decide(parentA, childA, 'voice', false);
+    assert.deepEqual(await heads(clinician), ['movement', 'touch']);
+    await decide(parentA, childA, 'camera', false);
+    assert.deepEqual(await heads(therapist), ['touch']);
+    await decide(parentA, childA, 'voice', true);
+    assert.deepEqual(await heads(therapist), ['speech', 'touch']);
+});
+
+test('a typed story is in one’s own name, and from one of this child’s own story rounds or recordings', async () => {
+    const storyRound = (who: Caller, childId: string) => as(who, async tx => (await tx.insert(s.gameSessions).values({
+        id: randomUUID(), childId, gameKey: 'story', gameVersion: 1, mode: 'play', level: 1, levelReason: 'first', seed: 1,
+        startedAt: '2026-01-01T00:00:00Z', endReason: 'finished', device: {}, recordedBy: who.accountId
+    }).returning())[0].id);
+    const mine = await storyRound(parentA, childA);
+    await as(parentA, tx => tx.insert(s.storyTexts).values(storyOf(parentA, { sessionId: mine })));
+    await as(clinician, tx => tx.insert(s.storyTexts).values(storyOf(clinician, { recordingId: soundA })));
+    await refused(as(parentA, tx => tx.insert(s.storyTexts).values(storyOf(clinician))));
+    await refused(as(parentA, tx => tx.insert(s.storyTexts).values(storyOf(parentA, { sessionId: roundA }))));
+    await assert.rejects(as(parentA, tx => tx.insert(s.storyTexts).values(storyOf(parentA, { sessionId: mine, recordingId: soundA }))), 'one source at most');
+    await assert.rejects(as(parentA, tx => tx.insert(s.storyTexts).values(storyOf(parentA, { body: '' }))));
+
+    await decide(parentB, childB, 'care', true);
+    const theirs = await storyRound(parentB, childB);
+    await refused(as(parentA, tx => tx.insert(s.storyTexts).values(storyOf(parentA, { sessionId: theirs }))));
+    // A recording needs the consent to voice for as long as it is used
+    await decide(parentA, childA, 'voice', false);
+    await refused(as(clinician, tx => tx.insert(s.storyTexts).values(storyOf(clinician, { recordingId: soundA }))));
+    await decide(parentA, childA, 'voice', true);
+
+    for (const who of [parentA, clinician]) {
+        await refused(as(who, tx => tx.update(s.storyTexts).set({ body: 'Changed' })));
+        await refused(as(who, tx => tx.delete(s.storyTexts)));
+    }
 });

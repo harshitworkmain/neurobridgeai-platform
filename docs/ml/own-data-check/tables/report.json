@@ -1,0 +1,459 @@
+{
+ "export": "simulated-1",
+ "simulated": true,
+ "rounds": 15345,
+ "children": 500,
+ "models": {
+  "round checker": {
+   "state": "made",
+   "have": {
+    "rounds": 9935,
+    "each": 1165,
+    "children": 404
+   },
+   "scores": {
+    "train_rounds": 9935,
+    "train_children": 404,
+    "auroc_folds": 1.0,
+    "test_rounds": 2365,
+    "test_children": 96,
+    "auroc_test": 1.0,
+    "brier_test": 0.00038854528500374767,
+    "found_test": 0.9963768115942029,
+    "false_alarms_test": 0.0,
+    "needed_auroc_test": 0.7
+   }
+  },
+  "break predictor": {
+   "state": "made",
+   "have": {
+    "rounds": 12399,
+    "each": 1493,
+    "children": 404
+   },
+   "scores": {
+    "train_rounds": 12399,
+    "train_children": 404,
+    "auroc_folds": 0.6899455236362516,
+    "test_rounds": 2946,
+    "test_children": 96,
+    "auroc_test": 0.7015687179516045,
+    "brier_test": 0.09400662236891669,
+    "found_test": 0.30498533724340177,
+    "false_alarms_test": 0.08675623800383878,
+    "needed_auroc_test": 0.65
+   }
+  },
+  "level chooser: bubbles": {
+   "state": "held back",
+   "have": {
+    "rounds": 2212,
+    "by_chance": 190,
+    "each": 448,
+    "children": 381
+   },
+   "scores": {
+    "train_rounds": 2212,
+    "train_children": 381,
+    "test_rounds": 567,
+    "test_children": 93,
+    "right_with_rule": 0.5688449240607514,
+    "right_with_model": 0.6632701281824089,
+    "rounds_that_tell_them_apart": 7,
+    "needed_rounds_that_tell_them_apart": 30,
+    "gain_low": 0.008055852526741306,
+    "gain_high": 0.16089754238323112
+   }
+  },
+  "level chooser: memory": {
+   "state": "held back",
+   "have": {
+    "rounds": 2169,
+    "by_chance": 227,
+    "each": 433,
+    "children": 386
+   },
+   "scores": {
+    "train_rounds": 2169,
+    "train_children": 386,
+    "test_rounds": 526,
+    "test_children": 87,
+    "right_with_rule": 0.5811172586114582,
+    "right_with_model": 0.6303299247540034,
+    "rounds_that_tell_them_apart": 2,
+    "needed_rounds_that_tell_them_apart": 30,
+    "gain_low": -0.0020342544959218133,
+    "gain_high": 0.1038360877116283
+   }
+  },
+  "level chooser: stars": {
+   "state": "held back",
+   "have": {
+    "rounds": 2241,
+    "by_chance": 226,
+    "each": 443,
+    "children": 383
+   },
+   "scores": {
+    "train_rounds": 2241,
+    "train_children": 383,
+    "test_rounds": 499,
+    "test_children": 90,
+    "right_with_rule": 0.5262544663663197,
+    "right_with_model": 0.4935805035030672,
+    "rounds_that_tell_them_apart": 7,
+    "needed_rounds_that_tell_them_apart": 30,
+    "gain_low": -0.15356863947115532,
+    "gain_high": 0.08678009197419849
+   }
+  },
+  "personal progress: bubbles, always_five": {
+   "state": "made",
+   "have": {
+    "pairs": 120
+   },
+   "scores": {
+    "icc": 0.0,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "personal progress: bubbles, answer_ms": {
+   "state": "made",
+   "have": {
+    "pairs": 120
+   },
+   "scores": {
+    "icc": 0.4843108756803595,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "personal progress: bubbles, right_share": {
+   "state": "made",
+   "have": {
+    "pairs": 120
+   },
+   "scores": {
+    "icc": 0.790482260059937,
+    "steady_enough_to_follow_one_child": true
+   }
+  },
+  "personal progress: bubbles, sometimes": {
+   "state": "made",
+   "have": {
+    "pairs": 47
+   },
+   "scores": {
+    "icc": -0.06502165579990234,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "personal progress: memory, always_five": {
+   "state": "made",
+   "have": {
+    "pairs": 138
+   },
+   "scores": {
+    "icc": 0.0,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "personal progress: memory, answer_ms": {
+   "state": "made",
+   "have": {
+    "pairs": 138
+   },
+   "scores": {
+    "icc": 0.6306685011844446,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "personal progress: memory, right_share": {
+   "state": "made",
+   "have": {
+    "pairs": 138
+   },
+   "scores": {
+    "icc": 0.7970310853072046,
+    "steady_enough_to_follow_one_child": true
+   }
+  },
+  "personal progress: memory, sometimes": {
+   "state": "made",
+   "have": {
+    "pairs": 70
+   },
+   "scores": {
+    "icc": -0.14288821237863786,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "personal progress: stars, always_five": {
+   "state": "made",
+   "have": {
+    "pairs": 115
+   },
+   "scores": {
+    "icc": 0.0,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "personal progress: stars, answer_ms": {
+   "state": "made",
+   "have": {
+    "pairs": 115
+   },
+   "scores": {
+    "icc": 0.594199662460644,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "personal progress: stars, right_share": {
+   "state": "made",
+   "have": {
+    "pairs": 115
+   },
+   "scores": {
+    "icc": 0.7759557515165292,
+    "steady_enough_to_follow_one_child": true
+   }
+  },
+  "personal progress: stars, sometimes": {
+   "state": "made",
+   "have": {
+    "pairs": 53
+   },
+   "scores": {
+    "icc": 0.030964794153511083,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "play by age: bubbles, always_five": {
+   "state": "held back",
+   "have": {
+    "children": 286,
+    "months": 60,
+    "test_children": 62
+   },
+   "why": "every child has the same value"
+  },
+  "play by age: bubbles, answer_ms": {
+   "state": "made",
+   "have": {
+    "children": 286,
+    "months": 60,
+    "test_children": 62
+   },
+   "scores": {
+    "inside_10_to_90_test": 0.8032786885245902,
+    "under_10_test": 0.09836065573770492,
+    "over_90_test": 0.09836065573770492,
+    "needed": [
+     0.7,
+     0.9
+    ],
+    "most_on_one_side": 0.2,
+    "least_on_one_side": 0.03
+   }
+  },
+  "play by age: bubbles, right_share": {
+   "state": "made",
+   "have": {
+    "children": 286,
+    "months": 60,
+    "test_children": 62
+   },
+   "scores": {
+    "inside_10_to_90_test": 0.8524590163934426,
+    "under_10_test": 0.09836065573770492,
+    "over_90_test": 0.04918032786885246,
+    "needed": [
+     0.7,
+     0.9
+    ],
+    "most_on_one_side": 0.2,
+    "least_on_one_side": 0.03
+   }
+  },
+  "play by age: bubbles, sometimes": {
+   "state": "made",
+   "have": {
+    "children": 188,
+    "months": 60,
+    "test_children": 43
+   },
+   "scores": {
+    "inside_10_to_90_test": 0.7857142857142857,
+    "under_10_test": 0.07142857142857142,
+    "over_90_test": 0.14285714285714285,
+    "needed": [
+     0.7,
+     0.9
+    ],
+    "most_on_one_side": 0.2,
+    "least_on_one_side": 0.0
+   }
+  },
+  "play by age: memory, always_five": {
+   "state": "held back",
+   "have": {
+    "children": 272,
+    "months": 61,
+    "test_children": 68
+   },
+   "why": "every child has the same value"
+  },
+  "play by age: memory, answer_ms": {
+   "state": "made",
+   "have": {
+    "children": 272,
+    "months": 61,
+    "test_children": 68
+   },
+   "scores": {
+    "inside_10_to_90_test": 0.7205882352941176,
+    "under_10_test": 0.19117647058823528,
+    "over_90_test": 0.08823529411764706,
+    "needed": [
+     0.7,
+     0.9
+    ],
+    "most_on_one_side": 0.2,
+    "least_on_one_side": 0.03
+   }
+  },
+  "play by age: memory, right_share": {
+   "state": "made",
+   "have": {
+    "children": 272,
+    "months": 61,
+    "test_children": 68
+   },
+   "scores": {
+    "inside_10_to_90_test": 0.8529411764705882,
+    "under_10_test": 0.08823529411764706,
+    "over_90_test": 0.058823529411764705,
+    "needed": [
+     0.7,
+     0.9
+    ],
+    "most_on_one_side": 0.2,
+    "least_on_one_side": 0.03
+   }
+  },
+  "play by age: memory, sometimes": {
+   "state": "made",
+   "have": {
+    "children": 193,
+    "months": 61,
+    "test_children": 45
+   },
+   "scores": {
+    "inside_10_to_90_test": 0.8888888888888888,
+    "under_10_test": 0.044444444444444446,
+    "over_90_test": 0.06666666666666667,
+    "needed": [
+     0.7,
+     0.9
+    ],
+    "most_on_one_side": 0.2,
+    "least_on_one_side": 0.0
+   }
+  },
+  "play by age: stars, always_five": {
+   "state": "held back",
+   "have": {
+    "children": 281,
+    "months": 60,
+    "test_children": 63
+   },
+   "why": "every child has the same value"
+  },
+  "play by age: stars, answer_ms": {
+   "state": "made",
+   "have": {
+    "children": 281,
+    "months": 60,
+    "test_children": 63
+   },
+   "scores": {
+    "inside_10_to_90_test": 0.8688524590163934,
+    "under_10_test": 0.04918032786885246,
+    "over_90_test": 0.08196721311475409,
+    "needed": [
+     0.7,
+     0.9
+    ],
+    "most_on_one_side": 0.2,
+    "least_on_one_side": 0.03
+   }
+  },
+  "play by age: stars, right_share": {
+   "state": "made",
+   "have": {
+    "children": 281,
+    "months": 60,
+    "test_children": 63
+   },
+   "scores": {
+    "inside_10_to_90_test": 0.8688524590163934,
+    "under_10_test": 0.09836065573770492,
+    "over_90_test": 0.03278688524590164,
+    "needed": [
+     0.7,
+     0.9
+    ],
+    "most_on_one_side": 0.2,
+    "least_on_one_side": 0.03
+   }
+  },
+  "play by age: stars, sometimes": {
+   "state": "made",
+   "have": {
+    "children": 194,
+    "months": 60,
+    "test_children": 41
+   },
+   "scores": {
+    "inside_10_to_90_test": 0.875,
+    "under_10_test": 0.025,
+    "over_90_test": 0.1,
+    "needed": [
+     0.7,
+     0.9
+    ],
+    "most_on_one_side": 0.2,
+    "least_on_one_side": 0.0
+   }
+  },
+  "play-style map: bubbles": {
+   "state": "made",
+   "have": {
+    "rounds": 4138,
+    "children": 496
+   },
+   "scores": {
+    "kept": 1.0
+   }
+  },
+  "play-style map: memory": {
+   "state": "made",
+   "have": {
+    "rounds": 4011,
+    "children": 496
+   },
+   "scores": {
+    "kept": 1.0
+   }
+  },
+  "play-style map: stars": {
+   "state": "made",
+   "have": {
+    "rounds": 4088,
+    "children": 495
+   },
+   "scores": {
+    "kept": 0.9999999999999998
+   }
+  }
+ }
+}

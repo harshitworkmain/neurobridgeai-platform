@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { ArrowRight, BadgeCheck, CalendarDays, Check, CircleHelp, FileText, Gamepad2, HeartPulse, ListChecks, MessageCircleQuestion, Mic, Plus, ShieldCheck, Stethoscope, Trash2, UserRound, type LucideIcon } from 'lucide-react';
+import { ArrowRight, BadgeCheck, Bot, CalendarDays, Check, CircleHelp, FileText, Gamepad2, HeartPulse, ListChecks, MessageCircleQuestion, Mic, Plus, ShieldCheck, Stethoscope, Trash2, UserRound, type LucideIcon } from 'lucide-react';
 import type { TFunction } from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useParams } from 'react-router-dom';
@@ -30,7 +30,7 @@ export function ChildTop({ child }: { child: Child }) {
     }, []);
     const parts: [string, string, boolean][] = [
         ['games', t('games.title'), true], ['speech', t('speech.title'), child.packs.some(p => p.key === 'speech')], ['plan', t('plan.title'), true],
-        ['visits', t('visits.title'), true], ['timeline', t('timeline.title'), true], ['report', t('report.tab'), true], ['sharing', t('sharing.permissions'), child.mine]
+        ['visits', t('visits.title'), true], ['timeline', t('timeline.title'), true], ['report', t('report.tab'), true], ['models', t('models.tab'), !child.mine], ['sharing', t('sharing.permissions'), child.mine]
     ];
     return (
         <div className="space-y-2 print:hidden">
@@ -171,6 +171,12 @@ export function ChildPage() {
                     <li><Tile to="visits" icon={CalendarDays} tint="bg-sky-soft" title={t('visits.title')} text={t('tiles.visits')} action={t('visits.open')} /></li>
                     <li><Tile to="report" icon={FileText} tint="bg-lilac-soft" title={t('report.tab')} text={t('tiles.report')} action={t('report.open')} /></li>
                 </ul>
+            )}
+            {allowed && !child.data.mine && (
+                <Section title={t('models.tab')} icon={Bot}>
+                    <p className="text-slate-600">{t('tiles.models')}</p>
+                    <ButtonLink look="secondary" to="models">{t('models.open')}</ButtonLink>
+                </Section>
             )}
             <Section title={t('child.results')} icon={HeartPulse}>
                 {checkIns.data.length === 0 && <Empty icon={MessageCircleQuestion}>{t('child.noResults')}</Empty>}

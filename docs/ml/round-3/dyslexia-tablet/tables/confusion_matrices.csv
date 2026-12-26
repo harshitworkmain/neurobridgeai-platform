@@ -1,0 +1,37 @@
+part,model,answer,says_dyslexia,says_no_dyslexia
+development,Logistic regression,dyslexia,80.0,39.0
+development,Logistic regression,no dyslexia,252.3,744.7
+development,Support vector machine,dyslexia,81.7,37.3
+development,Support vector machine,no dyslexia,299.0,698.0
+development,Random forest,dyslexia,84.3,34.7
+development,Random forest,no dyslexia,277.3,719.7
+development,Gradient boosting,dyslexia,89.3,29.7
+development,Gradient boosting,no dyslexia,342.0,655.0
+development,Small neural network,dyslexia,81.7,37.3
+development,Small neural network,no dyslexia,603.7,393.3
+development,Question transformer,dyslexia,90.3,28.7
+development,Question transformer,no dyslexia,295.3,701.7
+development,Blend of three,dyslexia,81.0,38.0
+development,Blend of three,no dyslexia,288.3,708.7
+development,Gradient boosting with desktop children added,dyslexia,86.7,32.3
+development,Gradient boosting with desktop children added,no dyslexia,307.0,690.0
+development,"Age, sex and languages only",dyslexia,77.3,41.7
+development,"Age, sex and languages only",no dyslexia,356.3,640.7
+locked_test,Logistic regression,dyslexia,23.0,6.0
+locked_test,Logistic regression,no dyslexia,73.0,177.0
+locked_test,Support vector machine,dyslexia,21.0,8.0
+locked_test,Support vector machine,no dyslexia,81.0,169.0
+locked_test,Random forest,dyslexia,21.0,8.0
+locked_test,Random forest,no dyslexia,64.0,186.0
+locked_test,Gradient boosting,dyslexia,25.0,4.0
+locked_test,Gradient boosting,no dyslexia,100.0,150.0
+locked_test,Small neural network,dyslexia,24.0,5.0
+locked_test,Small neural network,no dyslexia,137.0,113.0
+locked_test,Question transformer,dyslexia,20.0,9.0
+locked_test,Question transformer,no dyslexia,76.0,174.0
+locked_test,Blend of three,dyslexia,21.0,8.0
+locked_test,Blend of three,no dyslexia,60.0,190.0
+locked_test,Gradient boosting with desktop children added,dyslexia,24.0,5.0
+locked_test,Gradient boosting with desktop children added,no dyslexia,98.0,152.0
+locked_test,"Age, sex and languages only",dyslexia,17.0,12.0
+locked_test,"Age, sex and languages only",no dyslexia,87.0,163.0

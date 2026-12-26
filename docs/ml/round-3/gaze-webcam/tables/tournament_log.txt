@@ -1,0 +1,92 @@
+fitted Head and face position only 2 0 s
+fitted Head and face position only 0 0 s
+fitted Head and face position only 1 0 s
+fitted Head and face position only 3 0 s
+fitted Head and face position only 4 0 s
+fitted Head and face position only -1 0 s
+fitted Ridge on eye and head measures 1 0 s
+fitted Ridge on eye and head measures 0 0 s
+fitted Ridge on eye and head measures 2 0 s
+fitted Ridge on eye and head measures 3 0 s
+fitted Ridge on eye and head measures 4 0 s
+fitted Ridge on eye and head measures -1 0 s
+fitted Gradient boosting on measures 1 4 s
+fitted Gradient boosting on measures 0 4 s
+fitted Gradient boosting on measures 2 4 s
+fitted Gradient boosting on measures 3 4 s
+fitted Gradient boosting on measures 4 3 s
+fitted Gradient boosting on measures -1 4 s
+/tmp/ve/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:783: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (80) reached and the optimization hasn't converged yet.
+  warnings.warn(
+fitted Small neural network on measures 2 5 s
+/tmp/ve/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:783: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (80) reached and the optimization hasn't converged yet.
+  warnings.warn(
+fitted Small neural network on measures 0 7 s
+/tmp/ve/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:783: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (80) reached and the optimization hasn't converged yet.
+  warnings.warn(
+fitted Small neural network on measures 1 7 s
+/tmp/ve/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:783: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (80) reached and the optimization hasn't converged yet.
+  warnings.warn(
+fitted Small neural network on measures 3 8 s
+/tmp/ve/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:783: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (80) reached and the optimization hasn't converged yet.
+  warnings.warn(
+fitted Small neural network on measures 4 7 s
+/tmp/ve/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:783: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (80) reached and the optimization hasn't converged yet.
+  warnings.warn(
+fitted Small neural network on measures -1 7 s
+fitted Ridge on image-network features 0 21 s
+fitted Ridge on image-network features 2 21 s
+fitted Ridge on image-network features 1 24 s
+fitted Ridge on image-network features 4 21 s
+fitted Ridge on image-network features 3 25 s
+fitted Ridge on image-network features -1 27 s
+fitted Small CNN on the eyes 0 285 s
+fitted Small CNN on the eyes 1 308 s
+fitted Small CNN on the eyes 2 306 s
+fitted Small CNN on the eyes 3 302 s
+fitted Small CNN on the eyes 4 312 s
+fitted Small CNN on the eyes -1 386 s
+fitted Three-stream CNN (eyes and face) 0 421 s
+fitted Three-stream CNN (eyes and face) 1 426 s
+fitted Three-stream CNN (eyes and face) 2 401 s
+fitted Three-stream CNN (eyes and face) 3 420 s
+fitted Three-stream CNN (eyes and face) 4 414 s
+fitted Three-stream CNN (eyes and face) -1 518 s
+Head and face position only | dev WebGazer 0.299 MPII 0.164 | no calibration 0.164 0.161 | cm 18.87 8.35
+Ridge on eye and head measures | dev WebGazer 0.765 MPII 0.525 | no calibration 0.614 0.444 | cm 5.83 4.09
+Gradient boosting on measures | dev WebGazer 0.734 MPII 0.522 | no calibration 0.567 0.459 | cm 6.02 4.06
+Small neural network on measures | dev WebGazer 0.657 MPII 0.498 | no calibration 0.543 0.447 | cm 6.93 4.23
+Ridge on image-network features | dev WebGazer 0.56 MPII 0.286 | no calibration 0.39 0.269 | cm 10.27 7.13
+Small CNN on the eyes | dev WebGazer 0.874 MPII 0.651 | no calibration 0.739 0.539 | cm 4.59 3.02
+Three-stream CNN (eyes and face) | dev WebGazer 0.836 MPII 0.642 | no calibration 0.672 0.531 | cm 5.06 2.99
+Blend of two | dev WebGazer 0.908 MPII 0.645 | no calibration 0.758 0.521 | cm 4.37 3.06
+highest Blend of two | winner Small CNN on the eyes
+LOCKED Head and face position only 0.291 0.218
+LOCKED Ridge on eye and head measures 0.652 0.478
+LOCKED Gradient boosting on measures 0.709 0.462
+LOCKED Small neural network on measures 0.614 0.394
+LOCKED Ridge on image-network features 0.493 0.22
+LOCKED Small CNN on the eyes 0.759 0.575
+LOCKED Three-stream CNN (eyes and face) 0.668 0.603
+LOCKED Blend of two 0.765 0.587
+WebGazer, laptop 0.811 226
+WebGazer, pc 0.911 338
+WebGazer, contacts 0.801 78
+WebGazer, glasses 0.822 192
+WebGazer, normal 0.921 294
+WebGazer, calibration: the first click on each dot 0.88 564
+WebGazer, calibration: the first click on 5 dots 0.842 564
+WebGazer, no calibration 0.739 564
+WebGazer, single frames 0.815 9383
+WebGazer, scored by the nearest dot 0.881 564
+MPIIFaceGaze, target 0 to 1 cm from a zone border 0.495 9247
+MPIIFaceGaze, target 1 to 2 cm from a zone border 0.63 7431
+MPIIFaceGaze, target 2 to 3 cm from a zone border 0.737 5609
+MPIIFaceGaze, target more than 3 cm from a zone border 0.776 5531
+trained on MPIIFaceGaze only, tested on WebGazer 0.873 564
+trained on WebGazer only, tested on MPIIFaceGaze 0.441 27818
+WebGazer, a model from the person's own clicks only 0.388 564
+shuffled 1 0.2
+shuffled 2 0.183
+shuffled 3 0.197
+finished

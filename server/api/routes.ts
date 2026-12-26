@@ -12,6 +12,8 @@ import type { FileStore } from '../files.ts';
 import { canEmail } from '../email.ts';
 import { exchange, leave, relays, signal } from './calls.ts';
 import type { Caller, Transaction } from '../database/session.ts';
+import { summarise, type Note } from '../models/heads.ts';
+import { ADVISORY, HEADS, ownModels, pick, type Shelf } from '../models/portable.ts';
 
 export class ApiError extends Error {
     status: number;
@@ -21,19 +23,23 @@ export class ApiError extends Error {
     }
 }
 
-type Context<B> = { tx: Transaction; files: FileStore; caller: Caller; childId: string; id: string; body: B };
+/** The model files this server holds, and whether the speech service is switched on */
+export type Models = { shelf: Shelf; speech: boolean };
+type Context<B> = { tx: Transaction; files: FileStore; caller: Caller; childId: string; id: string; body: B; models: Models };
 export type Route = {
     method: 'get' | 'post' | 'patch' | 'delete';
     path: string;
     /** Written to the audit log when someone reads a child's record */
     reads?: string;
     body?: z.ZodType;
+    /** Saves something a model can read, so the notes job looks at this child soon after */
+    scores?: boolean;
     run: (context: Context<any>) => Promise<unknown>;
 };
 
 const get = (path: string, reads: string | undefined, run: Route['run']): Route => ({ method: 'get', path, reads, run });
-const send = <B extends z.ZodType>(method: 'post' | 'patch', path: string, body: B, run: (c: Context<z.infer<B>>) => Promise<unknown>): Route =>
-    ({ method, path, body, run });
+const send = <B extends z.ZodType>(method: 'post' | 'patch', path: string, body: B, run: (c: Context<z.infer<B>>) => Promise<unknown>, scores = false): Route =>
+    ({ method, path, body, run, scores });
 
 /** A video visit opens this long before its time, and closes this long after its end. The app shows its button by the same times. */
 const CALL_EARLY = 15 * 60_000, CALL_LATE = 60 * 60_000;
@@ -60,7 +66,7 @@ const visitBody = z.strictObject({
     appVersion: z.string().max(40)
 });
 
-const gameKey = z.enum(['memory', 'day', 'bubbles', 'stars', 'listen', 'story', 'look', 'copy', 'switch', 'rhyme', 'names', 'trace', 'garden', 'mirror']);
+const gameKey = z.enum(['memory', 'day', 'bubbles', 'stars', 'listen', 'story', 'look', 'copy', 'switch', 'rhyme', 'names', 'trace', 'garden', 'mirror', 'letters', 'moves']);
 const gameBody = z.strictObject({
     id: z.uuid(),
     gameKey,
@@ -72,6 +78,8 @@ const gameBody = z.strictObject({
     ruleLevel: z.int().min(1).max(5).nullish(),
     levelByChance: z.boolean().nullish(),
     levelProbability: z.number().gt(0).max(1).nullish(),
+    /** The trained model that proposed the level, if one did */
+    levelModel: z.string().max(80).nullish(),
     seed: z.int().min(0).max(2 ** 31 - 1),
     startedAt: z.iso.datetime(),
     endReason: z.enum(s.gameEnd.enumValues),
@@ -329,13 +337,16 @@ export const routes: Route[] = [
         return { ...session, events };
     }),
     send('post', '/children/:childId/games', gameBody, async ({ tx, caller, childId, body }) => {
-        const { events, ...session } = body;
+        const { events: all, ...session } = body;
+        // Body points from the camera are measurements of the child, so they are kept only with the family's consent to the camera
+        const [camera] = all.some(e => e.type === 'pose') ? rowsOf<{ ok: boolean }>(await tx.execute(sql`select app.has_consent(${childId}, 'camera') as ok`)) : [{ ok: true }];
+        const events = camera.ok ? all : all.filter(e => e.type !== 'pose');
         const added = await tx.insert(s.gameSessions).values({ ...session, childId, recordedBy: caller.accountId })
             .onConflictDoNothing().returning({ id: s.gameSessions.id });
         // Sent twice after a lost connection: the first copy is already complete
         if (added.length && events.length) await tx.insert(s.gameEvents).values(events.map((e, n) => ({ ...e, n, sessionId: body.id, childId })));
         return { saved: added.length > 0 };
-    }),
+    }, true),
     // Sent when the page opens and again with the choice. Only the first choice counts.
     send('post', '/children/:childId/game-menus', menuBody, async ({ tx, caller, childId, body }) => {
         const m = s.gameMenus;
@@ -384,7 +395,7 @@ export const routes: Route[] = [
         // Last, so a failed upload also undoes the row
         if (added.length) await files.put(`${childId}/${body.id}`, Buffer.from(sound, 'base64'), body.mimeType);
         return { saved: added.length > 0 };
-    }),
+    }, true),
     get('/children/:childId/speech/recordings/:id', 'a voice recording', async ({ tx, files, childId, id }) => {
         const [found] = await tx.select().from(s.speechRecordings)
             .where(and(eq(s.speechRecordings.id, id), eq(s.speechRecordings.childId, childId), isNull(s.speechRecordings.deletedAt)));
@@ -406,6 +417,41 @@ export const routes: Route[] = [
             await tx.insert(s.speechMarks).values({ childId, recordingId: id, markedBy: caller.accountId, ...body });
             return { ok: true };
         }),
+
+    // ---------- Stories and model notes ----------
+    get('/children/:childId/stories', 'stories', ({ tx, childId }) => tx.select().from(s.storyTexts)
+        .where(eq(s.storyTexts.childId, childId)).orderBy(desc(s.storyTexts.createdAt)).limit(100)),
+    send('post', '/children/:childId/stories', z.strictObject({
+        id: z.uuid(), sessionId: z.uuid().nullable(), recordingId: z.uuid().nullable(), language: z.string().regex(/^[a-z]{2,3}$/), body: z.string().trim().min(1).max(6000)
+    }).refine(b => !(b.sessionId && b.recordingId), 'a story comes from a round or from a recording, not both'), async ({ tx, caller, childId, body }) => {
+        const added = await tx.insert(s.storyTexts).values({ ...body, childId, typedBy: caller.accountId }).onConflictDoNothing().returning({ id: s.storyTexts.id });
+        return { saved: added.length > 0 };
+    }, true),
+    // For the child's professionals only. The database gives a parent no notes, so the answer says why instead of showing an empty page.
+    get('/children/:childId/model-notes', 'model notes', async ({ tx, childId, models }) => {
+        const [linked] = rowsOf<{ ok: boolean }>(await tx.execute(sql`select app.is_linked(${childId}) as ok`));
+        if (!linked.ok) throw new ApiError(403, 'Only a linked professional can see this');
+        const n = s.modelNotes;
+        const rows = await tx.select({ id: n.id, head: n.head, sourceId: n.sourceId, model: n.model, state: n.state, output: n.output, happenedAt: n.happenedAt })
+            .from(n).where(eq(n.childId, childId)).orderBy(desc(n.happenedAt)).limit(600);
+        const { heads, overall } = summarise(rows.map(r => ({ ...r, happenedAt: r.happenedAt.toISOString() })) as Note[]);
+        return {
+            overall,
+            heads: heads.map(h => ({
+                ...h,
+                ready: h.head === 'speech' ? models.speech : pick(models.shelf, h.head).length > 0,
+                models: pick(models.shelf, h.head).map(m => ({ variant: m.variant, trainedOn: m.trained_on, scores: m.scores ?? null })),
+                notes: rows.filter(r => r.head === h.head).slice(0, 20)
+            }))
+        };
+    }),
+    // Which models this server can run. Says nothing about any child.
+    get('/models', undefined, async ({ models }) => ({
+        heads: HEADS.map(head => ({ head, advisory: ADVISORY.includes(head), ready: head === 'speech' ? models.speech : pick(models.shelf, head).length > 0 })),
+        refused: models.shelf.refused.length,
+        // Models that learned from play on this platform. They hold only numbers and are used in the app, where the games' own rules are.
+        own: ownModels(models.shelf)
+    })),
 
     // ---------- Therapy plan ----------
     get('/children/:childId/plan', 'therapy plan', async ({ tx, childId }) => ({

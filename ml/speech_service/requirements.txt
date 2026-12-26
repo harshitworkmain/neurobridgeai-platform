@@ -1,0 +1,10 @@
+# Python 3.10 or later. Tested with the versions in the comments (Python 3.13, CPU only).
+torch>=2.2          # 2.16.0
+torchaudio>=2.2     # 2.11.1; must have torchaudio.functional.forced_align
+transformers>=4.40  # 5.27.1
+huggingface_hub
+safetensors         # 0.8.0
+numpy               # 2.5.5
+cmudict             # words to sounds
+soundfile           # only for test_infer.py
+# The program ffmpeg must also be installed: server.py uses it to read what a browser records.

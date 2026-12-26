@@ -5,7 +5,7 @@ import * as s from '../database/schema.ts';
 import { asCaller, logRead, type Caller, type Database } from '../database/session.ts';
 import type { FileStore } from '../files.ts';
 import type { VerifyToken } from './auth.ts';
-import { ApiError, routes, type Route } from './routes.ts';
+import { ApiError, routes, type Models, type Route } from './routes.ts';
 
 const isUuid = (value: string) => z.uuid().safeParse(value).success;
 
@@ -19,7 +19,8 @@ function toApiError(err: unknown): ApiError {
     return new ApiError(500, 'Something went wrong');
 }
 
-export function createApi(db: Database, verifyToken: VerifyToken, files: FileStore) {
+/** `onSaved` is told which child got something new for the models to read. */
+export function createApi(db: Database, verifyToken: VerifyToken, files: FileStore, models: Models = { shelf: { models: [], refused: [], folder: '' }, speech: false }, onSaved: (childId: string) => void = () => {}) {
     const api = express.Router();
     api.use((_req, res, next) => { res.set({ 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'" }); next(); });
     // For a service that watches whether the platform is up. Says nothing else.
@@ -52,8 +53,9 @@ export function createApi(db: Database, verifyToken: VerifyToken, files: FileSto
                     if (!seen) throw new ApiError(404, 'Not found');
                     if (route.reads) await logRead(tx, caller, childId, route.reads);
                 }
-                return route.run({ tx, files, caller, childId, id, body });
+                return route.run({ tx, files, caller, childId, id, body, models });
             });
+            if (route.scores && childId) onSaved(childId);
             res.set('Cache-Control', 'no-store').json(result);
         } catch (err) {
             const known = toApiError(err);

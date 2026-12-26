@@ -12,7 +12,7 @@ import * as s from '../database/schema.ts';
 import type { Database } from '../database/session.ts';
 
 /** Raise this when the shape of the files changes. */
-const FORMAT = 2;
+const FORMAT = 3;
 const TEST_SHARE = 0.2;
 const DAY = 86_400_000;
 
@@ -32,6 +32,14 @@ export function families(links: Link[]) {
         if (!old || l.made < old.made || (+l.made === +old.made && l.child < old.child)) first.set(find(l.child), l);
     }
     return (child: string) => root.has(child) ? first.get(find(child))!.child : child;
+}
+
+/** Whole minutes since the same child's round before, at most a day. Rounds must be in the order they were received. */
+function gap(rounds: { childId: string; createdAt: Date }[], i: number) {
+    for (let j = i - 1; j >= 0; j--) {
+        if (rounds[j].childId === rounds[i].childId) return Math.min(1440, Math.round((rounds[i].createdAt.getTime() - rounds[j].createdAt.getTime()) / 60_000));
+    }
+    return null;
 }
 
 export async function researchFiles(db: Database, key: string) {
@@ -90,9 +98,10 @@ export async function researchFiles(db: Database, key: string) {
                 ...when(a.childId, a.createdAt), instrument: a.instrument, instrumentVersion: a.instrumentVersion, answers: a.answers, scorer: r.scorer, scorerVersion: r.scorerVersion, advice: r.advice,
                 reviews: reviews.filter(v => v.resultId === r.id).map(v => ({ by: code('person', v.reviewedBy), verdict: v.verdict }))
             })),
-            'rounds.jsonl': rounds.map(g => ({
-                ...when(g.childId, g.createdAt), round: code('round', g.id), game: g.gameKey, gameVersion: g.gameVersion, mode: g.mode, level: g.level, levelReason: g.levelReason,
-                ruleLevel: g.ruleLevel, levelByChance: g.levelByChance, levelProbability: g.levelProbability, seed: g.seed,
+            'rounds.jsonl': rounds.map((g, i) => ({
+                // No clock time goes out. The minutes since the child's round before tell which rounds were played in one sitting.
+                ...when(g.childId, g.createdAt), gapMinutes: gap(rounds, i), round: code('round', g.id), game: g.gameKey, gameVersion: g.gameVersion, mode: g.mode, level: g.level, levelReason: g.levelReason,
+                ruleLevel: g.ruleLevel, levelByChance: g.levelByChance, levelProbability: g.levelProbability, levelModel: g.levelModel, seed: g.seed,
                 endReason: g.endReason, helped: g.helped, device: g.device, events: events.get(g.id) ?? []
             })),
             'menus.jsonl': menus.map(m => ({

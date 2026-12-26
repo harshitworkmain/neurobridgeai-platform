@@ -1,7 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
+import { MUTED } from './tests/support/quiet.ts';
 
 /** Browser tests for the signed-in app, as it is built for the website, security rules included. They start everything they need: npm run test:browser */
 const channel = process.env.PLAYWRIGHT_CHANNEL; // for example msedge, to use an installed browser
+// PLAYWRIGHT_BROWSER_PATH names a Chromium program instead, for a machine that brings its own
 export default defineConfig({
     testDir: './tests/portal',
     fullyParallel: true,
@@ -11,8 +13,8 @@ export default defineConfig({
     timeout: 120_000,
     expect: { timeout: 10_000 },
     use: { baseURL: 'http://127.0.0.1:5183', screenshot: 'only-on-failure', locale: 'en-IN', timezoneId: 'Asia/Kolkata', permissions: ['microphone', 'camera'],
-        // A pretend camera, and a pretend microphone that beeps
-        launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] }
+        // A pretend camera, a pretend microphone that beeps, and no sound: the tests must not be heard on the machine they run on
+        launchOptions: { args: [MUTED, '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'], executablePath: process.env.PLAYWRIGHT_BROWSER_PATH || undefined }
     },
     projects: [
         { name: 'desktop', use: { ...devices['Desktop Chrome'], channel } },

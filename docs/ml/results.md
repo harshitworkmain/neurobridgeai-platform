@@ -1,28 +1,35 @@
 # Machine learning results
 
-**Six tournaments are done in round one, and five more in round two. No model is used in the app.** The speech test on children in therapy (PERCEPT-R) has not been run. An empty cell means not run. Add a row for every run, also the poor ones.
+**Six tournaments are done in round one, five more in round two and two in round three. Since 27 December 2026 the app uses one model for each of its six heads: speech, movement, touch and story count for a child's summary, and attention and dyslexia are advice only, because their scores are low.** How they run is in [architecture.md](architecture.md#how-the-heads-run-in-the-platform). The [models that will learn from the platform's own play data](#models-from-the-platforms-own-play-data) have only been tried on made-up children. The speech test on children in therapy (PERCEPT-R) has not been run. An empty cell means not run. Add a row for every run, also the poor ones.
 
 **Round one:**
 
 | Tournament | Winner | Score in development | Score on the locked test | Used in the app |
 |---|---|---|---|---|
-| [Attention](#attention-first-tournament-adhd-label-or-not) | Logistic regression | AUROC 0.75 | AUROC 0.53 on a new study, close to guessing | No |
-| [Touch](#touch-first-tournament-which-age-group) | Random forest | AUROC 0.73 | AUROC 0.71 on new children from the same study | No. Not exact enough |
+| [Attention](#attention-first-tournament-adhd-label-or-not) | Logistic regression | AUROC 0.75 | AUROC 0.53 on a new study, close to guessing | Yes, as advice only |
+| [Touch](#touch-first-tournament-which-age-group) | Random forest | AUROC 0.73 | AUROC 0.71 on new children from the same study | No. Not exact enough. Round two's model is used |
 | [Dyslexia reading](#dyslexia-reading-first-tournament-dyslexia-or-not) | Logistic regression | AUROC 0.94 | AUROC 0.78 on new children from the same study | No. Research only, needs an eye tracker |
-| [Story](#story-first-tournament-how-well-a-told-story-is-built) | BERT | Weighted kappa 0.59 | Weighted kappa 0.49 on new children from the same study, level with the simple models | No. The app has no typed transcripts |
-| [Speech sounds](#speech-sounds-first-tournament-which-sounds-were-said-wrongly) | Recogniser match | AUROC 0.92 | AUROC 0.92 on new speakers, 0.91 on the children among them | No. Best candidate, for a therapist only. Not tested on children in therapy |
-| [Movement](#movement-first-tournament-which-activity) | Temporal CNN | AUROC 0.82 | AUROC 0.84 on new children from the same study, level with logistic regression | No. Names the activity, not how well it was done |
+| [Story](#story-first-tournament-how-well-a-told-story-is-built) | BERT | Weighted kappa 0.59 | Weighted kappa 0.49 on new children from the same study, level with the simple models | Yes, the simple model for each story part, on stories typed under a Story Time round. A draft for a person to check |
+| [Speech sounds](#speech-sounds-first-tournament-which-sounds-were-said-wrongly) | Recogniser match | AUROC 0.92 | AUROC 0.92 on new speakers, 0.91 on the children among them | No. Round two's model is used |
+| [Movement](#movement-first-tournament-which-activity) | Temporal CNN | AUROC 0.82 | AUROC 0.84 on new children from the same study, level with logistic regression | No. Names the activity, not how well it was done. Round two's model is used |
 | [Speech sounds, "r"](#speech-sounds-still-to-run-r-sound-percept-r) | Not run | | | |
 
 **Round two**, scored by [macro accuracy](#round-two):
 
 | Tournament | Winner | Score in development | Score on the locked test | Used in the app |
 |---|---|---|---|---|
-| [Speech sounds, whole sentence](#speech-sounds-round-two-hearing-the-whole-sentence) | Sequence network (GRU) | 91% | 91% on new speakers, 88% on the children among them. Round one: 85% and 83% | No. Best candidate, for a therapist only. Not tested on children in therapy |
-| [Movement, naming the move](#movement-round-two-naming-the-move) | Logistic regression | 85% | 91% on 8 new children from the same study | No. Shows Copy Cat could check a move. Non-commercial data |
-| [Touch, child or adult](#touch-round-two-child-or-adult) | Logistic regression | 95% | 31 of 31 new people from the same study | No. Could flag rounds an adult played, after a test on the app's own rounds |
-| [Dyslexia, language games](#dyslexia-round-two-language-games) | Logistic regression | 79% | 80% on new children from the same study, 57% on tablets | No. Spanish only, and fails on another device |
+| [Speech sounds, whole sentence](#speech-sounds-round-two-hearing-the-whole-sentence) | Sequence network (GRU) | 91% | 91% on new speakers, 88% on the children among them. Round one: 85% and 83% | Yes, for a linked professional only, through the separate speech service. Not tested on children in therapy |
+| [Movement, naming the move](#movement-round-two-naming-the-move) | Logistic regression | 85% | 91% on 8 new children from the same study | Yes, in the game Move Along. Non-commercial data |
+| [Touch, child or adult](#touch-round-two-child-or-adult) | Logistic regression | 95% | 31 of 31 new people from the same study | Yes, as a hint that a grown-up played. Not yet tested on the app's own rounds |
+| [Dyslexia, language games](#dyslexia-round-two-language-games) | Logistic regression | 79% | 80% on new children from the same study, 57% on tablets | Yes, as advice only, on a mouse or keyboard, for ages 7 to 17. Spanish children only |
 | [Attention, EEG](#attention-round-two-eeg) | EEGNet | 78% | 70% on 30 new children from the same study | No. Paper only |
+
+**Round three**, scored the same way:
+
+| Tournament | Winner | Score in development | Score on the locked test | Used in the app |
+|---|---|---|---|---|
+| [Dyslexia, games on a tablet](#dyslexia-from-games-on-a-tablet) | Logistic regression | 71% | 75% on 279 new tablet children | Yes, as advice only, on a touch screen, for ages 7 to 17. Spanish children only |
+| [Eye tracking with an ordinary camera](#eye-tracking-with-an-ordinary-camera) | Small CNN on the eyes | 87% over 9 screen zones | 76% on 11 new people. Left, middle or right: 88% | No. Under the minimum, adults at laptops only |
 
 ## Attention, first tournament (ADHD label or not)
 
@@ -717,3 +724,27 @@ The final test of the winner, used once:
 | 26 December 2026 | Touch, round two, seven models | Children's Touch Input, 88 people, cross-validation split by person. Locked test: 31 other people of the same study | In the [plan](round-2/touch-child-or-adult/protocol.md). [Code](round-2/touch-child-or-adult/code/tournament.py), [versions](round-2/touch-child-or-adult/code/requirements.txt) | Winner, macro accuracy 95%, then 31 of 31 people right on the locked test | [Report](round-2/touch-child-or-adult/report.md) |
 | 26 December 2026 | Dyslexia games, round two, seven models | Rello and others, 2,915 children, cross-validation split by child. Locked test: 729 other children of the same study, then a tablet study of 1,395 | In the [plan](round-2/dyslexia-games/protocol.md). [Code](round-2/dyslexia-games/code/tournament.py), [versions](round-2/dyslexia-games/code/requirements.txt) | Winner, macro accuracy 79%, then 80% on the locked test and 57% on tablets | [Report](round-2/dyslexia-games/report.md) |
 | 26 December 2026 | Attention from EEG, round two, seven models | Moti Nasrabadi and others, 91 children, 5-fold cross-validation split by child, 3 repeats. Locked test: 30 other children of the same study | In the [plan](round-2/attention-eeg/protocol.md). [Code](round-2/attention-eeg/code/tournament.py), [versions](round-2/attention-eeg/code/requirements.txt) | Winner, macro accuracy 78%, then 70% on the locked test | [Report](round-2/attention-eeg/report.md) |
+
+## Round three
+
+Round three looked for two things the platform lacked, with the same rules, the same target of 90% macro accuracy and the same minimum of 80%. Both stayed under the minimum.
+
+### Dyslexia from games on a tablet
+
+Run on 26 December 2026. **Read the [full report](round-3/dyslexia-tablet/report.md)** and the [plan written before training](round-3/dyslexia-tablet/protocol.md).
+
+Logistic regression won with 71% in development and **75% on 279 new tablet children** (AUROC 0.84). The desktop model of round two scored 57% on tablet children, so a tablet model of its own is clearly better, and it is what the dyslexia head uses on a touch screen, as advice only. It learned from Spanish-speaking children of 7 to 17.
+
+![Macro accuracy of every tablet dyslexia model, in development and on the locked test](round-3/dyslexia-tablet/figures/1_macro_accuracy_all_models.png)
+
+### Eye tracking with an ordinary camera
+
+Run on 26 December 2026. **Read the [full report](round-3/gaze-webcam/report.md)** and the [plan written before training](round-3/gaze-webcam/protocol.md).
+
+A small network on the two eye pictures names the right one of nine screen zones 87% of the time in development and **76% on 11 new people**. Left, middle or right alone is 88% on new people. It learned from adults at laptops and desktops only, and two of the 11 new people, both with glasses, scored 12% and 47%. It cannot replace an eye tracker for reading, and it is not in the app.
+
+![Macro accuracy of every camera eye-tracking model, in development and on the locked test](round-3/gaze-webcam/figures/1_macro_accuracy_all_models.png)
+
+## Models from the platform's own play data
+
+These six models (round checker, personal progress, level chooser, break predictor, play by age, play-style map) learn from families' play on the platform. **No real family has played yet, so there is no result on real children.** The training code was run three times on the cloud with 500 made-up children. The last run passed: 26 of 32 pieces were made and 6 were held back by their own checks, which is what should happen. **Read the [check on made-up children](own-data-check/README.md)**, the [full list](own-data-check/report.md) and [how the models work](own-data.md).

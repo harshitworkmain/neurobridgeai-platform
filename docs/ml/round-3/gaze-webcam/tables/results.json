@@ -1,0 +1,1262 @@
+{
+ "development": {
+  "Head and face position only": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.16379192367745316,
+    "macro_accuracy_low": 0.13497823943024567,
+    "macro_accuracy_high": 0.20328105918314066,
+    "accuracy": 0.16485728664893234,
+    "macro_f1": 0.12062635650087333,
+    "columns_only": 0.4598108522609965,
+    "rows_only": 0.35395476717032914,
+    "error_cm": 8.351453948131091,
+    "error_cm_median": 7.952786633001287,
+    "error_degrees": 9.634059621770692,
+    "log_loss": 2.1288035064486523,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.6404903660792065
+   },
+   "webgazer": {
+    "macro_accuracy": 0.299345129588369,
+    "macro_accuracy_low": 0.2431931204427853,
+    "macro_accuracy_high": 0.3572106368606883,
+    "accuracy": 0.30141843971631205,
+    "macro_f1": 0.2921322813908051,
+    "columns_only": 0.5736110817383948,
+    "rows_only": 0.5090336983127619,
+    "error_cm": 18.87149799613808,
+    "error_cm_median": 14.51380164451005,
+    "error_degrees": 15.16735989198491,
+    "log_loss": 2.1136256807897995,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.7357183643010958
+   }
+  },
+  "Ridge on eye and head measures": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.5252920369985978,
+    "macro_accuracy_low": 0.47348121672229515,
+    "macro_accuracy_high": 0.5719901628752104,
+    "accuracy": 0.5253792508447768,
+    "macro_f1": 0.5339555853597705,
+    "columns_only": 0.8375387938313185,
+    "rows_only": 0.6242549184442236,
+    "error_cm": 4.09021421127583,
+    "error_cm_median": 3.6147989683007764,
+    "error_degrees": 4.755527188292231,
+    "log_loss": 1.1866535839467263,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9133241181651955
+   },
+   "webgazer": {
+    "macro_accuracy": 0.76459634754782,
+    "macro_accuracy_low": 0.699913309652613,
+    "macro_accuracy_high": 0.8252210089247787,
+    "accuracy": 0.7641843971631206,
+    "macro_f1": 0.7641722978994551,
+    "columns_only": 0.9434507067075536,
+    "rows_only": 0.8125630761305143,
+    "error_cm": 5.831805608883924,
+    "error_cm_median": 5.250583800201575,
+    "error_degrees": 5.132278849615806,
+    "log_loss": 0.7055341928061107,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9770031288932746
+   }
+  },
+  "Gradient boosting on measures": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.521972508234482,
+    "macro_accuracy_low": 0.4737801698714194,
+    "macro_accuracy_high": 0.5696697988745764,
+    "accuracy": 0.521748508160184,
+    "macro_f1": 0.5294362676513132,
+    "columns_only": 0.8299362392982094,
+    "rows_only": 0.6245870181408607,
+    "error_cm": 4.064785722288428,
+    "error_cm_median": 3.622637248743864,
+    "error_degrees": 4.695717907493504,
+    "log_loss": 1.1937904680405091,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9104308701884278
+   },
+   "webgazer": {
+    "macro_accuracy": 0.7338022028525157,
+    "macro_accuracy_low": 0.6749219252301634,
+    "macro_accuracy_high": 0.7935945494974117,
+    "accuracy": 0.7322695035460993,
+    "macro_f1": 0.7285893077059589,
+    "columns_only": 0.9330880124070354,
+    "rows_only": 0.7832704155529374,
+    "error_cm": 6.0167717822378854,
+    "error_cm_median": 5.053460767427293,
+    "error_degrees": 5.277634413241095,
+    "log_loss": 0.7911311304646476,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9680102256530494
+   }
+  },
+  "Small neural network on measures": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.498293711902986,
+    "macro_accuracy_low": 0.4476501976220358,
+    "macro_accuracy_high": 0.5493183962502207,
+    "accuracy": 0.4983463944208786,
+    "macro_f1": 0.5060506227253666,
+    "columns_only": 0.82910257429387,
+    "rows_only": 0.598186194146561,
+    "error_cm": 4.227913315227631,
+    "error_cm_median": 3.7630437081480954,
+    "error_degrees": 4.924378617048442,
+    "log_loss": 1.2464842730558507,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.90184308939415
+   },
+   "webgazer": {
+    "macro_accuracy": 0.6565079775658936,
+    "macro_accuracy_low": 0.5863072403956953,
+    "macro_accuracy_high": 0.7230918236512145,
+    "accuracy": 0.6524822695035462,
+    "macro_f1": 0.6496363456094042,
+    "columns_only": 0.8897779422649889,
+    "rows_only": 0.7332852652751561,
+    "error_cm": 6.928706669297617,
+    "error_cm_median": 6.360966865382085,
+    "error_degrees": 6.039600919377685,
+    "log_loss": 0.9177279590472991,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9546062923198426
+   }
+  },
+  "Ridge on image-network features": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.2859813038282898,
+    "macro_accuracy_low": 0.255344491243342,
+    "macro_accuracy_high": 0.31859119675902514,
+    "accuracy": 0.2863613487669854,
+    "macro_f1": 0.28703896326093825,
+    "columns_only": 0.494885822986702,
+    "rows_only": 0.5656355178406381,
+    "error_cm": 7.132728003793665,
+    "error_cm_median": 6.496280501313427,
+    "error_degrees": 8.257921719552005,
+    "log_loss": 1.8175682006932146,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.7748060023455385
+   },
+   "webgazer": {
+    "macro_accuracy": 0.5597097984028252,
+    "macro_accuracy_low": 0.4820051280780716,
+    "macro_accuracy_high": 0.6296585902766614,
+    "accuracy": 0.5602836879432624,
+    "macro_f1": 0.5589381406294555,
+    "columns_only": 0.6959081456416764,
+    "rows_only": 0.7843961089505117,
+    "error_cm": 10.266839218834857,
+    "error_cm_median": 8.648797889534443,
+    "error_degrees": 8.731199053388394,
+    "log_loss": 1.2763690453224266,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.904889763433865
+   }
+  },
+  "Small CNN on the eyes": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.6514109061943485,
+    "macro_accuracy_low": 0.6090419146403343,
+    "macro_accuracy_high": 0.6905622961083234,
+    "accuracy": 0.6512330145948666,
+    "macro_f1": 0.6551611713348247,
+    "columns_only": 0.8854385656993413,
+    "rows_only": 0.7317805479411468,
+    "error_cm": 3.0162409290413748,
+    "error_cm_median": 2.6144155455614593,
+    "error_degrees": 3.5077527861798363,
+    "log_loss": 0.9081625149254603,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9484272027348108
+   },
+   "webgazer": {
+    "macro_accuracy": 0.8744927455848656,
+    "macro_accuracy_low": 0.8163283674465042,
+    "macro_accuracy_high": 0.9275957703119463,
+    "accuracy": 0.874113475177305,
+    "macro_f1": 0.8723844525902918,
+    "columns_only": 0.9284092911776108,
+    "rows_only": 0.9415744365199007,
+    "error_cm": 4.586273129246623,
+    "error_cm_median": 3.7553754186600785,
+    "error_degrees": 4.070203544306907,
+    "log_loss": 0.47422456770954113,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9897362342635413
+   }
+  },
+  "Three-stream CNN (eyes and face)": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.6421562294571548,
+    "macro_accuracy_low": 0.5982429167623434,
+    "macro_accuracy_high": 0.6813865145206308,
+    "accuracy": 0.6419584441728378,
+    "macro_f1": 0.6463456152446361,
+    "columns_only": 0.8877410169896341,
+    "rows_only": 0.7202601908390998,
+    "error_cm": 2.99133560924612,
+    "error_cm_median": 2.5851969917915376,
+    "error_degrees": 3.4760956868593174,
+    "log_loss": 0.9191772905582649,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9473092098089239
+   },
+   "webgazer": {
+    "macro_accuracy": 0.8357437218089602,
+    "macro_accuracy_low": 0.7647088513034892,
+    "macro_accuracy_high": 0.8973817778697419,
+    "accuracy": 0.8351063829787234,
+    "macro_f1": 0.8338211939389065,
+    "columns_only": 0.9082961474745339,
+    "rows_only": 0.9169298797524389,
+    "error_cm": 5.063133624852756,
+    "error_cm_median": 3.8983461267238178,
+    "error_degrees": 4.496363252075419,
+    "log_loss": 0.5815198952057926,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9833586359012644
+   }
+  },
+  "Blend of two": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.6453812660525621,
+    "macro_accuracy_low": 0.6057864382763637,
+    "macro_accuracy_high": 0.6851719925961242,
+    "accuracy": 0.6452297073837084,
+    "macro_f1": 0.6504581758384308,
+    "columns_only": 0.888758503106727,
+    "rows_only": 0.724569873279116,
+    "error_cm": 3.0639354419101044,
+    "error_cm_median": 2.62885300941322,
+    "error_degrees": 3.562142210654388,
+    "log_loss": 0.920785926228431,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9475643724422158
+   },
+   "webgazer": {
+    "macro_accuracy": 0.907689909648564,
+    "macro_accuracy_low": 0.8601364274297193,
+    "macro_accuracy_high": 0.9444284389410593,
+    "accuracy": 0.9078014184397163,
+    "macro_f1": 0.9068804595757408,
+    "columns_only": 0.959093088012407,
+    "rows_only": 0.9480266760128425,
+    "error_cm": 4.3742961881004785,
+    "error_cm_median": 3.471589444140874,
+    "error_degrees": 3.896297335452548,
+    "log_loss": 0.40881091436612604,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9929314024175899
+   }
+  }
+ },
+ "locked_test": {
+  "Head and face position only": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.218362797726664,
+    "macro_accuracy_low": 0.11378351571658912,
+    "macro_accuracy_high": 0.30268529359917895,
+    "accuracy": 0.21901639344262294,
+    "macro_f1": 0.1693443585185336,
+    "columns_only": 0.5915135051625354,
+    "rows_only": 0.3591824661907363,
+    "error_cm": 7.379219319427063,
+    "error_cm_median": 6.816721898555669,
+    "error_degrees": 7.946407192579378,
+    "log_loss": 1.9893265257707589,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.7046050405347306
+   },
+   "webgazer": {
+    "macro_accuracy": 0.29124579124579125,
+    "macro_accuracy_low": 0.18686868686868688,
+    "macro_accuracy_high": 0.3960501843835177,
+    "accuracy": 0.29411764705882354,
+    "macro_f1": 0.2869742492391283,
+    "columns_only": 0.609283625730994,
+    "rows_only": 0.45937998405103664,
+    "error_cm": 16.51732354407483,
+    "error_cm_median": 13.476275936665902,
+    "error_degrees": 14.289540642975116,
+    "log_loss": 2.006251408561852,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.7398253442929419
+   }
+  },
+  "Ridge on eye and head measures": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.4784176096429101,
+    "macro_accuracy_low": 0.33822768376335016,
+    "macro_accuracy_high": 0.5908662697336519,
+    "accuracy": 0.47770491803278686,
+    "macro_f1": 0.48396038856947765,
+    "columns_only": 0.8173070072725349,
+    "rows_only": 0.5741454149387908,
+    "error_cm": 4.372602926402616,
+    "error_cm_median": 3.819034877729635,
+    "error_degrees": 4.683683670714718,
+    "log_loss": 1.315906694541261,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.8973373155242934
+   },
+   "webgazer": {
+    "macro_accuracy": 0.6521885521885522,
+    "macro_accuracy_low": 0.5254641654641654,
+    "macro_accuracy_high": 0.7847126715876714,
+    "accuracy": 0.6524064171122995,
+    "macro_f1": 0.6541163581608476,
+    "columns_only": 0.9456738437001594,
+    "rows_only": 0.6876329080276449,
+    "error_cm": 6.059523576426744,
+    "error_cm_median": 5.474074067510076,
+    "error_degrees": 5.672801740393986,
+    "log_loss": 0.882877553002934,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.9567743450464268
+   }
+  },
+  "Gradient boosting on measures": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.46180939736564763,
+    "macro_accuracy_low": 0.3606062278706326,
+    "macro_accuracy_high": 0.5436345903534061,
+    "accuracy": 0.4614207650273224,
+    "macro_f1": 0.46375261865898043,
+    "columns_only": 0.8090439623038246,
+    "rows_only": 0.5627498794069065,
+    "error_cm": 4.443484354734785,
+    "error_cm_median": 3.9464482703806754,
+    "error_degrees": 4.772530314094186,
+    "log_loss": 1.3467173434723296,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.8914937069219016
+   },
+   "webgazer": {
+    "macro_accuracy": 0.708922558922559,
+    "macro_accuracy_low": 0.5751767676767676,
+    "macro_accuracy_high": 0.8439311979443559,
+    "accuracy": 0.7112299465240641,
+    "macro_f1": 0.7071690834287733,
+    "columns_only": 0.9410968234981393,
+    "rows_only": 0.7544441121743753,
+    "error_cm": 5.942143390223727,
+    "error_cm_median": 5.034939017725956,
+    "error_degrees": 5.564915140069298,
+    "log_loss": 0.888390398234372,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.9575601077512688
+   }
+  },
+  "Small neural network on measures": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.39356727935094143,
+    "macro_accuracy_low": 0.33326316133557193,
+    "macro_accuracy_high": 0.4629892413886379,
+    "accuracy": 0.3930054644808743,
+    "macro_f1": 0.3810860921939541,
+    "columns_only": 0.813718352207584,
+    "rows_only": 0.48093093345680743,
+    "error_cm": 4.886938600974306,
+    "error_cm_median": 4.472762047692233,
+    "error_degrees": 5.28442744873987,
+    "log_loss": 1.4840660456949275,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.8686371697287716
+   },
+   "webgazer": {
+    "macro_accuracy": 0.6143097643097643,
+    "macro_accuracy_low": 0.48720258136924804,
+    "macro_accuracy_high": 0.7573361908559277,
+    "accuracy": 0.6203208556149733,
+    "macro_f1": 0.6143697602013161,
+    "columns_only": 0.941578615098352,
+    "rows_only": 0.6519554093567251,
+    "error_cm": 6.469907987753452,
+    "error_cm_median": 5.6066508317884995,
+    "error_degrees": 5.981883776781526,
+    "log_loss": 1.0309949980588815,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.9410214486780172
+   }
+  },
+  "Ridge on image-network features": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.2202540141099692,
+    "macro_accuracy_low": 0.2070296546237515,
+    "macro_accuracy_high": 0.23294808971292028,
+    "accuracy": 0.22262295081967212,
+    "macro_f1": 0.2086978985632713,
+    "columns_only": 0.4338461394192224,
+    "rows_only": 0.4877450435538202,
+    "error_cm": 7.87828383516422,
+    "error_cm_median": 7.448531898089591,
+    "error_degrees": 8.555300156377005,
+    "log_loss": 2.057509445038907,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.7068265869565497
+   },
+   "webgazer": {
+    "macro_accuracy": 0.49259259259259264,
+    "macro_accuracy_low": 0.3417326038159372,
+    "macro_accuracy_high": 0.646865715983363,
+    "accuracy": 0.5080213903743316,
+    "macro_f1": 0.48993404943165497,
+    "columns_only": 0.662920321637427,
+    "rows_only": 0.7043793195108984,
+    "error_cm": 9.772357644677404,
+    "error_cm_median": 8.44090177413379,
+    "error_degrees": 8.800171651235011,
+    "log_loss": 1.4128143900113106,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.8856910285180595
+   }
+  },
+  "Small CNN on the eyes": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.5751650307581243,
+    "macro_accuracy_low": 0.4794459391549613,
+    "macro_accuracy_high": 0.6528216051125346,
+    "accuracy": 0.5742076502732241,
+    "macro_f1": 0.5791632178148279,
+    "columns_only": 0.8440401446719145,
+    "rows_only": 0.6728541336890913,
+    "error_cm": 3.6383040394589257,
+    "error_cm_median": 3.117806003150963,
+    "error_degrees": 3.9172098614086925,
+    "log_loss": 1.1465955991488996,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.9255558848113962
+   },
+   "webgazer": {
+    "macro_accuracy": 0.758922558922559,
+    "macro_accuracy_low": 0.5956060606060606,
+    "macro_accuracy_high": 0.891117878127682,
+    "accuracy": 0.7647058823529411,
+    "macro_f1": 0.7647225828385248,
+    "columns_only": 0.8842121876661352,
+    "rows_only": 0.8490247873471558,
+    "error_cm": 5.7651584076891185,
+    "error_cm_median": 4.4141779486138555,
+    "error_degrees": 5.517761392828761,
+    "log_loss": 0.883175554391763,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.956327740018287
+   }
+  },
+  "Three-stream CNN (eyes and face)": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.6030142946501527,
+    "macro_accuracy_low": 0.48680188958197157,
+    "macro_accuracy_high": 0.6981120162177243,
+    "accuracy": 0.6022950819672132,
+    "macro_f1": 0.6065425897405325,
+    "columns_only": 0.8443043169934787,
+    "rows_only": 0.703825844546917,
+    "error_cm": 3.455030395820061,
+    "error_cm_median": 2.8718619160296424,
+    "error_degrees": 3.7075618628024416,
+    "log_loss": 1.078372925026103,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.9332665156836506
+   },
+   "webgazer": {
+    "macro_accuracy": 0.6675084175084175,
+    "macro_accuracy_low": 0.45436658249158246,
+    "macro_accuracy_high": 0.8559828548644338,
+    "accuracy": 0.6684491978609626,
+    "macro_f1": 0.6720518792538486,
+    "columns_only": 0.8404605263157895,
+    "rows_only": 0.7544524189261032,
+    "error_cm": 6.0815991537201946,
+    "error_cm_median": 4.917256517806241,
+    "error_degrees": 5.795379095436696,
+    "log_loss": 0.9764452562734514,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.942704882161276
+   }
+  },
+  "Blend of two": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.5871869800902216,
+    "macro_accuracy_low": 0.4598662750078257,
+    "macro_accuracy_high": 0.688808003992929,
+    "accuracy": 0.5866666666666667,
+    "macro_f1": 0.5935443670704037,
+    "columns_only": 0.854497979734608,
+    "rows_only": 0.6768200563669393,
+    "error_cm": 3.5055213270864467,
+    "error_cm_median": 2.948236251829007,
+    "error_degrees": 3.7609956665984288,
+    "log_loss": 1.0936451775298264,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.9305604613314071
+   },
+   "webgazer": {
+    "macro_accuracy": 0.7654882154882157,
+    "macro_accuracy_low": 0.6249074074074074,
+    "macro_accuracy_high": 0.8833689132218545,
+    "accuracy": 0.7647058823529411,
+    "macro_f1": 0.7678644464079167,
+    "columns_only": 0.9167497341839447,
+    "rows_only": 0.8229748139287613,
+    "error_cm": 5.196282473586637,
+    "error_cm_median": 4.089828219715441,
+    "error_degrees": 4.955587880152022,
+    "log_loss": 0.6793145670549603,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.9721640793838893
+   }
+  }
+ },
+ "seconds": {
+  "Head and face position only 0": 0.06167769432067871,
+  "Head and face position only 1": 0.05779600143432617,
+  "Head and face position only 2": 0.061196327209472656,
+  "Head and face position only 3": 0.0498659610748291,
+  "Head and face position only 4": 0.053648948669433594,
+  "Head and face position only -1": 0.05633425712585449,
+  "Ridge on eye and head measures 0": 0.14434099197387695,
+  "Ridge on eye and head measures 1": 0.11995697021484375,
+  "Ridge on eye and head measures 2": 0.11838769912719727,
+  "Ridge on eye and head measures 3": 0.1112051010131836,
+  "Ridge on eye and head measures 4": 0.14022564888000488,
+  "Ridge on eye and head measures -1": 0.16574740409851074,
+  "Gradient boosting on measures 0": 3.5984935760498047,
+  "Gradient boosting on measures 1": 3.5456526279449463,
+  "Gradient boosting on measures 2": 3.60918927192688,
+  "Gradient boosting on measures 3": 3.5002102851867676,
+  "Gradient boosting on measures 4": 3.4785149097442627,
+  "Gradient boosting on measures -1": 3.551220417022705,
+  "Small neural network on measures 0": 7.060033559799194,
+  "Small neural network on measures 1": 7.3740763664245605,
+  "Small neural network on measures 2": 5.338285207748413,
+  "Small neural network on measures 3": 7.7188637256622314,
+  "Small neural network on measures 4": 6.97540283203125,
+  "Small neural network on measures -1": 7.060924053192139,
+  "Ridge on image-network features 0": 21.44815230369568,
+  "Ridge on image-network features 1": 23.54257607460022,
+  "Ridge on image-network features 2": 21.103189706802368,
+  "Ridge on image-network features 3": 24.56445860862732,
+  "Ridge on image-network features 4": 21.09114098548889,
+  "Ridge on image-network features -1": 26.571986198425293,
+  "Small CNN on the eyes 0": 284.686728477478,
+  "Small CNN on the eyes 1": 307.81624364852905,
+  "Small CNN on the eyes 2": 306.2463450431824,
+  "Small CNN on the eyes 3": 301.90853548049927,
+  "Small CNN on the eyes 4": 312.27389454841614,
+  "Small CNN on the eyes -1": 386.25317883491516,
+  "Three-stream CNN (eyes and face) 0": 420.5731554031372,
+  "Three-stream CNN (eyes and face) 1": 426.42128133773804,
+  "Three-stream CNN (eyes and face) 2": 400.738481760025,
+  "Three-stream CNN (eyes and face) 3": 419.9091136455536,
+  "Three-stream CNN (eyes and face) 4": 414.43850207328796,
+  "Three-stream CNN (eyes and face) -1": 517.680492401123
+ },
+ "no_calibration": {
+  "Head and face position only": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.16147054414112516,
+    "macro_accuracy_low": 0.14015620788649386,
+    "macro_accuracy_high": 0.1944124927355811,
+    "accuracy": 0.16244877417499462,
+    "macro_f1": 0.11107651486738662,
+    "columns_only": 0.4713958553310651,
+    "rows_only": 0.3439437606391948,
+    "error_cm": 8.582568182250936,
+    "error_cm_median": 7.969533233002302,
+    "error_degrees": 9.866839026718495,
+    "log_loss": 2.1696668252776603,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.6385221481534651
+   },
+   "webgazer": {
+    "macro_accuracy": 0.16388253238377617,
+    "macro_accuracy_low": 0.1336894452126558,
+    "macro_accuracy_high": 0.19595662123532884,
+    "accuracy": 0.16843971631205673,
+    "macro_f1": 0.1238126606497839,
+    "columns_only": 0.5021620668992987,
+    "rows_only": 0.3295477098350203,
+    "error_cm": 15.082565609067826,
+    "error_cm_median": 14.545199055954374,
+    "error_degrees": 12.629364264124863,
+    "log_loss": 2.0301770414628773,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.6805922231267475
+   }
+  },
+  "Ridge on eye and head measures": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.44410561723296593,
+    "macro_accuracy_low": 0.3882464600856523,
+    "macro_accuracy_high": 0.5025428673654734,
+    "accuracy": 0.4438493062046157,
+    "macro_f1": 0.4487095869732722,
+    "columns_only": 0.8253228821916663,
+    "rows_only": 0.5352234349974745,
+    "error_cm": 5.125926275325625,
+    "error_cm_median": 4.589388800573057,
+    "error_degrees": 5.903301235256229,
+    "log_loss": 1.3879327681173865,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.878114910531784
+   },
+   "webgazer": {
+    "macro_accuracy": 0.6137605704699669,
+    "macro_accuracy_low": 0.5375866819956275,
+    "macro_accuracy_high": 0.68434249488937,
+    "accuracy": 0.6134751773049646,
+    "macro_f1": 0.6228643405237535,
+    "columns_only": 0.9453780268584117,
+    "rows_only": 0.6436608576805437,
+    "error_cm": 7.243753221499627,
+    "error_cm_median": 6.269362396089768,
+    "error_degrees": 6.152298778495965,
+    "log_loss": 1.0327160342399428,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9408752206788178
+   }
+  },
+  "Gradient boosting on measures": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.45948585340614595,
+    "macro_accuracy_low": 0.40297593831877154,
+    "macro_accuracy_high": 0.5235146587671966,
+    "accuracy": 0.45898339204831407,
+    "macro_f1": 0.46172012913321986,
+    "columns_only": 0.8247701304231172,
+    "rows_only": 0.5546246887694267,
+    "error_cm": 4.6556467618192885,
+    "error_cm_median": 4.083194640252213,
+    "error_degrees": 5.350104122703266,
+    "log_loss": 1.3541377942553505,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.8831302161980735
+   },
+   "webgazer": {
+    "macro_accuracy": 0.5667807567906871,
+    "macro_accuracy_low": 0.47056019748893674,
+    "macro_accuracy_high": 0.6518509744827721,
+    "accuracy": 0.5638297872340425,
+    "macro_f1": 0.5631048468280686,
+    "columns_only": 0.9146036445666349,
+    "rows_only": 0.6139223535472538,
+    "error_cm": 7.69134503214567,
+    "error_cm_median": 6.677241669980891,
+    "error_degrees": 6.583442118485443,
+    "log_loss": 1.149860604101525,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9217492943245098
+   }
+  },
+  "Small neural network on measures": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.446929361333428,
+    "macro_accuracy_low": 0.3893327518589855,
+    "macro_accuracy_high": 0.5102302766460957,
+    "accuracy": 0.4464735063627867,
+    "macro_f1": 0.44860403602501303,
+    "columns_only": 0.810126234056708,
+    "rows_only": 0.5459513919822067,
+    "error_cm": 4.920234092484943,
+    "error_cm_median": 4.35307557900858,
+    "error_degrees": 5.727554017710564,
+    "log_loss": 1.40153887516733,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.8753002525103656
+   },
+   "webgazer": {
+    "macro_accuracy": 0.5426089573004194,
+    "macro_accuracy_low": 0.4687220772221172,
+    "macro_accuracy_high": 0.6130298597432233,
+    "accuracy": 0.5372340425531915,
+    "macro_f1": 0.533432922412214,
+    "columns_only": 0.8849064185259596,
+    "rows_only": 0.5962631483381683,
+    "error_cm": 8.429485273891496,
+    "error_cm_median": 7.435706170893856,
+    "error_degrees": 7.178553073061544,
+    "log_loss": 1.243202087739957,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9101191851034953
+   }
+  },
+  "Ridge on image-network features": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.26918945133573163,
+    "macro_accuracy_low": 0.23990923601230893,
+    "macro_accuracy_high": 0.30522884086411217,
+    "accuracy": 0.2690344381335826,
+    "macro_f1": 0.2738380450711706,
+    "columns_only": 0.5111833444953765,
+    "rows_only": 0.5255884854471092,
+    "error_cm": 8.571250361732448,
+    "error_cm_median": 7.764360618164437,
+    "error_degrees": 9.960776823777293,
+    "log_loss": 1.9597819221003259,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.7371790232097107
+   },
+   "webgazer": {
+    "macro_accuracy": 0.3898408725777929,
+    "macro_accuracy_low": 0.30904342812900487,
+    "macro_accuracy_high": 0.4676670041985972,
+    "accuracy": 0.39361702127659576,
+    "macro_f1": 0.39155078509998453,
+    "columns_only": 0.6173934651580839,
+    "rows_only": 0.6143745311077048,
+    "error_cm": 12.27203948181674,
+    "error_cm_median": 10.538588266267663,
+    "error_degrees": 10.288345320889015,
+    "log_loss": 1.593280848248828,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.8341692326152929
+   }
+  },
+  "Small CNN on the eyes": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.5393499114414875,
+    "macro_accuracy_low": 0.46734347797854087,
+    "macro_accuracy_high": 0.6102948077187491,
+    "accuracy": 0.5390035228988425,
+    "macro_f1": 0.5408206588672951,
+    "columns_only": 0.8783991352123817,
+    "rows_only": 0.610742581401111,
+    "error_cm": 4.126686056340561,
+    "error_cm_median": 3.5187570124461507,
+    "error_degrees": 4.718737331646762,
+    "log_loss": 1.1510233634245892,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9155218029552206
+   },
+   "webgazer": {
+    "macro_accuracy": 0.7393864807407978,
+    "macro_accuracy_low": 0.6527590002748388,
+    "macro_accuracy_high": 0.8191842248164518,
+    "accuracy": 0.7375886524822695,
+    "macro_f1": 0.7371130345964594,
+    "columns_only": 0.9223890592506433,
+    "rows_only": 0.802040886704361,
+    "error_cm": 5.951695952814564,
+    "error_cm_median": 4.7760873405107445,
+    "error_degrees": 5.116130443831643,
+    "log_loss": 0.8047732299196405,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9654145688752719
+   }
+  },
+  "Three-stream CNN (eyes and face)": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.5314366637148642,
+    "macro_accuracy_low": 0.47017611474440163,
+    "macro_accuracy_high": 0.5904187588748696,
+    "accuracy": 0.5309152347400964,
+    "macro_f1": 0.5311163201703935,
+    "columns_only": 0.8763730698656561,
+    "rows_only": 0.6040676838055287,
+    "error_cm": 4.158107167526835,
+    "error_cm_median": 3.599678657717908,
+    "error_degrees": 4.799095595978285,
+    "log_loss": 1.1519495323652325,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9150242524756474
+   },
+   "webgazer": {
+    "macro_accuracy": 0.6722689494099581,
+    "macro_accuracy_low": 0.581557124446814,
+    "macro_accuracy_high": 0.757573096991594,
+    "accuracy": 0.6719858156028369,
+    "macro_f1": 0.669115588325198,
+    "columns_only": 0.8666257798456171,
+    "rows_only": 0.7469244888106288,
+    "error_cm": 6.815578316246223,
+    "error_cm_median": 5.9016727189401745,
+    "error_degrees": 5.912541119672318,
+    "log_loss": 0.9225955298911623,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.954107790624673
+   }
+  },
+  "Blend of two": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.5212874703268215,
+    "macro_accuracy_low": 0.46464928215879814,
+    "macro_accuracy_high": 0.5833138927920837,
+    "accuracy": 0.5209936012653678,
+    "macro_f1": 0.5271063556875356,
+    "columns_only": 0.8744069814540145,
+    "rows_only": 0.5932392546649364,
+    "error_cm": 4.0185093238899166,
+    "error_cm_median": 3.5947052239395045,
+    "error_degrees": 4.624808507744702,
+    "log_loss": 1.1482915683542103,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9153589035329196
+   },
+   "webgazer": {
+    "macro_accuracy": 0.7577212572782104,
+    "macro_accuracy_low": 0.6721641129158783,
+    "macro_accuracy_high": 0.8325375498913128,
+    "accuracy": 0.7588652482269503,
+    "macro_f1": 0.7593412941018733,
+    "columns_only": 0.9491346797786472,
+    "rows_only": 0.7934695707374612,
+    "error_cm": 5.931802914552384,
+    "error_cm_median": 5.0533423458598605,
+    "error_degrees": 5.075544004437021,
+    "log_loss": 0.7838087890836174,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9686566183456566
+   }
+  }
+ },
+ "single_frames": {},
+ "blend_of": [
+  "Ridge on eye and head measures",
+  "Small CNN on the eyes"
+ ],
+ "gap_to_best": {
+  "Ridge on eye and head measures": [
+   0.08803633102067415,
+   0.19309245619352355
+  ],
+  "Gradient boosting on measures": [
+   0.11125696485545881,
+   0.2320638293131133
+  ],
+  "Small neural network on measures": [
+   0.19862157450299445,
+   0.30844774536263037
+  ],
+  "Ridge on image-network features": [
+   0.2802235874800118,
+   0.42174383977237834
+  ],
+  "Small CNN on the eyes": [
+   -0.004424470081778605,
+   0.0836851176370291
+  ],
+  "Three-stream CNN (eyes and face)": [
+   0.025352781533294438,
+   0.11749961050931255
+  ],
+  "Blend of two": [
+   0.0,
+   0.0
+  ]
+ },
+ "highest_score": "Blend of two",
+ "winner": "Small CNN on the eyes",
+ "spread_cm": {
+  "Head and face position only": {
+   "mpiifacegaze": [
+    7.71337634541243,
+    5.269892890351162
+   ],
+   "webgazer": [
+    21.49553437491072,
+    9.106944117829508
+   ]
+  },
+  "Ridge on eye and head measures": {
+   "mpiifacegaze": [
+    3.2601456749292677,
+    3.6035215494128012
+   ],
+   "webgazer": [
+    5.580282298850984,
+    4.163896849868026
+   ]
+  },
+  "Gradient boosting on measures": {
+   "mpiifacegaze": [
+    3.2548912225002553,
+    3.5012133714937885
+   ],
+   "webgazer": [
+    5.540635684760211,
+    4.529356711346284
+   ]
+  },
+  "Small neural network on measures": {
+   "mpiifacegaze": [
+    3.193276182581097,
+    3.8045465332360187
+   ],
+   "webgazer": [
+    6.1848147112574345,
+    5.078444308235986
+   ]
+  },
+  "Ridge on image-network features": {
+   "mpiifacegaze": [
+    7.170145747321449,
+    3.8989057706864423
+   ],
+   "webgazer": [
+    11.34396263467809,
+    4.996739724088506
+   ]
+  },
+  "Small CNN on the eyes": {
+   "mpiifacegaze": [
+    2.3839179486993243,
+    2.759515661052121
+   ],
+   "webgazer": [
+    5.116126074993195,
+    2.7983369420066846
+   ]
+  },
+  "Three-stream CNN (eyes and face)": {
+   "mpiifacegaze": [
+    2.279818195487153,
+    2.8269981899634695
+   ],
+   "webgazer": [
+    5.4239973579373295,
+    3.367212117945215
+   ]
+  },
+  "Blend of two": {
+   "mpiifacegaze": [
+    2.4161731579392605,
+    2.8496816110440637
+   ],
+   "webgazer": [
+    4.903129602034881,
+    2.6149013105652585
+   ]
+  }
+ },
+ "checks": {
+  "WebGazer, laptop": {
+   "macro_accuracy": 0.8113724958169404,
+   "macro_accuracy_low": 0.7208906751684528,
+   "macro_accuracy_high": 0.8878374711708045,
+   "accuracy": 0.8185840707964602,
+   "macro_f1": 0.8045446815169863,
+   "columns_only": 0.8730790398374327,
+   "rows_only": 0.9418718977842163,
+   "error_cm": 5.117862832224827,
+   "error_cm_median": 4.610127158847462,
+   "error_degrees": 5.293131507013649,
+   "log_loss": 0.6747425475427182,
+   "looks": 226,
+   "people": 14,
+   "auroc": 0.988261139732184
+  },
+  "WebGazer, pc": {
+   "macro_accuracy": 0.9114570194549556,
+   "macro_accuracy_low": 0.8318405047204067,
+   "macro_accuracy_high": 0.969755475289531,
+   "accuracy": 0.9112426035502958,
+   "macro_f1": 0.9105657855526892,
+   "columns_only": 0.9648898389241412,
+   "rows_only": 0.9408825093035619,
+   "error_cm": 4.230831493527467,
+   "error_cm_median": 3.2804892975811626,
+   "error_degrees": 3.252506149124293,
+   "log_loss": 0.3401504155133931,
+   "looks": 338,
+   "people": 19,
+   "auroc": 0.9922832206587794
+  },
+  "WebGazer, contacts": {
+   "macro_accuracy": 0.8006613756613756,
+   "macro_accuracy_low": 0.537962962962963,
+   "macro_accuracy_high": 0.9777777777777779,
+   "accuracy": 0.8333333333333334,
+   "macro_f1": 0.8141798941798942,
+   "columns_only": 0.8164646464646464,
+   "rows_only": 1.0,
+   "error_cm": 5.606360581995643,
+   "error_cm_median": 5.395625892306735,
+   "error_degrees": 5.573693730159166,
+   "log_loss": 0.5902434596157315,
+   "looks": 78,
+   "people": 5,
+   "auroc": 0.9890034598827522
+  },
+  "WebGazer, glasses": {
+   "macro_accuracy": 0.8216374269005848,
+   "macro_accuracy_low": 0.7058922558922558,
+   "macro_accuracy_high": 0.907103079668869,
+   "accuracy": 0.8177083333333334,
+   "macro_f1": 0.8164147571789528,
+   "columns_only": 0.9386724386724387,
+   "rows_only": 0.8720538720538721,
+   "error_cm": 5.65220114574344,
+   "error_cm_median": 4.583194052215886,
+   "error_degrees": 4.718299227128696,
+   "log_loss": 0.6271399292221699,
+   "looks": 192,
+   "people": 11,
+   "auroc": 0.9788137915600826
+  },
+  "WebGazer, normal": {
+   "macro_accuracy": 0.9214276479390858,
+   "macro_accuracy_low": 0.8643360899721193,
+   "macro_accuracy_high": 0.966489704990555,
+   "accuracy": 0.9217687074829932,
+   "macro_f1": 0.9206579177512708,
+   "columns_only": 0.9476527422563228,
+   "rows_only": 0.9702640264026403,
+   "error_cm": 3.6195214269275318,
+   "error_cm_median": 3.1471123213249923,
+   "error_degrees": 3.2480722327482003,
+   "log_loss": 0.34358095213434525,
+   "looks": 294,
+   "people": 17,
+   "auroc": 0.9982357809665913
+  },
+  "WebGazer, calibration: the first click on each dot": {
+   "macro_accuracy": 0.8798966469901112,
+   "macro_accuracy_low": 0.8233369396408078,
+   "macro_accuracy_high": 0.9309641880800757,
+   "accuracy": 0.8794326241134752,
+   "macro_f1": 0.8783333908476352,
+   "columns_only": 0.930518134715026,
+   "rows_only": 0.9467394654944535,
+   "error_cm": 4.4471386583278125,
+   "error_cm_median": 3.718487281973019,
+   "error_degrees": 3.941709376734032,
+   "log_loss": 0.4555790450338423,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.9908244365246924
+  },
+  "WebGazer, calibration: the first click on 5 dots": {
+   "macro_accuracy": 0.8424917318634217,
+   "macro_accuracy_low": 0.7803898777009494,
+   "macro_accuracy_high": 0.8982293256542729,
+   "accuracy": 0.8439716312056738,
+   "macro_f1": 0.8408416580863443,
+   "columns_only": 0.9166483380917133,
+   "rows_only": 0.9240830824363678,
+   "error_cm": 4.724037455032798,
+   "error_cm_median": 3.898413096885356,
+   "error_degrees": 4.187505449042805,
+   "log_loss": 0.502090377440136,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.9874303862013262
+  },
+  "WebGazer, no calibration": {
+   "macro_accuracy": 0.7393864807407978,
+   "macro_accuracy_low": 0.6527590002748388,
+   "macro_accuracy_high": 0.8191842248164518,
+   "accuracy": 0.7375886524822695,
+   "macro_f1": 0.7371130345964594,
+   "columns_only": 0.9223890592506433,
+   "rows_only": 0.802040886704361,
+   "error_cm": 5.951695952814564,
+   "error_cm_median": 4.7760873405107445,
+   "error_degrees": 5.116130443831643,
+   "log_loss": 0.8155487299763118,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.9611620558318439
+  },
+  "WebGazer, single frames": {
+   "macro_accuracy": 0.8153013105336534,
+   "macro_accuracy_low": 0.76045540039465,
+   "macro_accuracy_high": 0.867023595858998,
+   "accuracy": 0.8143450921879996,
+   "macro_f1": 0.8131721786322993,
+   "columns_only": 0.8767156809531945,
+   "rows_only": 0.9151659754437937,
+   "error_cm": 5.545187288151694,
+   "error_cm_median": 4.1277729500269755,
+   "error_degrees": 4.958777197178483,
+   "log_loss": 0.7469107043693672,
+   "looks": 9383,
+   "people": 33,
+   "auroc": 0.9722632507538359
+  },
+  "WebGazer, scored by the nearest dot": {
+   "macro_accuracy": 0.8812192894682664,
+   "looks": 564,
+   "people": 33
+  },
+  "MPIIFaceGaze, target 0 to 1 cm from a zone border": {
+   "macro_accuracy": 0.4951623512063714,
+   "macro_accuracy_low": 0.46050771985681493,
+   "macro_accuracy_high": 0.5305391721002409,
+   "accuracy": 0.5003785011355034,
+   "macro_f1": 0.4994383189596058,
+   "columns_only": 0.8046847107563777,
+   "rows_only": 0.6369900735764337,
+   "error_cm": 2.865626558893965,
+   "error_cm_median": 2.4896892033435165,
+   "error_degrees": 3.3507665975067904,
+   "log_loss": 1.2098622636074914,
+   "looks": 9247,
+   "people": 11,
+   "auroc": 0.9089906667319914
+  },
+  "MPIIFaceGaze, target 1 to 2 cm from a zone border": {
+   "macro_accuracy": 0.6297615116449079,
+   "macro_accuracy_low": 0.5815057510011377,
+   "macro_accuracy_high": 0.6780594636980373,
+   "accuracy": 0.6366572466693581,
+   "macro_f1": 0.6360252311527429,
+   "columns_only": 0.8887619563099906,
+   "rows_only": 0.7143144218014736,
+   "error_cm": 2.91818617328282,
+   "error_cm_median": 2.5235617622147934,
+   "error_degrees": 3.3970565776269015,
+   "log_loss": 0.953462795029827,
+   "looks": 7431,
+   "people": 11,
+   "auroc": 0.9441301416173364
+  },
+  "MPIIFaceGaze, target 2 to 3 cm from a zone border": {
+   "macro_accuracy": 0.7369375991028625,
+   "macro_accuracy_low": 0.6850508237126118,
+   "macro_accuracy_high": 0.7863131319745927,
+   "accuracy": 0.7377429131752541,
+   "macro_f1": 0.7398609438134474,
+   "columns_only": 0.9423803446610975,
+   "rows_only": 0.7781904557450238,
+   "error_cm": 3.013595058611,
+   "error_cm_median": 2.6380620970516673,
+   "error_degrees": 3.505005991000413,
+   "log_loss": 0.7575213989645218,
+   "looks": 5609,
+   "people": 11,
+   "auroc": 0.966178457588163
+  },
+  "MPIIFaceGaze, target more than 3 cm from a zone border": {
+   "macro_accuracy": 0.7761944541764233,
+   "macro_accuracy_low": 0.7457673117854297,
+   "macro_accuracy_high": 0.8809131604328991,
+   "accuracy": 0.8352919905984452,
+   "macro_f1": 0.6361631013030247,
+   "columns_only": 0.9677193780982568,
+   "rows_only": 0.7978877571277438,
+   "error_cm": 3.4024670469294422,
+   "error_cm_median": 2.969405282787755,
+   "error_degrees": 3.921717998000103,
+   "log_loss": 0.49566966768384235,
+   "looks": 5531,
+   "people": 11,
+   "auroc": 0.9806153100206306
+  },
+  "trained on MPIIFaceGaze only, tested on WebGazer": {
+   "macro_accuracy": 0.873319266906171,
+   "macro_accuracy_low": 0.8308521707957914,
+   "macro_accuracy_high": 0.9107651495619363,
+   "accuracy": 0.874113475177305,
+   "macro_f1": 0.8726888719419613,
+   "columns_only": 0.9381142716153819,
+   "rows_only": 0.9325864837969121,
+   "error_cm": 4.744420758192836,
+   "error_cm_median": 3.776643783100864,
+   "error_degrees": 4.215409605463336,
+   "log_loss": 0.5048151987409495,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.989547224256299
+  },
+  "trained on WebGazer only, tested on MPIIFaceGaze": {
+   "macro_accuracy": 0.44142575700481534,
+   "macro_accuracy_low": 0.3991652335267402,
+   "macro_accuracy_high": 0.489009699046746,
+   "accuracy": 0.4415486375727946,
+   "macro_f1": 0.4481957822932301,
+   "columns_only": 0.7400082454253539,
+   "rows_only": 0.5902223779706487,
+   "error_cm": 5.108538589099753,
+   "error_cm_median": 4.5695503570005815,
+   "error_degrees": 5.891559806606147,
+   "log_loss": 1.4545400440885163,
+   "looks": 27818,
+   "people": 11,
+   "auroc": 0.8652367680823576
+  },
+  "WebGazer, a model from the person's own clicks only": {
+   "macro_accuracy": 0.38758257662215695,
+   "macro_accuracy_low": 0.30119053725619244,
+   "macro_accuracy_high": 0.4855755274020361,
+   "accuracy": 0.38475177304964536,
+   "macro_f1": 0.3809284429252448,
+   "columns_only": 0.6604060484297346,
+   "rows_only": 0.5308993864460744,
+   "error_cm": 15.243657419213983,
+   "error_cm_median": 11.384434982556302,
+   "error_degrees": 13.198115636951341,
+   "log_loss": 2.049614319867992,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.7576073780817771
+  }
+ },
+ "shuffled": {
+  "runs": 3,
+  "mean": 0.1933734181059049,
+  "max": 0.2,
+  "p": 0.25,
+  "values": [
+   0.2,
+   0.1834885326524911,
+   0.1966317216652235
+  ],
+  "note": "run 1 to 1 read from the log (three decimals); the rest run after a pause by resume_shuffle.py"
+ }
+}

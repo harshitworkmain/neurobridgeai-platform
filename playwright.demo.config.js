@@ -1,4 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
+import { MUTED } from './tests/support/quiet.ts';
 
 /** Browser tests for the old public demo. Start `node server/index.js` and `npm run dev` first, then: npm run test:demo */
 export default defineConfig({
@@ -7,6 +8,7 @@ export default defineConfig({
     reporter: 'list',
     workers: 2,
     timeout: 30_000,
-    use: { baseURL: 'http://localhost:5173', screenshot: 'only-on-failure' },
+    // No sound: the tests must not be heard on the machine they run on
+    use: { baseURL: 'http://localhost:5173', screenshot: 'only-on-failure', launchOptions: { args: [MUTED] } },
     projects: [{ name: 'desktop', use: { ...devices['Desktop Chrome'], channel: process.env.PLAYWRIGHT_CHANNEL } }]
 });

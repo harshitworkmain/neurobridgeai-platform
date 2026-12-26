@@ -1,0 +1,14 @@
+test_files_answer_as_their_examples_say (own_data.test_fit.Fit.test_files_answer_as_their_examples_say) ... ok
+test_play_by_age_follows_age_and_is_checked_on_test_children (own_data.test_fit.Fit.test_play_by_age_follows_age_and_is_checked_on_test_children) ... ok
+test_progress_tells_steady_numbers_from_unsteady_ones (own_data.test_fit.Fit.test_progress_tells_steady_numbers_from_unsteady_ones) ... ok
+test_the_break_predictor_finds_rounds_that_are_given_up (own_data.test_fit.Fit.test_the_break_predictor_finds_rounds_that_are_given_up) ... ok
+test_the_level_chooser_is_judged_against_what_really_chose (own_data.test_fit.Fit.test_the_level_chooser_is_judged_against_what_really_chose) ... ok
+test_the_map_keeps_numbers_that_differ (own_data.test_fit.Fit.test_the_map_keeps_numbers_that_differ) ... ok
+test_the_report_can_be_read (own_data.test_fit.Fit.test_the_report_can_be_read) ... ok
+test_the_round_checker_finds_helped_rounds (own_data.test_fit.Fit.test_the_round_checker_finds_helped_rounds) ... ok
+test_too_little_data_makes_nothing (own_data.test_fit.Fit.test_too_little_data_makes_nothing) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 3.096s
+
+OK

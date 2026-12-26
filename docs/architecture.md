@@ -41,7 +41,7 @@ The browser never talks to the database. It signs in with Supabase, then sends t
 | Page file | `app.html` | `index.html` |
 | Website code | `src/portal/` (TypeScript) | `src/demo/` (JavaScript) |
 | Server code | `server/api/`, `server/database/` | `server/demo/` |
-| API | `/api/v2`, 63 routes, [openapi.json](openapi.json) | `/api/v1` and older paths |
+| API | `/api/v2`, 67 routes, [openapi.json](openapi.json) | `/api/v1` and older paths |
 | Data | Supabase Postgres | SQLite file `server/neurobridge.db` |
 | Protection | Personal accounts, second step, database rules, strict page policy | Shared demo user. Made-up details only |
 
@@ -56,7 +56,11 @@ src/demo/                   Old demo
 server/index.js             Starts everything
 server/api/                 Routes, sign-in check, video introductions, API description
 server/database/            Tables, migrations, backups, deletion, owner's commands
-server/research/            Research export and repeat-test numbers
+server/research/            Research export, repeat-test numbers, rows for training
+server/models/              Reads the trained model files and writes model notes
+models/                     Where the trained files go. Not in the repository
+ml/speech_service/          Small Python service that scores speech recordings
+ml/own_data/                Training code for the models that learn from play here
 server/screening/           The ten practice questions and their scoring
 server/jobs.ts, email.ts, files.ts   Background work, email, private file storage
 server/demo/                Old demo's server
@@ -88,7 +92,7 @@ The server role can never delete rows in the tables, and can change only named c
 
 ## Security on the page and the device
 
-- `/app` has a Content Security Policy written at build time: only its own files, and connections only to our server and the sign-in service.
+- `/app` has a Content Security Policy written at build time: only its own files, and connections only to our server and the sign-in service. It allows WebAssembly, which the body tracker of Move Along needs, and nothing else that runs code from text.
 - Half-filled forms and unsent game rounds are encrypted on the device (AES-GCM, with a key the page cannot read out). Forms disappear when the tab closes or the person signs out.
 - Nothing about health goes in the address bar; addresses hold only random ids. Referrers are switched off.
 - Requests are limited: 600 a minute for each internet address on `/api/v2`, 300 on the demo.
@@ -100,6 +104,16 @@ Each game in `src/portal/games/` is a pure function of a seed, a level and a lis
 - **Play** adapts the level: 85% right or more goes up, under 50% goes down. In 10% of eligible rounds chance picks a nearby level, and its probability is saved for later study.
 - **Measure** always uses the same level, so rounds can be compared.
 - A round waits encrypted on the device until the server has it. Sending twice adds nothing, because the browser makes the id.
+
+## Models
+
+Six trained models ("heads") read what the app saved and write notes for the child's professionals. Their files hold only numbers and live in the folder `models/`, outside the repository. `server/models/portable.ts` reads them at start and recomputes the worked examples in each file, and refuses a file whose examples come out differently. `server/models/score.ts` runs a moment after a round, recording or story is saved and again every ten minutes. Speech is the exception: its model needs Python, so the server sends the recording to the small service in `ml/speech_service/` (`SPEECH_MODEL_URL`).
+
+Speech, movement, touch and story set the one-line summary. Attention and dyslexia are advisory: `summarise` in `server/models/heads.ts` lets them add a remark and never more. Families get no model notes.
+
+Move Along follows the body in the browser (MediaPipe Pose, files fetched once with `npm run pose:files`) and saves 13 points ten times a second, never a picture.
+
+Models that learn from the platform's own play do not exist yet. When their files do, `GET /models` hands their numbers to the app, which uses them with the games' own rules (`src/portal/games/own.ts`): to propose a level, to suggest a break, and to compare a round with earlier ones and with children of the same age. Training is a scheduled run on GitHub, see [ml/own-data.md](ml/own-data.md).
 
 ## Speech
 
@@ -116,6 +130,8 @@ The devices connect directly with WebRTC. The server passes only the introductio
 | Delete sounds past 180 days | Daily and at start |
 | Delete records 14 days after a guardian asked | Daily and at start |
 | Send visit reminders to people who switched them on | Every 15 minutes, only when email is set up |
+| Write model notes for what is new | A moment after each save, and every 10 minutes |
+| Train the models that learn from play (GitHub, not the server) | Mondays, once its settings exist |
 
 ## Technology
 

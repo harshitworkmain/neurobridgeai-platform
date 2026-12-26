@@ -1,4 +1,4 @@
-import { expect, test, type Browser, type Page } from '@playwright/test';
+import { expect, test, type Browser, type Page } from '../support/quiet.ts';
 import { accessible, addChild, newPerson } from './helpers.ts';
 
 async function toGames(page: Page) {
@@ -377,7 +377,7 @@ test('chance may pick a nearby level, the replay says so, and the games shown ar
     page.on('response', async r => { if (r.url().endsWith('/game-menus')) { expect(r.status()).toBe(200); menus.push(r.request().postDataJSON()); } });
     await toGames(page);
     await expect.poll(() => menus.length).toBe(1);
-    expect([menus[0].shown.length, menus[0].moved, menus[0].chosen]).toEqual([14, [], null]);
+    expect([menus[0].shown.length, menus[0].moved, menus[0].chosen]).toEqual([16, [], null]); // every game there is
     await page.getByRole('switch', { name: /Calm/ }).click();
     await expect.poll(() => menus.length).toBe(2);
     expect(menus[1].moved).toContain('bubbles');
