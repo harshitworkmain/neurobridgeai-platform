@@ -1,6 +1,8 @@
 # Machine learning architecture
 
-**Status on 25 December 2026: no model runs in the signed-in app.** The attention tournament is done and no model passed its test on a new study. The touch tournament is done and its winner is not exact enough to use. The dyslexia reading tournament is done for research only, because its winner needs an eye tracker. The story tournament is done, but the app has no typed transcripts to score. The speech tournament has not been run. All numbers are in [results.md](results.md). The full reasoning, with sources, is in the [ML plan](https://claude.ai/artifact/T74vJ72n9t28nn5VdfrqeX).
+**Status on 26 December 2026: no model runs in the signed-in app.** The attention tournament is done and no model passed its test on a new study. The touch tournament is done and its winner is not exact enough to use. The dyslexia reading tournament is done for research only, because its winner needs an eye tracker. The story tournament is done, but the app has no typed transcripts to score. The first speech tournament is done: its winner is the best candidate so far, but only to help a therapist, and it has not been tested on children in speech therapy. The movement tournament is done, and its winner names the activity, not how well it was done.
+
+**A second round** of five tournaments is done too. The speech model improved to 91% macro accuracy on new speakers and stays the best candidate, for a therapist only. A movement model names 11 moves, which shows that Copy Cat could check a move one day. A touch model tells a young child from an adult. Dyslexia from language games fails on tablets, and ADHD from EEG is too weak to use. All numbers are in [results.md](results.md). The full reasoning, with sources, is in the [ML plan](https://claude.ai/artifact/T74vJ72n9t28nn5VdfrqeX).
 
 ## What the models are for
 
@@ -21,12 +23,12 @@ flowchart LR
 
 | Head | Contenders | Data | Use in the app | Status |
 |---|---|---|---|---|
-| Speech sounds | Logistic regression on audio features, gradient boosting, CNN, wav2vec2, WavLM, Whisper | PERCEPT-R, speechocean762, UltraSuite | Speech practice: right, wrong or not sure | Not run yet |
-| Movement and imitation | Distance matching, random forest, LSTM, temporal CNN, graph network, small transformer | MMASD, DREAM | Copy Cat. The labels name the activity, not whether a move was copied correctly | Planned |
-| Touch skill by age | Linear model, random forest, gradient boosting, SVM, small neural network | Children's Touch Input, ChildCIdb | None as a model. Bubble Pop and Trace Trail can show the child's own accuracy and steadiness | **Done with Children's Touch Input. Not exact enough.** [Report](touch/report.md) |
-| Attention steadiness | Logistic regression, mixed-effects model, random forest, gradient boosting, SVM | OpenNeuro ds002424, ds005899 and ds003500 | None as a model. Star Catcher can show the child's own steadiness | **Done. No model passed.** [Report](attention/report.md) |
+| Speech sounds | Logistic regression on audio features, recogniser match, gradient boosting, CNN, wav2vec2, WavLM, Whisper | speechocean762. PERCEPT-R and UltraSuite are not used yet | None yet. First, show a therapist which sounds to listen to. Later, speech practice: right, wrong or not sure | **Done with speechocean762. Recogniser match won, also on new children.** [Report](speech/report.md). **Round two: a sequence network (GRU) that hears the whole sentence did better.** [Report](round-2/speech-in-context/report.md). PERCEPT-R not run |
+| Movement and imitation | Logistic regression, distance matching, random forest, LSTM, temporal CNN, graph network, small transformer | DREAM, then MMASD | None. The labels name the activity, not whether a move was copied, so Copy Cat needs the platform's own rounds | **Done with DREAM. Names the activity only.** [Report](movement/report.md). **Round two with MMASD: names 11 moves well.** [Report](round-2/movement-named-moves/report.md) |
+| Touch skill by age | Linear model, random forest, gradient boosting, SVM, small neural network | Children's Touch Input, ChildCIdb | None as a model. Bubble Pop and Trace Trail can show the child's own accuracy and steadiness | **Done with Children's Touch Input. Not exact enough.** [Report](touch/report.md). **Round two: tells a young child from an adult.** [Report](round-2/touch-child-or-adult/report.md) |
+| Attention steadiness | Logistic regression, mixed-effects model, random forest, gradient boosting, SVM | OpenNeuro ds002424, ds005899 and ds003500 | None as a model. Star Catcher can show the child's own steadiness | **Done. No model passed.** [Report](attention/report.md). **Round two with EEG, for the paper only: 70% on new children.** [Report](round-2/attention-eeg/report.md) |
 | Story and language | Logistic regression, word counts, random forest, gradient boosting, sentence embeddings, BERT, small language model | Automated Narrative Analysis. ENNI and Gillam, from TalkBank, are not used yet | None yet. Later, draft scores for Story Time that a therapist confirms, once there is a transcript | **Done with Automated Narrative Analysis. Level with simple models on new children.** [Report](story/report.md) |
-| Dyslexia reading | Logistic regression, SVM, random forest, gradient boosting, small neural network, CNN | ETDD70 | None. Research only, because it needs an eye tracker | **Done. Reading time alone did as well.** [Report](dyslexia/report.md) |
+| Dyslexia reading | Logistic regression, SVM, random forest, gradient boosting, small neural network, CNN | ETDD70, then the language games of Rello and others | None. Research only: one needs an eye tracker, and the other is Spanish and fails on tablets | **Done. Reading time alone did as well.** [Report](dyslexia/report.md). **Round two with games: 80% on new children, 57% on tablets.** [Report](round-2/dyslexia-games/report.md) |
 | Autism gaze | Not decided | French eye-tracking set, Saliency4ASD | None. Research only, because it needs an eye tracker | Not planned |
 
 ## Speech sounds: the data
@@ -55,27 +57,29 @@ What to watch in PERCEPT-R:
 | Head | Dataset | Children | Licence or terms |
 |---|---|---|---|
 | Attention steadiness | OpenNeuro ds002424, ds005899, ds003500 | 167, of whom 73 with ADHD | CC0 |
+| | EEG data for ADHD / Control children | 121, of whom 61 with ADHD | CC BY 4.0, credit the authors |
 | Story and language | Automated Narrative Analysis | 413 | CC BY 4.0, credit the authors |
 | | ENNI and Gillam (TalkBank) | About 1,050 | Non-commercial |
 | Touch skill by age | Children's Touch Input | 89 | BSD licence. The page offers it for research |
 | | ChildCIdb | 438 | Needs a signed form |
 | Dyslexia reading | ETDD70 | 70, of whom 35 with dyslexia | CC BY 4.0, credit the authors |
-| Movement and imitation | MMASD | 32 | Unclear, check first |
-| | DREAM | 61 | Non-commercial, share alike |
+| | Language games (Rello and others) | 5,039 aged 7–17, of whom 540 with dyslexia | Paper CC BY 4.0. The data page states none, so ask before product use |
+| Movement and imitation | MMASD | 32 | Not stated on the data page. Paper CC BY-NC-SA 4.0, so treated as non-commercial |
+| | DREAM | 61 | CC BY-NC-SA 4.0: non-commercial, share alike, credit the authors |
 
 **TalkBank's rules** cover PERCEPT-R, ENNI and Gillam: students register through a faculty adviser, nothing goes to an online AI service that stores it, and nothing is used in a commercial product. So these files are processed on a local computer only, never attached to a chat and never put in this folder.
 
 ## Proposed split
 
-Proposed, not approved yet.
+The speechocean762 split has been used. The other two are proposed, not approved yet.
 
 | Dataset | Use |
 |---|---|
 | PERCEPT-R | By person, about 70/15/15: train on about 197, choose the winner with 42, lock 42 for one final test |
-| speechocean762 | Keeps its official halves |
+| speechocean762 | Done with its official halves: 125 speakers to choose the winner, 125 locked. Round two scored the locked speakers a second time, so they cannot serve as a fresh test again |
 | UltraSuite | Not touched until the very end |
 
-The first speech tournament covers the "r" sound only.
+The first speech tournament covered all English sounds, read by Mandarin speakers. The next one, with PERCEPT-R, covers the "r" sound only, and includes children in speech therapy.
 
 ## Rules for every tournament
 
@@ -110,8 +114,8 @@ Does a child speech scorer still work on children, accents and recordings it was
 ## Where things live
 
 - **Datasets never go in this repository.** The licences forbid sharing some of them, and they are too large.
-- **Trained weights** stay out too. Two of the speech datasets are non-commercial, so a model trained on them stays in research or a free demo until the licences are cleared.
-- **Each finished tournament** has its own folder here with the plan, report, figures, tables and code, such as [attention/](attention/report.md).
+- **Trained weights** stay out too. Two of the speech datasets are non-commercial, and both movement datasets are treated that way, so a model trained on them stays in research or a free demo until the licences are cleared.
+- **Each finished tournament** has its own folder here with the plan, report, figures, tables and code, such as [attention/](attention/report.md). The second round is in `round-2/`.
 - `npm run research:repeat` already measures how steady each game number is. It needs real rounds.
 
 ## Data to avoid

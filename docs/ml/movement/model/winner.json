@@ -1,0 +1,29 @@
+{
+ "winner": "Temporal CNN",
+ "answers": [
+  "Turn-taking",
+  "Imitation",
+  "Joint attention"
+ ],
+ "how_common_in_training": [
+  0.6900149031296572,
+  0.16592151018380527,
+  0.14406358668653751
+ ],
+ "final_answer": "chance divided by how common the activity is, then the largest",
+ "body_points": [
+  "head",
+  "neck",
+  "left shoulder",
+  "left elbow",
+  "left wrist",
+  "left hand",
+  "right shoulder",
+  "right elbow",
+  "right wrist",
+  "right hand",
+  "head direction"
+ ],
+ "input": "3D body points at 10 frames a second, up to 6 pieces of 10 seconds, measured from the neck and divided by shoulder width (features.pieces)",
+ "use": "research only: the data licence is non-commercial, and the model names the activity, not how well it was done"
+}

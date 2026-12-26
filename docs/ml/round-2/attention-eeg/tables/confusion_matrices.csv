@@ -1,0 +1,33 @@
+part,model,answer,says_ADHD,says_no_ADHD
+development,Logistic regression,ADHD,27.0,19.0
+development,Logistic regression,no ADHD,16.3,28.7
+development,Support vector machine,ADHD,28.7,17.3
+development,Support vector machine,no ADHD,18.0,27.0
+development,Random forest,ADHD,31.0,15.0
+development,Random forest,no ADHD,19.3,25.7
+development,Gradient boosting,ADHD,33.3,12.7
+development,Gradient boosting,no ADHD,16.0,29.0
+development,Channel links (logistic regression),ADHD,35.7,10.3
+development,Channel links (logistic regression),no ADHD,14.7,30.3
+development,EEGNet (CNN on raw EEG),ADHD,36.7,9.3
+development,EEGNet (CNN on raw EEG),no ADHD,10.3,34.7
+development,CNN with GRU on raw EEG,ADHD,38.0,8.0
+development,CNN with GRU on raw EEG,no ADHD,9.7,35.3
+development,Recording length only,ADHD,22.0,24.0
+development,Recording length only,no ADHD,11.0,34.0
+locked_test,Logistic regression,ADHD,8.0,7.0
+locked_test,Logistic regression,no ADHD,6.0,9.0
+locked_test,Support vector machine,ADHD,9.0,6.0
+locked_test,Support vector machine,no ADHD,8.0,7.0
+locked_test,Random forest,ADHD,14.0,1.0
+locked_test,Random forest,no ADHD,10.0,5.0
+locked_test,Gradient boosting,ADHD,13.0,2.0
+locked_test,Gradient boosting,no ADHD,9.0,6.0
+locked_test,Channel links (logistic regression),ADHD,14.0,1.0
+locked_test,Channel links (logistic regression),no ADHD,8.0,7.0
+locked_test,EEGNet (CNN on raw EEG),ADHD,13.0,2.0
+locked_test,EEGNet (CNN on raw EEG),no ADHD,7.0,8.0
+locked_test,CNN with GRU on raw EEG,ADHD,14.0,1.0
+locked_test,CNN with GRU on raw EEG,no ADHD,5.0,10.0
+locked_test,Recording length only,ADHD,9.0,6.0
+locked_test,Recording length only,no ADHD,6.0,9.0

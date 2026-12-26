@@ -18,7 +18,7 @@ One place where families in India, their therapists and their clinics can plan t
 | Old demo at `/` | Kept for showing. To be switched off or moved before real families join |
 | Attention, learning, movement | Locked drafts until a specialist approves them |
 | Questions, consent texts, stories, rhymes, Hindi | Drafts. No clinician, lawyer or language expert has reviewed them |
-| Machine learning | Attention, touch, dyslexia reading and story tournaments done. Speech not run. No model in the app |
+| Machine learning | Six tournaments done: attention, touch, dyslexia reading, story, speech sounds, movement. Five more done in round two. Speech on children in therapy not tested. No model in the app |
 | Real users | None |
 | Clinic or hospital partner | None |
 
@@ -99,7 +99,9 @@ React 19, Vite 7, Tailwind 4, Express 5, Drizzle, Zod, Node 22.18 or newer. Deta
 
 ## Machine learning
 
-A tournament for each skill: several model families get the same data and split, and one winner serves that skill, if it also works on a study it has never seen. Attention was run first and no model passed. Touch was second, and its winner is not exact enough to use. Dyslexia reading was third, for research only. Story was fourth: its winner was level with the simple models on new children, and the app has no typed transcripts to score. Speech sounds are still to run, with logistic regression, gradient boosting, a CNN, wav2vec2, WavLM and Whisper.
+A tournament for each skill: several model families get the same data and split, and one winner serves that skill, if it also works on a study it has never seen. Attention was run first and no model passed. Touch was second, and its winner is not exact enough to use. Dyslexia reading was third, for research only. Story was fourth: its winner was level with the simple models on new children, and the app has no typed transcripts to score. Speech sounds were fifth: the winner held up on new speakers and new children, and is the best candidate for the app, but only to help a therapist. Movement was sixth: its winner names the activity, not how well it was done. The speech test on children in therapy, with PERCEPT-R, is still to run.
+
+A second round asked sharper questions, with a target of 90% macro accuracy (the average of the share of each class named correctly). Speech, movement and touch reached it on their locked tests. Dyslexia from language games and ADHD from EEG did not. No winner has yet held up on a second study, so none is in the app.
 
 | Speech dataset | Speakers | Recordings | Hours |
 |---|---|---|---|
@@ -114,7 +116,7 @@ Only public datasets are used, because there is no clinic partner. The paper wou
 
 ### Models
 
-**No model is good enough to use, and none is in the app.**
+**No model is in the app.** The speech model is the closest, as a help for therapists. It is not ready to judge a child's speech.
 
 Attention tournament, 25 December 2026: can reaction times and mistakes tell children with an ADHD label from children without one? Five models were compared, and logistic regression won because close scores go to the simpler model.
 
@@ -159,6 +161,38 @@ Story tournament, 25 December 2026: can a model score how well a child's told st
 
 Never quote the development 0.59 without the 0.49. The 0.92 published in 2019 for BERT on this data was not reproduced, and the reason is not known. The full account is in the [story report](ml/story/report.md).
 
+Speech sounds tournament, 26 December 2026: when someone reads known words, can a model tell which sounds were said wrongly? The data are 250 Mandarin speakers reading English (speechocean762, by Zhang and others). The recogniser match won: a public speech recogniser followed by logistic regression.
+
+| Recogniser match | Development | Locked test, new speakers | The children among them |
+|---|---|---|---|
+| Speakers | 125 | 125 | 64 |
+| AUROC, where 0.50 is guessing (95% interval) | 0.92 (0.91–0.94) | 0.92 (0.90–0.93) | 0.91 (0.89–0.93) |
+| Wrong sounds found | 49% | 45% | 38% |
+| Flags that are right | 50% | 37% | 24% |
+
+Never quote the 0.91 without the 24%. These are second-language readers, not children in speech therapy, and trained listeners were far better. The full account is in the [speech report](ml/speech/report.md).
+
+Movement tournament, 26 December 2026: can upper-body movement tell whether a child is taking turns, imitating or sharing attention? The data are autistic children aged 2 to 6 in therapy (DREAM, by Billing and others). The temporal CNN won by the tie rule.
+
+| | Development | Locked test (new children, same study) |
+|---|---|---|
+| Children | 42 | 14 |
+| Temporal CNN, AUROC (95% interval) | 0.82 (0.80–0.85) | 0.84 (0.79–0.88) |
+| Logistic regression, AUROC (95% interval) | 0.81 (0.78–0.83) | 0.84 (0.80–0.89) |
+| Temporal CNN, balanced accuracy, where guessing is 33% | 67% | 69% |
+
+It names the activity, not how well it was done. The data is non-commercial and share alike (CC BY-NC-SA 4.0), and so is everything made from it. The full account is in the [movement report](ml/movement/report.md).
+
+Round two, 26 December 2026, by macro accuracy, where guessing between two classes gives 50%:
+
+| Question | Winner | Development | Locked test | What to remember |
+|---|---|---|---|---|
+| [Which sounds were said wrongly?](ml/round-2/speech-in-context/report.md) | Sequence network (GRU) | 91% | 91%, and 88% on children | Round one: 85% and 83%. Only 26% of flags are right. The locked speakers were used twice |
+| [Which of 11 moves is it?](ml/round-2/movement-named-moves/report.md) | Logistic regression | 85% | 91% | Only 8 locked children. Non-commercial data. A small transformer reached 96% |
+| [Child of 3 to 6, or adult?](ml/round-2/touch-child-or-adult/report.md) | Logistic regression | 95% | 31 of 31 people | Quote the 95%. Says who plays, not how able a child is |
+| [Dyslexia, from language games?](ml/round-2/dyslexia-games/report.md) | Logistic regression | 79% | 80% | 57% on tablets. 70% from the game answers alone. Spanish only |
+| [ADHD, from EEG?](ml/round-2/attention-eeg/report.md) | EEGNet | 78% | 70% | 30 locked children. For the paper only |
+
 Every model, figure and table is in [ml/results.md](ml/results.md).
 
 ### Software, measured on 25 December 2026
@@ -190,10 +224,13 @@ These numbers say the software does what it was built to do. They say nothing ab
 | Which games were shown is saved | A skipped game looks different from one never seen |
 | Public datasets only | There is no clinic or hospital partner |
 | One model per skill, no "disorder score" | No public data supports such a score |
-| No ADHD score, risk or label in the app | The attention models failed on a new study |
+| No ADHD score, risk or label in the app | The attention models failed on a new study, and EEG reached only 70% on new children |
 | No "touch age" in the app | The touch models guess the age group right only about half the time |
-| No dyslexia score or label in the app | The winner needs an eye tracker, and was tested on only 18 new children of one language |
+| No dyslexia score or label in the app | One winner needs an eye tracker. The other uses Spanish games and falls to 57% on tablets |
 | No language disorder score or label in the app | The story data has no diagnosis, and the model agreed with the rater less than a second human did |
+| No model tells a child that a sound was wrong | Only 24% of the first speech model's flags on children were right, and 20% of the second's |
+| The movement models stay in research | Their data is treated as non-commercial, and they name the activity or the move, not how well it was done |
+| The child-or-adult touch model may only flag a round | It knows who is probably playing, not what a child can do |
 | Voices stay out of research exports | A voice can identify a child, so families would be asked again |
 
 ## What is left
@@ -208,7 +245,7 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 **For research:** an ethics committee's approval, and a study of how steady the game numbers are.
 
-**For machine learning:** the go-ahead for the speech tournament, then a check that no person sits on two sides of the split.
+**For machine learning:** a review of the results of both rounds, then a free PhonBank login through a faculty adviser for PERCEPT-R, which has children in speech therapy. The first check there is that no person sits on two sides of the split.
 
 ## Words to use
 
@@ -224,6 +261,8 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 | Date | What changed |
 |---|---|
+| 26 December 2026 | Second round of five tournaments added with reports, figures and tables: speech in context, named moves, child or adult, dyslexia games, EEG. None is used in the app |
+| 26 December 2026 | Speech sounds and movement tournaments run and their reports, figures and tables added. Neither is used in the app |
 | 26 December 2026 | Story tournament (run on 25 December) added with its report, figures and tables. Not used in the app |
 | 25 December 2026 | Dyslexia reading tournament run and its report, figures and tables added. Research only |
 | 25 December 2026 | Touch tournament run and its report, figures and tables added. Not exact enough to use |

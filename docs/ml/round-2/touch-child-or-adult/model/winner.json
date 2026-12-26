@@ -1,0 +1,7 @@
+{
+ "winner": "Logistic regression",
+ "cut_off": 0.6897801439279023,
+ "input": "one row per person: 21 touch measures per device (features.py), phone and tablet side by side",
+ "output": "chance that an adult is playing; at or above the cut-off the round is flagged",
+ "use": "a flag for a person to check; trained on children aged 3 to 6 and 30 adults only"
+}

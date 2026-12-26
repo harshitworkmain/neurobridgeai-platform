@@ -1,0 +1,13 @@
+The files in tables/ and figures/ are made from:
+
+Zhang, J., Zhang, Z., Wang, Y., Yan, Z., Song, Q., Huang, Y., Li, K., Povey, D., & Wang, Y. (2021).
+speechocean762: An Open-Source Non-native English Speech Corpus For Pronunciation Assessment.
+Proc. Interspeech 2021. https://doi.org/10.21437/Interspeech.2021-1259
+Data: https://www.openslr.org/101/
+
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Changes made: the five experts' scores were turned into "said wrongly" or not, each sound was located in its
+recording, and models were trained to find the sounds said wrongly. The recordings themselves are not in this
+repository. The authors did not take part in this work and do not endorse it.

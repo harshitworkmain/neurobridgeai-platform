@@ -1,0 +1,49 @@
+study,model,true_activity,model_says_Turn-taking,model_says_Imitation,model_says_Joint attention
+development,Logistic regression,Turn-taking,832,196,361
+development,Logistic regression,Imitation,32,256,46
+development,Logistic regression,Joint attention,76,56,158
+development,Distance matching,Turn-taking,550,138,701
+development,Distance matching,Imitation,62,120,152
+development,Distance matching,Joint attention,86,21,183
+development,Random forest,Turn-taking,682,239,468
+development,Random forest,Imitation,23,258,53
+development,Random forest,Joint attention,69,61,160
+development,LSTM,Turn-taking,765,206,418
+development,LSTM,Imitation,19,273,42
+development,LSTM,Joint attention,74,50,166
+development,Temporal CNN,Turn-taking,771,171,447
+development,Temporal CNN,Imitation,18,277,39
+development,Temporal CNN,Joint attention,64,46,180
+development,Graph network,Turn-taking,923,155,311
+development,Graph network,Imitation,38,257,39
+development,Graph network,Joint attention,92,40,158
+development,Small transformer,Turn-taking,756,182,451
+development,Small transformer,Imitation,16,281,37
+development,Small transformer,Joint attention,57,42,191
+development,Recording length only,Turn-taking,901,311,177
+development,Recording length only,Imitation,150,69,115
+development,Recording length only,Joint attention,15,56,219
+locked_test,Logistic regression,Turn-taking,350,30,92
+locked_test,Logistic regression,Imitation,12,76,15
+locked_test,Logistic regression,Joint attention,37,9,59
+locked_test,Distance matching,Turn-taking,197,26,249
+locked_test,Distance matching,Imitation,19,37,47
+locked_test,Distance matching,Joint attention,44,3,58
+locked_test,Random forest,Turn-taking,292,43,137
+locked_test,Random forest,Imitation,2,75,26
+locked_test,Random forest,Joint attention,30,10,65
+locked_test,LSTM,Turn-taking,303,41,128
+locked_test,LSTM,Imitation,7,86,10
+locked_test,LSTM,Joint attention,35,12,58
+locked_test,Temporal CNN,Turn-taking,314,35,123
+locked_test,Temporal CNN,Imitation,10,83,10
+locked_test,Temporal CNN,Joint attention,35,8,62
+locked_test,Graph network,Turn-taking,360,19,93
+locked_test,Graph network,Imitation,11,82,10
+locked_test,Graph network,Joint attention,46,5,54
+locked_test,Small transformer,Turn-taking,315,43,114
+locked_test,Small transformer,Imitation,10,85,8
+locked_test,Small transformer,Joint attention,31,14,60
+locked_test,Recording length only,Turn-taking,302,110,60
+locked_test,Recording length only,Imitation,55,27,21
+locked_test,Recording length only,Joint attention,3,28,74

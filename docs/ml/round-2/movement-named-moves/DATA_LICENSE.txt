@@ -1,0 +1,16 @@
+RESEARCH USE ONLY. TREAT AS NON-COMMERCIAL AND SHARE ALIKE.
+
+The files in tables/, figures/ and model/, and the results in report.md, are made from:
+
+Li, J., Chheang, V., Kullu, P., Brignac, E., Guo, Z., Barner, K. E., Bhat, A., & Barmaki, R. L. (2023).
+MMASD: A Multimodal Dataset for Autism Intervention Analysis. https://doi.org/10.48550/arXiv.2306.08243
+Data: https://github.com/Li-Jicheng/MMASD-A-Multimodal-Dataset-for-Autism-Intervention-Analysis
+
+Licence: the paper is under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0), https://creativecommons.org/licenses/by-nc-sa/4.0/
+The data page does not state a licence for the data. Until the authors confirm one, these files are shared on
+the paper's terms: no commercial use, credit the authors, and anything built on them carries the same licence.
+
+Changes made: people were followed through each clip, their body points were resampled to 64 poses, and models
+were trained to name the move. The body points and videos are not in this repository.
+The authors did not take part in this work and do not endorse it.

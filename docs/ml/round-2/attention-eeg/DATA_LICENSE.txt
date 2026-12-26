@@ -1,0 +1,12 @@
+The files in tables/ and figures/, and the numbers in model/winner.json, are made from:
+
+Moti Nasrabadi, A., Allahverdy, A., Samavati, M., & Mohammadi, M. R. (2020). EEG data for ADHD / Control children.
+IEEE DataPort. https://doi.org/10.21227/rzfh-zn36
+(The single-file copy on Kaggle, danizo/eeg-dataset-for-adhd, was used.)
+
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Changes made: the recordings were filtered and cut into 4-second windows, measures were taken from them, and models
+were trained on both. The recordings are not in this repository.
+The authors did not take part in this work and do not endorse it.

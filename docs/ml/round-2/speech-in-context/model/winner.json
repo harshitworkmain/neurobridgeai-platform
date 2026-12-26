@@ -1,0 +1,9 @@
+{
+ "winner": "Sequence network (GRU)",
+ "cut_off": 0.010789979249238968,
+ "cut_off_for_children": 0.002415623050183058,
+ "input": "a recording of a known sentence or word, the expected sounds with their start and end times (forced alignment), and per sound the measures from extract_measures.py (public wav2vec2 phoneme recogniser); the network reads all sounds of the sentence in order",
+ "output": "for each sound, the chance that an expert would mark it wrong; at or above the cut-off the sound is flagged",
+ "use": "for a therapist: which sounds to listen to first. Not a diagnosis and not for showing a child that a sound was wrong.",
+ "file": "models.joblib holds every fitted model of the tournament except the round-one winner (saved in ml-results/speech/model)"
+}

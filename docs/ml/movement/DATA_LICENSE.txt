@@ -1,0 +1,22 @@
+NON-COMMERCIAL USE ONLY, AND SHARE ALIKE.
+
+The files in tables/, figures/ and model/, and the results in report.md, are made from:
+
+Billing, E. (2020). The DREAM Dataset: Behavioural data from robot enhanced therapies for children with
+autism spectrum disorder (version 1). University of Skövde. https://doi.org/10.5878/17p8-6k13
+
+Licence: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+These files are shared under the same licence. They may not be used commercially, and anything built on them
+must credit the authors and carry this licence too.
+
+Changes made: 2,693 of the 3,121 recordings were used, body points were measured from the neck and divided by
+shoulder width, and models were trained to name the activity. The recordings themselves are not in this
+repository. The authors did not take part in this work and do not endorse it.
+
+The study that made the data: Billing, E., Belpaeme, T., Cai, H., Cao, H.-L., Ciocan, A., Costescu, C.,
+David, D., Homewood, R., Hernandez Garcia, D., Gómez Esteban, P., Liu, H., Nair, V., Matu, S., Mazel, A.,
+Selescu, M., Senft, E., Thill, S., Vanderborght, B., Vernon, D., & Ziemke, T. (2020). The DREAM Dataset:
+Supporting a data-driven study of autism spectrum disorder and robot enhanced therapy. PLOS ONE, 15(8),
+e0236939. https://doi.org/10.1371/journal.pone.0236939

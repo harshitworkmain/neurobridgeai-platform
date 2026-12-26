@@ -1,0 +1,33 @@
+part,model,answer,says_adult,says_child
+development,Logistic regression,adult,20.0,2.0
+development,Logistic regression,child,0.6,65.4
+development,Nearest neighbours,adult,20.6,1.4
+development,Nearest neighbours,child,2.4,63.6
+development,Support vector machine,adult,20.1,1.9
+development,Support vector machine,child,0.7,65.3
+development,Random forest,adult,20.0,2.0
+development,Random forest,child,0.2,65.8
+development,Gradient boosting,adult,19.7,2.3
+development,Gradient boosting,child,1.9,64.1
+development,Small neural network,adult,20.5,1.5
+development,Small neural network,child,1.9,64.1
+development,Blend of three,adult,19.9,2.1
+development,Blend of three,child,0.0,66.0
+development,Trials finished only,adult,19.3,2.7
+development,Trials finished only,child,5.3,60.7
+locked_test,Logistic regression,adult,8.0,0.0
+locked_test,Logistic regression,child,0.0,23.0
+locked_test,Nearest neighbours,adult,8.0,0.0
+locked_test,Nearest neighbours,child,0.0,23.0
+locked_test,Support vector machine,adult,8.0,0.0
+locked_test,Support vector machine,child,0.0,23.0
+locked_test,Random forest,adult,8.0,0.0
+locked_test,Random forest,child,0.0,23.0
+locked_test,Gradient boosting,adult,8.0,0.0
+locked_test,Gradient boosting,child,0.0,23.0
+locked_test,Small neural network,adult,8.0,0.0
+locked_test,Small neural network,child,0.0,23.0
+locked_test,Blend of three,adult,8.0,0.0
+locked_test,Blend of three,child,0.0,23.0
+locked_test,Trials finished only,adult,8.0,0.0
+locked_test,Trials finished only,child,1.0,22.0

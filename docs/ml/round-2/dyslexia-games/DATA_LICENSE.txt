@@ -1,0 +1,13 @@
+The files in tables/ and figures/, and the numbers in model/winner.json, are made from:
+
+Rello, L., Baeza-Yates, R., Ali, A., Bigham, J. P., & Serra, M. (2020). Predicting risk of dyslexia with an
+online gamified test. PLOS ONE, 15(12), e0241687. https://doi.org/10.1371/journal.pone.0241687
+Data: https://doi.org/10.34740/kaggle/dsv/1617514
+
+Licence: the paper is under Creative Commons Attribution 4.0 International (CC BY 4.0),
+https://creativecommons.org/licenses/by/4.0/
+The data page on Kaggle does not state a licence. Ask the authors before any use in a product.
+
+Changes made: the counts for each game question were turned into measures for each child, and models were trained
+on them. The original data is not in this repository.
+The authors did not take part in this work and do not endorse it.

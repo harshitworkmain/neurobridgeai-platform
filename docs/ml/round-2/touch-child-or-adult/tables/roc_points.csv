@@ -1,0 +1,104 @@
+part,model,false_alarm_rate,hit_rate,cut_off
+development,Logistic regression,0.0,0.0,1.0
+development,Logistic regression,0.0,0.0455,0.9971
+development,Logistic regression,0.0,0.9545,0.8234
+development,Logistic regression,0.1061,0.9545,0.2078
+development,Logistic regression,0.1061,1.0,0.2021
+development,Logistic regression,1.0,1.0,0.0
+development,Nearest neighbours,0.0,0.0,1.0
+development,Nearest neighbours,0.0,0.6364,1.0
+development,Nearest neighbours,0.0,0.7273,0.9889
+development,Nearest neighbours,0.0,0.9545,0.5333
+development,Nearest neighbours,0.0303,0.9545,0.2667
+development,Nearest neighbours,0.0303,1.0,0.2533
+development,Nearest neighbours,0.1364,1.0,0.02
+development,Nearest neighbours,0.1667,1.0,0.0111
+development,Nearest neighbours,1.0,1.0,0.0
+development,Support vector machine,0.0,0.0,1.0
+development,Support vector machine,0.0,0.0455,0.9928
+development,Support vector machine,0.0,0.9545,0.6807
+development,Support vector machine,0.1212,0.9545,0.0968
+development,Support vector machine,0.1212,1.0,0.0892
+development,Support vector machine,1.0,1.0,0.0008
+development,Random forest,0.0,0.0,1.0
+development,Random forest,0.0,0.0455,0.9854
+development,Random forest,0.0,0.9545,0.4448
+development,Random forest,0.3333,0.9545,0.0666
+development,Random forest,0.3333,1.0,0.0629
+development,Random forest,1.0,1.0,0.0007
+development,Gradient boosting,0.0,0.0,1.0
+development,Gradient boosting,0.0,0.0455,0.9758
+development,Gradient boosting,0.0,0.9091,0.6949
+development,Gradient boosting,0.0303,0.9091,0.2022
+development,Gradient boosting,0.0303,0.9545,0.1707
+development,Gradient boosting,0.9091,0.9545,0.0113
+development,Gradient boosting,0.9091,1.0,0.0113
+development,Gradient boosting,1.0,1.0,0.0099
+development,Small neural network,0.0,0.0,1.0
+development,Small neural network,0.0,0.0455,0.9998
+development,Small neural network,0.0,0.9545,0.8485
+development,Small neural network,0.0606,0.9545,0.0842
+development,Small neural network,0.0606,1.0,0.0833
+development,Small neural network,1.0,1.0,0.0
+development,Blend of three,0.0,0.0,1.0
+development,Blend of three,0.0,0.0455,0.9575
+development,Blend of three,0.0,0.9545,0.7683
+development,Blend of three,0.2273,0.9545,0.1107
+development,Blend of three,0.2273,1.0,0.1097
+development,Blend of three,1.0,1.0,0.0685
+development,Trials finished only,0.0,0.0,1.0
+development,Trials finished only,0.0,0.0455,0.8859
+development,Trials finished only,0.0,0.3182,0.8214
+development,Trials finished only,0.0152,0.3182,0.8203
+development,Trials finished only,0.0152,0.7273,0.8065
+development,Trials finished only,0.0303,0.7273,0.7941
+development,Trials finished only,0.0303,0.8182,0.7684
+development,Trials finished only,0.0606,0.8182,0.7371
+development,Trials finished only,0.0606,0.8636,0.7084
+development,Trials finished only,0.0909,0.8636,0.6632
+development,Trials finished only,0.0909,0.9545,0.6485
+development,Trials finished only,0.2576,0.9545,0.4225
+development,Trials finished only,0.2576,1.0,0.3442
+development,Trials finished only,1.0,1.0,0.004
+locked_test,Logistic regression,0.0,0.0,1.0
+locked_test,Logistic regression,0.0,0.125,0.9914
+locked_test,Logistic regression,0.0,1.0,0.8679
+locked_test,Logistic regression,1.0,1.0,0.0005
+locked_test,Nearest neighbours,0.0,0.0,1.0
+locked_test,Nearest neighbours,0.0,0.875,1.0
+locked_test,Nearest neighbours,0.0,1.0,0.6667
+locked_test,Nearest neighbours,1.0,1.0,0.0
+locked_test,Support vector machine,0.0,0.0,1.0
+locked_test,Support vector machine,0.0,0.125,0.9944
+locked_test,Support vector machine,0.0,1.0,0.7736
+locked_test,Support vector machine,1.0,1.0,0.002
+locked_test,Random forest,0.0,0.0,1.0
+locked_test,Random forest,0.0,0.125,0.9195
+locked_test,Random forest,0.0,1.0,0.7636
+locked_test,Random forest,1.0,1.0,0.0
+locked_test,Gradient boosting,0.0,0.0,1.0
+locked_test,Gradient boosting,0.0,0.125,0.9701
+locked_test,Gradient boosting,0.0,0.375,0.9701
+locked_test,Gradient boosting,0.0,1.0,0.8735
+locked_test,Gradient boosting,0.2174,1.0,0.0156
+locked_test,Gradient boosting,0.3043,1.0,0.0156
+locked_test,Gradient boosting,0.9565,1.0,0.0127
+locked_test,Gradient boosting,1.0,1.0,0.0122
+locked_test,Small neural network,0.0,0.0,1.0
+locked_test,Small neural network,0.0,0.125,0.9992
+locked_test,Small neural network,0.0,1.0,0.8944
+locked_test,Small neural network,1.0,1.0,0.0001
+locked_test,Blend of three,0.0,0.0,1.0
+locked_test,Blend of three,0.0,0.125,0.9614
+locked_test,Blend of three,0.0,1.0,0.9079
+locked_test,Blend of three,1.0,1.0,0.0683
+locked_test,Trials finished only,0.0,0.0,1.0
+locked_test,Trials finished only,0.0,0.125,0.9354
+locked_test,Trials finished only,0.0,0.5,0.8633
+locked_test,Trials finished only,0.0435,0.875,0.8231
+locked_test,Trials finished only,0.0435,1.0,0.7869
+locked_test,Trials finished only,0.6087,1.0,0.0416
+locked_test,Trials finished only,0.6957,1.0,0.0361
+locked_test,Trials finished only,0.8261,1.0,0.0233
+locked_test,Trials finished only,0.913,1.0,0.023
+locked_test,Trials finished only,1.0,1.0,0.0065

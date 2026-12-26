@@ -1,0 +1,7 @@
+{
+ "winner": "Logistic regression",
+ "cut_off": 0.46840187969821745,
+ "input": "one row per child: age, sex, two language answers, and for each of 32 game questions the clicks, right answers, wrong answers, score and the shares of right and wrong clicks (prepare.py)",
+ "output": "chance that the child has a dyslexia diagnosis; at or above the cut-off the child is flagged",
+ "use": "research only: Spanish desktop test; a flag is a reason for a specialist check, never a diagnosis"
+}

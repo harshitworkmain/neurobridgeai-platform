@@ -13,6 +13,13 @@
 | [ml/touch/report.md](ml/touch/report.md) | The touch tournament in full |
 | [ml/dyslexia/report.md](ml/dyslexia/report.md) | The dyslexia reading tournament in full |
 | [ml/story/report.md](ml/story/report.md) | The story tournament in full |
+| [ml/speech/report.md](ml/speech/report.md) | The speech sounds tournament in full |
+| [ml/movement/report.md](ml/movement/report.md) | The movement tournament in full |
+| [ml/round-2/speech-in-context/report.md](ml/round-2/speech-in-context/report.md) | Round two: speech sounds, hearing the whole sentence |
+| [ml/round-2/movement-named-moves/report.md](ml/round-2/movement-named-moves/report.md) | Round two: naming the move |
+| [ml/round-2/touch-child-or-adult/report.md](ml/round-2/touch-child-or-adult/report.md) | Round two: child or adult, from touch |
+| [ml/round-2/dyslexia-games/report.md](ml/round-2/dyslexia-games/report.md) | Round two: dyslexia, from language games |
+| [ml/round-2/attention-eeg/report.md](ml/round-2/attention-eeg/report.md) | Round two: attention, from EEG (paper only) |
 | [openapi.json](openapi.json) | The API, made from the code |
 | [safety/running.md](safety/running.md) | Backups, monitoring, exports, and the list to finish before real families |
 | [safety/risks.md](safety/risks.md) | What can go wrong and what is built against it |

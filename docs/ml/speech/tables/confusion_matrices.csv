@@ -1,0 +1,49 @@
+study,group,model,true_positive,false_negative,false_positive,true_negative
+development,all,Logistic regression,875,1116,2337,42748
+development,all,Recogniser match,984,1007,984,44101
+development,all,Gradient boosting,777,1214,1666,43419
+development,all,Small CNN,880,1111,5015,40070
+development,all,wav2vec2,857,1134,2634,42451
+development,all,WavLM,852,1139,2212,42873
+development,all,Whisper,889,1102,2834,42251
+development,all,Sound name only,438,1553,6060,39025
+development,children,Logistic regression,16,97,300,18607
+development,children,Recogniser match,34,79,311,18596
+development,children,Gradient boosting,17,96,295,18612
+development,children,Small CNN,7,106,763,18144
+development,children,wav2vec2,17,96,206,18701
+development,children,WavLM,17,96,247,18660
+development,children,Whisper,15,98,342,18565
+development,children,Sound name only,24,89,2635,16272
+development,adults,Logistic regression,859,1019,2037,24141
+development,adults,Recogniser match,950,928,673,25505
+development,adults,Gradient boosting,760,1118,1371,24807
+development,adults,Small CNN,873,1005,4252,21926
+development,adults,wav2vec2,840,1038,2428,23750
+development,adults,WavLM,835,1043,1965,24213
+development,adults,Whisper,874,1004,2492,23686
+development,adults,Sound name only,414,1464,3425,22753
+locked_test,all,Logistic regression,484,928,1501,44456
+locked_test,all,Recogniser match,636,776,1079,44878
+locked_test,all,Gradient boosting,492,920,1339,44618
+locked_test,all,Small CNN,574,838,4790,41167
+locked_test,all,wav2vec2,550,862,1686,44271
+locked_test,all,WavLM,515,897,1135,44822
+locked_test,all,Whisper,452,960,2204,43753
+locked_test,all,Sound name only,277,1135,4715,41242
+locked_test,children,Logistic regression,53,348,405,20811
+locked_test,children,Recogniser match,153,248,472,20744
+locked_test,children,Gradient boosting,69,332,410,20806
+locked_test,children,Small CNN,28,373,765,20451
+locked_test,children,wav2vec2,17,384,289,20927
+locked_test,children,WavLM,35,366,232,20984
+locked_test,children,Whisper,42,359,623,20593
+locked_test,children,Sound name only,50,351,2125,19091
+locked_test,adults,Logistic regression,431,580,1096,23645
+locked_test,adults,Recogniser match,483,528,607,24134
+locked_test,adults,Gradient boosting,423,588,929,23812
+locked_test,adults,Small CNN,546,465,4025,20716
+locked_test,adults,wav2vec2,533,478,1397,23344
+locked_test,adults,WavLM,480,531,903,23838
+locked_test,adults,Whisper,410,601,1581,23160
+locked_test,adults,Sound name only,227,784,2590,22151

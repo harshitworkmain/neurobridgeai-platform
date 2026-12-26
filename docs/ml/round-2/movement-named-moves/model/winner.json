@@ -1,0 +1,8 @@
+{
+ "winner": "Logistic regression",
+ "highest_in_development": "Small transformer",
+ "input": "3D body points of each person in a clip (24 points, ROMP format), followed over time and resampled to 64 poses (convert.py); the table models use the measures from tournament.py, the networks read the poses",
+ "output": "a chance for each of the 11 moves per person; a clip's answer is the average over the people in it, limited to the moves of the game that is on",
+ "use": "research only (the data is non-commercial). Names the move; does not judge quality and does not know who in the clip is the child.",
+ "file": "models.joblib holds every fitted model; networks are stored as weights with the mean and spread used to scale the poses"
+}

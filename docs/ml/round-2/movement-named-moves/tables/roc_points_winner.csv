@@ -1,0 +1,757 @@
+part,activity,false_alarm_rate,hit_rate
+development,Arm swing,0.0,0.0
+development,Arm swing,0.0,0.013
+development,Arm swing,0.0,0.7403
+development,Arm swing,0.0008,0.7403
+development,Arm swing,0.0008,0.7662
+development,Arm swing,0.0016,0.7662
+development,Arm swing,0.0016,0.8052
+development,Arm swing,0.0024,0.8052
+development,Arm swing,0.0024,0.8701
+development,Arm swing,0.004,0.8701
+development,Arm swing,0.004,0.8831
+development,Arm swing,0.0193,0.8831
+development,Arm swing,0.0193,0.8961
+development,Arm swing,0.0314,0.8961
+development,Arm swing,0.0314,0.9091
+development,Arm swing,0.0564,0.9091
+development,Arm swing,0.0564,0.9221
+development,Arm swing,0.0676,0.9221
+development,Arm swing,0.0676,0.9351
+development,Arm swing,0.2142,0.9351
+development,Arm swing,0.2142,0.9481
+development,Arm swing,0.3293,0.9481
+development,Arm swing,0.3293,0.961
+development,Arm swing,0.3655,0.961
+development,Arm swing,0.3655,0.974
+development,Arm swing,0.3913,0.974
+development,Arm swing,0.3913,0.987
+development,Arm swing,0.6675,0.987
+development,Arm swing,0.6675,1.0
+development,Arm swing,1.0,1.0
+development,Body swing,0.0,0.0
+development,Body swing,0.0,0.0115
+development,Body swing,0.0,0.4253
+development,Body swing,0.0008,0.4253
+development,Body swing,0.0008,0.5057
+development,Body swing,0.0016,0.5057
+development,Body swing,0.0016,0.5287
+development,Body swing,0.0024,0.5287
+development,Body swing,0.0024,0.5977
+development,Body swing,0.0041,0.5977
+development,Body swing,0.0041,0.6092
+development,Body swing,0.0057,0.6092
+development,Body swing,0.0057,0.7011
+development,Body swing,0.0065,0.7011
+development,Body swing,0.0065,0.7241
+development,Body swing,0.0114,0.7241
+development,Body swing,0.0114,0.7356
+development,Body swing,0.0122,0.7356
+development,Body swing,0.0122,0.7701
+development,Body swing,0.013,0.7701
+development,Body swing,0.013,0.7816
+development,Body swing,0.0138,0.7816
+development,Body swing,0.0138,0.7931
+development,Body swing,0.0146,0.7931
+development,Body swing,0.0146,0.8046
+development,Body swing,0.0203,0.8046
+development,Body swing,0.0203,0.8161
+development,Body swing,0.0219,0.8161
+development,Body swing,0.0219,0.8276
+development,Body swing,0.0235,0.8276
+development,Body swing,0.0235,0.8391
+development,Body swing,0.0244,0.8391
+development,Body swing,0.0244,0.8506
+development,Body swing,0.0252,0.8506
+development,Body swing,0.0252,0.8621
+development,Body swing,0.0373,0.8621
+development,Body swing,0.0373,0.8851
+development,Body swing,0.0479,0.8851
+development,Body swing,0.0479,0.8966
+development,Body swing,0.0528,0.8966
+development,Body swing,0.0528,0.908
+development,Body swing,0.0828,0.908
+development,Body swing,0.0828,0.9195
+development,Body swing,0.095,0.9195
+development,Body swing,0.095,0.9425
+development,Body swing,0.0982,0.9425
+development,Body swing,0.0982,0.954
+development,Body swing,0.151,0.954
+development,Body swing,0.151,0.9655
+development,Body swing,0.1648,0.9655
+development,Body swing,0.1648,0.977
+development,Body swing,0.1924,0.977
+development,Body swing,0.1924,0.9885
+development,Body swing,0.4375,0.9885
+development,Body swing,0.4375,1.0
+development,Body swing,1.0,1.0
+development,Chest expansion,0.0,0.0
+development,Chest expansion,0.0,0.0114
+development,Chest expansion,0.0,0.3636
+development,Chest expansion,0.0008,0.3636
+development,Chest expansion,0.0008,0.4545
+development,Chest expansion,0.0016,0.4545
+development,Chest expansion,0.0016,0.5
+development,Chest expansion,0.0024,0.5
+development,Chest expansion,0.0024,0.5568
+development,Chest expansion,0.0032,0.5568
+development,Chest expansion,0.0032,0.625
+development,Chest expansion,0.0041,0.625
+development,Chest expansion,0.0041,0.6364
+development,Chest expansion,0.0065,0.6364
+development,Chest expansion,0.0065,0.6705
+development,Chest expansion,0.0073,0.6705
+development,Chest expansion,0.0073,0.75
+development,Chest expansion,0.0081,0.75
+development,Chest expansion,0.0081,0.7614
+development,Chest expansion,0.0089,0.7614
+development,Chest expansion,0.0089,0.7841
+development,Chest expansion,0.0106,0.7841
+development,Chest expansion,0.0106,0.7955
+development,Chest expansion,0.0114,0.7955
+development,Chest expansion,0.0114,0.8068
+development,Chest expansion,0.0179,0.8068
+development,Chest expansion,0.0179,0.8182
+development,Chest expansion,0.0195,0.8182
+development,Chest expansion,0.0195,0.8295
+development,Chest expansion,0.0211,0.8295
+development,Chest expansion,0.0211,0.8409
+development,Chest expansion,0.0219,0.8409
+development,Chest expansion,0.0219,0.8636
+development,Chest expansion,0.0252,0.8636
+development,Chest expansion,0.0252,0.875
+development,Chest expansion,0.0341,0.875
+development,Chest expansion,0.0341,0.8977
+development,Chest expansion,0.0382,0.8977
+development,Chest expansion,0.0382,0.9091
+development,Chest expansion,0.0463,0.9091
+development,Chest expansion,0.0463,0.9205
+development,Chest expansion,0.0512,0.9205
+development,Chest expansion,0.0512,0.9318
+development,Chest expansion,0.0528,0.9318
+development,Chest expansion,0.0528,0.9545
+development,Chest expansion,0.0642,0.9545
+development,Chest expansion,0.0642,0.9659
+development,Chest expansion,0.1089,0.9659
+development,Chest expansion,0.1089,0.9773
+development,Chest expansion,0.1722,0.9773
+development,Chest expansion,0.1722,0.9886
+development,Chest expansion,0.3826,0.9886
+development,Chest expansion,0.3826,1.0
+development,Chest expansion,1.0,1.0
+development,Squat,0.0,0.0
+development,Squat,0.0,0.012
+development,Squat,0.0,0.5542
+development,Squat,0.0008,0.5542
+development,Squat,0.0008,0.6024
+development,Squat,0.0024,0.6024
+development,Squat,0.0024,0.6145
+development,Squat,0.0032,0.6145
+development,Squat,0.0032,0.6265
+development,Squat,0.004,0.6265
+development,Squat,0.004,0.6386
+development,Squat,0.0057,0.6386
+development,Squat,0.0057,0.6506
+development,Squat,0.0178,0.6506
+development,Squat,0.0178,0.6627
+development,Squat,0.0283,0.6627
+development,Squat,0.0283,0.6747
+development,Squat,0.0372,0.6747
+development,Squat,0.0372,0.6867
+development,Squat,0.0396,0.6867
+development,Squat,0.0396,0.6988
+development,Squat,0.0421,0.6988
+development,Squat,0.0421,0.7108
+development,Squat,0.0445,0.7108
+development,Squat,0.0445,0.7229
+development,Squat,0.0631,0.7229
+development,Squat,0.0631,0.7349
+development,Squat,0.1003,0.7349
+development,Squat,0.1003,0.747
+development,Squat,0.1157,0.747
+development,Squat,0.1157,0.759
+development,Squat,0.1343,0.759
+development,Squat,0.1343,0.7711
+development,Squat,0.1521,0.7711
+development,Squat,0.1521,0.7831
+development,Squat,0.1893,0.7831
+development,Squat,0.1893,0.7952
+development,Squat,0.1926,0.7952
+development,Squat,0.1926,0.8072
+development,Squat,0.1998,0.8072
+development,Squat,0.1998,0.8193
+development,Squat,0.2282,0.8193
+development,Squat,0.2282,0.8313
+development,Squat,0.3827,0.8313
+development,Squat,0.3827,0.8434
+development,Squat,0.4029,0.8434
+development,Squat,0.4029,0.8554
+development,Squat,0.4434,0.8554
+development,Squat,0.4434,0.8675
+development,Squat,0.4854,0.8675
+development,Squat,0.4854,0.8795
+development,Squat,0.4887,0.8795
+development,Squat,0.4887,0.8916
+development,Squat,0.4984,0.8916
+development,Squat,0.4984,0.9036
+development,Squat,0.5032,0.9036
+development,Squat,0.5032,0.9157
+development,Squat,0.6942,0.9157
+development,Squat,0.6942,0.9277
+development,Squat,0.7095,0.9277
+development,Squat,0.7095,0.9398
+development,Squat,0.7411,0.9398
+development,Squat,0.7411,0.9518
+development,Squat,0.8115,0.9518
+development,Squat,0.8115,0.9639
+development,Squat,0.8374,0.9639
+development,Squat,0.8374,0.9759
+development,Squat,0.9612,0.9759
+development,Squat,0.9612,0.988
+development,Squat,0.9652,0.988
+development,Squat,0.9652,1.0
+development,Squat,1.0,1.0
+development,Drumming,0.0,0.0
+development,Drumming,0.0,0.0025
+development,Drumming,0.0,0.0397
+development,Drumming,0.0011,0.0397
+development,Drumming,0.0011,0.0868
+development,Drumming,0.0022,0.0868
+development,Drumming,0.0022,0.1117
+development,Drumming,0.0033,0.1117
+development,Drumming,0.0033,0.1166
+development,Drumming,0.0044,0.1166
+development,Drumming,0.0044,0.1985
+development,Drumming,0.0055,0.1985
+development,Drumming,0.0055,0.2035
+development,Drumming,0.0066,0.2035
+development,Drumming,0.0066,0.2357
+development,Drumming,0.0076,0.2357
+development,Drumming,0.0076,0.268
+development,Drumming,0.0087,0.268
+development,Drumming,0.0087,0.4094
+development,Drumming,0.0098,0.4094
+development,Drumming,0.0098,0.4442
+development,Drumming,0.0109,0.4442
+development,Drumming,0.0109,0.4491
+development,Drumming,0.012,0.4491
+development,Drumming,0.012,0.4516
+development,Drumming,0.0131,0.4516
+development,Drumming,0.0131,0.5186
+development,Drumming,0.0142,0.5186
+development,Drumming,0.0142,0.5335
+development,Drumming,0.0153,0.5335
+development,Drumming,0.0153,0.5434
+development,Drumming,0.0175,0.5434
+development,Drumming,0.0175,0.5658
+development,Drumming,0.0186,0.5658
+development,Drumming,0.0186,0.5931
+development,Drumming,0.0197,0.5931
+development,Drumming,0.0197,0.603
+development,Drumming,0.0207,0.603
+development,Drumming,0.0207,0.6154
+development,Drumming,0.0218,0.6154
+development,Drumming,0.0218,0.6179
+development,Drumming,0.024,0.6179
+development,Drumming,0.024,0.6228
+development,Drumming,0.0251,0.6228
+development,Drumming,0.0251,0.6253
+development,Drumming,0.0262,0.6253
+development,Drumming,0.0262,0.6501
+development,Drumming,0.0273,0.6501
+development,Drumming,0.0273,0.6675
+development,Drumming,0.0284,0.6675
+development,Drumming,0.0284,0.6749
+development,Drumming,0.0295,0.6749
+development,Drumming,0.0295,0.7146
+development,Drumming,0.0317,0.7146
+development,Drumming,0.0317,0.7196
+development,Drumming,0.0328,0.7196
+development,Drumming,0.0328,0.7295
+development,Drumming,0.0338,0.7295
+development,Drumming,0.0338,0.7444
+development,Drumming,0.0349,0.7444
+development,Drumming,0.0349,0.7469
+development,Drumming,0.036,0.7469
+development,Drumming,0.036,0.7519
+development,Drumming,0.0371,0.7519
+development,Drumming,0.0371,0.7717
+development,Drumming,0.0404,0.7717
+development,Drumming,0.0404,0.7742
+development,Drumming,0.0426,0.7742
+development,Drumming,0.0426,0.7891
+development,Drumming,0.0448,0.7891
+development,Drumming,0.0448,0.7916
+development,Drumming,0.0459,0.7916
+development,Drumming,0.0459,0.799
+development,Drumming,0.048,0.799
+development,Drumming,0.048,0.8065
+development,Drumming,0.0491,0.8065
+development,Drumming,0.0491,0.8089
+development,Drumming,0.0502,0.8089
+development,Drumming,0.0502,0.8114
+development,Drumming,0.0513,0.8114
+development,Drumming,0.0513,0.8238
+development,Drumming,0.0524,0.8238
+development,Drumming,0.0524,0.8337
+development,Drumming,0.0535,0.8337
+development,Drumming,0.0535,0.8387
+development,Drumming,0.0546,0.8387
+development,Drumming,0.0546,0.8412
+development,Drumming,0.0568,0.8412
+development,Drumming,0.0568,0.8462
+development,Drumming,0.0579,0.8462
+development,Drumming,0.0579,0.8486
+development,Drumming,0.059,0.8486
+development,Drumming,0.059,0.8536
+development,Drumming,0.06,0.8536
+development,Drumming,0.06,0.8561
+development,Drumming,0.0633,0.8561
+development,Drumming,0.0633,0.8586
+development,Drumming,0.0644,0.8586
+development,Drumming,0.0644,0.866
+development,Drumming,0.0655,0.866
+development,Drumming,0.0655,0.8734
+development,Drumming,0.0699,0.8734
+development,Drumming,0.0699,0.8834
+development,Drumming,0.0742,0.8834
+development,Drumming,0.0742,0.8883
+development,Drumming,0.0764,0.8883
+development,Drumming,0.0764,0.8908
+development,Drumming,0.0775,0.8908
+development,Drumming,0.0775,0.8933
+development,Drumming,0.0786,0.8933
+development,Drumming,0.0786,0.8958
+development,Drumming,0.0797,0.8958
+development,Drumming,0.0797,0.9007
+development,Drumming,0.0819,0.9007
+development,Drumming,0.0819,0.9057
+development,Drumming,0.083,0.9057
+development,Drumming,0.083,0.9082
+development,Drumming,0.0862,0.9082
+development,Drumming,0.0862,0.9107
+development,Drumming,0.0884,0.9107
+development,Drumming,0.0884,0.9132
+development,Drumming,0.0906,0.9132
+development,Drumming,0.0906,0.9206
+development,Drumming,0.095,0.9206
+development,Drumming,0.095,0.9256
+development,Drumming,0.0972,0.9256
+development,Drumming,0.0972,0.9305
+development,Drumming,0.0983,0.9305
+development,Drumming,0.0983,0.933
+development,Drumming,0.1037,0.933
+development,Drumming,0.1037,0.9355
+development,Drumming,0.1092,0.9355
+development,Drumming,0.1092,0.938
+development,Drumming,0.1114,0.938
+development,Drumming,0.1114,0.9404
+development,Drumming,0.1157,0.9404
+development,Drumming,0.1157,0.9454
+development,Drumming,0.1168,0.9454
+development,Drumming,0.1168,0.9504
+development,Drumming,0.1201,0.9504
+development,Drumming,0.1201,0.9553
+development,Drumming,0.1212,0.9553
+development,Drumming,0.1212,0.9578
+development,Drumming,0.1277,0.9578
+development,Drumming,0.1277,0.9603
+development,Drumming,0.1365,0.9603
+development,Drumming,0.1365,0.9653
+development,Drumming,0.1572,0.9653
+development,Drumming,0.1572,0.9702
+development,Drumming,0.1605,0.9702
+development,Drumming,0.1605,0.9727
+development,Drumming,0.1616,0.9727
+development,Drumming,0.1616,0.9752
+development,Drumming,0.1659,0.9752
+development,Drumming,0.1659,0.9777
+development,Drumming,0.1681,0.9777
+development,Drumming,0.1681,0.9801
+development,Drumming,0.1714,0.9801
+development,Drumming,0.1714,0.9826
+development,Drumming,0.1725,0.9826
+development,Drumming,0.1725,0.9851
+development,Drumming,0.19,0.9851
+development,Drumming,0.19,0.9876
+development,Drumming,0.1943,0.9876
+development,Drumming,0.1943,0.9901
+development,Drumming,0.1976,0.9901
+development,Drumming,0.1976,0.9926
+development,Drumming,0.2303,0.9926
+development,Drumming,0.2303,0.995
+development,Drumming,0.5546,0.995
+development,Drumming,0.5546,0.9975
+development,Drumming,0.8865,0.9975
+development,Drumming,0.8865,1.0
+development,Drumming,1.0,1.0
+development,Maracas forward shaking,0.0,0.0
+development,Maracas forward shaking,0.0,0.013
+development,Maracas forward shaking,0.0,0.2468
+development,Maracas forward shaking,0.0008,0.2468
+development,Maracas forward shaking,0.0008,0.5584
+development,Maracas forward shaking,0.0016,0.5584
+development,Maracas forward shaking,0.0016,0.5974
+development,Maracas forward shaking,0.0024,0.5974
+development,Maracas forward shaking,0.0024,0.6494
+development,Maracas forward shaking,0.0032,0.6494
+development,Maracas forward shaking,0.0032,0.6623
+development,Maracas forward shaking,0.004,0.6623
+development,Maracas forward shaking,0.004,0.6883
+development,Maracas forward shaking,0.0048,0.6883
+development,Maracas forward shaking,0.0048,0.7532
+development,Maracas forward shaking,0.0056,0.7532
+development,Maracas forward shaking,0.0056,0.7662
+development,Maracas forward shaking,0.0072,0.7662
+development,Maracas forward shaking,0.0072,0.7792
+development,Maracas forward shaking,0.0081,0.7792
+development,Maracas forward shaking,0.0081,0.8182
+development,Maracas forward shaking,0.0097,0.8182
+development,Maracas forward shaking,0.0097,0.8571
+development,Maracas forward shaking,0.0153,0.8571
+development,Maracas forward shaking,0.0153,0.8701
+development,Maracas forward shaking,0.0177,0.8701
+development,Maracas forward shaking,0.0177,0.8961
+development,Maracas forward shaking,0.0266,0.8961
+development,Maracas forward shaking,0.0266,0.9221
+development,Maracas forward shaking,0.0306,0.9221
+development,Maracas forward shaking,0.0306,0.9481
+development,Maracas forward shaking,0.0362,0.9481
+development,Maracas forward shaking,0.0362,0.961
+development,Maracas forward shaking,0.062,0.961
+development,Maracas forward shaking,0.062,0.974
+development,Maracas forward shaking,0.0902,0.974
+development,Maracas forward shaking,0.0902,0.987
+development,Maracas forward shaking,0.7963,0.987
+development,Maracas forward shaking,0.7963,1.0
+development,Maracas forward shaking,1.0,1.0
+development,Maracas shaking,0.0,0.0
+development,Maracas shaking,0.0008,0.0
+development,Maracas shaking,0.0008,0.41
+development,Maracas shaking,0.0033,0.41
+development,Maracas shaking,0.0033,0.47
+development,Maracas shaking,0.0041,0.47
+development,Maracas shaking,0.0041,0.7
+development,Maracas shaking,0.0066,0.7
+development,Maracas shaking,0.0066,0.71
+development,Maracas shaking,0.0082,0.71
+development,Maracas shaking,0.0082,0.72
+development,Maracas shaking,0.0098,0.72
+development,Maracas shaking,0.0098,0.74
+development,Maracas shaking,0.0107,0.74
+development,Maracas shaking,0.0107,0.76
+development,Maracas shaking,0.0123,0.76
+development,Maracas shaking,0.0123,0.79
+development,Maracas shaking,0.0156,0.79
+development,Maracas shaking,0.0156,0.8
+development,Maracas shaking,0.0172,0.8
+development,Maracas shaking,0.0172,0.84
+development,Maracas shaking,0.018,0.84
+development,Maracas shaking,0.018,0.85
+development,Maracas shaking,0.0197,0.85
+development,Maracas shaking,0.0197,0.86
+development,Maracas shaking,0.0221,0.86
+development,Maracas shaking,0.0221,0.87
+development,Maracas shaking,0.0246,0.87
+development,Maracas shaking,0.0246,0.88
+development,Maracas shaking,0.0328,0.88
+development,Maracas shaking,0.0328,0.89
+development,Maracas shaking,0.0361,0.89
+development,Maracas shaking,0.0361,0.9
+development,Maracas shaking,0.0386,0.9
+development,Maracas shaking,0.0386,0.91
+development,Maracas shaking,0.0484,0.91
+development,Maracas shaking,0.0484,0.93
+development,Maracas shaking,0.05,0.93
+development,Maracas shaking,0.05,0.94
+development,Maracas shaking,0.0574,0.94
+development,Maracas shaking,0.0574,0.95
+development,Maracas shaking,0.0878,0.95
+development,Maracas shaking,0.0878,0.96
+development,Maracas shaking,0.1107,0.96
+development,Maracas shaking,0.1107,0.97
+development,Maracas shaking,0.128,0.97
+development,Maracas shaking,0.128,0.98
+development,Maracas shaking,0.6653,0.98
+development,Maracas shaking,0.6653,0.99
+development,Maracas shaking,0.8482,0.99
+development,Maracas shaking,0.8482,1.0
+development,Maracas shaking,1.0,1.0
+development,Sing and clap,0.0,0.0
+development,Sing and clap,0.0,0.0112
+development,Sing and clap,0.0,0.0449
+development,Sing and clap,0.0008,0.0449
+development,Sing and clap,0.0008,0.0787
+development,Sing and clap,0.0024,0.0787
+development,Sing and clap,0.0024,0.191
+development,Sing and clap,0.0041,0.191
+development,Sing and clap,0.0041,0.2247
+development,Sing and clap,0.0049,0.2247
+development,Sing and clap,0.0049,0.2697
+development,Sing and clap,0.0057,0.2697
+development,Sing and clap,0.0057,0.2809
+development,Sing and clap,0.0073,0.2809
+development,Sing and clap,0.0073,0.2921
+development,Sing and clap,0.0081,0.2921
+development,Sing and clap,0.0081,0.3483
+development,Sing and clap,0.0098,0.3483
+development,Sing and clap,0.0098,0.3596
+development,Sing and clap,0.0114,0.3596
+development,Sing and clap,0.0114,0.3708
+development,Sing and clap,0.0122,0.3708
+development,Sing and clap,0.0122,0.4157
+development,Sing and clap,0.0138,0.4157
+development,Sing and clap,0.0138,0.4494
+development,Sing and clap,0.0146,0.4494
+development,Sing and clap,0.0146,0.4944
+development,Sing and clap,0.0154,0.4944
+development,Sing and clap,0.0154,0.5618
+development,Sing and clap,0.0163,0.5618
+development,Sing and clap,0.0163,0.573
+development,Sing and clap,0.0171,0.573
+development,Sing and clap,0.0171,0.5955
+development,Sing and clap,0.0187,0.5955
+development,Sing and clap,0.0187,0.6292
+development,Sing and clap,0.0211,0.6292
+development,Sing and clap,0.0211,0.6404
+development,Sing and clap,0.0236,0.6404
+development,Sing and clap,0.0236,0.6517
+development,Sing and clap,0.0244,0.6517
+development,Sing and clap,0.0244,0.6742
+development,Sing and clap,0.0252,0.6742
+development,Sing and clap,0.0252,0.6854
+development,Sing and clap,0.026,0.6854
+development,Sing and clap,0.026,0.6966
+development,Sing and clap,0.0366,0.6966
+development,Sing and clap,0.0366,0.7079
+development,Sing and clap,0.0382,0.7079
+development,Sing and clap,0.0382,0.7191
+development,Sing and clap,0.0431,0.7191
+development,Sing and clap,0.0431,0.7303
+development,Sing and clap,0.0439,0.7303
+development,Sing and clap,0.0439,0.7416
+development,Sing and clap,0.0472,0.7416
+development,Sing and clap,0.0472,0.7528
+development,Sing and clap,0.0553,0.7528
+development,Sing and clap,0.0553,0.764
+development,Sing and clap,0.0667,0.764
+development,Sing and clap,0.0667,0.7753
+development,Sing and clap,0.0683,0.7753
+development,Sing and clap,0.0683,0.7865
+development,Sing and clap,0.0764,0.7865
+development,Sing and clap,0.0764,0.7978
+development,Sing and clap,0.0813,0.7978
+development,Sing and clap,0.0813,0.809
+development,Sing and clap,0.1089,0.809
+development,Sing and clap,0.1089,0.8202
+development,Sing and clap,0.1805,0.8202
+development,Sing and clap,0.1805,0.8315
+development,Sing and clap,0.1854,0.8315
+development,Sing and clap,0.1854,0.8427
+development,Sing and clap,0.1878,0.8427
+development,Sing and clap,0.1878,0.8539
+development,Sing and clap,0.1902,0.8539
+development,Sing and clap,0.1902,0.8764
+development,Sing and clap,0.1935,0.8764
+development,Sing and clap,0.1935,0.8876
+development,Sing and clap,0.2049,0.8876
+development,Sing and clap,0.2049,0.8989
+development,Sing and clap,0.2276,0.8989
+development,Sing and clap,0.2276,0.9101
+development,Sing and clap,0.2341,0.9101
+development,Sing and clap,0.2341,0.9213
+development,Sing and clap,0.2463,0.9213
+development,Sing and clap,0.2463,0.9326
+development,Sing and clap,0.2805,0.9326
+development,Sing and clap,0.2805,0.9438
+development,Sing and clap,0.3122,0.9438
+development,Sing and clap,0.3122,0.9551
+development,Sing and clap,0.3317,0.9551
+development,Sing and clap,0.3317,0.9663
+development,Sing and clap,0.3488,0.9663
+development,Sing and clap,0.3488,0.9775
+development,Sing and clap,0.3602,0.9775
+development,Sing and clap,0.3602,0.9888
+development,Sing and clap,0.9472,0.9888
+development,Sing and clap,0.9472,1.0
+development,Sing and clap,1.0,1.0
+development,Frog pose,0.0,0.0
+development,Frog pose,0.0,0.0099
+development,Frog pose,0.0,1.0
+development,Frog pose,1.0,1.0
+development,Tree pose,0.0,0.0
+development,Tree pose,0.0008,0.0
+development,Tree pose,0.0008,0.4037
+development,Tree pose,0.0017,0.4037
+development,Tree pose,0.0017,0.6514
+development,Tree pose,0.0033,0.6514
+development,Tree pose,0.0033,0.6789
+development,Tree pose,0.0041,0.6789
+development,Tree pose,0.0041,0.7156
+development,Tree pose,0.005,0.7156
+development,Tree pose,0.005,0.7798
+development,Tree pose,0.0058,0.7798
+development,Tree pose,0.0058,0.8165
+development,Tree pose,0.0066,0.8165
+development,Tree pose,0.0066,0.8257
+development,Tree pose,0.0074,0.8257
+development,Tree pose,0.0074,0.8349
+development,Tree pose,0.0083,0.8349
+development,Tree pose,0.0083,0.8532
+development,Tree pose,0.0099,0.8532
+development,Tree pose,0.0099,0.8624
+development,Tree pose,0.0116,0.8624
+development,Tree pose,0.0116,0.8716
+development,Tree pose,0.0207,0.8716
+development,Tree pose,0.0207,0.8807
+development,Tree pose,0.024,0.8807
+development,Tree pose,0.024,0.8991
+development,Tree pose,0.0264,0.8991
+development,Tree pose,0.0264,0.9174
+development,Tree pose,0.0273,0.9174
+development,Tree pose,0.0273,0.9266
+development,Tree pose,0.0281,0.9266
+development,Tree pose,0.0281,0.9541
+development,Tree pose,0.0322,0.9541
+development,Tree pose,0.0322,0.9633
+development,Tree pose,0.0372,0.9633
+development,Tree pose,0.0372,0.9725
+development,Tree pose,0.0405,0.9725
+development,Tree pose,0.0405,0.9817
+development,Tree pose,0.0438,0.9817
+development,Tree pose,0.0438,0.9908
+development,Tree pose,0.0595,0.9908
+development,Tree pose,0.0595,1.0
+development,Tree pose,1.0,1.0
+development,Twist pose,0.0,0.0
+development,Twist pose,0.0,0.0095
+development,Twist pose,0.0,0.9238
+development,Twist pose,0.0008,0.9238
+development,Twist pose,0.0008,0.9524
+development,Twist pose,0.0033,0.9524
+development,Twist pose,0.0033,0.9619
+development,Twist pose,0.0074,0.9619
+development,Twist pose,0.0074,0.9714
+development,Twist pose,0.4654,0.9714
+development,Twist pose,0.4654,0.981
+development,Twist pose,0.7076,0.981
+development,Twist pose,0.7076,0.9905
+development,Twist pose,0.9498,0.9905
+development,Twist pose,0.9498,1.0
+development,Twist pose,1.0,1.0
+locked_test,Arm swing,0.0,0.0
+locked_test,Arm swing,0.0,0.0357
+locked_test,Arm swing,0.0,0.8571
+locked_test,Arm swing,0.0029,0.8571
+locked_test,Arm swing,0.0029,0.8929
+locked_test,Arm swing,0.0058,0.8929
+locked_test,Arm swing,0.0058,0.9643
+locked_test,Arm swing,0.2128,0.9643
+locked_test,Arm swing,0.2128,1.0
+locked_test,Arm swing,1.0,1.0
+locked_test,Body swing,0.0,0.0
+locked_test,Body swing,0.0,0.0312
+locked_test,Body swing,0.0,0.9062
+locked_test,Body swing,0.0029,0.9062
+locked_test,Body swing,0.0029,0.9688
+locked_test,Body swing,0.0796,0.9688
+locked_test,Body swing,0.0796,1.0
+locked_test,Body swing,1.0,1.0
+locked_test,Chest expansion,0.0,0.0
+locked_test,Chest expansion,0.0,0.0385
+locked_test,Chest expansion,0.0,0.9231
+locked_test,Chest expansion,0.0029,0.9231
+locked_test,Chest expansion,0.0029,0.9615
+locked_test,Chest expansion,0.0058,0.9615
+locked_test,Chest expansion,0.0058,1.0
+locked_test,Chest expansion,1.0,1.0
+locked_test,Squat,0.0,0.0
+locked_test,Squat,0.0,0.0526
+locked_test,Squat,0.0,0.8947
+locked_test,Squat,0.0028,0.8947
+locked_test,Squat,0.0028,0.9474
+locked_test,Squat,0.0057,0.9474
+locked_test,Squat,0.0057,1.0
+locked_test,Squat,1.0,1.0
+locked_test,Drumming,0.0,0.0
+locked_test,Drumming,0.0,0.0071
+locked_test,Drumming,0.0,0.0929
+locked_test,Drumming,0.0043,0.0929
+locked_test,Drumming,0.0043,0.2214
+locked_test,Drumming,0.0087,0.2214
+locked_test,Drumming,0.0087,0.6857
+locked_test,Drumming,0.013,0.6857
+locked_test,Drumming,0.013,0.8714
+locked_test,Drumming,0.0173,0.8714
+locked_test,Drumming,0.0173,0.9286
+locked_test,Drumming,0.0216,0.9286
+locked_test,Drumming,0.0216,0.95
+locked_test,Drumming,0.0303,0.95
+locked_test,Drumming,0.0303,0.9571
+locked_test,Drumming,0.0346,0.9571
+locked_test,Drumming,0.0346,0.9643
+locked_test,Drumming,0.039,0.9643
+locked_test,Drumming,0.039,0.9714
+locked_test,Drumming,0.0563,0.9714
+locked_test,Drumming,0.0563,0.9786
+locked_test,Drumming,0.0736,0.9786
+locked_test,Drumming,0.0736,0.9857
+locked_test,Drumming,0.0909,0.9857
+locked_test,Drumming,0.0909,0.9929
+locked_test,Drumming,0.1039,0.9929
+locked_test,Drumming,0.1039,1.0
+locked_test,Drumming,1.0,1.0
+locked_test,Maracas forward shaking,0.0,0.0
+locked_test,Maracas forward shaking,0.0,0.0385
+locked_test,Maracas forward shaking,0.0,1.0
+locked_test,Maracas forward shaking,1.0,1.0
+locked_test,Maracas shaking,0.0,0.0
+locked_test,Maracas shaking,0.0,0.0333
+locked_test,Maracas shaking,0.0,0.9333
+locked_test,Maracas shaking,0.0029,0.9333
+locked_test,Maracas shaking,0.0029,0.9667
+locked_test,Maracas shaking,0.0205,0.9667
+locked_test,Maracas shaking,0.0205,1.0
+locked_test,Maracas shaking,1.0,1.0
+locked_test,Sing and clap,0.0,0.0
+locked_test,Sing and clap,0.0,0.0417
+locked_test,Sing and clap,0.0,0.2083
+locked_test,Sing and clap,0.0029,0.2083
+locked_test,Sing and clap,0.0029,0.5
+locked_test,Sing and clap,0.0058,0.5
+locked_test,Sing and clap,0.0058,0.875
+locked_test,Sing and clap,0.0144,0.875
+locked_test,Sing and clap,0.0144,0.9583
+locked_test,Sing and clap,0.0202,0.9583
+locked_test,Sing and clap,0.0202,1.0
+locked_test,Sing and clap,1.0,1.0
+locked_test,Frog pose,0.0,0.0
+locked_test,Frog pose,0.0,0.0833
+locked_test,Frog pose,0.0,0.5833
+locked_test,Frog pose,0.0418,0.5833
+locked_test,Frog pose,0.0418,0.6667
+locked_test,Frog pose,0.1142,0.6667
+locked_test,Frog pose,0.1142,0.75
+locked_test,Frog pose,0.1309,0.75
+locked_test,Frog pose,0.1309,0.8333
+locked_test,Frog pose,0.1448,0.8333
+locked_test,Frog pose,0.1448,0.9167
+locked_test,Frog pose,0.3148,0.9167
+locked_test,Frog pose,0.3148,1.0
+locked_test,Frog pose,1.0,1.0
+locked_test,Tree pose,0.0,0.0
+locked_test,Tree pose,0.0,0.0526
+locked_test,Tree pose,0.0,0.8421
+locked_test,Tree pose,0.0028,0.8421
+locked_test,Tree pose,0.0028,0.8947
+locked_test,Tree pose,0.0199,0.8947
+locked_test,Tree pose,0.0199,0.9474
+locked_test,Tree pose,0.2756,0.9474
+locked_test,Tree pose,0.2756,1.0
+locked_test,Tree pose,1.0,1.0
+locked_test,Twist pose,0.0,0.0
+locked_test,Twist pose,0.0,0.0667
+locked_test,Twist pose,0.0,0.9333
+locked_test,Twist pose,0.0056,0.9333
+locked_test,Twist pose,0.0056,1.0
+locked_test,Twist pose,1.0,1.0

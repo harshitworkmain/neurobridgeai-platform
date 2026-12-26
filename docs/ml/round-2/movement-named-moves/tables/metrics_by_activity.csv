@@ -1,0 +1,177 @@
+part,model,activity,share_named_right,share_named_right_within_group
+development,Logistic regression,Arm swing,0.8701,0.8831
+development,Logistic regression,Body swing,0.7816,0.8621
+development,Logistic regression,Chest expansion,0.7841,0.875
+development,Logistic regression,Squat,0.6506,0.7229
+development,Logistic regression,Drumming,0.8635,0.8933
+development,Logistic regression,Maracas forward shaking,0.9091,0.9351
+development,Logistic regression,Maracas shaking,0.82,0.9
+development,Logistic regression,Sing and clap,0.7191,0.7191
+development,Logistic regression,Frog pose,0.9901,0.9901
+development,Logistic regression,Tree pose,0.9358,0.9908
+development,Logistic regression,Twist pose,0.9714,0.9714
+development,Random forest,Arm swing,0.8528,0.8615
+development,Random forest,Body swing,0.6667,0.6973
+development,Random forest,Chest expansion,0.8371,0.8977
+development,Random forest,Squat,0.6225,0.6667
+development,Random forest,Drumming,0.9917,0.9942
+development,Random forest,Maracas forward shaking,0.8571,0.8831
+development,Random forest,Maracas shaking,0.89,0.9067
+development,Random forest,Sing and clap,0.2659,0.2659
+development,Random forest,Frog pose,0.9571,0.9571
+development,Random forest,Tree pose,0.8257,1.0
+development,Random forest,Twist pose,0.9651,0.9651
+development,Gradient boosting,Arm swing,0.8701,0.8701
+development,Gradient boosting,Body swing,0.6437,0.6897
+development,Gradient boosting,Chest expansion,0.7955,0.8864
+development,Gradient boosting,Squat,0.6506,0.7108
+development,Gradient boosting,Drumming,0.9677,0.9752
+development,Gradient boosting,Maracas forward shaking,0.8571,0.8571
+development,Gradient boosting,Maracas shaking,0.86,0.88
+development,Gradient boosting,Sing and clap,0.4382,0.4382
+development,Gradient boosting,Frog pose,0.9604,0.9604
+development,Gradient boosting,Tree pose,0.9083,0.9817
+development,Gradient boosting,Twist pose,0.9714,0.9714
+development,GRU network,Arm swing,0.9177,0.9307
+development,GRU network,Body swing,0.8467,0.8736
+development,GRU network,Chest expansion,0.9432,0.947
+development,GRU network,Squat,0.7229,0.747
+development,GRU network,Drumming,0.9363,0.9504
+development,GRU network,Maracas forward shaking,0.8398,0.8528
+development,GRU network,Maracas shaking,0.8633,0.88
+development,GRU network,Sing and clap,0.9064,0.9139
+development,GRU network,Frog pose,0.9901,1.0
+development,GRU network,Tree pose,0.9113,0.9939
+development,GRU network,Twist pose,0.9238,0.9429
+development,Temporal CNN,Arm swing,0.9004,0.9264
+development,Temporal CNN,Body swing,0.8659,0.954
+development,Temporal CNN,Chest expansion,0.9205,0.9318
+development,Temporal CNN,Squat,0.7149,0.7349
+development,Temporal CNN,Drumming,0.9123,0.9363
+development,Temporal CNN,Maracas forward shaking,0.9134,0.9264
+development,Temporal CNN,Maracas shaking,0.48,0.49
+development,Temporal CNN,Sing and clap,0.9476,0.9513
+development,Temporal CNN,Frog pose,1.0,1.0
+development,Temporal CNN,Tree pose,0.8624,0.9939
+development,Temporal CNN,Twist pose,0.9365,0.946
+development,Graph network,Arm swing,0.8961,0.9091
+development,Graph network,Body swing,0.613,0.6284
+development,Graph network,Chest expansion,0.7386,0.7803
+development,Graph network,Squat,0.6627,0.7229
+development,Graph network,Drumming,0.8925,0.9032
+development,Graph network,Maracas forward shaking,0.9091,0.9091
+development,Graph network,Maracas shaking,0.8633,0.8933
+development,Graph network,Sing and clap,0.7715,0.7753
+development,Graph network,Frog pose,0.9802,0.9802
+development,Graph network,Tree pose,0.8379,0.9939
+development,Graph network,Twist pose,0.9683,0.9714
+development,Small transformer,Arm swing,0.9177,0.9264
+development,Small transformer,Body swing,0.8736,0.8927
+development,Small transformer,Chest expansion,0.947,0.9508
+development,Small transformer,Squat,0.7229,0.7309
+development,Small transformer,Drumming,0.9305,0.952
+development,Small transformer,Maracas forward shaking,0.9264,0.9394
+development,Small transformer,Maracas shaking,0.9033,0.9433
+development,Small transformer,Sing and clap,0.9476,0.9513
+development,Small transformer,Frog pose,0.9934,1.0
+development,Small transformer,Tree pose,0.8654,0.9939
+development,Small transformer,Twist pose,0.9238,0.9365
+development,Clip length and number of people only,Arm swing,0.0,0.1429
+development,Clip length and number of people only,Body swing,0.2299,0.4368
+development,Clip length and number of people only,Chest expansion,0.0114,0.0114
+development,Clip length and number of people only,Squat,0.012,0.012
+development,Clip length and number of people only,Drumming,0.0273,0.3201
+development,Clip length and number of people only,Maracas forward shaking,0.1039,0.2857
+development,Clip length and number of people only,Maracas shaking,0.0,0.23
+development,Clip length and number of people only,Sing and clap,0.0337,0.1685
+development,Clip length and number of people only,Frog pose,0.3663,0.4554
+development,Clip length and number of people only,Tree pose,0.211,0.4495
+development,Clip length and number of people only,Twist pose,0.0,0.181
+locked_test,Logistic regression,Arm swing,0.9286,0.9286
+locked_test,Logistic regression,Body swing,0.9062,0.9062
+locked_test,Logistic regression,Chest expansion,0.9615,1.0
+locked_test,Logistic regression,Squat,1.0,1.0
+locked_test,Logistic regression,Drumming,0.8714,0.8857
+locked_test,Logistic regression,Maracas forward shaking,1.0,1.0
+locked_test,Logistic regression,Maracas shaking,1.0,1.0
+locked_test,Logistic regression,Sing and clap,1.0,1.0
+locked_test,Logistic regression,Frog pose,0.5833,0.5833
+locked_test,Logistic regression,Tree pose,0.7895,1.0
+locked_test,Logistic regression,Twist pose,1.0,1.0
+locked_test,Random forest,Arm swing,0.8929,0.8929
+locked_test,Random forest,Body swing,0.9688,0.9688
+locked_test,Random forest,Chest expansion,1.0,1.0
+locked_test,Random forest,Squat,1.0,1.0
+locked_test,Random forest,Drumming,1.0,1.0
+locked_test,Random forest,Maracas forward shaking,1.0,1.0
+locked_test,Random forest,Maracas shaking,0.9667,0.9667
+locked_test,Random forest,Sing and clap,0.4167,0.4167
+locked_test,Random forest,Frog pose,0.5833,0.5833
+locked_test,Random forest,Tree pose,1.0,1.0
+locked_test,Random forest,Twist pose,1.0,1.0
+locked_test,Gradient boosting,Arm swing,0.8571,0.8571
+locked_test,Gradient boosting,Body swing,0.9688,0.9688
+locked_test,Gradient boosting,Chest expansion,0.9615,1.0
+locked_test,Gradient boosting,Squat,1.0,1.0
+locked_test,Gradient boosting,Drumming,0.9929,0.9929
+locked_test,Gradient boosting,Maracas forward shaking,1.0,1.0
+locked_test,Gradient boosting,Maracas shaking,1.0,1.0
+locked_test,Gradient boosting,Sing and clap,0.7083,0.7083
+locked_test,Gradient boosting,Frog pose,0.5833,0.5833
+locked_test,Gradient boosting,Tree pose,1.0,1.0
+locked_test,Gradient boosting,Twist pose,1.0,1.0
+locked_test,GRU network,Arm swing,1.0,1.0
+locked_test,GRU network,Body swing,0.9688,0.9688
+locked_test,GRU network,Chest expansion,1.0,1.0
+locked_test,GRU network,Squat,1.0,1.0
+locked_test,GRU network,Drumming,0.9714,0.9714
+locked_test,GRU network,Maracas forward shaking,0.9615,1.0
+locked_test,GRU network,Maracas shaking,1.0,1.0
+locked_test,GRU network,Sing and clap,0.875,0.875
+locked_test,GRU network,Frog pose,0.9167,0.9167
+locked_test,GRU network,Tree pose,1.0,1.0
+locked_test,GRU network,Twist pose,1.0,1.0
+locked_test,Temporal CNN,Arm swing,0.9643,1.0
+locked_test,Temporal CNN,Body swing,0.9688,0.9688
+locked_test,Temporal CNN,Chest expansion,1.0,1.0
+locked_test,Temporal CNN,Squat,1.0,1.0
+locked_test,Temporal CNN,Drumming,0.9643,0.9643
+locked_test,Temporal CNN,Maracas forward shaking,0.9231,0.9615
+locked_test,Temporal CNN,Maracas shaking,0.7333,0.7333
+locked_test,Temporal CNN,Sing and clap,1.0,1.0
+locked_test,Temporal CNN,Frog pose,0.9167,0.9167
+locked_test,Temporal CNN,Tree pose,1.0,1.0
+locked_test,Temporal CNN,Twist pose,1.0,1.0
+locked_test,Graph network,Arm swing,0.8929,0.8929
+locked_test,Graph network,Body swing,0.9375,0.9375
+locked_test,Graph network,Chest expansion,0.9615,1.0
+locked_test,Graph network,Squat,1.0,1.0
+locked_test,Graph network,Drumming,0.8,0.8071
+locked_test,Graph network,Maracas forward shaking,1.0,1.0
+locked_test,Graph network,Maracas shaking,1.0,1.0
+locked_test,Graph network,Sing and clap,1.0,1.0
+locked_test,Graph network,Frog pose,0.9167,0.9167
+locked_test,Graph network,Tree pose,0.8947,1.0
+locked_test,Graph network,Twist pose,1.0,1.0
+locked_test,Small transformer,Arm swing,0.9643,0.9643
+locked_test,Small transformer,Body swing,0.9062,0.9062
+locked_test,Small transformer,Chest expansion,1.0,1.0
+locked_test,Small transformer,Squat,1.0,1.0
+locked_test,Small transformer,Drumming,0.9857,0.9929
+locked_test,Small transformer,Maracas forward shaking,1.0,1.0
+locked_test,Small transformer,Maracas shaking,1.0,1.0
+locked_test,Small transformer,Sing and clap,0.9167,0.9167
+locked_test,Small transformer,Frog pose,0.8333,0.8333
+locked_test,Small transformer,Tree pose,1.0,1.0
+locked_test,Small transformer,Twist pose,1.0,1.0
+locked_test,Clip length and number of people only,Arm swing,0.2857,0.5
+locked_test,Clip length and number of people only,Body swing,0.625,0.6875
+locked_test,Clip length and number of people only,Chest expansion,0.0769,0.0769
+locked_test,Clip length and number of people only,Squat,0.0,0.0
+locked_test,Clip length and number of people only,Drumming,0.0,0.2786
+locked_test,Clip length and number of people only,Maracas forward shaking,0.4615,0.6154
+locked_test,Clip length and number of people only,Maracas shaking,0.0333,0.2667
+locked_test,Clip length and number of people only,Sing and clap,0.0,0.2083
+locked_test,Clip length and number of people only,Frog pose,0.6667,0.6667
+locked_test,Clip length and number of people only,Tree pose,0.5789,0.5789
+locked_test,Clip length and number of people only,Twist pose,0.0,0.4

@@ -1,0 +1,7 @@
+{
+ "winner": "EEGNet (CNN on raw EEG)",
+ "cut_off": 0.3257833033137292,
+ "input": "a 19-channel EEG recording at 128 Hz, filtered and cut into 4-second windows (prepare.py); table models use the band power and channel-link measures per child, the networks read the windows",
+ "output": "chance that the child has an ADHD diagnosis",
+ "use": "research only; not for the app"
+}

@@ -1,0 +1,49 @@
+part,model,answer,says_dyslexia,says_no_dyslexia
+development,Logistic regression,dyslexia,249.7,64.3
+development,Logistic regression,no dyslexia,568.3,2032.7
+development,Support vector machine,dyslexia,257.0,57.0
+development,Support vector machine,no dyslexia,645.3,1955.7
+development,Random forest,dyslexia,232.3,81.7
+development,Random forest,no dyslexia,480.0,2121.0
+development,Gradient boosting,dyslexia,245.7,68.3
+development,Gradient boosting,no dyslexia,514.0,2087.0
+development,Small neural network,dyslexia,224.3,89.7
+development,Small neural network,no dyslexia,546.7,2054.3
+development,Question transformer,dyslexia,252.7,61.3
+development,Question transformer,no dyslexia,690.7,1910.3
+development,Blend of three,dyslexia,257.0,57.0
+development,Blend of three,no dyslexia,597.3,2003.7
+development,"Age, sex and languages only",dyslexia,202.0,112.0
+development,"Age, sex and languages only",no dyslexia,696.7,1904.3
+locked_test,Logistic regression,dyslexia,63.0,15.0
+locked_test,Logistic regression,no dyslexia,129.0,522.0
+locked_test,Support vector machine,dyslexia,63.0,15.0
+locked_test,Support vector machine,no dyslexia,155.0,496.0
+locked_test,Random forest,dyslexia,63.0,15.0
+locked_test,Random forest,no dyslexia,100.0,551.0
+locked_test,Gradient boosting,dyslexia,61.0,17.0
+locked_test,Gradient boosting,no dyslexia,105.0,546.0
+locked_test,Small neural network,dyslexia,66.0,12.0
+locked_test,Small neural network,no dyslexia,211.0,440.0
+locked_test,Question transformer,dyslexia,65.0,13.0
+locked_test,Question transformer,no dyslexia,163.0,488.0
+locked_test,Blend of three,dyslexia,66.0,12.0
+locked_test,Blend of three,no dyslexia,134.0,517.0
+locked_test,"Age, sex and languages only",dyslexia,53.0,25.0
+locked_test,"Age, sex and languages only",no dyslexia,173.0,478.0
+tablet,Logistic regression,dyslexia,34.0,114.0
+tablet,Logistic regression,no dyslexia,120.0,1127.0
+tablet,Support vector machine,dyslexia,83.0,65.0
+tablet,Support vector machine,no dyslexia,630.0,617.0
+tablet,Random forest,dyslexia,50.0,98.0
+tablet,Random forest,no dyslexia,188.0,1059.0
+tablet,Gradient boosting,dyslexia,50.0,98.0
+tablet,Gradient boosting,no dyslexia,172.0,1075.0
+tablet,Small neural network,dyslexia,17.0,131.0
+tablet,Small neural network,no dyslexia,83.0,1164.0
+tablet,Question transformer,dyslexia,117.0,31.0
+tablet,Question transformer,no dyslexia,825.0,422.0
+tablet,Blend of three,dyslexia,52.0,96.0
+tablet,Blend of three,no dyslexia,193.0,1054.0
+tablet,"Age, sex and languages only",dyslexia,145.0,3.0
+tablet,"Age, sex and languages only",no dyslexia,1212.0,35.0

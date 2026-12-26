@@ -1,0 +1,73 @@
+part,group,model,answer,says_wrong,says_right
+development,all,Round-one winner (each sound alone),wrong,1719.3,271.7
+development,all,Round-one winner (each sound alone),right,7558.0,37527.0
+development,all,Logistic regression,wrong,1810.0,181.0
+development,all,Logistic regression,right,4726.0,40359.0
+development,all,Extra trees,wrong,1808.7,182.3
+development,all,Extra trees,right,5062.0,40023.0
+development,all,Gradient boosting,wrong,1834.0,157.0
+development,all,Gradient boosting,right,5130.7,39954.3
+development,all,Sequence network (GRU),wrong,1832.0,159.0
+development,all,Sequence network (GRU),right,4117.7,40967.3
+development,all,Sentence transformer,wrong,1815.0,176.0
+development,all,Sentence transformer,right,5130.0,39955.0
+development,all,Sentence transformer with speech models,wrong,1769.0,222.0
+development,all,Sentence transformer with speech models,right,6626.3,38458.7
+development,all,Blend of boosting and transformer,wrong,1802.7,188.3
+development,all,Blend of boosting and transformer,right,4517.3,40567.7
+development,all,Sound name only,wrong,1079.7,911.3
+development,all,Sound name only,right,18917.0,26168.0
+development,children,Round-one winner (each sound alone),wrong,95.0,18.0
+development,children,Round-one winner (each sound alone),right,2841.7,16065.3
+development,children,Logistic regression,wrong,70.0,43.0
+development,children,Logistic regression,right,1164.3,17742.7
+development,children,Extra trees,wrong,72.3,40.7
+development,children,Extra trees,right,1323.7,17583.3
+development,children,Gradient boosting,wrong,73.0,40.0
+development,children,Gradient boosting,right,1323.7,17583.3
+development,children,Sequence network (GRU),wrong,81.7,31.3
+development,children,Sequence network (GRU),right,1057.3,17849.7
+development,children,Sentence transformer,wrong,77.0,36.0
+development,children,Sentence transformer,right,1163.7,17743.3
+development,children,Sentence transformer with speech models,wrong,71.7,41.3
+development,children,Sentence transformer with speech models,right,1678.3,17228.7
+development,children,Blend of boosting and transformer,wrong,69.0,44.0
+development,children,Blend of boosting and transformer,right,1037.0,17870.0
+development,children,Sound name only,wrong,65.3,47.7
+development,children,Sound name only,right,7799.0,11108.0
+locked_test,all,Round-one winner (each sound alone),wrong,1242.0,170.0
+locked_test,all,Round-one winner (each sound alone),right,8593.0,37364.0
+locked_test,all,Logistic regression,wrong,1204.0,208.0
+locked_test,all,Logistic regression,right,4070.0,41887.0
+locked_test,all,Extra trees,wrong,1251.0,161.0
+locked_test,all,Extra trees,right,4371.0,41586.0
+locked_test,all,Gradient boosting,wrong,1285.0,127.0
+locked_test,all,Gradient boosting,right,4973.0,40984.0
+locked_test,all,Sequence network (GRU),wrong,1262.0,150.0
+locked_test,all,Sequence network (GRU),right,3518.0,42439.0
+locked_test,all,Sentence transformer,wrong,1256.0,156.0
+locked_test,all,Sentence transformer,right,4115.0,41842.0
+locked_test,all,Sentence transformer with speech models,wrong,1218.0,194.0
+locked_test,all,Sentence transformer with speech models,right,5762.0,40195.0
+locked_test,all,Blend of boosting and transformer,wrong,1252.0,160.0
+locked_test,all,Blend of boosting and transformer,right,4159.0,41798.0
+locked_test,all,Sound name only,wrong,799.0,613.0
+locked_test,all,Sound name only,right,19007.0,26950.0
+locked_test,children,Round-one winner (each sound alone),wrong,342.0,59.0
+locked_test,children,Round-one winner (each sound alone),right,3883.0,17333.0
+locked_test,children,Logistic regression,wrong,292.0,109.0
+locked_test,children,Logistic regression,right,1361.0,19855.0
+locked_test,children,Extra trees,wrong,335.0,66.0
+locked_test,children,Extra trees,right,1582.0,19634.0
+locked_test,children,Gradient boosting,wrong,348.0,53.0
+locked_test,children,Gradient boosting,right,1850.0,19366.0
+locked_test,children,Sequence network (GRU),wrong,331.0,70.0
+locked_test,children,Sequence network (GRU),right,1302.0,19914.0
+locked_test,children,Sentence transformer,wrong,327.0,74.0
+locked_test,children,Sentence transformer,right,1389.0,19827.0
+locked_test,children,Sentence transformer with speech models,wrong,294.0,107.0
+locked_test,children,Sentence transformer with speech models,right,1904.0,19312.0
+locked_test,children,Blend of boosting and transformer,wrong,322.0,79.0
+locked_test,children,Blend of boosting and transformer,right,1441.0,19775.0
+locked_test,children,Sound name only,wrong,199.0,202.0
+locked_test,children,Sound name only,right,8755.0,12461.0

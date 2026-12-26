@@ -75,4 +75,4 @@ The [old demo](https://neurobridge-app.onrender.com) is hosted on a free plan, s
 
 ## Licence
 
-Academic research project. All rights reserved.
+Academic research project. All rights reserved, except the training results made from public datasets. Those keep the licence of their dataset, named in `DATA_LICENSE.txt` in each folder of [docs/ml](docs/ml/results.md) that needs one. The movement results of [round one](docs/ml/movement/DATA_LICENSE.txt) and [round two](docs/ml/round-2/movement-named-moves/DATA_LICENSE.txt) are non-commercial and share alike.
