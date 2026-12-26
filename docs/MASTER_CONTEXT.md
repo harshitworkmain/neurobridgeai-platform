@@ -18,7 +18,7 @@ One place where families in India, their therapists and their clinics can plan t
 | Old demo at `/` | Kept for showing. To be switched off or moved before real families join |
 | Attention, learning, movement | Locked drafts until a specialist approves them |
 | Questions, consent texts, stories, rhymes, Hindi | Drafts. No clinician, lawyer or language expert has reviewed them |
-| Machine learning | Attention, touch and dyslexia reading tournaments done. Speech not run. No model in the app |
+| Machine learning | Attention, touch, dyslexia reading and story tournaments done. Speech not run. No model in the app |
 | Real users | None |
 | Clinic or hospital partner | None |
 
@@ -99,7 +99,7 @@ React 19, Vite 7, Tailwind 4, Express 5, Drizzle, Zod, Node 22.18 or newer. Deta
 
 ## Machine learning
 
-A tournament for each skill: several model families get the same data and split, and one winner serves that skill, if it also works on a study it has never seen. Attention was run first and no model passed. Touch was second, and its winner is not exact enough to use. Dyslexia reading was third, for research only. Speech sounds are still to run, with logistic regression, gradient boosting, a CNN, wav2vec2, WavLM and Whisper.
+A tournament for each skill: several model families get the same data and split, and one winner serves that skill, if it also works on a study it has never seen. Attention was run first and no model passed. Touch was second, and its winner is not exact enough to use. Dyslexia reading was third, for research only. Story was fourth: its winner was level with the simple models on new children, and the app has no typed transcripts to score. Speech sounds are still to run, with logistic regression, gradient boosting, a CNN, wav2vec2, WavLM and Whisper.
 
 | Speech dataset | Speakers | Recordings | Hours |
 |---|---|---|---|
@@ -149,6 +149,16 @@ Dyslexia reading tournament, 25 December 2026, research only: can eye movements 
 
 Timing the reading did as well as tracking the eyes. Never quote the 0.94 without the 0.78. The full account is in the [dyslexia report](ml/dyslexia/report.md).
 
+Story tournament, 25 December 2026: can a model score how well a child's told story is built, as closely as a second trained person would? The data are typed stories of US children aged 5 to 9 (Automated Narrative Analysis, by Gillam, Jones and Fox). Fine-tuned BERT won. The score is the weighted kappa, which measures agreement with the first rater: 0 is luck, 1 is perfect.
+
+| Weighted kappa (95% interval) | Development, 330 children | Locked test, 83 new children, same study | The 50 locked stories an expert also scored |
+|---|---|---|---|
+| BERT | 0.59 (0.55–0.62) | 0.49 (0.38–0.58) | 0.45 (0.31–0.58) |
+| Logistic regression | 0.52 (0.48–0.56) | 0.48 (0.38–0.56) | 0.46 (0.34–0.57) |
+| The expert, a second human | | | 0.59 (0.47–0.68) |
+
+Never quote the development 0.59 without the 0.49. The 0.92 published in 2019 for BERT on this data was not reproduced, and the reason is not known. The full account is in the [story report](ml/story/report.md).
+
 Every model, figure and table is in [ml/results.md](ml/results.md).
 
 ### Software, measured on 25 December 2026
@@ -183,6 +193,7 @@ These numbers say the software does what it was built to do. They say nothing ab
 | No ADHD score, risk or label in the app | The attention models failed on a new study |
 | No "touch age" in the app | The touch models guess the age group right only about half the time |
 | No dyslexia score or label in the app | The winner needs an eye tracker, and was tested on only 18 new children of one language |
+| No language disorder score or label in the app | The story data has no diagnosis, and the model agreed with the rater less than a second human did |
 | Voices stay out of research exports | A voice can identify a child, so families would be asked again |
 
 ## What is left
@@ -213,6 +224,7 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 | Date | What changed |
 |---|---|
+| 26 December 2026 | Story tournament (run on 25 December) added with its report, figures and tables. Not used in the app |
 | 25 December 2026 | Dyslexia reading tournament run and its report, figures and tables added. Research only |
 | 25 December 2026 | Touch tournament run and its report, figures and tables added. Not exact enough to use |
 | 25 December 2026 | Attention tournament run and its report, figures and tables added. No model passed |

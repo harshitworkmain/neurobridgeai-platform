@@ -12,6 +12,7 @@
 | [ml/attention/report.md](ml/attention/report.md) | The attention tournament in full |
 | [ml/touch/report.md](ml/touch/report.md) | The touch tournament in full |
 | [ml/dyslexia/report.md](ml/dyslexia/report.md) | The dyslexia reading tournament in full |
+| [ml/story/report.md](ml/story/report.md) | The story tournament in full |
 | [openapi.json](openapi.json) | The API, made from the code |
 | [safety/running.md](safety/running.md) | Backups, monitoring, exports, and the list to finish before real families |
 | [safety/risks.md](safety/risks.md) | What can go wrong and what is built against it |

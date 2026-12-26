@@ -1,0 +1,6 @@
+check,kappa,kappa_low,kappa_high,auroc,log_loss,exact,within_one
+"Coh-Metrix measures, logistic regression",0.4325,0.3921,0.4712,0.7784,0.8787,0.5476,0.9698
+"Coh-Metrix measures, gradient boosting",0.4654,0.4243,0.5051,0.7948,0.8612,0.5632,0.9701
+Small language model without adjustment,0.1455,0.1154,0.1763,0.7282,2.0275,0.2567,0.7022
+"Shorter half of stories, winner",0.4914,0.4236,0.5478,0.8212,0.8095,0.6857,0.9665
+"Longer half of stories, winner",0.4058,0.3523,0.4552,0.7773,0.9255,0.602,0.9633

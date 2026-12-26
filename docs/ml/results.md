@@ -1,12 +1,13 @@
 # Machine learning results
 
-**Three tournaments are done: attention, touch and dyslexia reading. No model is used in the app.** Speech sounds have not been run. An empty cell means not run. Add a row for every run, also the poor ones.
+**Four tournaments are done: attention, touch, dyslexia reading and story. No model is used in the app.** Speech sounds have not been run. An empty cell means not run. Add a row for every run, also the poor ones.
 
 | Tournament | Winner | Score in development | Score on the locked test | Used in the app |
 |---|---|---|---|---|
 | [Attention](#attention-first-tournament-adhd-label-or-not) | Logistic regression | AUROC 0.75 | AUROC 0.53 on a new study, close to guessing | No |
 | [Touch](#touch-first-tournament-which-age-group) | Random forest | AUROC 0.73 | AUROC 0.71 on new children from the same study | No. Not exact enough |
 | [Dyslexia reading](#dyslexia-reading-first-tournament-dyslexia-or-not) | Logistic regression | AUROC 0.94 | AUROC 0.78 on new children from the same study | No. Research only, needs an eye tracker |
+| [Story](#story-first-tournament-how-well-a-told-story-is-built) | BERT | Weighted kappa 0.59 | Weighted kappa 0.49 on new children from the same study, level with the simple models | No. The app has no typed transcripts |
 | [Speech sounds](#speech-sounds-first-tournament-r-sound) | Not run | | | |
 
 ## Attention, first tournament (ADHD label or not)
@@ -173,6 +174,75 @@ Logistic regression scored highest in development and is also the simplest. The 
 
 Keep the [credit to the dataset's authors](dyslexia/DATA_LICENSE.txt) with these files.
 
+## Story, first tournament (how well a told story is built)
+
+Run on 25 December 2026. **Read the [full report](story/report.md)** and the [plan written before training](story/protocol.md).
+
+Question: can a model score a child's told story as closely as a second trained person would? Not yet. BERT won in development, but **on new children it was level with the simple models, and it agreed with the first rater less than a second human did.**
+
+Data: [Automated Narrative Analysis](https://doi.org/10.26078/CATV-BM75) by Gillam, Jones and Fox, CC BY 4.0. Typed transcripts of US children aged 5 to 9 telling one picture story about aliens, in English. 330 children for development and 83 locked, all from the same study. Each story has seven scores from 0 to 3.
+
+The main score is the weighted kappa, averaged over the seven scores. It measures agreement with the rater: 0 is luck, 1 is perfect, and big misses count more.
+
+| Contender | Development, weighted kappa (95% interval) | Locked test, weighted kappa (95% interval) | Locked test, AUROC | Locked test, same score as the rater |
+|---|---|---|---|---|
+| Logistic regression | 0.52 (0.48–0.56) | 0.48 (0.38–0.56) | 0.80 | 62% |
+| Word counts | 0.45 (0.41–0.48) | 0.42 (0.32–0.52) | 0.81 | 62% |
+| Random forest | 0.51 (0.48–0.55) | 0.48 (0.38–0.56) | 0.81 | 60% |
+| Gradient boosting | 0.50 (0.47–0.54) | 0.49 (0.40–0.56) | 0.82 | 61% |
+| Sentence embeddings | 0.49 (0.46–0.53) | 0.49 (0.40–0.58) | 0.81 | 61% |
+| **BERT, fine-tuned (winner)** | 0.59 (0.55–0.62) | 0.49 (0.38–0.58) | 0.79 | 64% |
+| Small language model | 0.33 (0.28–0.38) | 0.28 (0.17–0.37) | 0.70 | 50% |
+| *Comparison: story length only* | 0.39 (0.35–0.44) | 0.39 (0.28–0.48) | 0.74 | 54% |
+
+BERT's lead in development was clear enough that the tie rule did not apply. AUROC here asks whether a part of the story is clearly there.
+
+An expert also scored 50 of the locked stories. On those 50:
+
+| Compared with the first rater | Weighted kappa (95% interval) |
+|---|---|
+| The expert, a second human | 0.59 (0.47–0.68) |
+| BERT | 0.45 (0.31–0.58) |
+
+BERT was about level with the expert on character, plan, action and ending. It was behind on setting, problem and describing phrases.
+
+![Weighted kappa and AUROC of every model, in development and on the locked test](story/figures/1_kappa_and_auroc_all_models.png)
+
+**Read these scores with care**
+
+- **The published result was not reproduced.** The [2019 study](https://doi.org/10.1371/journal.pone.0224634) that made the data reports an average of 0.92 for BERT. The reason for the difference is not known, and the two setups differ. Running the original setup with a strict split would be needed before saying more in a paper.
+- One story, one language, one country. The data has no age, gender or diagnosis for each child, so fairness could not be tested.
+
+**What it means for the platform**
+
+- The app records a child telling a story but has no typed transcript, which every contender needs. Speech recognition on children makes mistakes, and their effect is not tested.
+- With a transcript, a model could draft scores for a therapist to confirm or change. Logistic regression would be the practical choice, because it did as well on new children and is tiny.
+- The app must not show a language disorder score or label. It has also not been shown to work on the app's own stories, or in Hindi.
+
+**For the paper**
+
+| Figure | Files |
+|---|---|
+| Weighted kappa and AUROC of every model | [png](story/figures/1_kappa_and_auroc_all_models.png), [pdf](story/figures/1_kappa_and_auroc_all_models.pdf) |
+| Winner: ROC curves | [png](story/figures/2_roc_curves_winner.png), [pdf](story/figures/2_roc_curves_winner.pdf) |
+| Winner: confusion matrices | [png](story/figures/3_confusion_matrices_winner.png), [pdf](story/figures/3_confusion_matrices_winner.pdf) |
+| Winner: precision and recall, calibration, "not sure" | [png](story/figures/4_winner_detail.png), [pdf](story/figures/4_winner_detail.pdf) |
+| Winner against a second human | [png](story/figures/5_model_vs_human.png), [pdf](story/figures/5_model_vs_human.pdf) |
+| Weighted kappa by part of the story and model | [png](story/figures/6_kappa_by_part.png), [pdf](story/figures/6_kappa_by_part.pdf) |
+
+| Table | File |
+|---|---|
+| Every metric for every model | [all_metrics.csv](story/tables/all_metrics.csv) |
+| Metrics for each part of the story | [metrics_by_part.csv](story/tables/metrics_by_part.csv) |
+| Models and the expert on the 50 double-scored stories | [human_agreement.csv](story/tables/human_agreement.csv) |
+| Confusion matrices | [confusion_matrices.csv](story/tables/confusion_matrices.csv) |
+| ROC points | [roc_points.csv](story/tables/roc_points.csv) |
+| Predictions for each child, by study number | [predictions.csv](story/tables/predictions.csv) |
+| Accuracy when allowed to say "not sure" | [not_sure_tradeoff.csv](story/tables/not_sure_tradeoff.csv) |
+| Other checks | [checks.csv](story/tables/checks.csv) |
+
+Keep the [credit to the dataset's authors](story/DATA_LICENSE.txt) with these files.
+
 ## Speech sounds, first tournament ("r" sound)
 
 Data: PERCEPT-R, split by person. Scores come from the 42 people used to choose the winner.
@@ -206,3 +276,5 @@ Used once.
 | 25 December 2026 | Touch, only the measures the app could supply | The 66 development children, 5 repeats | Random forest | AUROC 0.72 | Run after the locked test. Did not affect the winner. [Numbers](touch/tables/checks.csv) |
 | 25 December 2026 | Dyslexia reading tournament, six models | ETDD70, 52 children, 10 repeats of 5-fold cross-validation split by child. Locked test: 18 other children of the same study | Tuned inside each training part. The CNN used one fixed setting. [Code](dyslexia/code/tournament.py), [versions](dyslexia/code/requirements.txt) | Winner 0.94, then 0.78 on the locked test | [Report](dyslexia/report.md) |
 | 25 December 2026 | Dyslexia, reading time only | Same children and split | Logistic regression on three reading times | 0.95, then 0.89 on the locked test | A planned comparison, not a contender. [Numbers](dyslexia/tables/all_metrics.csv) |
+| 25 December 2026 | Story tournament, seven models | Automated Narrative Analysis, 330 children, 5-fold cross-validation split by child, 5 repeats (3 for BERT). Locked test: 83 other children of the same study | Tuned inside each training part. BERT used one fixed setting. [Code](story/code/tournament.py), [versions](story/code/requirements.txt) | Winner, weighted kappa 0.59, then 0.49 on the locked test | [Report](story/report.md) |
+| 25 December 2026 | Story, length only | Same children and split | Logistic regression on the number of words | Weighted kappa 0.39, then 0.39 on the locked test | A planned comparison, not a contender. [Numbers](story/tables/all_metrics.csv) |

@@ -1,0 +1,15 @@
+The files in tables/ and figures/ are made from:
+
+Gillam, R., Jones, S. K., & Fox, C. (2019). Automated Narrative Analysis. Utah State University.
+https://doi.org/10.26078/CATV-BM75
+
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Changes made: one repeated story was left out, the transcripts were turned into measures, and models were
+trained to give the same seven scores. The transcripts themselves are not in this repository. The authors
+did not take part in this work and do not endorse it.
+
+The study that made the data: Jones, S., Fox, C., Gillam, S., & Gillam, R. B. (2019). An exploration of
+automated narrative analysis via machine learning. PLOS ONE, 14(10), e0224634.
+https://doi.org/10.1371/journal.pone.0224634

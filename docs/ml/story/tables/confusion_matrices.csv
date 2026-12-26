@@ -1,0 +1,449 @@
+study,model,part,rater_score,model_0,model_1,model_2,model_3
+development,Logistic regression,Character,0,9,16,0,0
+development,Logistic regression,Character,1,2,195,12,1
+development,Logistic regression,Character,2,0,5,6,1
+development,Logistic regression,Character,3,0,5,14,64
+development,Logistic regression,Setting,0,31,67,0,0
+development,Logistic regression,Setting,1,8,215,0,0
+development,Logistic regression,Setting,2,1,8,0,0
+development,Logistic regression,Setting,3,0,0,0,0
+development,Logistic regression,Problem,0,17,28,5,0
+development,Logistic regression,Problem,1,3,49,34,1
+development,Logistic regression,Problem,2,0,40,110,2
+development,Logistic regression,Problem,3,0,0,34,7
+development,Logistic regression,Plan,0,113,84,2,0
+development,Logistic regression,Plan,1,7,45,0,0
+development,Logistic regression,Plan,2,7,66,4,0
+development,Logistic regression,Plan,3,0,2,0,0
+development,Logistic regression,Action,0,9,39,6,0
+development,Logistic regression,Action,1,3,55,34,0
+development,Logistic regression,Action,2,0,40,113,0
+development,Logistic regression,Action,3,0,2,29,0
+development,Logistic regression,Ending,0,131,68,8,0
+development,Logistic regression,Ending,1,5,21,6,0
+development,Logistic regression,Ending,2,10,42,11,0
+development,Logistic regression,Ending,3,0,9,19,0
+development,Logistic regression,Describing phrases,0,1,8,0,0
+development,Logistic regression,Describing phrases,1,0,56,57,0
+development,Logistic regression,Describing phrases,2,0,13,136,3
+development,Logistic regression,Describing phrases,3,0,2,53,1
+development,Word counts,Character,0,4,17,4,0
+development,Word counts,Character,1,0,179,29,2
+development,Word counts,Character,2,0,4,8,0
+development,Word counts,Character,3,0,8,51,24
+development,Word counts,Setting,0,28,70,0,0
+development,Word counts,Setting,1,8,215,0,0
+development,Word counts,Setting,2,0,9,0,0
+development,Word counts,Setting,3,0,0,0,0
+development,Word counts,Problem,0,7,36,7,0
+development,Word counts,Problem,1,1,35,51,0
+development,Word counts,Problem,2,0,28,124,0
+development,Word counts,Problem,3,0,0,41,0
+development,Word counts,Plan,0,135,64,0,0
+development,Word counts,Plan,1,11,37,4,0
+development,Word counts,Plan,2,8,68,1,0
+development,Word counts,Plan,3,0,2,0,0
+development,Word counts,Action,0,4,38,12,0
+development,Word counts,Action,1,1,49,42,0
+development,Word counts,Action,2,0,39,114,0
+development,Word counts,Action,3,0,1,30,0
+development,Word counts,Ending,0,154,47,6,0
+development,Word counts,Ending,1,4,23,5,0
+development,Word counts,Ending,2,12,42,9,0
+development,Word counts,Ending,3,0,12,16,0
+development,Word counts,Describing phrases,0,0,8,1,0
+development,Word counts,Describing phrases,1,0,30,83,0
+development,Word counts,Describing phrases,2,0,7,145,0
+development,Word counts,Describing phrases,3,0,0,56,0
+development,Random forest,Character,0,7,18,0,0
+development,Random forest,Character,1,1,192,16,1
+development,Random forest,Character,2,0,5,4,3
+development,Random forest,Character,3,0,5,12,66
+development,Random forest,Setting,0,35,63,0,0
+development,Random forest,Setting,1,13,210,0,0
+development,Random forest,Setting,2,0,9,0,0
+development,Random forest,Setting,3,0,0,0,0
+development,Random forest,Problem,0,20,25,5,0
+development,Random forest,Problem,1,4,47,36,0
+development,Random forest,Problem,2,1,37,112,2
+development,Random forest,Problem,3,0,0,36,5
+development,Random forest,Plan,0,106,93,0,0
+development,Random forest,Plan,1,6,46,0,0
+development,Random forest,Plan,2,5,72,0,0
+development,Random forest,Plan,3,0,2,0,0
+development,Random forest,Action,0,6,43,5,0
+development,Random forest,Action,1,3,56,33,0
+development,Random forest,Action,2,0,46,107,0
+development,Random forest,Action,3,0,2,29,0
+development,Random forest,Ending,0,131,68,8,0
+development,Random forest,Ending,1,4,24,4,0
+development,Random forest,Ending,2,11,39,13,0
+development,Random forest,Ending,3,0,9,19,0
+development,Random forest,Describing phrases,0,0,9,0,0
+development,Random forest,Describing phrases,1,0,52,61,0
+development,Random forest,Describing phrases,2,0,16,135,1
+development,Random forest,Describing phrases,3,0,1,53,2
+development,Gradient boosting,Character,0,8,17,0,0
+development,Gradient boosting,Character,1,2,197,8,3
+development,Gradient boosting,Character,2,0,6,3,3
+development,Gradient boosting,Character,3,0,8,3,72
+development,Gradient boosting,Setting,0,37,61,0,0
+development,Gradient boosting,Setting,1,9,214,0,0
+development,Gradient boosting,Setting,2,0,9,0,0
+development,Gradient boosting,Setting,3,0,0,0,0
+development,Gradient boosting,Problem,0,18,26,6,0
+development,Gradient boosting,Problem,1,5,38,44,0
+development,Gradient boosting,Problem,2,1,29,120,2
+development,Gradient boosting,Problem,3,0,1,38,2
+development,Gradient boosting,Plan,0,110,88,1,0
+development,Gradient boosting,Plan,1,5,46,1,0
+development,Gradient boosting,Plan,2,5,72,0,0
+development,Gradient boosting,Plan,3,0,2,0,0
+development,Gradient boosting,Action,0,1,48,5,0
+development,Gradient boosting,Action,1,0,57,35,0
+development,Gradient boosting,Action,2,0,40,113,0
+development,Gradient boosting,Action,3,0,2,29,0
+development,Gradient boosting,Ending,0,136,64,7,0
+development,Gradient boosting,Ending,1,5,22,5,0
+development,Gradient boosting,Ending,2,16,35,12,0
+development,Gradient boosting,Ending,3,0,11,17,0
+development,Gradient boosting,Describing phrases,0,3,6,0,0
+development,Gradient boosting,Describing phrases,1,0,51,62,0
+development,Gradient boosting,Describing phrases,2,0,16,134,2
+development,Gradient boosting,Describing phrases,3,0,1,55,0
+development,Sentence embeddings,Character,0,5,19,1,0
+development,Sentence embeddings,Character,1,3,198,9,0
+development,Sentence embeddings,Character,2,0,4,7,1
+development,Sentence embeddings,Character,3,0,2,23,58
+development,Sentence embeddings,Setting,0,42,56,0,0
+development,Sentence embeddings,Setting,1,15,208,0,0
+development,Sentence embeddings,Setting,2,1,8,0,0
+development,Sentence embeddings,Setting,3,0,0,0,0
+development,Sentence embeddings,Problem,0,15,29,6,0
+development,Sentence embeddings,Problem,1,9,34,44,0
+development,Sentence embeddings,Problem,2,1,28,120,3
+development,Sentence embeddings,Problem,3,0,0,38,3
+development,Sentence embeddings,Plan,0,107,89,3,0
+development,Sentence embeddings,Plan,1,18,34,0,0
+development,Sentence embeddings,Plan,2,14,61,2,0
+development,Sentence embeddings,Plan,3,0,2,0,0
+development,Sentence embeddings,Action,0,6,42,6,0
+development,Sentence embeddings,Action,1,2,52,38,0
+development,Sentence embeddings,Action,2,1,35,117,0
+development,Sentence embeddings,Action,3,0,0,31,0
+development,Sentence embeddings,Ending,0,145,53,9,0
+development,Sentence embeddings,Ending,1,8,18,6,0
+development,Sentence embeddings,Ending,2,11,30,22,0
+development,Sentence embeddings,Ending,3,0,13,15,0
+development,Sentence embeddings,Describing phrases,0,1,6,2,0
+development,Sentence embeddings,Describing phrases,1,0,48,64,1
+development,Sentence embeddings,Describing phrases,2,0,13,138,1
+development,Sentence embeddings,Describing phrases,3,0,4,50,2
+development,BERT (fine-tuned),Character,0,7,17,1,0
+development,BERT (fine-tuned),Character,1,2,205,3,0
+development,BERT (fine-tuned),Character,2,0,5,2,5
+development,BERT (fine-tuned),Character,3,0,3,6,74
+development,BERT (fine-tuned),Setting,0,45,53,0,0
+development,BERT (fine-tuned),Setting,1,16,207,0,0
+development,BERT (fine-tuned),Setting,2,1,8,0,0
+development,BERT (fine-tuned),Setting,3,0,0,0,0
+development,BERT (fine-tuned),Problem,0,25,20,5,0
+development,BERT (fine-tuned),Problem,1,9,36,42,0
+development,BERT (fine-tuned),Problem,2,1,29,111,11
+development,BERT (fine-tuned),Problem,3,0,0,26,15
+development,BERT (fine-tuned),Plan,0,141,55,3,0
+development,BERT (fine-tuned),Plan,1,14,29,9,0
+development,BERT (fine-tuned),Plan,2,11,48,18,0
+development,BERT (fine-tuned),Plan,3,0,2,0,0
+development,BERT (fine-tuned),Action,0,18,29,7,0
+development,BERT (fine-tuned),Action,1,8,50,34,0
+development,BERT (fine-tuned),Action,2,1,31,117,4
+development,BERT (fine-tuned),Action,3,0,0,27,4
+development,BERT (fine-tuned),Ending,0,159,34,13,1
+development,BERT (fine-tuned),Ending,1,9,10,13,0
+development,BERT (fine-tuned),Ending,2,9,25,26,3
+development,BERT (fine-tuned),Ending,3,0,4,20,4
+development,BERT (fine-tuned),Describing phrases,0,5,4,0,0
+development,BERT (fine-tuned),Describing phrases,1,1,62,50,0
+development,BERT (fine-tuned),Describing phrases,2,0,20,125,7
+development,BERT (fine-tuned),Describing phrases,3,0,4,46,6
+development,Small language model,Character,0,5,15,5,0
+development,Small language model,Character,1,2,129,79,0
+development,Small language model,Character,2,0,4,8,0
+development,Small language model,Character,3,0,18,65,0
+development,Small language model,Setting,0,28,70,0,0
+development,Small language model,Setting,1,8,215,0,0
+development,Small language model,Setting,2,1,8,0,0
+development,Small language model,Setting,3,0,0,0,0
+development,Small language model,Problem,0,11,32,7,0
+development,Small language model,Problem,1,1,38,48,0
+development,Small language model,Problem,2,2,39,110,1
+development,Small language model,Problem,3,0,2,39,0
+development,Small language model,Plan,0,57,142,0,0
+development,Small language model,Plan,1,8,44,0,0
+development,Small language model,Plan,2,8,69,0,0
+development,Small language model,Plan,3,0,2,0,0
+development,Small language model,Action,0,2,43,9,0
+development,Small language model,Action,1,2,57,33,0
+development,Small language model,Action,2,0,55,96,2
+development,Small language model,Action,3,0,4,26,1
+development,Small language model,Ending,0,118,78,11,0
+development,Small language model,Ending,1,5,23,4,0
+development,Small language model,Ending,2,8,44,10,1
+development,Small language model,Ending,3,4,13,11,0
+development,Small language model,Describing phrases,0,0,8,1,0
+development,Small language model,Describing phrases,1,1,40,72,0
+development,Small language model,Describing phrases,2,0,14,138,0
+development,Small language model,Describing phrases,3,0,2,54,0
+development,Story length only,Character,0,5,19,1,0
+development,Story length only,Character,1,0,135,72,3
+development,Story length only,Character,2,0,6,6,0
+development,Story length only,Character,3,0,20,54,9
+development,Story length only,Setting,0,29,69,0,0
+development,Story length only,Setting,1,9,214,0,0
+development,Story length only,Setting,2,0,9,0,0
+development,Story length only,Setting,3,0,0,0,0
+development,Story length only,Problem,0,17,26,7,0
+development,Story length only,Problem,1,2,40,42,3
+development,Story length only,Problem,2,1,40,108,3
+development,Story length only,Problem,3,0,0,36,5
+development,Story length only,Plan,0,80,119,0,0
+development,Story length only,Plan,1,11,40,1,0
+development,Story length only,Plan,2,10,67,0,0
+development,Story length only,Plan,3,0,2,0,0
+development,Story length only,Action,0,7,38,9,0
+development,Story length only,Action,1,5,51,35,1
+development,Story length only,Action,2,0,44,109,0
+development,Story length only,Action,3,0,2,29,0
+development,Story length only,Ending,0,115,83,9,0
+development,Story length only,Ending,1,3,27,1,1
+development,Story length only,Ending,2,12,40,11,0
+development,Story length only,Ending,3,0,16,12,0
+development,Story length only,Describing phrases,0,1,7,1,0
+development,Story length only,Describing phrases,1,1,49,63,0
+development,Story length only,Describing phrases,2,0,13,135,4
+development,Story length only,Describing phrases,3,0,1,54,1
+locked_test,Logistic regression,Character,0,3,4,0,0
+locked_test,Logistic regression,Character,1,1,47,3,0
+locked_test,Logistic regression,Character,2,0,1,1,4
+locked_test,Logistic regression,Character,3,0,2,2,15
+locked_test,Logistic regression,Setting,0,10,16,0,0
+locked_test,Logistic regression,Setting,1,4,51,0,0
+locked_test,Logistic regression,Setting,2,0,1,0,0
+locked_test,Logistic regression,Setting,3,0,1,0,0
+locked_test,Logistic regression,Problem,0,4,5,5,0
+locked_test,Logistic regression,Problem,1,0,13,8,0
+locked_test,Logistic regression,Problem,2,0,10,32,0
+locked_test,Logistic regression,Problem,3,0,0,5,1
+locked_test,Logistic regression,Plan,0,36,16,1,0
+locked_test,Logistic regression,Plan,1,4,7,0,0
+locked_test,Logistic regression,Plan,2,1,17,0,0
+locked_test,Logistic regression,Plan,3,0,1,0,0
+locked_test,Logistic regression,Action,0,4,5,2,0
+locked_test,Logistic regression,Action,1,0,15,10,0
+locked_test,Logistic regression,Action,2,0,16,28,0
+locked_test,Logistic regression,Action,3,0,0,3,0
+locked_test,Logistic regression,Ending,0,33,17,1,0
+locked_test,Logistic regression,Ending,1,6,6,2,0
+locked_test,Logistic regression,Ending,2,2,10,4,0
+locked_test,Logistic regression,Ending,3,0,2,0,0
+locked_test,Logistic regression,Describing phrases,0,0,4,0,0
+locked_test,Logistic regression,Describing phrases,1,0,10,15,0
+locked_test,Logistic regression,Describing phrases,2,0,5,38,0
+locked_test,Logistic regression,Describing phrases,3,0,1,10,0
+locked_test,Word counts,Character,0,2,5,0,0
+locked_test,Word counts,Character,1,0,45,6,0
+locked_test,Word counts,Character,2,0,1,5,0
+locked_test,Word counts,Character,3,0,2,12,5
+locked_test,Word counts,Setting,0,5,21,0,0
+locked_test,Word counts,Setting,1,0,55,0,0
+locked_test,Word counts,Setting,2,0,1,0,0
+locked_test,Word counts,Setting,3,0,1,0,0
+locked_test,Word counts,Problem,0,4,4,6,0
+locked_test,Word counts,Problem,1,0,7,14,0
+locked_test,Word counts,Problem,2,0,7,35,0
+locked_test,Word counts,Problem,3,0,0,6,0
+locked_test,Word counts,Plan,0,40,13,0,0
+locked_test,Word counts,Plan,1,5,6,0,0
+locked_test,Word counts,Plan,2,3,11,4,0
+locked_test,Word counts,Plan,3,0,1,0,0
+locked_test,Word counts,Action,0,2,7,2,0
+locked_test,Word counts,Action,1,0,11,14,0
+locked_test,Word counts,Action,2,0,7,37,0
+locked_test,Word counts,Action,3,0,0,3,0
+locked_test,Word counts,Ending,0,39,11,1,0
+locked_test,Word counts,Ending,1,7,7,0,0
+locked_test,Word counts,Ending,2,2,8,6,0
+locked_test,Word counts,Ending,3,1,1,0,0
+locked_test,Word counts,Describing phrases,0,0,3,1,0
+locked_test,Word counts,Describing phrases,1,0,5,20,0
+locked_test,Word counts,Describing phrases,2,0,3,40,0
+locked_test,Word counts,Describing phrases,3,0,2,9,0
+locked_test,Random forest,Character,0,3,4,0,0
+locked_test,Random forest,Character,1,1,43,7,0
+locked_test,Random forest,Character,2,0,1,1,4
+locked_test,Random forest,Character,3,0,2,2,15
+locked_test,Random forest,Setting,0,7,19,0,0
+locked_test,Random forest,Setting,1,2,53,0,0
+locked_test,Random forest,Setting,2,0,1,0,0
+locked_test,Random forest,Setting,3,0,1,0,0
+locked_test,Random forest,Problem,0,4,4,6,0
+locked_test,Random forest,Problem,1,0,12,9,0
+locked_test,Random forest,Problem,2,0,12,30,0
+locked_test,Random forest,Problem,3,0,0,6,0
+locked_test,Random forest,Plan,0,31,22,0,0
+locked_test,Random forest,Plan,1,2,9,0,0
+locked_test,Random forest,Plan,2,0,18,0,0
+locked_test,Random forest,Plan,3,0,1,0,0
+locked_test,Random forest,Action,0,4,5,2,0
+locked_test,Random forest,Action,1,0,14,11,0
+locked_test,Random forest,Action,2,0,14,30,0
+locked_test,Random forest,Action,3,0,0,3,0
+locked_test,Random forest,Ending,0,32,16,3,0
+locked_test,Random forest,Ending,1,6,7,1,0
+locked_test,Random forest,Ending,2,1,11,4,0
+locked_test,Random forest,Ending,3,0,1,1,0
+locked_test,Random forest,Describing phrases,0,2,2,0,0
+locked_test,Random forest,Describing phrases,1,1,10,14,0
+locked_test,Random forest,Describing phrases,2,0,6,36,1
+locked_test,Random forest,Describing phrases,3,0,0,10,1
+locked_test,Gradient boosting,Character,0,3,4,0,0
+locked_test,Gradient boosting,Character,1,1,46,4,0
+locked_test,Gradient boosting,Character,2,0,1,1,4
+locked_test,Gradient boosting,Character,3,0,2,0,17
+locked_test,Gradient boosting,Setting,0,8,18,0,0
+locked_test,Gradient boosting,Setting,1,2,53,0,0
+locked_test,Gradient boosting,Setting,2,0,1,0,0
+locked_test,Gradient boosting,Setting,3,0,1,0,0
+locked_test,Gradient boosting,Problem,0,4,4,6,0
+locked_test,Gradient boosting,Problem,1,3,7,11,0
+locked_test,Gradient boosting,Problem,2,0,10,30,2
+locked_test,Gradient boosting,Problem,3,0,0,5,1
+locked_test,Gradient boosting,Plan,0,31,22,0,0
+locked_test,Gradient boosting,Plan,1,3,8,0,0
+locked_test,Gradient boosting,Plan,2,0,18,0,0
+locked_test,Gradient boosting,Plan,3,0,1,0,0
+locked_test,Gradient boosting,Action,0,0,9,2,0
+locked_test,Gradient boosting,Action,1,0,14,11,0
+locked_test,Gradient boosting,Action,2,0,14,30,0
+locked_test,Gradient boosting,Action,3,0,0,3,0
+locked_test,Gradient boosting,Ending,0,35,15,1,0
+locked_test,Gradient boosting,Ending,1,6,8,0,0
+locked_test,Gradient boosting,Ending,2,2,11,3,0
+locked_test,Gradient boosting,Ending,3,0,1,1,0
+locked_test,Gradient boosting,Describing phrases,0,3,1,0,0
+locked_test,Gradient boosting,Describing phrases,1,1,10,14,0
+locked_test,Gradient boosting,Describing phrases,2,0,3,40,0
+locked_test,Gradient boosting,Describing phrases,3,0,0,11,0
+locked_test,Sentence embeddings,Character,0,3,4,0,0
+locked_test,Sentence embeddings,Character,1,1,48,2,0
+locked_test,Sentence embeddings,Character,2,1,1,2,2
+locked_test,Sentence embeddings,Character,3,0,1,7,11
+locked_test,Sentence embeddings,Setting,0,13,13,0,0
+locked_test,Sentence embeddings,Setting,1,3,52,0,0
+locked_test,Sentence embeddings,Setting,2,0,1,0,0
+locked_test,Sentence embeddings,Setting,3,0,1,0,0
+locked_test,Sentence embeddings,Problem,0,5,6,3,0
+locked_test,Sentence embeddings,Problem,1,0,8,13,0
+locked_test,Sentence embeddings,Problem,2,0,9,32,1
+locked_test,Sentence embeddings,Problem,3,0,0,5,1
+locked_test,Sentence embeddings,Plan,0,30,21,2,0
+locked_test,Sentence embeddings,Plan,1,5,6,0,0
+locked_test,Sentence embeddings,Plan,2,4,14,0,0
+locked_test,Sentence embeddings,Plan,3,0,1,0,0
+locked_test,Sentence embeddings,Action,0,5,3,3,0
+locked_test,Sentence embeddings,Action,1,2,10,13,0
+locked_test,Sentence embeddings,Action,2,0,10,34,0
+locked_test,Sentence embeddings,Action,3,0,0,3,0
+locked_test,Sentence embeddings,Ending,0,32,18,1,0
+locked_test,Sentence embeddings,Ending,1,6,5,3,0
+locked_test,Sentence embeddings,Ending,2,1,9,6,0
+locked_test,Sentence embeddings,Ending,3,0,2,0,0
+locked_test,Sentence embeddings,Describing phrases,0,2,1,1,0
+locked_test,Sentence embeddings,Describing phrases,1,0,11,14,0
+locked_test,Sentence embeddings,Describing phrases,2,0,3,39,1
+locked_test,Sentence embeddings,Describing phrases,3,0,0,11,0
+locked_test,BERT (fine-tuned),Character,0,3,4,0,0
+locked_test,BERT (fine-tuned),Character,1,0,51,0,0
+locked_test,BERT (fine-tuned),Character,2,0,2,1,3
+locked_test,BERT (fine-tuned),Character,3,0,0,0,19
+locked_test,BERT (fine-tuned),Setting,0,5,21,0,0
+locked_test,BERT (fine-tuned),Setting,1,2,53,0,0
+locked_test,BERT (fine-tuned),Setting,2,0,1,0,0
+locked_test,BERT (fine-tuned),Setting,3,0,1,0,0
+locked_test,BERT (fine-tuned),Problem,0,4,4,6,0
+locked_test,BERT (fine-tuned),Problem,1,2,7,11,1
+locked_test,BERT (fine-tuned),Problem,2,0,8,31,3
+locked_test,BERT (fine-tuned),Problem,3,0,1,4,1
+locked_test,BERT (fine-tuned),Plan,0,34,18,1,0
+locked_test,BERT (fine-tuned),Plan,1,3,5,3,0
+locked_test,BERT (fine-tuned),Plan,2,1,10,7,0
+locked_test,BERT (fine-tuned),Plan,3,0,1,0,0
+locked_test,BERT (fine-tuned),Action,0,4,4,3,0
+locked_test,BERT (fine-tuned),Action,1,1,11,13,0
+locked_test,BERT (fine-tuned),Action,2,1,9,34,0
+locked_test,BERT (fine-tuned),Action,3,0,1,2,0
+locked_test,BERT (fine-tuned),Ending,0,36,13,2,0
+locked_test,BERT (fine-tuned),Ending,1,5,5,3,1
+locked_test,BERT (fine-tuned),Ending,2,3,4,7,2
+locked_test,BERT (fine-tuned),Ending,3,1,0,1,0
+locked_test,BERT (fine-tuned),Describing phrases,0,2,1,1,0
+locked_test,BERT (fine-tuned),Describing phrases,1,0,13,12,0
+locked_test,BERT (fine-tuned),Describing phrases,2,0,4,36,3
+locked_test,BERT (fine-tuned),Describing phrases,3,0,1,9,1
+locked_test,Small language model,Character,0,2,5,0,0
+locked_test,Small language model,Character,1,1,31,19,0
+locked_test,Small language model,Character,2,0,3,3,0
+locked_test,Small language model,Character,3,0,6,13,0
+locked_test,Small language model,Setting,0,5,21,0,0
+locked_test,Small language model,Setting,1,4,51,0,0
+locked_test,Small language model,Setting,2,0,1,0,0
+locked_test,Small language model,Setting,3,0,1,0,0
+locked_test,Small language model,Problem,0,5,1,8,0
+locked_test,Small language model,Problem,1,0,8,12,1
+locked_test,Small language model,Problem,2,1,7,34,0
+locked_test,Small language model,Problem,3,0,0,6,0
+locked_test,Small language model,Plan,0,15,38,0,0
+locked_test,Small language model,Plan,1,1,10,0,0
+locked_test,Small language model,Plan,2,0,18,0,0
+locked_test,Small language model,Plan,3,0,1,0,0
+locked_test,Small language model,Action,0,2,8,1,0
+locked_test,Small language model,Action,1,0,14,10,1
+locked_test,Small language model,Action,2,0,15,29,0
+locked_test,Small language model,Action,3,0,0,3,0
+locked_test,Small language model,Ending,0,24,24,3,0
+locked_test,Small language model,Ending,1,3,9,2,0
+locked_test,Small language model,Ending,2,1,13,2,0
+locked_test,Small language model,Ending,3,0,2,0,0
+locked_test,Small language model,Describing phrases,0,0,4,0,0
+locked_test,Small language model,Describing phrases,1,0,5,20,0
+locked_test,Small language model,Describing phrases,2,0,2,41,0
+locked_test,Small language model,Describing phrases,3,0,3,8,0
+locked_test,Story length only,Character,0,2,5,0,0
+locked_test,Story length only,Character,1,1,36,14,0
+locked_test,Story length only,Character,2,0,1,5,0
+locked_test,Story length only,Character,3,0,5,13,1
+locked_test,Story length only,Setting,0,5,21,0,0
+locked_test,Story length only,Setting,1,1,54,0,0
+locked_test,Story length only,Setting,2,0,1,0,0
+locked_test,Story length only,Setting,3,0,1,0,0
+locked_test,Story length only,Problem,0,4,5,5,0
+locked_test,Story length only,Problem,1,0,13,8,0
+locked_test,Story length only,Problem,2,0,12,30,0
+locked_test,Story length only,Problem,3,0,0,5,1
+locked_test,Story length only,Plan,0,19,34,0,0
+locked_test,Story length only,Plan,1,3,8,0,0
+locked_test,Story length only,Plan,2,0,18,0,0
+locked_test,Story length only,Plan,3,0,1,0,0
+locked_test,Story length only,Action,0,4,5,2,0
+locked_test,Story length only,Action,1,0,17,8,0
+locked_test,Story length only,Action,2,0,13,31,0
+locked_test,Story length only,Action,3,0,0,3,0
+locked_test,Story length only,Ending,0,28,23,0,0
+locked_test,Story length only,Ending,1,5,9,0,0
+locked_test,Story length only,Ending,2,2,12,2,0
+locked_test,Story length only,Ending,3,0,1,1,0
+locked_test,Story length only,Describing phrases,0,1,3,0,0
+locked_test,Story length only,Describing phrases,1,1,6,18,0
+locked_test,Story length only,Describing phrases,2,0,5,37,1
+locked_test,Story length only,Describing phrases,3,0,0,11,0

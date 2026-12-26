@@ -1,0 +1,27 @@
+{
+ "winner": "BERT (fine-tuned)",
+ "base_model": "google-bert/bert-base-uncased",
+ "input": "one English transcript, cleaned with features.clean, cut at 384 tokens",
+ "parts": {
+  "Char": "Character",
+  "Sett": "Setting",
+  "IE": "Problem",
+  "Plan": "Plan",
+  "Act": "Action",
+  "Con": "Ending",
+  "ENP": "Describing phrases"
+ },
+ "clearly_there_from_score": {
+  "Char": 2,
+  "Sett": 1,
+  "IE": 2,
+  "Plan": 2,
+  "Act": 2,
+  "Con": 2,
+  "ENP": 2
+ },
+ "output": "chance of each score 0 to 3 for each part; final score is their average, rounded",
+ "use": "draft for a person to check; not a diagnosis",
+ "load_with": "save_models.load_bert, tournament.bert_predict",
+ "simpler_option": "small_models.joblib, \"Logistic regression\", inputs from features.measures"
+}
