@@ -50,8 +50,14 @@ test('one full cycle: background, list, recording, review, and deleting the soun
     await parent.reload();
     await parent.getByRole('link', { name: 'Start: K at the start' }).click();
     await accessible(parent);
+    // The microphone is asked for without the browser's sound clean-up
+    await parent.evaluate(() => {
+        const real = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+        navigator.mediaDevices.getUserMedia = ask => { Object.assign(window, { asked: ask }); return real(ask); };
+    });
     await parent.getByRole('button', { name: 'Speak' }).click();
     await expect(parent.getByText('Recording…')).toBeVisible();
+    expect(await parent.evaluate(() => (window as unknown as { asked: unknown }).asked)).toEqual({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
     await parent.screenshot({ path: test.info().outputPath('recording.png') });
     await parent.waitForTimeout(1200);
     await parent.getByRole('button', { name: 'Stop' }).click();
@@ -62,8 +68,10 @@ test('one full cycle: background, list, recording, review, and deleting the soun
     await expect(parent.getByText('The therapist can listen to these now.')).toBeVisible();
 
     // The therapist listens and marks
+    await fetch('http://127.0.0.1:3101/test/score', { method: 'POST' });
     await therapist.reload();
     await expect(therapist.getByRole('heading', { name: 'To review (1)' })).toBeVisible();
+    await expect(therapist.locator('[data-listen-first]')).toContainText('listening first to: K (cat).');
     await therapist.getByRole('button', { name: 'Listen: cat' }).click();
     // The saved sound really plays
     await expect.poll(() => therapist.locator('audio').evaluate((a: HTMLAudioElement) => a.readyState >= 2 && !a.error)).toBe(true);
@@ -77,6 +85,7 @@ test('one full cycle: background, list, recording, review, and deleting the soun
     await parent.getByRole('link', { name: 'Back to speech' }).click();
     await parent.reload();
     await expect(parent.getByText('A clear k')).toBeVisible();
+    await expect(parent.locator('[data-listen-first]')).toHaveCount(0);
     await parent.screenshot({ path: test.info().outputPath('speech.png'), fullPage: true });
     await parent.getByRole('button', { name: 'Delete: cat' }).click();
     await parent.getByRole('button', { name: 'Delete', exact: true }).click();

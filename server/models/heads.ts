@@ -6,17 +6,17 @@
 import { createHash } from 'node:crypto';
 import { MOVES, type Move, type Pose } from '../../src/portal/games/moves.logic.ts';
 import {
-    ATTENTION_NAMES, attentionMeasures, dragMeasures, DYSLEXIA_AGES, dyslexiaInputs, evenPoses, movementMeasures, storyMeasures, tapMeasures, touchDevice, type Answers, type Frame, type RoundIn
+    ATTENTION_NAMES, attentionMeasures, dragMeasures, DYSLEXIA_AGES, dyslexiaInputs, evenPoses, movementMeasures, storyMeasures, tapMeasures, touchDevice, type Answers, type Device, type Frame, type RoundIn
 } from './inputs.ts';
 import { ADVISORY, chances, HEADS, known, largestGap, pick, type Head, type Portable, type Raw, type Shelf } from './portable.ts';
 
 /** Raise this when a change here or in inputs.ts could alter a note, so that old notes are made again. */
-const CODE = 1;
+const CODE = 2;
 
 export type State = 'done' | 'waiting' | 'no_answer';
 export type Answer = { state: State; model: string; output: Record<string, unknown> };
 /** Why a head gave no answer. The app has words for each. */
-export type Reason = 'no_model' | 'not_touch' | 'too_few' | 'not_finished' | 'language' | 'too_short' | 'no_camera' | 'helped' | 'no_service' | 'age';
+export type Reason = 'no_model' | 'not_touch' | 'too_few' | 'not_finished' | 'language' | 'too_short' | 'no_camera' | 'helped' | 'no_service' | 'age' | 'phone';
 const none = (reason: Reason): Answer => ({ state: 'no_answer', model: '', output: { reason } });
 const done = (model: Portable | string, output: Record<string, unknown>): Answer => ({ state: 'done', model: typeof model === 'string' ? model : model.variant, output });
 
@@ -40,8 +40,10 @@ export function touchAnswer(shelf: Shelf, game: 'bubbles' | 'trace', round: Roun
 // ---------- Attention (advisory): how steady were the answers, beside other children on this platform? ----------
 
 /** The model saw each study's task beside that task's own average. Here the average comes from the platform's rounds at the same level. */
-export type Reference = { rounds: number; children: number; mean: Record<string, number> };
+export type Reference = { rounds: number; children: number; mean: Record<string, number>; all: Raw[] };
 export const REFERENCE_ROUNDS = 30, REFERENCE_CHILDREN = 10;
+/** A round stands out only among this share of the least steady rounds. */
+const LEAST_STEADY = 0.1;
 
 export function reference(rows: { childId: string; measures: Raw }[]): Reference | null {
     const children = new Set(rows.map(r => r.childId)).size;
@@ -51,7 +53,7 @@ export function reference(rows: { childId: string; measures: Raw }[]): Reference
         const values = rows.map(r => r.measures[name]).filter((v): v is number => typeof v === 'number');
         return values.length ? [[name, values.reduce((a, b) => a + b, 0) / values.length]] : [];
     }));
-    return { rounds: rows.length, children, mean };
+    return { rounds: rows.length, children, mean, all: rows.map(r => r.measures) };
 }
 
 /** First step: measure the round. The answer waits until enough children have played the same level. */
@@ -60,23 +62,40 @@ export function attentionMeasured(round: RoundIn & { finished: boolean }): Answe
     const measures = attentionMeasures(round);
     return measures ? { state: 'waiting', model: '', output: { measures } } : none('too_few');
 }
-export function attentionAnswer(shelf: Shelf, measures: Raw, ref: Reference | null): Answer {
-    // The round has one difficulty, so only a model that asks for no easy-against-hard comparison fits
-    const [model] = pick(shelf, 'attention', m => m.inputs.every(name => ATTENTION_NAMES.includes(name)));
+// The round has one difficulty, so only a model that asks for no easy-against-hard comparison fits
+const attentionModel = (shelf: Shelf) => pick(shelf, 'attention', m => m.inputs.every(name => ATTENTION_NAMES.includes(name)))[0];
+function attentionScore(model: Portable, measures: Raw, ref: Reference) {
+    return chances(model, Object.fromEntries(Object.entries(measures).map(([name, v]) => [name, typeof v === 'number' && name in ref.mean ? v - ref.mean[name] : null])))[1];
+}
+/**
+ * The score a round must pass to stand out: nine in ten of the reference rounds are at or below it. The model's own cut-off
+ * does not fit here. It was set on studies where every other child had ADHD, and an exactly average child is already above it.
+ */
+export function attentionLine(shelf: Shelf, ref: Reference): number | null {
+    const model = attentionModel(shelf);
+    if (!model) return null;
+    const scores = ref.all.map(measures => attentionScore(model, measures, ref)).sort((a, b) => a - b);
+    return scores[Math.ceil(scores.length * (1 - LEAST_STEADY)) - 1];
+}
+export function attentionAnswer(shelf: Shelf, measures: Raw, ref: Reference | null, line = ref && attentionLine(shelf, ref)): Answer {
+    const model = attentionModel(shelf);
     if (!model) return none('no_model');
     if (!ref) return { state: 'waiting', model: '', output: { measures } };
-    const centred = Object.fromEntries(Object.entries(measures).map(([name, v]) => [name, typeof v === 'number' && name in ref.mean ? v - ref.mean[name] : null]));
-    const score = chances(model, centred)[1], cut = model.cut ?? null;
-    return done(model, { score, cut, above: cut !== null && score >= cut, measures, reference: { rounds: ref.rounds, children: ref.children } });
+    const score = attentionScore(model, measures, ref);
+    return done(model, { score, cut: line, above: line !== null && score > line + 1e-9, measures, reference: { rounds: ref.rounds, children: ref.children } });
 }
 
 // ---------- Dyslexia (advisory): the 32 questions of Letter Detective ----------
 
-/** `touch`: played with a finger. The study had one game for computers and one for tablets, and each has its own model. */
-export function dyslexiaAnswer(shelf: Shelf, answers: Answers | null, ageYears: number | null, touch = false): Answer {
+/** The shorter side of a tablet's screen, at least. A phone held sideways is wide too, so the width alone does not tell. */
+const TABLET_SIDE = 600;
+/** The study had one game for computers and one for tablets, and each has its own model. Nobody in it played on a phone. */
+export function dyslexiaAnswer(shelf: Shelf, answers: Answers | null, ageYears: number | null, device: Device): Answer {
+    const { touch } = device;
     const raw = answers && dyslexiaInputs(answers, ageYears, touch);
     if (!raw) return none('not_finished');
     if (ageYears !== null && (ageYears < DYSLEXIA_AGES[0] || ageYears >= DYSLEXIA_AGES[1])) return none('age');
+    if (touch && Math.min(device.width, device.height) < TABLET_SIDE) return none('phone');
     // Only a model that needs nothing but the game and the age. The language answers of the study mean nothing here.
     const version = touch ? 'tablet' : 'desktop';
     const usable = pick(shelf, 'dyslexia', m => m.variant.toLowerCase().includes(version) && m.inputs.every(name => name in raw));

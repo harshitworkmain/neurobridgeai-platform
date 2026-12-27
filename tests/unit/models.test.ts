@@ -100,6 +100,10 @@ test('touch: Trace Trail counts only its two straight lines, each drawn in one g
     close(steady.drag_extra_path as number, 1, 1e-6);
     assert.ok((shaky.drag_extra_path as number) > 1);
     assert.equal(dragMeasures({ seed: 5, level: 3, events: [], device: phone }), null);
+    // The Measure round opens with the two lines, so it is read like level 1
+    assert.deepEqual(dragMeasures({ seed: 5, level: 3, events: traceRound(5, 0.02, 3), device: phone })!.drag_wobble !== null, true);
+    assert.equal(touchAnswer(shelf, 'trace', { seed: 5, level: 3, events: traceRound(5, 0, 3), device: phone }).state, 'done');
+    assert.equal(dragMeasures({ seed: 5, level: 4, events: traceRound(5, 0, 4), device: phone }), null, 'letters have no straight lines of their own');
     const answer = touchAnswer(shelf, 'trace', { seed: 5, level: 1, events: traceRound(5), device: phone });
     assert.deepEqual([answer.model, answer.output.from, answer.output.flagged], ['phone drags', 'drags', true]);
     // There is no made-up model for drags on a tablet
@@ -141,19 +145,24 @@ test('attention: a round waits until enough children have played the level, and 
     assert.equal(attentionAnswer(shelf, measures, null).state, 'waiting');
 
     const same = attentionAnswer(shelf, measures, ref);
-    assert.deepEqual([same.state, same.model, same.output.above], ['done', 'one load', true]);
+    assert.deepEqual([same.state, same.model, same.output.above], ['done', 'one load', false], 'an average round never stands out, although the model scores it above its own cut-off');
     close(same.output.score as number, 0.5, 1e-9);
     const unsteady = attentionMeasured({ seed: 6, level: 2, events: steadyStars(6, 2, 450, 250), device: phone, finished: true }).output.measures as Record<string, number>;
     assert.ok((attentionAnswer(shelf, unsteady, ref).output.score as number) > 0.9);
+    assert.equal(attentionAnswer(shelf, unsteady, ref).output.above, true);
     const steadier = attentionMeasured({ seed: 6, level: 2, events: steadyStars(6, 2, 450, 5), device: phone, finished: true }).output.measures as Record<string, number>;
     assert.deepEqual([attentionAnswer(shelf, steadier, ref).output.above, attentionAnswer(shelf, steadier, ref).state], [false, 'done']);
+    // Forty different rounds: a tenth of them stand out, and no more
+    const mixed = Array.from({ length: 40 }, (_, i) => ({ childId: `child-${i % 10}`, measures: { ...measures, rt_variation: 0.05 + i / 100 } }));
+    const among = reference(mixed)!;
+    assert.deepEqual(mixed.map((r, i) => attentionAnswer(shelf, r.measures, among).output.above ? i : -1).filter(i => i >= 0), [36, 37, 38, 39]);
 });
 
 test('attention: a short round still finds the one-load model, and never the model that needs two difficulties', () => {
     // Fewer than 20 good answers: only the four simplest measures exist
     const few = attentionMeasures({ seed: 5, level: 2, events: starRound(5, 2, ({ star, i }) => star && i < 20 ? 450 + i : null), device: phone })!;
     assert.equal(few.slow_tail, undefined);
-    const ref = { rounds: 30, children: 10, mean: { rt_variation: 0.1 } };
+    const ref = { rounds: 30, children: 10, mean: { rt_variation: 0.1 }, all: [few] };
     assert.equal(attentionAnswer(shelf, few, ref).model, 'one load');
     assert.deepEqual(attentionAnswer(shelfOf([yesNo('attention', 'two loads', { rt_variation: 1, load_cost: 1 })]), few, ref).output, { reason: 'no_model' });
 });
@@ -168,13 +177,13 @@ test('dyslexia: only a finished Measure round of Letter Detective is read, with 
     close(raw.q1_clicks as number, Math.log1p(careful[0].clicks));
     assert.equal(dyslexiaInputs(careful.slice(1), 7), null);
 
-    const good = dyslexiaAnswer(shelf, careful, 7), poor = dyslexiaAnswer(shelf, careless, 7);
+    const good = dyslexiaAnswer(shelf, careful, 7, laptop), poor = dyslexiaAnswer(shelf, careless, 7, laptop);
     assert.deepEqual([good.state, good.model, good.output.flagged, good.output.wrong, good.output.version], ['done', 'desktop games and age', false, 0, 'desktop']);
     assert.deepEqual([poor.output.flagged, poor.model], [true, 'desktop games and age']);
     assert.ok((poor.output.wrong as number) > 20);
-    assert.equal(dyslexiaAnswer(shelf, careful, null).model, 'desktop games only', 'without an age, the model that needs none');
-    assert.deepEqual(dyslexiaAnswer(shelf, null, 7).output, { reason: 'not_finished' });
-    assert.deepEqual(dyslexiaAnswer(shelfOf([yesNo('dyslexia', 'desktop all answers', { q1_hits: 1, native_language: 1 })]), careful, 7).output, { reason: 'no_model' });
+    assert.equal(dyslexiaAnswer(shelf, careful, null, laptop).model, 'desktop games only', 'without an age, the model that needs none');
+    assert.deepEqual(dyslexiaAnswer(shelf, null, 7, laptop).output, { reason: 'not_finished' });
+    assert.deepEqual(dyslexiaAnswer(shelfOf([yesNo('dyslexia', 'desktop all answers', { q1_hits: 1, native_language: 1 })]), careful, 7, laptop).output, { reason: 'no_model' });
 
     // A finger on a screen gets the tablet study's model, which counts every touch as the score and knows only the questions that study asked at this age
     const finger = dyslexiaInputs(careless, 7, true)!;
@@ -184,11 +193,14 @@ test('dyslexia: only a finished Measure round of Letter Detective is read, with 
     assert.deepEqual(tabletQuestions(7).length, 19);
     assert.deepEqual(tabletQuestions(10).length, 27);
     assert.deepEqual(tabletQuestions(null), tabletQuestions(15));
-    const touched = dyslexiaAnswer(shelf, careless, 10, true);
+    const touched = dyslexiaAnswer(shelf, careless, 10, tablet);
     assert.deepEqual([touched.model, touched.output.version, touched.output.flagged], ['tablet games and age', 'tablet', true]);
+    // Nobody in the study played on a phone, upright or held sideways
+    assert.deepEqual(dyslexiaAnswer(shelf, careless, 10, phone).output, { reason: 'phone' });
+    assert.deepEqual(dyslexiaAnswer(shelf, careless, 10, { width: 800, height: 360, touch: true }).output, { reason: 'phone' });
     // The study had children of 7 to 17, so nothing is said about a younger or an older one
-    assert.deepEqual(dyslexiaAnswer(shelf, careless, 6.9).output, { reason: 'age' });
-    assert.deepEqual(dyslexiaAnswer(shelf, careless, 18).output, { reason: 'age' });
+    assert.deepEqual(dyslexiaAnswer(shelf, careless, 6.9, laptop).output, { reason: 'age' });
+    assert.deepEqual(dyslexiaAnswer(shelf, careless, 18, laptop).output, { reason: 'age' });
 });
 
 test('story: only English stories of 15 words or more are read, part by part', () => {
@@ -339,17 +351,17 @@ test('the trained model files load, repeat their own examples and answer', { ski
     assert.ok(tap(0.1) > tap(0.9));
 
     const measures = attentionMeasures({ seed: 5, level: 2, events: steadyStars(5, 2), device: phone })!;
-    const steady = attentionAnswer(real, measures, { rounds: 30, children: 10, mean: measures as Record<string, number> });
+    const steady = attentionAnswer(real, measures, { rounds: 30, children: 10, mean: measures as Record<string, number>, all: [measures] });
     assert.match(steady.model, /^one load/);
     chance(steady.output.score);
 
     const counts = stateAt(lettersLogic, 5, 3, lettersRound(5, 3, 3)).counts;
-    const byMouse = dyslexiaAnswer(real, counts, 9), byFinger = dyslexiaAnswer(real, counts, 9, true);
+    const byMouse = dyslexiaAnswer(real, counts, 9, laptop), byFinger = dyslexiaAnswer(real, counts, 9, tablet);
     assert.deepEqual([byMouse.model, byFinger.model.slice(0, 20)], ['desktop games and age', 'tablet games and age']);
     assert.deepEqual([byMouse.output.questions, byFinger.output.questions], [32, 27]);
     chance(byMouse.output.chance);
     chance(byFinger.output.chance);
-    assert.equal(dyslexiaAnswer(real, counts, null).model, 'desktop games only');
+    assert.equal(dyslexiaAnswer(real, counts, null, laptop).model, 'desktop games only');
 
     const story = storyAnswer(real, LONG_STORY, 'en');
     const parts = story.output.parts as Record<string, { chances: number[]; score: number }>;

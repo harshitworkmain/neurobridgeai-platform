@@ -1,6 +1,6 @@
 # Model files
 
-The server reads every `.json` file in this folder and the folders inside it when it starts (`MODELS_DIR` in `.env` names another folder). The files are trained on the cloud and are not in the repository: copy them from the project library, `ml-results/portable/`, keeping the folders.
+The server reads every `.json` file in this folder and the folders inside it when it starts (`MODELS_DIR` in `.env` names another folder). The files are trained on the cloud and are not in the repository: copy only the five folders below from the project library, `ml-results/portable/`. Copying all of `portable/` would overwrite this page and bring files the server refuses.
 
 ```
 models/touch/        phone-taps.json  phone-drags.json  phone-taps-and-drags.json  and the same three for tablet

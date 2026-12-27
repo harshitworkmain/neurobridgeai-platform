@@ -28,7 +28,7 @@
 
 | Tournament | Winner | Score in development | Score on the locked test | Used in the app |
 |---|---|---|---|---|
-| [Dyslexia, games on a tablet](#dyslexia-from-games-on-a-tablet) | Logistic regression | 71% | 75% on 279 new tablet children | Yes, as advice only, on a touch screen, for ages 7 to 17. Spanish children only |
+| [Dyslexia, games on a tablet](#dyslexia-from-games-on-a-tablet) | Logistic regression | 71% | 75% on 279 new tablet children | Yes, as advice only, on a tablet and not on a phone, for ages 7 to 17. Spanish children only |
 | [Eye tracking with an ordinary camera](#eye-tracking-with-an-ordinary-camera) | Small CNN on the eyes | 87% over 9 screen zones | 76% on 11 new people. Left, middle or right: 88% | No. Under the minimum, adults at laptops only |
 
 ## Attention, first tournament (ADHD label or not)
@@ -733,7 +733,7 @@ Round three looked for two things the platform lacked, with the same rules, the 
 
 Run on 26 December 2026. **Read the [full report](round-3/dyslexia-tablet/report.md)** and the [plan written before training](round-3/dyslexia-tablet/protocol.md).
 
-Logistic regression won with 71% in development and **75% on 279 new tablet children** (AUROC 0.84). The desktop model of round two scored 57% on tablet children, so a tablet model of its own is clearly better, and it is what the dyslexia head uses on a touch screen, as advice only. It learned from Spanish-speaking children of 7 to 17.
+Logistic regression won with 71% in development and **75% on 279 new tablet children** (AUROC 0.84). The desktop model of round two scored 57% on tablet children, so a tablet model of its own is clearly better, and it is what the dyslexia head uses on a tablet, as advice only. It learned from Spanish-speaking children of 7 to 17.
 
 ![Macro accuracy of every tablet dyslexia model, in development and on the locked test](round-3/dyslexia-tablet/figures/1_macro_accuracy_all_models.png)
 

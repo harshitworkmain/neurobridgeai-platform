@@ -18,12 +18,17 @@ const paths: Record<string, Point[]> = {
     ...corners, circle: arc(0.5, 0.5, 0.33, -90, 270), wave: [...arc(0.3, 0.5, 0.2, 180, 360), ...arc(0.7, 0.5, 0.2, 180, 0)],
     C: arc(0.52, 0.5, 0.33, -45, -315), S: [...arc(0.5, 0.32, 0.18, -30, -270), ...arc(0.5, 0.68, 0.18, -90, 150)]
 };
+/**
+ * Level 3, the level of Measure mode, opens with the two straight lines. The touch model reads nothing else. They come first,
+ * always in this order, and do not count for whether the level went well.
+ */
+const LINES = ['line', 'slope'], OWN_SHAPES = 3;
 const LEVELS = [['line', 'slope', 'corner'], ['corner', 'zigzag', 'wave'], ['square', 'triangle', 'circle'], ['L', 'N', 'C'], ['M', 'S', 'Z']];
 export const SAMPLES = 60;
 /** How near the finger must come for a part of the path to count */
 const REACH = 0.08;
 /** A shape ends by itself after this many moves, so a round always stays small enough to save */
-const MOST = 600;
+const MOST = 600, MOST_LINE = 400;
 /** Average distance from the path that still counts as on it */
 const CLOSE = 0.035;
 
@@ -59,9 +64,9 @@ function close(s: State): State {
 }
 
 export const traceLogic: Logic<State> = {
-    key: 'trace', version: 1, measureLevel: 3, moving: false,
+    key: 'trace', version: 2, measureLevel: 3, moving: false,
     start(seed, level) {
-        const shapes = shuffled(LEVELS[level - 1], randomFrom(seed));
+        const shapes = [...(level === 3 ? LINES : []), ...shuffled(LEVELS[level - 1], randomFrom(seed))];
         return { shapes, paths: shapes.map(x => sampled(paths[x])), at: 0, marks: [], drawing: false, reached: 0, done: [] };
     },
     apply(s, { t, type, data }) {
@@ -73,11 +78,11 @@ export const traceLogic: Logic<State> = {
         const next = { ...s, drawing: true, marks: [...s.marks, { x, y, t, down: type === 'down' }] };
         const path = s.paths[s.at];
         while (next.reached < SAMPLES && Math.hypot(path[next.reached][0] - x, path[next.reached][1] - y) < REACH) next.reached++;
-        return next.reached === SAMPLES || next.marks.length >= MOST ? close(next) : next;
+        return next.reached === SAMPLES || next.marks.length >= (LINES.includes(s.shapes[s.at]) ? MOST_LINE : MOST) ? close(next) : next;
     },
     next: () => null,
     done: s => s.at === s.shapes.length,
-    success: s => s.done.filter(d => d.reached === 1 && d.off < CLOSE).length / s.shapes.length,
+    success: s => s.done.slice(s.shapes.length - OWN_SHAPES).filter(d => d.reached === 1 && d.off < CLOSE).length / OWN_SHAPES,
     measures(s) {
         const drawn = s.done.filter(d => d.speeds.length);
         const speeds = drawn.flatMap(d => d.speeds);

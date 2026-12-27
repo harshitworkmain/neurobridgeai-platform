@@ -391,6 +391,8 @@ export function ReplayPage() {
     if (!round.data) return <Waiting error={round.error} retry={round.refetch} />;
     const r = round.data;
     const game = games[r.gameKey] as Game<unknown>;
+    // The rules have changed since: replaying the touches with the new ones would show things that never happened
+    if (r.gameVersion !== game.version) return <div className="space-y-4 p-6"><Back to={`/app/children/${childId}/games`}>{t('games.toGames')}</Back><Notice>{t('games.oldRules')}</Notice></div>;
     const state = stateAt(game, r.seed, r.level, events);
     const measures = Object.entries(game.measures(state));
     const age = child.data ? monthsOld(child.data.birthMonth, r.startedAt) : null;

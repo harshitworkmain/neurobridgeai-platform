@@ -194,9 +194,9 @@ test('switch: following the rule on screen', async ({ browser }) => {
     await expect(number(page, 'Rule changes')).toHaveText('1');
 });
 
-test('trace: drawing along three shapes', async ({ browser }) => {
+test('trace: drawing along the two lines and three shapes', async ({ browser }) => {
     const page = await open(browser, 'Trace Trail');
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 5; i++) {
         const board = page.locator(`[data-shape="${i}"]`);
         const path = JSON.parse((await board.getAttribute('data-path'))!) as [number, number][];
         const box = (await board.boundingBox())!;
@@ -207,11 +207,11 @@ test('trace: drawing along three shapes', async ({ browser }) => {
             await page.mouse.move(...to(point));
             await page.waitForTimeout(45);
         }
-        if (i === 1) await shot(page, 'trace');
+        if (i === 3) await shot(page, 'trace');
         await page.mouse.up();
     }
     await watch(page, 'Trace Trail');
-    await expect(number(page, 'Shapes followed to the end')).toHaveText('3');
+    await expect(number(page, 'Shapes followed to the end')).toHaveText('5');
     expect(Number(await number(page, 'Distance from the path').innerText())).toBeLessThan(20);
 });
 

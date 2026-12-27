@@ -12,7 +12,7 @@ import { traceLogic } from '../../src/portal/games/trace.logic.ts';
 import type { Database } from '../database/session.ts';
 import type { FileStore } from '../files.ts';
 import {
-    attentionAnswer, attentionMeasured, dyslexiaAnswer, fingerprint, movementAnswer, reference, speechAnswer, storyAnswer, touchAnswer, type Answer
+    attentionAnswer, attentionLine, attentionMeasured, dyslexiaAnswer, fingerprint, movementAnswer, reference, speechAnswer, storyAnswer, touchAnswer, type Answer
 } from './heads.ts';
 import type { Device, RoundIn } from './inputs.ts';
 import { pick, type Head, type Raw, type Shelf } from './portable.ts';
@@ -70,7 +70,7 @@ export async function scoreNew(db: Database, files: FileStore, { shelf, speech }
             if (round.helped) return { state: 'no_answer', model: '', output: { reason: 'helped' } };
             const s = stateAt(lettersLogic, round.seed, round.level, round.events);
             const whole = round.mode === 'measure' && s.at === QUESTIONS;
-            return dyslexiaAnswer(shelf, whole ? s.counts : null, yearsOld(round.birthMonth, round.createdAt), round.device.touch);
+            return dyslexiaAnswer(shelf, whole ? s.counts : null, yearsOld(round.birthMonth, round.createdAt), round.device);
         });
     }
     if (ready('movement')) {
@@ -110,8 +110,9 @@ async function answerAttention(db: Database, shelf: Shelf) {
         const same = measured.filter(r => r.level === level && r.output.measures);
         const ref = reference(same.map(r => ({ childId: r.childId, measures: r.output.measures! })));
         if (!ref) continue;
+        const line = attentionLine(shelf, ref);
         for (const row of same.filter(r => r.state === 'waiting')) {
-            await write(db, 'attention', { id: row.sourceId, childId: row.childId, createdAt: row.createdAt }, modelId, attentionAnswer(shelf, row.output.measures!, ref));
+            await write(db, 'attention', { id: row.sourceId, childId: row.childId, createdAt: row.createdAt }, modelId, attentionAnswer(shelf, row.output.measures!, ref, line));
             written++;
         }
     }

@@ -12,14 +12,14 @@ import { Advice, ChildTop, diagnosisName, useChild, useConsents } from './Child.
 import { doneThisWeek, usePlan } from './Plan.tsx';
 import { useVisits } from './Visits.tsx';
 
-type Round = { id: string; gameKey: GameKey; mode: string; endReason: string; level: number; seed: number; startedAt: string };
+type Round = { id: string; gameKey: GameKey; gameVersion: number; mode: string; endReason: string; level: number; seed: number; startedAt: string };
 type Speech = { targets: { id: string; title: string; endedAt: string | null }[]; recordings: { id: string; targetId: string; item: string; createdAt: string; mark: { mark: string } | null }[] };
 
-/** The newest finished Measure round of each game, worked out again from its saved touches. */
+/** The newest finished Measure round of each game, worked out again from its saved touches. Only rounds played with today's rules can be. */
 async function measured(childId: string) {
     const rounds = await get<Round[]>(`/children/${childId}/games`);
     const newest = new Map<GameKey, Round>();
-    for (const r of rounds) if (r.mode === 'measure' && r.endReason === 'finished' && !newest.has(r.gameKey)) newest.set(r.gameKey, r);
+    for (const r of rounds) if (r.mode === 'measure' && r.endReason === 'finished' && r.gameVersion === games[r.gameKey].version && !newest.has(r.gameKey)) newest.set(r.gameKey, r);
     return Promise.all([...newest.values()].map(async r => {
         const { events } = await get<{ events: GameEvent[] }>(`/children/${childId}/games/${r.id}`);
         const game = games[r.gameKey] as Game<unknown>;

@@ -363,7 +363,12 @@ export const routes: Route[] = [
             .where(and(eq(s.speechRecordings.childId, childId), isNull(s.speechRecordings.deletedAt))).orderBy(desc(s.speechRecordings.createdAt)).limit(300);
         const marks = await tx.select().from(s.speechMarks).where(eq(s.speechMarks.childId, childId)).orderBy(s.speechMarks.id);
         const latest = new Map(marks.map(m => [m.recordingId, { mark: m.mark, note: m.note, at: m.createdAt }]));
-        return { history: history ?? null, targets, recordings: recordings.map(r => ({ ...r, mark: latest.get(r.id) ?? null })) };
+        // The database shows these notes to linked professionals only, so a family gets none
+        const n = s.modelNotes;
+        const notes = await tx.select({ sourceId: n.sourceId, output: n.output }).from(n).where(and(eq(n.childId, childId), eq(n.head, 'speech'), eq(n.state, 'done')));
+        const hints = new Map(notes.map(x => [x.sourceId, [...(x.output as { flagged: { word: string; sound: string; chance: number }[] }).flagged]
+            .sort((a, b) => b.chance - a.chance).map(({ word, sound }) => ({ word, sound }))]));
+        return { history: history ?? null, targets, recordings: recordings.map(r => ({ ...r, mark: latest.get(r.id) ?? null, listenFirst: hints.get(r.id) ?? null })) };
     }),
     send('post', '/children/:childId/speech/history', z.strictObject({ hearing: z.enum(s.hearingTest.enumValues), concerns: z.string().trim().max(2000) }),
         async ({ tx, caller, childId, body }) => {

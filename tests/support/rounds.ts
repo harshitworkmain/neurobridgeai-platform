@@ -29,9 +29,9 @@ export function bubbleRound(seed: number, level: number, off: number, count = 12
     }), at(bubblesLogic.next(s)!.at, 'end')];
 }
 
-/** Trace Trail, level 1: every shape followed in one stroke, `wobble` away from the path. */
-export function traceRound(seed: number, wobble = 0): GameEvent[] {
-    let s = traceLogic.start(seed, 1), t = 1000;
+/** Trace Trail: every shape followed in one stroke, `wobble` away from the path. */
+export function traceRound(seed: number, wobble = 0, level = 1): GameEvent[] {
+    let s = traceLogic.start(seed, level), t = 1000;
     const events: GameEvent[] = [];
     while (!traceLogic.done(s)) {
         const path = s.paths[s.at], shape = s.at;

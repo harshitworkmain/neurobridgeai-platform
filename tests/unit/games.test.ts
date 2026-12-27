@@ -119,12 +119,17 @@ test('trace: following the path exactly is on it, a shaky line is not, and a scr
     const good = stateAt(trace, 5, 3, draw(0));
     assert.ok(trace.done(good));
     const m = trace.measures(good);
-    assert.deepEqual([m.shapesTraced, m.lifts, Math.round(m.offPathThousandths!)], [3, 0, 0]);
+    assert.deepEqual([m.shapesTraced, m.lifts, Math.round(m.offPathThousandths!)], [5, 0, 0]);
     assert.equal(trace.success(good), 1);
+    assert.deepEqual([1, 2, 3, 4, 5].map(level => trace.start(5, level).shapes.length), [3, 3, 5, 3, 3]);
+    assert.deepEqual(trace.start(8, 3).shapes.slice(0, 2), ['line', 'slope'], 'Measure mode opens with the two straight lines');
+    // The lines alone do not make the level a success
+    const lines = stateAt(trace, 5, 3, draw(0).slice(0, 2 * 61));
+    assert.deepEqual([lines.at, trace.success(lines)], [2, 0]);
     const shaky = stateAt(trace, 5, 3, draw(0.06));
-    assert.equal(trace.measures(shaky).shapesTraced, 3);
+    assert.equal(trace.measures(shaky).shapesTraced, 5);
     assert.equal(trace.success(shaky), 0);
-    const scribble = Array.from({ length: 1800 }, (_, i) => at(i * 40, i ? (i % 600 ? 'move' : 'down') : 'down', { x: 0.01, y: 0.01 }));
+    const scribble = Array.from({ length: 2600 }, (_, i) => at(i * 40, i % 200 ? 'move' : 'down', { x: 0.01, y: 0.01 }));
     assert.ok(trace.done(stateAt(trace, 5, 3, scribble)));
     assert.equal(trace.measures(stateAt(trace, 5, 3, scribble)).shapesTraced, 0);
 });

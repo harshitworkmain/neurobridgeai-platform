@@ -77,7 +77,9 @@ const app = express();
 app.use(cors());
 app.use('/auth/v1', auth);
 // Made-up models stand in for the trained ones, which are not in the repository
-const files = memoryFiles(), scorer = { shelf: shelfOf(fixtures()), speech: null };
+// The pretend speech service always points at the first sound of "cat"
+const speech = async () => ({ model: 'Made up', modelId: 'made-up', cut: 0.6, words: [{ word: 'cat', sounds: [{ sound: 'K', start: 0, end: 0.1, chance: 0.9 }, { sound: 'AE', start: 0.1, end: 0.2, chance: 0.1 }] }] });
+const files = memoryFiles(), scorer = { shelf: shelfOf(fixtures()), speech };
 app.use('/api/v2', createApi(db, supabaseTokens(URL, createLocalJWKSet({ keys: [{ ...await exportJWK(publicKey), kid: 'test', alg: 'ES256' }] })), files,
     { shelf: scorer.shelf, speech: false }, scoreSoon(db, files, scorer)));
 // What the background job does every ten minutes

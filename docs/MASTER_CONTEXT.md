@@ -274,6 +274,7 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 | Date | What changed |
 |---|---|
+| 27 December 2026 | Fixes after a run with the real models: voice recordings skip the browser's sound clean-up; attention marks only the least steady tenth; Trace Trail (now version 2) opens its Measure round with two straight lines for the touch model; no reading note on a phone; the therapist's review card shows which sounds to listen to first |
 | 27 December 2026 | The check of the play-data models on made-up children is saved in `docs/ml/own-data-check/`, and the results page lists round three and which model each head uses. Browser tests are silent: they no longer read the games aloud on the machine they run on |
 | 27 December 2026 | All six heads run in the app as hints for professionals, with attention and dyslexia advisory only. Two new games (Letter Detective, Move Along), typed stories, the Model notes page, a speech scoring service. Round three added (dyslexia on tablets, camera eye tracking). The models that learn from the platform's own play, their checks and a scheduled cloud run are written and tested on made-up children |
 | 26 December 2026 | Second round of five tournaments added with reports, figures and tables: speech in context, named moves, child or adult, dyslexia games, EEG. None is used in the app |

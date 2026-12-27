@@ -133,11 +133,14 @@ test('a family plays the two new games and types a story, and only the child’s
     await expect(pro.locator('[data-head=story]')).toHaveAttribute('data-signal', 'none');
     await expect(pro.locator('[data-head=story]')).toContainText('words. Found: Character');
     // Half of all touches were wrong. The reading model may only add a remark, never set the line at the top.
-    await expect(pro.locator('[data-head=dyslexia]')).toHaveAttribute('data-signal', 'some');
+    // On a phone it says nothing, because its study never used one.
+    const onPhone = test.info().project.name === 'phone';
+    await expect(pro.locator('[data-head=dyslexia]')).toHaveAttribute('data-signal', onPhone ? 'unknown' : 'some');
     await expect(pro.locator('[data-head=dyslexia]')).toContainText('Advice only');
+    if (onPhone) await expect(pro.locator('[data-head=dyslexia]')).toContainText('not from phones');
     await expect(pro.locator('[data-level]')).toHaveAttribute('data-level', 'look');
     await expect(pro.locator('[data-level]')).toContainText('Copying moves');
-    await expect(pro.getByText('Advice only: Reading also stood out.')).toBeVisible();
+    await expect(pro.getByText('Advice only: Reading also stood out.')).toHaveCount(onPhone ? 0 : 1);
     await expect(pro.locator('[data-head=speech]')).toContainText('This server has no model for this yet.');
     await expect(pro.locator('[data-head=attention]')).toHaveAttribute('data-signal', 'unknown');
     await accessible(pro);

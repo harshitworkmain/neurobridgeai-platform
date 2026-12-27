@@ -13,7 +13,10 @@ const MARKS = ['right', 'close', 'not_yet', 'unclear'] as const;
 type Mark = typeof MARKS[number];
 type Kind = 'word' | 'sentence' | 'story';
 type Target = { id: string; title: string; stage: 'assess' | 'practise'; kind: Kind; language: string; items: string[]; endedAt: string | null };
-type Recording = { id: string; targetId: string; item: string; durationMs: number; helped: boolean; createdAt: string; mark: { mark: Mark; note: string; at: string } | null };
+type Recording = { id: string; targetId: string; item: string; durationMs: number; helped: boolean; createdAt: string; mark: { mark: Mark; note: string; at: string } | null;
+    /** The speech model's hint. Null when it has not read the recording, and always null for the family. */
+    listenFirst: { word: string; sound: string }[] | null;
+};
 type Speech = { history: { hearing: 'normal' | 'problem' | 'not_done' | 'unsure'; concerns: string; createdAt: string } | null; targets: Target[]; recordings: Recording[] };
 /** The longest one recording may be, in seconds */
 const LIMIT: Record<Kind, number> = { word: 8, sentence: 15, story: 90 };
@@ -159,6 +162,11 @@ function RecordingRow({ childId, recording: r, mine, onChange }: { childId: stri
             {sound.data
                 ? <audio controls autoPlay src={sound.data} aria-label={`${t('speech.listen')}: ${r.item}`} className="w-full" />
                 : <Button look="secondary" disabled={sound.isPending} aria-label={`${t('speech.listen')}: ${r.item}`} onClick={() => sound.mutate()}><Play aria-hidden className="size-5" />{t('speech.listen')}</Button>}
+            {!mine && r.listenFirst && (
+                <p data-listen-first className="rounded-2xl bg-slate-50 p-4">
+                    {r.listenFirst.length ? t('speech.listenFirst', { list: r.listenFirst.map(x => `${x.sound} (${x.word})`).join(', ') }) : t('speech.listenAny')}
+                </p>
+            )}
             {!mine && (
                 <div className="space-y-3">
                     <Field label={t('speech.note')} value={note} maxLength={1000} onChange={e => setNote(e.target.value)} />
@@ -216,7 +224,8 @@ export function PractisePage() {
         window.speechSynthesis?.cancel(); // the model voice must not end up in the recording
         let stream: MediaStream;
         try {
-            stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            // The sound as it is: the browser's own clean-up changes how sounds are said, for the therapist's ear and for the speech model
+            stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
         } catch {
             return setMicProblem(t('speech.noMicrophone'));
         }

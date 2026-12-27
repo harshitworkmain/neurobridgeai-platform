@@ -138,7 +138,7 @@ export const en = {
         pictures: { apple: 'Apple', car: 'Car', sun: 'Sun', fish: 'Fish', flower: 'Flower', house: 'House', cat: 'Cat', moon: 'Moon', bird: 'Bird', umbrella: 'Umbrella', star: 'Star' },
         steps: { wake: 'Wake up', breakfast: 'Breakfast', school: 'School', home: 'Come home', play: 'Play', dinner: 'Dinner', story: 'Story', sleep: 'Sleep' },
         face: 'A face looking at one of the pictures', rules: { color: 'Same colour', shape: 'Same shape' }, sortThis: 'Sort this: {{thing}}', box: 'Box with {{thing}}',
-        traceBoard: 'A path to follow with a finger', nextShape: 'Next shape',
+        oldRules: 'This round was played with older rules of this game, so it cannot be replayed here.', traceBoard: 'A path to follow with a finger', nextShape: 'Next shape',
         namesFirst: 'First say these names together.', go: 'Go', namesHow: 'Grown-ups: touch a picture that was named wrong or missed.', namesDone: 'All named',
         moves: { clap: 'Clap', wave: 'Wave', up: 'Hands up', head: 'Hands on head', wide: 'Arms out wide' }, standing: 'Standing still', watchMe: 'Watch me!', yourTurn: 'Your turn!', copyAdult: 'Grown-ups: the move was', went: 'Child has started',
         copyResults: { copied: 'Copied', partly: 'Partly', not: 'Not copied' }, showAgain: 'Show again',
@@ -183,6 +183,7 @@ export const en = {
         recordings: 'Recordings', noRecordings: 'No recordings.', kept: 'Sounds are deleted after 180 days. A parent can delete one at any time.', toReview: 'To review ({{n}})',
         history: 'Background', noHistory: 'Not answered yet.', changeHistory: 'Answer or change', hearing: 'Hearing test', concerns: 'What have you noticed? When did it start?',
         hearingAnswers: { unsure: 'Not sure', not_done: 'Not done', normal: 'Done, normal', problem: 'Done, a problem was found' },
+        listenFirst: 'A computer model suggests listening first to: {{list}}. Only about one of four sounds it points to is really wrong, so your own ear decides.', listenAny: 'A computer model found no sound to listen to first. It can miss some.',
         listen: 'Listen', mark: 'Mark', marks: { right: 'Right', close: 'Close', not_yet: 'Not yet', unclear: 'Cannot tell' }, note: 'Note for the family (optional)', noteFrom: 'From the therapist:',
         erase: 'Delete', sure: 'Delete this sound for good?', count: '{{n}} of {{total}}', model: 'Hear it', record: 'Speak', stop: 'Stop', recording: 'Recording…', retry: 'Try again', listenBack: 'Your recording',
         helped: 'Keep this one?', keepAlone: 'Yes, said alone', keepHelped: 'Yes, with help', sent: 'The therapist can listen to these now.',
@@ -290,15 +291,15 @@ export const en = {
         facts: {
             touch: 'In {{flagged}} of the last {{notes}} rounds the touch looked like an adult’s hand. A grown-up may have played or helped.', speech: 'Sounds to listen to first: {{sounds}}.', speechNone: 'No sound stood out in the last {{notes}} recordings.',
             story: 'The newest story seems to miss: {{parts}}.', storyNone: 'The newest story seems to have every part.', movement: 'In {{other}} of {{moves}} moves the camera saw another move than the one asked.',
-            attention: 'In {{above}} of the last {{notes}} rounds the answers were less steady than those of most children at the same level.', dyslexiaYes: 'The newest round looked like the rounds of children with dyslexia in the study.', dyslexiaNo: 'The newest round did not look unusual.'
+            attention: 'In {{above}} of the last {{notes}} rounds the answers were among the least steady tenth at the same level.', dyslexiaYes: 'The newest round looked like the rounds of children with dyslexia in the study.', dyslexiaNo: 'The newest round did not look unusual.'
         },
         notes: 'Latest notes', none: 'No notes yet.', trained: 'Model: {{model}}', waiting: 'Waiting until enough children have played this level',
         reasons: {
             no_model: 'No model for this on the server', not_touch: 'Not played on a touch screen', too_few: 'Too little to go on', not_finished: 'Not finished in Measure mode', language: 'Only English can be read',
-            too_short: 'The story is too short', no_camera: 'The camera did not follow the body', helped: 'Someone helped the child', no_service: 'The speech model is not running', age: 'The model learned only from children of 7 to 17 years'
+            too_short: 'The story is too short', no_camera: 'The camera did not follow the body', helped: 'Someone helped the child', no_service: 'The speech model is not running', age: 'The model learned only from children of 7 to 17 years', phone: 'The model learned from computers and tablets, not from phones'
         },
         lines: {
-            touch: 'Adult’s hand: {{percent}}% chance (cut-off {{cut}}%)', attention: 'Score {{percent}}% (cut-off {{cut}}%), beside {{rounds}} rounds of {{children}} children', dyslexia: 'Chance {{percent}}% (cut-off {{cut}}%). {{right}} right and {{wrong}} wrong touches.',
+            touch: 'Adult’s hand: {{percent}}% chance (cut-off {{cut}}%)', attention: 'Score {{percent}}% (nine in ten are at {{cut}}% or lower), beside {{rounds}} rounds of {{children}} children', dyslexia: 'Chance {{percent}}% (cut-off {{cut}}%). {{right}} right and {{wrong}} wrong touches.',
             story: '{{words}} words. Found: {{found}}. Not found: {{missing}}.', movement: '{{matched}} of {{followed}} moves seen as asked', speech: '{{flagged}} of {{sounds}} sounds to listen to. {{list}}', nothing: 'none'
         },
         parts: { Char: 'Character', Sett: 'Setting', IE: 'Problem', Plan: 'Plan', Act: 'Action', Con: 'Ending', ENP: 'Describing phrases' }, addStory: 'Add a story'
