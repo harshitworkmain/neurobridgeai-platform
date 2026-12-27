@@ -13,7 +13,7 @@ const origin = url => { try { return new URL(url).origin } catch { return '' } }
 
 /**
  * The built app may load only its own files and talk only to our server and the sign-in service.
- * 'wasm-unsafe-eval' lets it run the body tracker of Move Along, a compiled program that is one of its own files. It allows no other code.
+ * 'wasm-unsafe-eval' lets it run the body and eye trackers, compiled programs that are its own files. It allows no other code.
  */
 const signedInApp = env => ({
   name: 'signed-in-app',

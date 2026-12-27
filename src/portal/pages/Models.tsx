@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { BookOpen, Bot, Brain, Ear, Hand, PersonStanding, SpellCheck, type LucideIcon } from 'lucide-react';
+import { BookOpen, Bot, Brain, Ear, Eye, Hand, PersonStanding, SpellCheck, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { get } from '../api.ts';
@@ -8,7 +8,7 @@ import { StoryBox } from '../StoryBox.tsx';
 import { Chip, Notice, Section, Title, Waiting } from '../ui.tsx';
 import { ChildTop, useChild } from './Child.tsx';
 
-type Head = 'speech' | 'movement' | 'touch' | 'story' | 'attention' | 'dyslexia';
+type Head = 'speech' | 'movement' | 'touch' | 'story' | 'attention' | 'looking' | 'dyslexia';
 type Signal = 'clear' | 'some' | 'none' | 'unknown';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- every head writes its own kind of note
 type Output = Record<string, any>;
@@ -19,7 +19,7 @@ type HeadNotes = {
 };
 type Notes = { overall: { level: 'look' | 'watch' | 'nothing' | 'unknown'; first: Head[]; advisory: Head[] }; heads: HeadNotes[] };
 
-const icons: Record<Head, LucideIcon> = { speech: Ear, movement: PersonStanding, touch: Hand, story: BookOpen, attention: Brain, dyslexia: SpellCheck };
+const icons: Record<Head, LucideIcon> = { speech: Ear, movement: PersonStanding, touch: Hand, story: BookOpen, attention: Brain, looking: Eye, dyslexia: SpellCheck };
 const percent = (share: number) => Math.round(share * 100);
 const PARTS = ['Char', 'Sett', 'IE', 'Plan', 'Act', 'Con', 'ENP'];
 
@@ -43,6 +43,7 @@ export function ModelsPage() {
             case 'story': return f.missing.length ? t('models.facts.story', { parts: names(f.missing, partName) }) : t('models.facts.storyNone');
             case 'movement': return t('models.facts.movement', f);
             case 'attention': return t('models.facts.attention', f);
+            case 'looking': return t('models.facts.looking', f);
             case 'dyslexia': return t(f.flagged ? 'models.facts.dyslexiaYes' : 'models.facts.dyslexiaNo');
         }
     };
@@ -52,6 +53,7 @@ export function ModelsPage() {
         switch (head) {
             case 'touch': return t('models.lines.touch', { percent: percent(o.chance), cut: percent(o.cut) });
             case 'attention': return t('models.lines.attention', { percent: percent(o.score), cut: o.cut === null ? '—' : percent(o.cut), ...o.reference });
+            case 'looking': return t('models.lines.looking', { game: t(`games.names.${o.game as 'stars'}`), seconds: o.seconds, on: percent(o.on / o.seconds), elsewhere: percent(o.elsewhere / o.seconds), unseen: percent(o.unseen / o.seconds) });
             case 'dyslexia': return t('models.lines.dyslexia', { percent: percent(o.chance), cut: percent(o.cut), right: o.right, wrong: o.wrong });
             case 'story': {
                 // The database keeps no order, so the parts are named in the order a story has them

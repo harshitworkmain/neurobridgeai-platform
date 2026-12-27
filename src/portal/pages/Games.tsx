@@ -4,6 +4,9 @@ import { AudioLines, BookOpen, Bot, Brain, CalendarClock, Circle, Eye, Flower2, 
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { get, post } from '../api.ts';
+import { NineDots, useLooks, type Eyes } from '../Eyes.tsx';
+import { canFollowEyes } from '../gaze.ts';
+import { GAZE_GAMES } from '../gaze.logic.ts';
 import { StoryBox } from '../StoryBox.tsx';
 import { chances, checkerInputs, centile, pauseInputs, proposeLevel, realChange, suggestsBreak, tableRow, withModel, type OwnModels, type Past } from '../games/own.ts';
 import { nextLevel, stateAt, withChance, type Act, type Chosen, type EndReason, type Game, type GameEvent, type Mode } from '../games/engine.ts';
@@ -147,6 +150,13 @@ export function PlayPage() {
     const [tired, setTired] = useState(false);
     const own = useOwn();
     const child = useChild(childId);
+    const consents = useConsents(childId);
+    /** Off until a grown-up asks for it, on a computer, after the family agreed to the camera */
+    const [follow, setFollow] = useState(false);
+    const [dots, setDots] = useState(false);
+    const [eyes, setEyes] = useState<Eyes | null>(null);
+    // The camera goes off with the page
+    useEffect(() => () => eyes?.close(), [eyes]);
     const ageMonths = child.data ? monthsOld(child.data.birthMonth) : null;
     if (!game || (mode === 'play' ? game.measureOnly : mode !== 'measure' || game.unscored)) return <div className="p-6"><Waiting error={new Error('unknown game')} /></div>;
 
@@ -171,9 +181,15 @@ export function PlayPage() {
             return withChance({ level: 1, levelReason: 'offline' });
         }
     }
+    const camera = consents.data?.find(c => c.purpose === 'camera');
+    const offered = GAZE_GAMES.includes(game.key) && canFollowEyes() && !!camera?.granted && camera.eyes;
     const enough = !more && playedToday(rounds.data) >= ROUNDS_A_DAY;
     async function start() {
         if (enough) return setRun(null);
+        if (offered && follow && !eyes) return setDots(true);
+        return begin();
+    }
+    async function begin() {
         window.speechSynthesis?.getVoices(); // some browsers load voices only after the first ask
         setPreparing(true);
         const chosen = await chooseLevel();
@@ -188,8 +204,9 @@ export function PlayPage() {
         }
         setRun({ choice: chosen, n: (run?.n ?? 0) + 1 });
     }
+    if (dots) return <NineDots onReady={found => { setEyes(found); setDots(false); void begin(); }} onSkip={() => { setFollow(false); setDots(false); }} />;
     if (run) {
-        return <Running key={run.n} game={game} mode={mode} childId={childId} accountId={accountId} choice={run.choice}
+        return <Running key={run.n} eyes={eyes} game={game} mode={mode} childId={childId} accountId={accountId} choice={run.choice}
             onAgain={start} onSaved={() => cache.invalidateQueries({ queryKey: ['child', childId, 'games'] })} />;
     }
     const [Icon, tint] = covers[key];
@@ -211,15 +228,21 @@ export function PlayPage() {
             <span className="grow grid size-32 place-items-center rounded-[2.5rem] bg-white"><Icon aria-hidden className="size-16" strokeWidth={1.75} /></span>
             <Title>{t(`games.names.${key}`)}</Title>
             <p className="max-w-md text-2xl leading-snug">{t(`games.how.${key}`)}</p>
+            {offered && (
+                <label className="flex min-h-14 max-w-md items-center gap-3 rounded-2xl bg-white px-4 py-2 text-left">
+                    <input type="checkbox" checked={follow} onChange={e => setFollow(e.target.checked)} className="size-6 shrink-0 accent-primary-700" />
+                    <span><strong>{t('eyes.offer')}</strong><span className="block text-sm">{t('eyes.offerText')}</span></span>
+                </label>
+            )}
             <Button className="min-h-20 min-w-56 rounded-3xl! text-3xl!" disabled={preparing} onClick={start}>{t('games.start')}</Button>
             <ButtonLink look="secondary" to={`/app/children/${childId}/games`}>{t('games.toGames')}</ButtonLink>
         </div>
     );
 }
 
-type RunProps = { game: Game<unknown>; mode: Mode; childId: string; accountId: string; choice: Choice; onAgain: () => void; onSaved: () => void };
+type RunProps = { eyes: Eyes | null; game: Game<unknown>; mode: Mode; childId: string; accountId: string; choice: Choice; onAgain: () => void; onSaved: () => void };
 
-function Running({ game, mode, childId, accountId, choice, onAgain, onSaved }: RunProps) {
+function Running({ eyes, game, mode, childId, accountId, choice, onAgain, onSaved }: RunProps) {
     const { t, i18n } = useTranslation();
     const [round] = useState<Round>(() => ({
         id: crypto.randomUUID(), gameKey: game.key, gameVersion: game.version, mode, ...choice,
@@ -295,6 +318,16 @@ function Running({ game, mode, childId, accountId, choice, onAgain, onSaved }: R
         // eslint-disable-next-line react-hooks/exhaustive-deps -- one loop for the life of the round
     }, []);
 
+    // A look is not a touch, so it does not keep a forgotten game open
+    const board = useRef<HTMLDivElement>(null);
+    useLooks(eyes, board, (type, data) => {
+        const l = live.current;
+        if (l.over || !l.start) return;
+        const time = performance.now() - l.start;
+        catchUp(time);
+        if (!l.over) record(time, type, data);
+    });
+
     async function answerHelp(helped: boolean | null) {
         keep(accountId, childId, { ...live.current.ended!, helped }, false);
         setSent('waiting');
@@ -329,7 +362,7 @@ function Running({ game, mode, childId, accountId, choice, onAgain, onSaved }: R
     return (
         <div className="min-h-screen p-4">
             <div className="mb-4 flex justify-end"><Button look="secondary" onClick={() => setStopping(true)}>{t('games.stop')}</Button></div>
-            <game.View state={state} now={now} act={act} replay={false} />
+            <div ref={board}><game.View state={state} now={now} act={act} replay={false} /></div>
             {stopping && <GrownUp title={t('games.stopTitle')} text={t('games.stopText')} yes={t('games.stop')} no={t('games.goOn')} onYes={() => finish('stopped')} onNo={() => setStopping(false)} />}
         </div>
     );

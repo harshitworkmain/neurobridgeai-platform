@@ -17,6 +17,9 @@ Can a child's answers in a 15-minute game-based test tell whether the child has 
 - Desktop study: 3,644 Spanish-speaking children aged 7 to 17, 392 with a professional dyslexia diagnosis (10.8%).
 - Tablet study: 1,395 other children, 148 with a diagnosis. Many did not get every question.
 - For each of 32 questions: clicks, right answers, wrong answers and score. Plus age, sex and two language questions.
+
+  > *Note, 27 December 2026: one of the two language answers is very probably whether the child has ever failed a language subject at school.*
+
 - The file's own "accuracy" and "miss rate" columns are damaged (values up to 875), so both are worked out again from the counts.
 
 ## Split

@@ -18,7 +18,7 @@ One place where families in India, their therapists and their clinics can plan t
 | Old demo at `/` | Kept for showing. To be switched off or moved before real families join |
 | Attention, learning, movement | Locked drafts until a specialist approves them |
 | Questions, consent texts, stories, rhymes, Hindi | Drafts. No clinician, lawyer or language expert has reviewed them |
-| Machine learning | Three rounds of tournaments done. All six heads now run in the app as hints for professionals: speech, movement, touch and story count for the summary, attention and dyslexia are advice only. Not tested on children in therapy. Models that learn from the platform's own play are written, not trained |
+| Machine learning | Three rounds of tournaments done. Seven heads run in the app as hints for professionals: speech, movement, touch and story count for the summary, attention, looking (camera eye tracking) and dyslexia are advice only. Not tested on children in therapy. Models that learn from the platform's own play are written, not trained |
 | Real users | None |
 | Clinic or hospital partner | None |
 
@@ -27,7 +27,7 @@ One place where families in India, their therapists and their clinics can plan t
 | For | Features |
 |---|---|
 | Families | Add a child, decide each consent, answer ten questions, play 16 games, type what the child said in Story Time, practise speech, follow a therapy plan, plan visits, video visits, email reminders, timeline, summary to print or send to a hospital (FHIR R4), share with professionals, see who opened the record, delete the record |
-| Clinicians and therapists | Patient list with recordings to review, diagnoses with ICD-11 codes, sign-off on results, replay of every game round, model notes (what six models noticed, as hints to check), practice lists and marks, goals and activities, visit notes, record of ID checks |
+| Clinicians and therapists | Patient list with recordings to review, diagnoses with ICD-11 codes, sign-off on results, replay of every game round, model notes (what seven models noticed, as hints to check), practice lists and marks, goals and activities, visit notes, record of ID checks |
 | Clinic admins | Add and remove staff |
 | Moderators | Approve or hide community posts |
 | Platform owner | Make clinics, choose moderators, encrypted backups, research export, repeat-test numbers |
@@ -108,9 +108,9 @@ A tournament for each skill: several model families get the same data and split,
 
 A second round asked sharper questions, with a target of 90% macro accuracy (the average of the share of each class named correctly). Speech, movement and touch reached it on their locked tests. Dyslexia from language games and ADHD from EEG did not. No winner has yet held up on a second study.
 
-A third round looked for what the platform lacked: a dyslexia model for tablets (75% on new children, under the 80% minimum) and eye tracking with an ordinary camera (76% on new people, under the minimum, not in the app).
+A third round looked for what the platform lacked: a dyslexia model for tablets (75% on new children, under the 80% minimum) and eye tracking with an ordinary camera (76% on new people, under the minimum, in the app as advice only).
 
-**Since 27 December 2026 all six heads run in the app,** as hints for a child's professionals and never for the family. Speech, movement, touch and story can set the one-line summary. Attention and dyslexia are advice only, because their accuracy is low. Each note says what the model learned from and where it is weak. How each head gets its input is in [ml/architecture.md](ml/architecture.md#how-the-heads-run-in-the-platform).
+**Since 27 December 2026 seven heads run in the app,** as hints for a child's professionals and never for the family. Speech, movement, touch and story can set the one-line summary. Attention, looking and dyslexia are advice only, because their accuracy is low. Looking uses the webcam on a computer to say how long a child looked at the game. Each note says what the model learned from and where it is weak. How each head gets its input is in [ml/architecture.md](ml/architecture.md#how-the-heads-run-in-the-platform).
 
 | Speech dataset | Speakers | Recordings | Hours |
 |---|---|---|---|
@@ -125,7 +125,7 @@ Only public datasets are used, because there is no clinic partner. The paper wou
 
 ### Models
 
-**The six heads are in the app as hints for professionals. None is ready to judge a child,** and the numbers below are why.
+**The heads are in the app as hints for professionals. None is ready to judge a child,** and the numbers below are why.
 
 Attention tournament, 25 December 2026: can reaction times and mistakes tell children with an ADHD label from children without one? Five models were compared, and logistic regression won because close scores go to the simpler model.
 
@@ -274,6 +274,8 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 | Date | What changed |
 |---|---|
+| 27 December 2026 | Wording corrected in the ML reports, their scripts and the results page, after checking published papers: EEG attention, named moves, dyslexia games. No score changed |
+| 27 December 2026 | Camera eye tracking is in the app as a seventh head, looking, advice only: Star Catcher, Letter Detective and Look Where? can follow the eyes on a computer after nine dots. Checked on the cloud with 4,011 real face pictures: the app matches the training code. New consent text for the camera (version 4). The touch head uses the model for taps and drags together when both games were played in one sitting. `npm run pose:files` refused Google's real files because of two empty bytes at their start; it now accepts them |
 | 27 December 2026 | Fixes after a run with the real models: voice recordings skip the browser's sound clean-up; attention marks only the least steady tenth; Trace Trail (now version 2) opens its Measure round with two straight lines for the touch model; no reading note on a phone; the therapist's review card shows which sounds to listen to first |
 | 27 December 2026 | The check of the play-data models on made-up children is saved in `docs/ml/own-data-check/`, and the results page lists round three and which model each head uses. Browser tests are silent: they no longer read the games aloud on the machine they run on |
 | 27 December 2026 | All six heads run in the app as hints for professionals, with attention and dyslexia advisory only. Two new games (Letter Detective, Move Along), typed stories, the Model notes page, a speech scoring service. Round three added (dyslexia on tablets, camera eye tracking). The models that learn from the platform's own play, their checks and a scheduled cloud run are written and tested on made-up children |

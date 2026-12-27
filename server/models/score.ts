@@ -3,6 +3,7 @@
  * because no signed-in person may write a note. It may run twice or on two servers at once without harm.
  */
 import { sql, type SQL } from 'drizzle-orm';
+import { GAZE_GAMES } from '../../src/portal/gaze.logic.ts';
 import { stateAt, type GameEvent } from '../../src/portal/games/engine.ts';
 import { bubblesLogic } from '../../src/portal/games/bubbles.logic.ts';
 import { lettersLogic, QUESTIONS } from '../../src/portal/games/letters.logic.ts';
@@ -12,7 +13,7 @@ import { traceLogic } from '../../src/portal/games/trace.logic.ts';
 import type { Database } from '../database/session.ts';
 import type { FileStore } from '../files.ts';
 import {
-    attentionAnswer, attentionLine, attentionMeasured, dyslexiaAnswer, fingerprint, movementAnswer, reference, speechAnswer, storyAnswer, touchAnswer, type Answer
+    attentionAnswer, attentionLine, attentionMeasured, dyslexiaAnswer, fingerprint, lookingAnswer, movementAnswer, reference, speechAnswer, storyAnswer, touchAnswer, type Answer
 } from './heads.ts';
 import type { Device, RoundIn } from './inputs.ts';
 import { pick, type Head, type Raw, type Shelf } from './portable.ts';
@@ -27,6 +28,20 @@ const rowsOf = async <T>(db: Database, query: SQL) => ((await db.execute(query))
 const eventsOf = (db: Database, id: string) => rowsOf<GameEvent>(db, sql`select t, type, data from app.game_events where session_id = ${id} order by n`);
 const yearsOld = (birthMonth: string, at: string) => (new Date(at).getTime() - new Date(birthMonth).getTime()) / (365.25 * 24 * 3600 * 1000);
 
+/**
+ * The nearest round of another game that the same child finished less than half an hour before, on a device with the same screen:
+ * most likely the same hand.
+ */
+async function roundBefore(db: Database, round: Round, game: { key: string; version: number }): Promise<RoundIn | undefined> {
+    const [other] = await rowsOf<{ id: string } & Omit<RoundIn, 'events'>>(db, sql`
+        select g.id, g.level, g.seed, g.device from app.game_sessions g join app.game_sessions this on this.id = ${round.id}
+        where g.child_id = this.child_id and g.game_key = ${game.key} and g.game_version = ${game.version} and g.helped is not distinct from this.helped
+            and g.created_at <= this.created_at and g.created_at > this.created_at - interval '30 minutes'
+            and g.device ->> 'width' = this.device ->> 'width' and g.device ->> 'height' = this.device ->> 'height'
+        order by g.created_at desc limit 1`);
+    return other && { ...other, events: await eventsOf(db, other.id) };
+}
+
 async function write(db: Database, head: Head, source: { id: string; childId: string; createdAt: string }, modelId: string, answer: Answer) {
     await db.execute(sql`
         insert into app.model_notes (child_id, head, source_id, model, model_id, state, output, happened_at)
@@ -35,11 +50,11 @@ async function write(db: Database, head: Head, source: { id: string; childId: st
 }
 
 /** Rounds of one game that this head has not read with its present files. Only families who agree to care, and no record that waits to be deleted. */
-function rounds(db: Database, head: Head, game: { key: string; version: number }, modelId: string, only: Only, limit: number, extra: SQL = sql``) {
+function rounds(db: Database, head: Head, game: { key: string; version?: number }, modelId: string, only: Only, limit: number, extra: SQL = sql``) {
     return rowsOf<Round>(db, sql`
         select g.id, g.child_id as "childId", g.level, g.seed, g.mode, g.end_reason as "endReason", g.helped, g.device, g.created_at as "createdAt", c.birth_month as "birthMonth"
         from app.game_sessions g join app.children c on c.id = g.child_id and c.delete_requested_at is null
-        where g.game_key = ${game.key} and g.game_version = ${game.version} and app.has_consent(g.child_id, 'care') ${extra}
+        where g.game_key = ${game.key} and g.game_version = coalesce(${game.version ?? null}::int, g.game_version) and app.has_consent(g.child_id, 'care') ${extra}
             and g.child_id = coalesce(${only.childId ?? null}::uuid, g.child_id)
             and not exists (select 1 from app.model_notes n where n.source_id = g.id and n.head = ${head} and n.model_id = ${modelId})
         order by g.created_at desc limit ${limit}`);
@@ -49,21 +64,26 @@ function rounds(db: Database, head: Head, game: { key: string; version: number }
 export async function scoreNew(db: Database, files: FileStore, { shelf, speech }: Scorer, only: Only = {}, limit = 200): Promise<number> {
     let written = 0;
     const ready = (head: Head) => pick(shelf, head).length > 0;
-    const each = async (head: Head, game: { key: string; version: number }, answer: (round: Round & RoundIn) => Answer, extra?: SQL) => {
+    const each = async (head: Head, game: { key: string; version?: number }, answer: (round: Round & RoundIn) => Answer | Promise<Answer>, extra?: SQL) => {
         const modelId = fingerprint(shelf, head);
         for (const round of await rounds(db, head, game, modelId, only, limit, extra)) {
-            await write(db, head, round, modelId, answer({ ...round, events: await eventsOf(db, round.id) }));
+            await write(db, head, round, modelId, await answer({ ...round, events: await eventsOf(db, round.id) }));
             written++;
         }
     };
 
     if (ready('touch')) {
-        await each('touch', bubblesLogic, round => touchAnswer(shelf, 'bubbles', round));
-        await each('touch', traceLogic, round => touchAnswer(shelf, 'trace', round));
+        await each('touch', bubblesLogic, async round => touchAnswer(shelf, 'bubbles', round, await roundBefore(db, round, traceLogic)));
+        await each('touch', traceLogic, async round => touchAnswer(shelf, 'trace', round, await roundBefore(db, round, bubblesLogic)));
     }
     if (ready('attention')) {
         await each('attention', starsLogic, round => round.helped ? { state: 'no_answer', model: '', output: { reason: 'helped' } } : attentionMeasured({ ...round, finished: round.endReason === 'finished' }));
         written += await answerAttention(db, shelf);
+    }
+    // The eye model runs in the browser, so this head needs no file here. Only rounds with looks, and only while the family allows the camera.
+    for (const key of GAZE_GAMES) {
+        await each('looking', { key }, round => lookingAnswer(key, round.events),
+            sql`and app.has_consent(g.child_id, 'camera') and exists (select 1 from app.game_events e where e.session_id = g.id and e.type = 'look')`);
     }
     if (ready('dyslexia')) {
         await each('dyslexia', lettersLogic, round => {

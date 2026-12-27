@@ -608,6 +608,37 @@ test('body points and voices reach a model only with the family’s consent to t
     assert.equal(await scoreNew(db, files, scorer, { childId: child }), 1, 'tried again later');
 });
 
+test('where the child looked is kept and read only with the family’s consent to a text that speaks of the eyes', async () => {
+    const { parentA, clinician } = people;
+    const child = await sharedChild(), at = `/children/${child}`;
+    const looks = [{ t: 0, type: 'gaze', data: { model: 'Webcam eyes test', error: 2, right: 9 } }, ...Array.from({ length: 30 }, (_, i) => ({ t: 1000 * (i + 1), type: 'look', data: { x: 0.5, y: 0.5, out: i < 12 ? 9 : 0 } }))];
+    const stars = (seed: number) => round({ gameKey: 'stars', level: 2, seed, mode: 'measure', levelReason: 'measure', events: [...looks, { t: 31_000, type: 'tap', data: {} }] });
+    const types = async (id: string) => [...new Set((await ok(parentA, 'get', `${at}/games/${id}`)).events.map((e: any) => e.type))].sort();
+    const saved = async (seed: number) => { const r = stars(seed); await ok(parentA, 'post', `${at}/games`, r); return types(r.id); };
+    const eyes = async () => (await ok(parentA, 'get', `${at}/consents`)).find((c: any) => c.purpose === 'camera')?.eyes;
+    const agree = (documentId: string, granted = true) => ok(parentA, 'post', `${at}/consents`, { purpose: 'camera', documentId, granted });
+
+    assert.deepEqual(await saved(1), ['tap'], 'no consent to the camera');
+    const texts = (await db.select().from(s.consentDocuments)).filter(d => d.purpose === 'camera' && d.locale === 'en');
+    // The earlier text spoke of body points only
+    await agree(texts.find(d => d.version === 3)!.id);
+    assert.equal(await eyes(), false);
+    assert.deepEqual(await saved(2), ['tap']);
+    await agree(texts.find(d => d.version === 4)!.id);
+    assert.equal(await eyes(), true);
+    for (const seed of [3, 4, 5]) assert.deepEqual(await saved(seed), ['gaze', 'look', 'tap']);
+
+    await scoreNew(db, files, scorer, { childId: child });
+    const { looking, attention, overall } = await notesOf(clinician, child);
+    assert.deepEqual([looking.notes.length, looking.notes[0].model, looking.advisory, looking.ready], [3, 'Webcam eyes test', true, true], 'rounds without looks get no note');
+    assert.deepEqual([looking.signal, looking.facts, looking.notes[0].output], ['some', { notes: 3, away: 3 }, { game: 'stars', seconds: 30, on: 18, elsewhere: 12, unseen: 0, error: 2 }]);
+    assert.ok(attention.remarks.includes('looking'));
+    assert.deepEqual([overall.level, overall.advisory], ['unknown', ['looking']]);
+    await agree(texts.find(d => d.version === 4)!.id, false);
+    assert.deepEqual((await notesOf(clinician, child)).looking.notes, [], 'withdrawn: the notes are closed at once');
+    assert.deepEqual(await saved(6), ['tap']);
+});
+
 test('attention speaks only once thirty rounds of ten children are there, and even then it cannot set the overall line', async () => {
     const { parentA, clinician } = people;
     const stars = (seed: number, wobble: number) => round({ gameKey: 'stars', level: 4, seed, mode: 'measure', levelReason: 'measure', device: phone, events: steadyStars(seed, 4, 380, wobble) });
@@ -658,7 +689,7 @@ test('the list of models says which run on this server, and nothing about a chil
     // No model has learned from play on this platform yet, so the app keeps to its hand-written rules
     assert.deepEqual(own, { level: [], pause: null, checker: null, tables: null });
     assert.deepEqual(heads.map((h: any) => [h.head, h.advisory, h.ready]),
-        [['speech', false, true], ['movement', false, true], ['touch', false, true], ['story', false, true], ['attention', true, true], ['dyslexia', true, true]]);
+        [['speech', false, true], ['movement', false, true], ['touch', false, true], ['story', false, true], ['attention', true, true], ['looking', true, true], ['dyslexia', true, true]]);
     assert.equal(refused, 0);
 });
 

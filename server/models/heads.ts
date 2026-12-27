@@ -1,17 +1,19 @@
 /**
- * The six heads. Each one reads one thing the app saved, a game round, a typed story or a voice recording, and writes a note
+ * The seven heads. Each one reads one thing the app saved, a game round, a typed story or a voice recording, and writes a note
  * for the child's professionals. A note is a hint for a person to check, never a diagnosis, and there is no combined score.
- * Attention and dyslexia are advisory: their accuracy is low, so they only add a remark and never decide anything.
+ * Attention, looking and dyslexia are advisory: their accuracy is low, so they only add a remark and never decide anything.
  */
 import { createHash } from 'node:crypto';
+import { lookingIn } from '../../src/portal/gaze.logic.ts';
 import { MOVES, type Move, type Pose } from '../../src/portal/games/moves.logic.ts';
 import {
     ATTENTION_NAMES, attentionMeasures, dragMeasures, DYSLEXIA_AGES, dyslexiaInputs, evenPoses, movementMeasures, storyMeasures, tapMeasures, touchDevice, type Answers, type Device, type Frame, type RoundIn
 } from './inputs.ts';
+import type { GameEvent } from '../../src/portal/games/engine.ts';
 import { ADVISORY, chances, HEADS, known, largestGap, pick, type Head, type Portable, type Raw, type Shelf } from './portable.ts';
 
 /** Raise this when a change here or in inputs.ts could alter a note, so that old notes are made again. */
-const CODE = 2;
+const CODE = 3;
 
 export type State = 'done' | 'waiting' | 'no_answer';
 export type Answer = { state: State; model: string; output: Record<string, unknown> };
@@ -26,15 +28,20 @@ export const fingerprint = (shelf: Shelf, head: Head) =>
 
 // ---------- Touch: does the hand look like an adult's? ----------
 
-export function touchAnswer(shelf: Shelf, game: 'bubbles' | 'trace', round: RoundIn): Answer {
+/** `other`: a round of the other touch game from the same sitting. Taps and drags together tell more than either alone. */
+export function touchAnswer(shelf: Shelf, game: 'bubbles' | 'trace', round: RoundIn, other?: RoundIn): Answer {
     const device = touchDevice(round.device);
     if (!device) return none('not_touch');
-    const raw = game === 'bubbles' ? tapMeasures(round) : dragMeasures(round);
-    if (!raw) return none('too_few');
-    const [model] = pick(shelf, 'touch', m => m.variant.toLowerCase().includes(device) && m.inputs.every(name => name in raw));
+    const own = game === 'bubbles' ? tapMeasures(round) : dragMeasures(round);
+    if (!own) return none('too_few');
+    const more = other && touchDevice(other.device) === device ? (game === 'bubbles' ? dragMeasures(other) : tapMeasures(other)) : null;
+    const raw = { ...more, ...own }, both = (m: Portable) => more !== null && m.inputs.some(name => name in more);
+    // A model that needs only the other round's numbers would say nothing about this one
+    const [model] = pick(shelf, 'touch', m => m.variant.toLowerCase().includes(device) && m.inputs.every(name => name in raw) && m.inputs.some(name => name in own))
+        .sort((a, b) => Number(both(b)) - Number(both(a)));
     if (!model) return none('no_model');
     const adult = chances(model, raw)[1], cut = model.cut ?? 0.5;
-    return done(model, { chance: adult, cut, flagged: adult >= cut, device, from: game === 'bubbles' ? 'taps' : 'drags' });
+    return done(model, { chance: adult, cut, flagged: adult >= cut, device, from: both(model) ? 'both' : game === 'bubbles' ? 'taps' : 'drags' });
 }
 
 // ---------- Attention (advisory): how steady were the answers, beside other children on this platform? ----------
@@ -84,6 +91,21 @@ export function attentionAnswer(shelf: Shelf, measures: Raw, ref: Reference | nu
     const score = attentionScore(model, measures, ref);
     return done(model, { score, cut: line, above: line !== null && score > line + 1e-9, measures, reference: { rounds: ref.rounds, children: ref.children } });
 }
+
+// ---------- Looking (advisory): was the child looking at the game? ----------
+
+/**
+ * The eye model runs in the browser, so the server reads only its looks, one a second. It says how long the child looked at the game,
+ * elsewhere or could not be seen, and never whether that is good or bad: no study has set a limit for children.
+ */
+export function lookingAnswer(game: string, events: GameEvent[]): Answer {
+    const looking = lookingIn(events);
+    if (!looking) return none('too_few');
+    const { model, error } = events.find(e => e.type === 'gaze')?.data ?? {};
+    return done(String(model ?? ''), { game, ...looking, error: error ?? null });
+}
+/** Looking away for this share of a round, in most of the latest rounds, is worth a remark. Set by hand. */
+const AWAY = 1 / 3;
 
 // ---------- Dyslexia (advisory): the 32 questions of Letter Detective ----------
 
@@ -210,7 +232,7 @@ export type Note = { head: Head; state: State; output: Record<string, any>; happ
 export type Signal = 'clear' | 'some' | 'none' | 'unknown';
 export type HeadSummary = { head: Head; advisory: boolean; signal: Signal; facts: Record<string, unknown>; remarks: Head[] };
 /** Which other heads an advisory head speaks to */
-const ADVISES: Partial<Record<Head, Head[]>> = { attention: ['touch', 'movement', 'dyslexia'], dyslexia: ['speech', 'story'] };
+const ADVISES: Partial<Record<Head, Head[]>> = { attention: ['touch', 'movement', 'dyslexia'], looking: ['attention', 'dyslexia'], dyslexia: ['speech', 'story'] };
 const RECENT = 10;
 
 function signalOf(head: Head, notes: Note[]): { signal: Signal; facts: Record<string, unknown> } {
@@ -237,6 +259,10 @@ function signalOf(head: Head, notes: Note[]): { signal: Signal; facts: Record<st
         const moves = recent.flatMap(n => (n.output.moves as { asked: string; seen: string | null }[]).filter(m => m.seen !== null));
         const other = moves.filter(m => m.seen !== m.asked).length;
         return { signal: moves.length >= 4 && share(other, moves.length) >= 0.5 ? 'clear' : moves.length >= 4 && share(other, moves.length) >= 0.25 ? 'some' : 'none', facts: { notes: recent.length, moves: moves.length, other } };
+    }
+    if (head === 'looking') {
+        const away = recent.filter(n => share(n.output.elsewhere + n.output.unseen, n.output.seconds) >= AWAY).length;
+        return { signal: recent.length >= 3 && share(away, recent.length) > 0.5 ? 'some' : 'none', facts: { notes: recent.length, away } };
     }
     if (head === 'attention') {
         const above = recent.filter(n => n.output.above).length;

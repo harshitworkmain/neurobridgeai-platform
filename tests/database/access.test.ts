@@ -73,7 +73,7 @@ const menu = (who: Caller, childId: string) => ({ id: randomUUID(), childId, sho
 const roundA = randomUUID();
 const soundA = randomUUID();
 const storyOf = (who: Caller, extra = {}) => ({ id: randomUUID(), childId: childA, language: 'en', body: 'Once there was an alien.', typedBy: who.accountId, ...extra });
-const noteOf = (head: 'touch' | 'speech' | 'movement', sourceId: string) => ({ childId: childA, head, sourceId, model: 'test', modelId: 'test', state: 'done' as const, output: {}, happenedAt: new Date() });
+const noteOf = (head: 'touch' | 'speech' | 'movement' | 'looking', sourceId: string) => ({ childId: childA, head, sourceId, model: 'test', modelId: 'test', state: 'done' as const, output: {}, happenedAt: new Date() });
 let targetA: string, resultA: string;
 const signOff = (who: Caller) => ({ childId: childA, resultId: resultA, verdict: 'agree' as const, reviewedBy: who.accountId });
 const idCheck = (who: Caller) => ({ childId: childA, guardianId: parentA.accountId, clinicId, document: 'passport' as const, checkedBy: who.accountId });
@@ -136,7 +136,7 @@ before(async () => {
     targetA = target.id;
     await as(parentA, tx => tx.insert(s.storyTexts).values(storyOf(parentA)));
     // Written by the server's own job, which works outside the server role
-    await db.insert(s.modelNotes).values([noteOf('touch', roundA), noteOf('speech', soundA), noteOf('movement', roundA)]);
+    await db.insert(s.modelNotes).values([noteOf('touch', roundA), noteOf('speech', soundA), noteOf('movement', roundA), noteOf('looking', roundA)]);
     await as(clinician, async tx => {
         const [goal] = await tx.insert(s.goals).values({ childId: childA, title: 'x', createdBy: clinician.accountId }).returning();
         const [activity] = await tx.insert(s.activities).values({ childId: childA, goalId: goal.id, title: 'x', timesAWeek: 1, createdBy: clinician.accountId }).returning();
@@ -359,10 +359,10 @@ test('model notes are written only by the server’s own job and read only by li
     }
     const heads = async (who: Caller) => (await as(who, tx => tx.select().from(s.modelNotes))).map(n => n.head).sort();
     assert.deepEqual(await heads(parentA), []);
-    assert.deepEqual(await heads(clinician), ['movement', 'speech', 'touch']);
+    assert.deepEqual(await heads(clinician), ['looking', 'movement', 'speech', 'touch']);
     // A note about a voice or about body points is closed as soon as the family takes back that consent
     await decide(parentA, childA, 'voice', false);
-    assert.deepEqual(await heads(clinician), ['movement', 'touch']);
+    assert.deepEqual(await heads(clinician), ['looking', 'movement', 'touch']);
     await decide(parentA, childA, 'camera', false);
     assert.deepEqual(await heads(therapist), ['touch']);
     await decide(parentA, childA, 'voice', true);

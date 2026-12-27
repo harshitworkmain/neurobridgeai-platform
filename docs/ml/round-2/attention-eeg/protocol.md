@@ -44,4 +44,7 @@ Winner: the simplest model whose gap to the highest development score has a 95% 
 
 - 121 children from one clinic and one device. A locked test of 30 children gives intervals of about 15 points either way.
 - Published work on this data often reports 95% and more by splitting windows at random, so the same child is in training and test. Those figures cannot be compared with a split by child.
+
+  > *Note, 27 December 2026: this is not true of every paper. At least two published studies keep children apart, with 82% and 93% (99% with data augmentation).*
+
 - There is no second EEG study to test on, so nothing here shows the result holds elsewhere.

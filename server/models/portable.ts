@@ -11,10 +11,10 @@ import { ageDistance, chances, type OwnModels, type Raw, type Tables } from '../
 
 export { chances, type Raw };
 
-export const HEADS = ['speech', 'movement', 'touch', 'story', 'attention', 'dyslexia'] as const;
+export const HEADS = ['speech', 'movement', 'touch', 'story', 'attention', 'looking', 'dyslexia'] as const;
 export type Head = typeof HEADS[number];
 /** Heads that are not accurate enough to stand alone. They only add a remark to the other heads and to the overall picture. */
-export const ADVISORY: readonly Head[] = ['attention', 'dyslexia'];
+export const ADVISORY: readonly Head[] = ['attention', 'looking', 'dyslexia'];
 
 const row = z.array(z.number());
 const file = z.looseObject({

@@ -2,7 +2,7 @@
  * The signed-in API. Every route runs as the caller inside `asCaller`, so the database rules decide
  * what exists for them. A child the caller may not see answers 404, exactly like one that does not exist.
  */
-import { and, desc, eq, inArray, isNotNull, isNull, ne, or, sql } from 'drizzle-orm';
+import { and, desc, eq, getTableColumns, inArray, isNotNull, isNull, ne, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { BEHAVIORAL_QUESTIONNAIRE, runFullAnalysis } from '../screening/questionnaire.js';
 import { demoQuestionsHindi } from '../screening/questionnaire.hi.ts';
@@ -13,7 +13,7 @@ import { canEmail } from '../email.ts';
 import { exchange, leave, relays, signal } from './calls.ts';
 import type { Caller, Transaction } from '../database/session.ts';
 import { summarise, type Note } from '../models/heads.ts';
-import { ADVISORY, HEADS, ownModels, pick, type Shelf } from '../models/portable.ts';
+import { ADVISORY, HEADS, ownModels, pick, type Head, type Shelf } from '../models/portable.ts';
 
 export class ApiError extends Error {
     status: number;
@@ -25,6 +25,8 @@ export class ApiError extends Error {
 
 /** The model files this server holds, and whether the speech service is switched on */
 export type Models = { shelf: Shelf; speech: boolean };
+/** The eye model runs in the browser, so the head that reads its looks needs nothing here. */
+const ready = (models: Models, head: Head) => head === 'looking' || (head === 'speech' ? models.speech : pick(models.shelf, head).length > 0);
 type Context<B> = { tx: Transaction; files: FileStore; caller: Caller; childId: string; id: string; body: B; models: Models };
 export type Route = {
     method: 'get' | 'post' | 'patch' | 'delete';
@@ -40,6 +42,15 @@ export type Route = {
 const get = (path: string, reads: string | undefined, run: Route['run']): Route => ({ method: 'get', path, reads, run });
 const send = <B extends z.ZodType>(method: 'post' | 'patch', path: string, body: B, run: (c: Context<z.infer<B>>) => Promise<unknown>, scores = false): Route =>
     ({ method, path, body, run, scores });
+
+/** Measured by the camera while a game runs: body points, and where the child looked. Never a picture. */
+const FROM_CAMERA = ['pose', 'gaze', 'look'];
+/** The first text about the camera that speaks of following the eyes */
+const EYES_TEXT = 4;
+const speaksOfEyes = sql<boolean>`${s.consentDocuments.purpose} = 'camera' and ${s.consentDocuments.version} >= ${EYES_TEXT}`;
+const cameraConsent = (tx: Transaction, childId: string) => tx.select({ granted: s.consents.granted, eyes: speaksOfEyes }).from(s.consents)
+    .innerJoin(s.consentDocuments, eq(s.consentDocuments.id, s.consents.documentId))
+    .where(and(eq(s.consents.childId, childId), eq(s.consents.purpose, 'camera'), sql`app.has_consent(${childId}, 'camera')`)).orderBy(desc(s.consents.id)).limit(1);
 
 /** A video visit opens this long before its time, and closes this long after its end. The app shows its button by the same times. */
 const CALL_EARLY = 15 * 60_000, CALL_LATE = 60 * 60_000;
@@ -234,7 +245,8 @@ export const routes: Route[] = [
     // ---------- Consent and sharing ----------
     get('/consent-documents', undefined, ({ tx }) => tx.select().from(s.consentDocuments)),
     get('/children/:childId/consents', 'consents', ({ tx, childId }) =>
-        tx.select().from(s.consents).where(eq(s.consents.childId, childId)).orderBy(desc(s.consents.id))),
+        tx.select({ ...getTableColumns(s.consents), eyes: speaksOfEyes }).from(s.consents).innerJoin(s.consentDocuments, eq(s.consentDocuments.id, s.consents.documentId))
+            .where(eq(s.consents.childId, childId)).orderBy(desc(s.consents.id))),
     send('post', '/children/:childId/consents', z.strictObject({ purpose, documentId: z.uuid(), granted: z.boolean() }),
         async ({ tx, caller, childId, body }) => {
             await tx.insert(s.consents).values({ childId, givenBy: caller.accountId, ...body });
@@ -338,9 +350,10 @@ export const routes: Route[] = [
     }),
     send('post', '/children/:childId/games', gameBody, async ({ tx, caller, childId, body }) => {
         const { events: all, ...session } = body;
-        // Body points from the camera are measurements of the child, so they are kept only with the family's consent to the camera
-        const [camera] = all.some(e => e.type === 'pose') ? rowsOf<{ ok: boolean }>(await tx.execute(sql`select app.has_consent(${childId}, 'camera') as ok`)) : [{ ok: true }];
-        const events = camera.ok ? all : all.filter(e => e.type !== 'pose');
+        // Body points and looks from the camera are measurements of the child, so they are kept only with the family's consent to the
+        // camera, and looks only if the text they agreed to spoke of the eyes
+        const [camera] = all.some(e => FROM_CAMERA.includes(e.type)) ? await cameraConsent(tx, childId) : [];
+        const events = all.filter(e => !FROM_CAMERA.includes(e.type) || (e.type === 'pose' ? camera?.granted : camera?.granted && camera.eyes));
         const added = await tx.insert(s.gameSessions).values({ ...session, childId, recordedBy: caller.accountId })
             .onConflictDoNothing().returning({ id: s.gameSessions.id });
         // Sent twice after a lost connection: the first copy is already complete
@@ -444,7 +457,7 @@ export const routes: Route[] = [
             overall,
             heads: heads.map(h => ({
                 ...h,
-                ready: h.head === 'speech' ? models.speech : pick(models.shelf, h.head).length > 0,
+                ready: ready(models, h.head),
                 models: pick(models.shelf, h.head).map(m => ({ variant: m.variant, trainedOn: m.trained_on, scores: m.scores ?? null })),
                 notes: rows.filter(r => r.head === h.head).slice(0, 20)
             }))
@@ -452,7 +465,7 @@ export const routes: Route[] = [
     }),
     // Which models this server can run. Says nothing about any child.
     get('/models', undefined, async ({ models }) => ({
-        heads: HEADS.map(head => ({ head, advisory: ADVISORY.includes(head), ready: head === 'speech' ? models.speech : pick(models.shelf, head).length > 0 })),
+        heads: HEADS.map(head => ({ head, advisory: ADVISORY.includes(head), ready: ready(models, head) })),
         refused: models.shelf.refused.length,
         // Models that learned from play on this platform. They hold only numbers and are used in the app, where the games' own rules are.
         own: ownModels(models.shelf)

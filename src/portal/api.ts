@@ -49,7 +49,7 @@ export type Child = ChildSummary & {
     diagnoses: { id: string; codeSystem: string; code: string; label: string; diagnosedOn: string | null }[];
     guardians: { accountId: string; name: string; relationship: string; checked: { at: string; clinicName: string } | null }[];
 };
-export type Consent = { id: number; purpose: Purpose; granted: boolean; givenAt: string };
+export type Consent = { id: number; purpose: Purpose; granted: boolean; givenAt: string; /** The text the family agreed to speaks of following the eyes */ eyes: boolean };
 export type ConsentDocument = { id: string; purpose: Purpose; version: number; locale: string; body: string };
 export type CareLink = { id: string; accountId: string; name: string; clinicName: string; since: string };
 export type Practitioner = { accountId: string; name: string; clinicId: string; clinicName: string; role: Role; registrationNumber: string | null };

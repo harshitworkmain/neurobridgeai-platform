@@ -38,7 +38,9 @@ export function chances(model: Numbers, raw: Raw): number[] {
 // ---------- What every round gives, whatever the game ----------
 
 /** How the touches and changes of a round are spread over time. Used to tell a child's own play from a helped round. */
-export function rhythm(events: GameEvent[]): Raw {
+export function rhythm(all: GameEvent[]): Raw {
+    // Looks come by the clock, from the camera, and are not the child's touches
+    const events = all.filter(e => e.type !== 'look' && e.type !== 'gaze');
     const gaps = events.slice(1).map((e, i) => e.t - events[i].t);
     return {
         duration_s: (events.at(-1)?.t ?? 0) / 1000, events: events.length,

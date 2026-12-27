@@ -23,7 +23,7 @@ How to use the signed-in app at `/app`. It works on a phone or a computer, in En
 |---|---|
 | Store my child's details and answers | Questions, games, plan, visits, and letting a professional in |
 | Record my child's voice | Speech practice |
-| Measure with the camera | Nothing yet |
+| Measure with the camera | Move Along, and following where your child looks in three games on a computer |
 | Use results for research | Only research. Saying no changes nothing else |
 
 ![The child's page](assets/child.png)
@@ -51,6 +51,7 @@ There are 16 short games. **Play** gets easier or harder to suit the child. **Me
 - Without internet, rounds wait on the device and are sent later.
 - **Letter Detective** is a check of 32 short questions about letters and sounds, the same for every child.
 - **Move Along** shows a move to copy. If you agree to the camera, it follows 13 points of the body while your child copies. No picture is saved or sent.
+- **Star Catcher, Letter Detective and Look Where?** can follow where your child looks, on a computer with a camera. If you agreed to the camera, tick "Follow where the child looks" before you press Start. Your child looks at nine dots and touches each one. No picture is saved or sent, only a place on the screen once a second. The games work the same without it.
 - After **Story Time**, you can type what your child said, word for word, under the round. It helps the therapist.
 
 **Calm Mode** (Account page) gives softer colours, less movement and no voice until you press the button, and moves the livelier games out of the way.
@@ -108,11 +109,12 @@ Your home page then lists your patients, with recordings waiting for review and 
 
 ### Model notes
 
-Six computer models read the games, recordings and typed stories and leave notes for you. The family does not see them.
+Seven computer models read the games, recordings and typed stories and leave notes for you. The family does not see them.
 
 - They are **hints to check, never a diagnosis**. Each one says what it learned from and where it is weak.
-- The line at the top comes from speech, movement, touch and story only. **Attention and reading are advice only**: they are not accurate enough to count, so they add a remark at most.
+- The line at the top comes from speech, movement, touch and story only. **Attention, where the child looked, and reading are advice only**: they are not accurate enough to count, so they add a remark at most.
 - A model gives no answer when it has too little to go on, and says why.
+- Where the child looked comes from the camera on a computer, when a grown-up switched it on. It learned from adults only and misses by about 6 cm, so it says roughly how long the child looked at the game and never what they read. Passing the nine dots does not prove that it works for that child. A child may look away for many good reasons.
 - You can type a story you heard at a visit under Story on that page.
 
 

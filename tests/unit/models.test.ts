@@ -59,9 +59,9 @@ test('a changed file gives a head a new fingerprint, so its notes are made again
     assert.equal(fingerprint(shelf, 'story'), fingerprint(other, 'story'));
 });
 
-test('attention and dyslexia are the advisory heads, and no other', () => {
-    assert.deepEqual([...ADVISORY].sort(), ['attention', 'dyslexia']);
-    assert.equal(HEADS.length, 6);
+test('attention, looking and dyslexia are the advisory heads, and no other', () => {
+    assert.deepEqual([...ADVISORY].sort(), ['attention', 'dyslexia', 'looking']);
+    assert.equal(HEADS.length, 7);
 });
 
 test('touch: the size of the board comes from the touches themselves', () => {
@@ -106,6 +106,15 @@ test('touch: Trace Trail counts only its two straight lines, each drawn in one g
     assert.equal(dragMeasures({ seed: 5, level: 4, events: traceRound(5, 0, 4), device: phone }), null, 'letters have no straight lines of their own');
     const answer = touchAnswer(shelf, 'trace', { seed: 5, level: 1, events: traceRound(5), device: phone });
     assert.deepEqual([answer.model, answer.output.from, answer.output.flagged], ['phone drags', 'drags', true]);
+    // With a round of Bubble Pop from the same sitting, the model for both is asked. Without one, or from another device, it is not.
+    const both = shelfOf([...fixtures(), yesNo('touch', 'phone taps and drags', { tap_miss_w: 1, drag_wobble: 1 })]);
+    const lines = { seed: 5, level: 3, events: traceRound(5, 0, 3), device: phone }, taps = { seed: 5, level: 2, events: bubbleRound(5, 2, 0.05), device: phone };
+    const together = touchAnswer(both, 'trace', lines, taps);
+    assert.deepEqual([together.output.from, together.model], ['both', 'phone taps and drags']);
+    assert.equal(touchAnswer(both, 'bubbles', taps, lines).model, 'phone taps and drags');
+    assert.deepEqual([touchAnswer(both, 'trace', lines).model, touchAnswer(both, 'trace', lines, { ...taps, device: tablet }).model], ['phone drags', 'phone drags']);
+    // Without a model for both, the round's own numbers are used, never the other round's alone
+    assert.equal(touchAnswer(shelf, 'bubbles', taps, lines).model, 'phone taps');
     // There is no made-up model for drags on a tablet
     assert.deepEqual(touchAnswer(shelf, 'trace', { seed: 5, level: 1, events: traceRound(5), device: tablet }).output, { reason: 'no_model' });
 });
@@ -307,12 +316,12 @@ test('the overall line: attention and dyslexia can only add a remark, however st
     const loud = [...times(10, () => note('attention', { above: true })), note('dyslexia', { flagged: true })];
     const alone = summarise(loud);
     assert.deepEqual(alone.overall, { level: 'unknown', first: [], advisory: ['attention', 'dyslexia'] });
-    assert.ok(alone.heads.filter(h => h.advisory).every(h => h.signal === 'some'), 'an advisory head never stands out clearly');
+    assert.ok(alone.heads.filter(h => h.advisory && h.head !== 'looking').every(h => h.signal === 'some'), 'an advisory head never stands out clearly');
     const withOthers = summarise([...loud, note('touch', { flagged: false }), note('movement', { moves: [] })]);
     assert.equal(withOthers.overall.level, 'nothing');
     assert.deepEqual(withOthers.overall.first, []);
     const remarks = Object.fromEntries(withOthers.heads.map(h => [h.head, h.remarks]));
-    assert.deepEqual(remarks, { speech: ['dyslexia'], movement: ['attention'], touch: ['attention'], story: ['dyslexia'], attention: [], dyslexia: ['attention'] });
+    assert.deepEqual(remarks, { speech: ['dyslexia'], movement: ['attention'], touch: ['attention'], story: ['dyslexia'], attention: [], looking: [], dyslexia: ['attention'] });
     // Two of three attention rounds above the line, and one dyslexia round below it
     const mixed = summarise([note('attention', { above: true }), note('attention', { above: true }), note('attention', { above: false }), note('dyslexia', { flagged: false })]);
     assert.deepEqual(mixed.overall.advisory, ['attention']);
@@ -334,7 +343,7 @@ test('the overall line: the story head reads the newest story, and movement need
 test('the trained model files load, repeat their own examples and answer', { skip: !existsSync('models/touch') && 'no trained files in models/ on this machine' }, () => {
     const real = verified(readModels('models'));
     assert.deepEqual(real.refused, []);
-    assert.deepEqual(HEADS.filter(h => h !== 'speech').map(h => pick(real, h).length), [1, 6, 7, 2, 4]);
+    assert.deepEqual(HEADS.filter(h => h !== 'speech' && h !== 'looking').map(h => pick(real, h).length), [1, 6, 7, 2, 4]);
     const chance = (v: unknown) => assert.ok(typeof v === 'number' && v > 0 && v < 1, `${v} is not a chance`);
 
     for (const device of [phone, tablet]) {
@@ -343,6 +352,9 @@ test('the trained model files load, repeat their own examples and answer', { ski
         assert.deepEqual([taps.state, drags.state], ['done', 'done']);
         assert.match(taps.model, /taps$/);
         assert.match(drags.model, /drags$/);
+        const together = touchAnswer(real, 'trace', { seed: 5, level: 3, events: traceRound(5, 0.01, 3), device }, { seed: 5, level: 2, events: bubbleRound(5, 2, 0.3), device });
+        assert.deepEqual([together.output.from, /taps and drags/.test(together.model)], ['both', true]);
+        chance(together.output.chance);
         chance(taps.output.chance);
         chance(drags.output.chance);
     }

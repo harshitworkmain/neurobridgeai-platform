@@ -21,10 +21,10 @@ node server/index.js
 npm run dev
 ```
 
-The six models are optional. Without their files the app works and the Model notes page says that the server has no model. To switch them on:
+The models are optional. Without their files the app works and the Model notes page says that the server has no model. To switch them on:
 
 - Copy the trained files into `models/` as [models/README.md](../models/README.md) says. They are not in the repository.
-- Run `npm run pose:files` once, so Move Along can follow the body. It downloads Google's pose model into `public/pose/`.
+- Run `npm run pose:files` once, so Move Along can follow the body and three other games can follow the eyes. It downloads Google's body and face models and copies our eye model into `public/`. Run it again after a new eye model.
 - For speech, start the service in [ml/speech_service](../ml/speech_service/README.md) and set `SPEECH_MODEL_URL`.
 
 Open <http://localhost:5173/app> for the signed-in app or <http://localhost:5173> for the old demo. Without the Supabase settings only the demo works.
@@ -41,7 +41,7 @@ Open <http://localhost:5173/app> for the signed-in app or <http://localhost:5173
 | `npm run docs:api` | Rewrites `docs/openapi.json` |
 | `npm run docs:pictures` | Takes the pictures in `docs/assets/` again, with invented people |
 | `npm run db:generate`, `db:migrate` | Writes a migration after a table change, applies new ones |
-| `npm run pose:files` | Fetches the body tracker for Move Along into `public/pose/` |
+| `npm run pose:files` | Fetches the body and eye trackers into `public/pose/` and `public/gaze/` |
 | `npm run research:features` | Turns a research export into rows for training. See [ml/own_data](../ml/own_data/README.md) |
 
 Set `PLAYWRIGHT_CHANNEL=msedge` to use an installed Edge. Set `PLAYWRIGHT_BROWSER_PATH` to the path of a Chromium program on a machine that brings its own. The browser has no window, gets a pretend camera and microphone, and makes no sound: `tests/support/quiet.ts` mutes it and puts a silent stand-in in place of the computer's read-aloud voice, which would otherwise speak every game's instructions out loud. Every browser test must take `test` from that file, not from `@playwright/test`. The browser tests run four at a time, because more can fill a laptop's memory. GitHub runs all but the demo tests on every push to `main`.

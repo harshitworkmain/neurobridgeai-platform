@@ -82,7 +82,7 @@ test('the FHIR file: every reference leads somewhere, and an unreviewed result s
         results: [result, { ...result, id: id(), resultId: id(), reviews: [{ id: 1, verdict: 'agree', note: '', at: result.createdAt, by: 'Dr' }] }],
         questions: [{ id: 'q1', domain: 'x', concernIf: 'no', text: { en: 'A?', hi: 'अ?' } }, { id: 'q2', domain: 'x', concernIf: 'no', text: { en: 'B?', hi: 'ब?' } }],
         measured: [{ id: id(), key: 'memory', at: result.createdAt, numbers: [['pairs', 3], ['firstTapMs', null]] }], marks: [{ id: id(), item: 'cat', createdAt: result.createdAt, mark: 'not_yet' }],
-        consents: [{ id: 2, purpose: 'care', granted: false, givenAt: result.createdAt }, { id: 1, purpose: 'care', granted: true, givenAt: result.createdAt }]
+        consents: [{ id: 2, purpose: 'care', granted: false, givenAt: result.createdAt, eyes: false }, { id: 1, purpose: 'care', granted: true, givenAt: result.createdAt, eyes: false }]
     });
     const urls = bundle.entry!.map(e => e.fullUrl!);
     assert.equal(new Set(urls).size, urls.length);

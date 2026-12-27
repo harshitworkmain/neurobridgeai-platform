@@ -43,7 +43,7 @@ The within-group score is the honest one for the app: the app knows which game i
 
 ## Data
 
-[MMASD](https://github.com/Li-Jicheng/MMASD-A-Multimodal-Dataset-for-Autism-Intervention-Analysis) (Li and others, 2023): 1,693 clips of 32 autistic children aged 5 to 12 in play therapy, as 3D body points (24 per person) that the authors made from video. Three clips had nobody who could be followed for long enough, which leaves 1,690.
+[MMASD](https://github.com/Li-Jicheng/MMASD-A-Multimodal-Dataset-for-Autism-Intervention-Analysis) (Li and others, 2023): 1,693 clips of 32 autistic children aged 5 to 12 in play therapy, as 3D body points (24 per person) that the authors made from video. Three clips had nobody who could be followed for long enough, which leaves 1,690. The paper describes 1,315 clips. We do not know why the shared files hold more.
 
 | | Children | Clips | People followed |
 |---|---|---|---|
@@ -79,7 +79,7 @@ Three groups of children did three sets of moves: robot (arm swing, body swing, 
 - **Clips marked y, n or i.** Each clip's file name ends in one of these letters. The data page does not say what they mean, so they are reported as they are.
 - **Winner.** {tie}
 - **New children.** On the locked test, the winner minus each other model (all 11 moves): {', '.join(f'{n[0].lower() + n[1:] if not n.startswith("GRU") else n} {rg(v)}' for n, v in r['locked_winner_minus'].items() if n != w and n in r['models'][:-1])}.
-- **Random split.** When clips are split at random, so that the same children are in training and test, the same model scores {leak['macro_accuracy']:.0%} ({leak['macro_accuracy_within_group']:.0%} within the group) against {D[w]['macro_accuracy']:.0%} ({D[w]['macro_accuracy_within_group']:.0%}) with children kept apart. Published scores on this data use the random split.
+- **Random split.** When clips are split at random, so that the same children are in training and test, the same model scores {leak['macro_accuracy']:.0%} ({leak['macro_accuracy_within_group']:.0%} within the group) against {D[w]['macro_accuracy']:.0%} ({D[w]['macro_accuracy_within_group']:.0%}) with children kept apart. Published work on this data uses both kinds of split. [One study](https://www.preprints.org/frontend/manuscript/e77cfe8b75c37c00f9d47ffd89d5acef/download_pub) that tried both, on 2D points and ten moves, reports 95% at random and 90% with sessions kept apart.
 - **Clip length and number of people alone** (the floor) score {D['Clip length and number of people only']['macro_accuracy']:.0%} over all moves and {D['Clip length and number of people only']['macro_accuracy_within_group']:.0%} within the group, so the models are not just reading the setting.
 - **Better than luck.** With answers shuffled within each child, {S['runs']} runs averaged {S['mean']:.0%} and reached {S['max']:.0%} at most (p = {S['p']:.2f}, the smallest possible with {S['runs']} runs). That is far above the 9% of pure guessing because the three groups look different, so a model can still tell which group's moves to guess from; it matches guessing within a group.
 

@@ -20,6 +20,8 @@ Three things about this data shape the plan:
 2. **Each clip holds the child and one or more therapists, and the files do not say who is who.** People are followed through the clip by position. Every person followed for at least 40% of the clip is scored (at most four), and the clip's answer is the average.
 3. **Published scores on this data split clips at random,** so the same children are in training and test. Here children are never shared between training and test. One check repeats the random split on purpose, to show how much it inflates the score.
 
+   > *Note, 27 December 2026: only some published scores do. Others keep sessions apart.*
+
 ## Split
 
 - Development: 24 children. Locked test: 8 children (3 robot, 3 rhythm, 2 yoga), drawn at random. Scored once.

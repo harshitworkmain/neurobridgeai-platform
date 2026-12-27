@@ -14,6 +14,8 @@ Can a child's answers in the tablet version of the game-based test tell whether 
 
 The tablet study of Rello and others (PLOS ONE 2020; Kaggle, DOI 10.34740/kaggle/dsv/1617514): 1,395 children aged 7 to 17, 148 with a diagnosis (10.6%). Same measures as the desktop study: per question the clicks, right answers, wrong answers and score, plus age, sex and two language answers.
 
+> *Note, 27 December 2026: one of the two language answers is very probably whether the child has ever failed a language subject at school.*
+
 Two things differ from the desktop study and were seen before this plan was written:
 
 - **Questions depend on age.** Nobody got question 29; about a quarter did not get questions 13, 18 to 20, 24 and 26 to 28; about two thirds did not get questions 21, 25, 31 and 32.

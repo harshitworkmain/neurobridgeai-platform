@@ -40,7 +40,13 @@ test('a family plays the two new games and types a story, and only the child’s
     await expect(admin.getByRole('listitem').filter({ hasText: 'Therapist' })).toBeVisible();
 
     // No person stands in front of the test's camera, so a made-up body waves one arm
+    // and made-up eyes look at the dot that is asked for, and later at the middle of the page. Off by a shift, which the nine dots must take out.
     await parent.addInitScript(() => {
+        window.testEyes = async () => {
+            const dot = document.querySelector('[data-dot] button')?.getBoundingClientRect();
+            const [x, y] = dot ? [dot.left + dot.width / 2, dot.top + dot.height / 2] : [innerWidth / 2, innerHeight / 2];
+            return [x / 40 - 9, y / 40 + 3];
+        };
         window.testTracker = (_video, at) => {
             const lift = 0.2 * Math.sin(at / 300);
             return {
@@ -68,7 +74,21 @@ test('a family plays the two new games and types a story, and only the child’s
     await expect(parent.getByRole('link', { name: 'Play: Letter Detective' })).toHaveCount(0);
     await parent.clock.install();
     await parent.getByRole('link', { name: 'Measure: Letter Detective' }).click();
+    // The camera can follow the eyes on a computer only, and only when a grown-up asks for it
+    const onPhone = test.info().project.name === 'phone', followEyes = parent.getByRole('checkbox', { name: 'Follow where the child looks' });
+    await expect(parent.getByRole('button', { name: 'Start' })).toBeVisible();
+    if (onPhone) await expect(followEyes).toHaveCount(0);
+    else { await expect(followEyes).not.toBeChecked(); await followEyes.check(); await accessible(parent); }
     await parent.getByRole('button', { name: 'Start' }).click();
+    if (!onPhone) {
+        await expect(parent.locator('[data-dot="0"]')).toBeVisible();
+        await accessible(parent);
+        await shot(parent, 'dots');
+        for (let n = 1; n <= 9; n++) {
+            await parent.clock.runFor(700);
+            await parent.getByRole('button', { name: `Dot ${n}`, exact: true }).click();
+        }
+    }
     for (let q = 0; q < 32; q++) {
         await expect(parent.locator(`[data-question="${q}"]`)).toBeVisible();
         if (q === 0) await accessible(parent);
@@ -134,13 +154,14 @@ test('a family plays the two new games and types a story, and only the child’s
     await expect(pro.locator('[data-head=story]')).toContainText('words. Found: Character');
     // Half of all touches were wrong. The reading model may only add a remark, never set the line at the top.
     // On a phone it says nothing, because its study never used one.
-    const onPhone = test.info().project.name === 'phone';
     await expect(pro.locator('[data-head=dyslexia]')).toHaveAttribute('data-signal', onPhone ? 'unknown' : 'some');
     await expect(pro.locator('[data-head=dyslexia]')).toContainText('Advice only');
     if (onPhone) await expect(pro.locator('[data-head=dyslexia]')).toContainText('not from phones');
     await expect(pro.locator('[data-level]')).toHaveAttribute('data-level', 'look');
     await expect(pro.locator('[data-level]')).toContainText('Copying moves');
     await expect(pro.getByText('Advice only: Reading also stood out.')).toHaveCount(onPhone ? 0 : 1);
+    if (onPhone) await expect(pro.locator('[data-head=looking]')).toContainText('No notes yet.');
+    else await expect(pro.locator('[data-head=looking]')).toContainText(/Letter Detective, \d+ seconds watched: 100% at the game/);
     await expect(pro.locator('[data-head=speech]')).toContainText('This server has no model for this yet.');
     await expect(pro.locator('[data-head=attention]')).toHaveAttribute('data-signal', 'unknown');
     await accessible(pro);

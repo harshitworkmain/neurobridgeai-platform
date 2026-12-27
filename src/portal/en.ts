@@ -272,26 +272,32 @@ export const en = {
         change: { more: 'Clearly higher than in the first Measure round', less: 'Clearly lower than in the first Measure round', same: 'About the same as in the first Measure round: within a child’s usual ups and downs' },
         maybeHelped: 'A model thinks someone may have helped'
     },
+    eyes: {
+        offer: 'Follow where the child looks', offerText: 'Uses the camera. The child first touches nine dots. No picture is saved or sent, only a place on the screen once a second.',
+        title: 'Getting the camera ready', opening: 'This can take a moment. Sit in front of the screen, with light on the face.', camera: 'We cannot use the camera. You can play without it.', tracker: 'This device cannot follow the eyes. You can play without the camera.',
+        poor: 'The camera could not follow the eyes well enough. More light on the face, or sitting straight in front of the screen, can help.',
+        dots: 'Look at the dot, then touch it', count: 'Dot {{n}} of 9', again: 'Look at the dot for a moment, then touch it again.', dot: 'Dot {{n}}', retry: 'Try the dots again', without: 'Play without the camera'
+    },
     models: {
         tab: 'Model notes', title: 'Model notes', open: 'Open the model notes', text: 'Computer models read the games, recordings and stories, and write down what they notice. This is not a diagnosis, and no specialist has checked these models. Only this child’s professionals see this page.',
         overall: 'Overall', levels: { look: 'Something stands out. Look first at: {{heads}}.', watch: 'Something small stands out in: {{heads}}.', nothing: 'Nothing stands out so far.', unknown: 'The models have nothing to go on yet.' },
         also: 'Advice only: {{heads}} also stood out. It does not change the line above.', and: ', ',
-        heads: { speech: 'Speech sounds', movement: 'Copying moves', touch: 'Touch', story: 'Story telling', attention: 'Attention', dyslexia: 'Reading' },
+        heads: { speech: 'Speech sounds', movement: 'Copying moves', touch: 'Touch', story: 'Story telling', attention: 'Attention', looking: 'Where the child looked', dyslexia: 'Reading' },
         from: {
             speech: 'From voice recordings of English words and sentences.', movement: 'From Move Along, with the camera on.', touch: 'From Bubble Pop and Trace Trail on a phone or tablet.',
-            story: 'From stories typed in English.', attention: 'From Star Catcher, beside other children on this platform at the same level.', dyslexia: 'From Letter Detective.'
+            story: 'From stories typed in English.', attention: 'From Star Catcher, beside other children on this platform at the same level.', looking: 'From Star Catcher, Letter Detective and Look Where? on a computer, when a grown-up switched the camera on.', dyslexia: 'From Letter Detective.'
         },
         limits: {
             speech: 'Trained on children and adults in China reading English sentences aloud, not on children in speech therapy. About one of four sounds it points to is really wrong. It helps a therapist choose what to listen to first, and is never a mark.', movement: 'Trained on one study of 32 children in therapy, filmed by a camera in the room. It has never been tried on this app’s camera.',
             touch: 'Learned from children of 3 to 6 years and from adults. It tells a young child’s hand from an adult’s, and says nothing about skill or about older children. From taps alone it is right about three times in four.', story: 'Trained on 413 children in the USA telling one picture story. A draft for a person to check.',
-            attention: 'On a new study it was no better than a guess, so it counts for very little.', dyslexia: 'Trained on Spanish-speaking children of 7 to 17 years playing a Spanish game, where it was right for about three children in four. The English questions here have never been tested.'
+            attention: 'On a new study it was no better than a guess, so it counts for very little.', looking: 'Learned from adults at computers, never from children. It misses by about 6 cm, and by more with glasses, so it can only separate the game from the rest of the room, never which word or letter a child reads. The nine dots before a round do not prove that it works for this child: in a test it was wrong for one adult who passed them. The limit for standing out, a third of the time in most rounds, was set by hand and never tested. Looking away can have many good reasons.', dyslexia: 'Trained on Spanish-speaking children of 7 to 17 years playing a Spanish game, where it was right for about three children in four. The English questions here have never been tested.'
         },
         advisory: 'Advice only', advisoryText: 'This model is less exact, so it never sets the overall line. It can only add a remark.', notReady: 'This server has no model for this yet.',
         signals: { clear: 'Stands out', some: 'Stands out a little', none: 'Nothing stands out', unknown: 'Nothing to go on yet' }, remark: 'The {{head}} model also noticed something, which can colour this.',
         facts: {
             touch: 'In {{flagged}} of the last {{notes}} rounds the touch looked like an adult’s hand. A grown-up may have played or helped.', speech: 'Sounds to listen to first: {{sounds}}.', speechNone: 'No sound stood out in the last {{notes}} recordings.',
             story: 'The newest story seems to miss: {{parts}}.', storyNone: 'The newest story seems to have every part.', movement: 'In {{other}} of {{moves}} moves the camera saw another move than the one asked.',
-            attention: 'In {{above}} of the last {{notes}} rounds the answers were among the least steady tenth at the same level.', dyslexiaYes: 'The newest round looked like the rounds of children with dyslexia in the study.', dyslexiaNo: 'The newest round did not look unusual.'
+            attention: 'In {{above}} of the last {{notes}} rounds the answers were among the least steady tenth at the same level.', looking: 'In {{away}} of the last {{notes}} rounds the child looked away from the game for at least a third of the time.', dyslexiaYes: 'The newest round looked like the rounds of children with dyslexia in the study.', dyslexiaNo: 'The newest round did not look unusual.'
         },
         notes: 'Latest notes', none: 'No notes yet.', trained: 'Model: {{model}}', waiting: 'Waiting until enough children have played this level',
         reasons: {
@@ -299,7 +305,7 @@ export const en = {
             too_short: 'The story is too short', no_camera: 'The camera did not follow the body', helped: 'Someone helped the child', no_service: 'The speech model is not running', age: 'The model learned only from children of 7 to 17 years', phone: 'The model learned from computers and tablets, not from phones'
         },
         lines: {
-            touch: 'Adult’s hand: {{percent}}% chance (cut-off {{cut}}%)', attention: 'Score {{percent}}% (nine in ten are at {{cut}}% or lower), beside {{rounds}} rounds of {{children}} children', dyslexia: 'Chance {{percent}}% (cut-off {{cut}}%). {{right}} right and {{wrong}} wrong touches.',
+            touch: 'Adult’s hand: {{percent}}% chance (cut-off {{cut}}%)', attention: 'Score {{percent}}% (nine in ten are at {{cut}}% or lower), beside {{rounds}} rounds of {{children}} children', looking: '{{game}}, {{seconds}} seconds watched: {{on}}% at the game, {{elsewhere}}% elsewhere, {{unseen}}% with the face turned away or hidden', dyslexia: 'Chance {{percent}}% (cut-off {{cut}}%). {{right}} right and {{wrong}} wrong touches.',
             story: '{{words}} words. Found: {{found}}. Not found: {{missing}}.', movement: '{{matched}} of {{followed}} moves seen as asked', speech: '{{flagged}} of {{sounds}} sounds to listen to. {{list}}', nothing: 'none'
         },
         parts: { Char: 'Character', Sett: 'Setting', IE: 'Problem', Plan: 'Plan', Act: 'Action', Con: 'Ending', ENP: 'Describing phrases' }, addStory: 'Add a story'

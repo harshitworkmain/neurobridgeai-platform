@@ -1,6 +1,6 @@
 # Machine learning results
 
-**Six tournaments are done in round one, five more in round two and two in round three. Since 27 December 2026 the app uses one model for each of its six heads: speech, movement, touch and story count for a child's summary, and attention and dyslexia are advice only, because their scores are low.** How they run is in [architecture.md](architecture.md#how-the-heads-run-in-the-platform). The [models that will learn from the platform's own play data](#models-from-the-platforms-own-play-data) have only been tried on made-up children. The speech test on children in therapy (PERCEPT-R) has not been run. An empty cell means not run. Add a row for every run, also the poor ones.
+**Six tournaments are done in round one, five more in round two and two in round three. Since 27 December 2026 the app uses the winners as seven heads: speech, movement, touch and story count for a child's summary, and attention, looking and dyslexia are advice only, because their scores are low.** How they run is in [architecture.md](architecture.md#how-the-heads-run-in-the-platform). The [models that will learn from the platform's own play data](#models-from-the-platforms-own-play-data) have only been tried on made-up children. The speech test on children in therapy (PERCEPT-R) has not been run. An empty cell means not run. Add a row for every run, also the poor ones.
 
 **Round one:**
 
@@ -29,7 +29,7 @@
 | Tournament | Winner | Score in development | Score on the locked test | Used in the app |
 |---|---|---|---|---|
 | [Dyslexia, games on a tablet](#dyslexia-from-games-on-a-tablet) | Logistic regression | 71% | 75% on 279 new tablet children | Yes, as advice only, on a tablet and not on a phone, for ages 7 to 17. Spanish children only |
-| [Eye tracking with an ordinary camera](#eye-tracking-with-an-ordinary-camera) | Small CNN on the eyes | 87% over 9 screen zones | 76% on 11 new people. Left, middle or right: 88% | No. Under the minimum, adults at laptops only |
+| [Eye tracking with an ordinary camera](#eye-tracking-with-an-ordinary-camera) | Small CNN on the eyes | 87% over 9 screen zones | 76% on 11 new people. Left, middle or right: 88% | Yes, as advice only: how long the child looked at the game, on a computer. Never tested on children |
 
 ## Attention, first tournament (ADHD label or not)
 
@@ -482,7 +482,7 @@ The small transformer scored highest in development. Logistic regression was too
 
 - Eight locked children, two of them doing yoga. Frog pose fell from 99% in development to 58% on them.
 - The files do not say who is the child and who is the therapist, so each answer is averaged over everyone in the clip. With only the person seen longest, the score falls from 85% to 74%.
-- Mixing the same children into training and test raises the development score from 85% to 94%. Published scores on this data use that kind of split.
+- Mixing the same children into training and test raises the development score from 85% to 94%. Some published scores on this data use that kind of split, and others keep sessions apart.
 
 **What it means for the platform**
 
@@ -592,7 +592,7 @@ Data: [Rello and others, 2020](https://doi.org/10.1371/journal.pone.0241687): Sp
 **Read these scores with care**
 
 - The winner finds 63 of 78 children with dyslexia and wrongly flags one in five of the others, so only 33% of its flags are right.
-- **The game answers alone reach 70%.** Part of the 80% comes from questions about languages, which follow how the children were recruited.
+- **The game answers alone reach 70%.** Part of the 80% comes from background answers: the child's native language, which follows how the children were recruited, and very probably whether the child has failed a language subject at school.
 - On the tablet study, close to guessing: it finds 23% of the children with dyslexia.
 - All the desktop children were looked at once before the split was made.
 
@@ -656,7 +656,7 @@ The CNN with GRU scored highest. EEGNet was too close to call in development and
 **What it means for the platform**
 
 - Nothing for the app. It must not say anything about ADHD for a child.
-- For the paper, it is a clean example: published scores of 95% and more on this data split windows at random, so the same child is in training and test. With children kept apart, every model scored 61% to 81% in development.
+- For the paper: with children kept apart, every model scored 61% to 81% in development. Published studies that also keep children apart report from 82% to 99%, so our models are not the best on this data.
 
 **For the paper**
 
@@ -741,7 +741,11 @@ Logistic regression won with 71% in development and **75% on 279 new tablet chil
 
 Run on 26 December 2026. **Read the [full report](round-3/gaze-webcam/report.md)** and the [plan written before training](round-3/gaze-webcam/protocol.md).
 
-A small network on the two eye pictures names the right one of nine screen zones 87% of the time in development and **76% on 11 new people**. Left, middle or right alone is 88% on new people. It learned from adults at laptops and desktops only, and two of the 11 new people, both with glasses, scored 12% and 47%. It cannot replace an eye tracker for reading, and it is not in the app.
+A small network on the two eye pictures names the right one of nine screen zones 87% of the time in development and **76% on 11 new people**. Left, middle or right alone is 88% on new people. It learned from adults at laptops and desktops only, and two of the 11 new people, both with glasses, scored 12% and 47%. It cannot replace an eye tracker for reading. The app uses it as advice only, to say how long a child looked at the game.
+
+**The app gives the same answers as the training code.** On 27 December 2026, 4,011 pictures of the 11 locked people went through the built app on the cloud. The points were 0.02 cm apart on average, and the app named the right zone for 76% of 187 looks. One picture took 56 ms on a machine without a graphics card.
+
+**Passing the nine dots does not prove that it works for a person.** The app asks for 7 of 9 dots. The person the model fails on (12% right) passed with 7, and one person with 76% right was turned away. The limit was not changed, because these 11 people are the locked test.
 
 ![Macro accuracy of every camera eye-tracking model, in development and on the locked test](round-3/gaze-webcam/figures/1_macro_accuracy_all_models.png)
 

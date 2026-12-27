@@ -10,13 +10,13 @@ Logistic regression wins, with a macro accuracy of 71% in development and **75% 
 
 **Adding the 3,644 desktop children did not help** (71% in development, 72% locked). The two versions of the test do not measure the same thing closely enough to pool.
 
-**Here the score does come from the games.** With game answers only, the same model scores 76% on the locked children, the same as with age, sex and language answers. On desktop the language answer carried about 10 points; on tablets 96% of children gave the same language answer, so it carries nothing.
+**Here the score does come from the games.** With game answers only, the same model scores 76% on the locked children, the same as with age, sex and language answers. On desktop the background answers carried about 10 points. On tablets they add nothing: 96% of children gave the same native-language answer.
 
 On the new children the winner finds 23 of 29 children with dyslexia (79%) and clears 71% of the others. Because 1 child in 10 has dyslexia, 24% of its "dyslexia" calls are right.
 
 ## Data
 
-The tablet study of [Rello and others, PLOS ONE 2020](https://doi.org/10.1371/journal.pone.0241687), data on Kaggle (DOI 10.34740/kaggle/dsv/1617514): 1,395 Spanish-speaking children aged 7 to 17, 148 with a diagnosis. Per question: clicks, right answers, wrong answers, score, and the shares of right and wrong clicks. Plus age, sex and two language answers. Which questions a child got depended on age: nobody got question 29, a quarter did not get eight others, and two thirds did not get four more.
+The tablet study of [Rello and others, PLOS ONE 2020](https://doi.org/10.1371/journal.pone.0241687), data on Kaggle (DOI 10.34740/kaggle/dsv/1617514): 1,395 Spanish-speaking children aged 7 to 17, 148 with a diagnosis. Per question: clicks, right answers, wrong answers, score, and the shares of right and wrong clicks. Plus age, sex, native language, and the column `Otherlang`, which is very probably whether the child has failed a language subject at school. Which questions a child got depended on age: nobody got question 29, a quarter did not get eight others, and two thirds did not get four more.
 
 | | Children | With dyslexia |
 |---|---|---|

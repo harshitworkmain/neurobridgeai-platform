@@ -65,5 +65,6 @@ models/*
 ml/speech_service/gru.safetensors
 ml/speech_service/test/
 public/pose/
+public/gaze/
 __pycache__/
 *.pyc

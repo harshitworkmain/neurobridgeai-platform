@@ -109,9 +109,11 @@ Each game in `src/portal/games/` is a pure function of a seed, a level and a lis
 
 Six trained models ("heads") read what the app saved and write notes for the child's professionals. Their files hold only numbers and live in the folder `models/`, outside the repository. `server/models/portable.ts` reads them at start and recomputes the worked examples in each file, and refuses a file whose examples come out differently. `server/models/score.ts` runs a moment after a round, recording or story is saved and again every ten minutes. Speech is the exception: its model needs Python, so the server sends the recording to the small service in `ml/speech_service/` (`SPEECH_MODEL_URL`).
 
-Speech, movement, touch and story set the one-line summary. Attention and dyslexia are advisory: `summarise` in `server/models/heads.ts` lets them add a remark and never more. Families get no model notes.
+Speech, movement, touch and story set the one-line summary. Attention, looking and dyslexia are advisory: `summarise` in `server/models/heads.ts` lets them add a remark and never more. Families get no model notes.
 
 Move Along follows the body in the browser (MediaPipe Pose, files fetched once with `npm run pose:files`) and saves 13 points ten times a second, never a picture.
+
+Star Catcher, Letter Detective and Look Where? can follow the eyes on a computer, when the family agreed to it and a grown-up ticks the box. `src/portal/gaze.ts` finds the face (MediaPipe), cuts out both eyes and asks our small network (ONNX Runtime) for a point on the screen, up to 15 times a second. Nine dots before the round correct that point for this child and this screen (`src/portal/gaze.logic.ts`). One place a second is saved as a `look` event. The server turns the looks into the note of the head "looking". The sums mirror the training code in `docs/ml/round-3/gaze-webcam/code`, and a unit test runs the network's worked examples when its file is there. A better model only has to offer the same `read`.
 
 Models that learn from the platform's own play do not exist yet. When their files do, `GET /models` hands their numbers to the app, which uses them with the games' own rules (`src/portal/games/own.ts`): to propose a level, to suggest a break, and to compare a round with earlier ones and with children of the same age. Training is a scheduled run on GitHub, see [ml/own-data.md](ml/own-data.md).
 

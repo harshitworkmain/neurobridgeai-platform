@@ -6,7 +6,7 @@
 
 EEGNet (CNN on raw EEG) wins, with a macro accuracy of 78% in development and **70% on 30 new children** (95% interval 54% to 85%, AUROC 0.73). This is under the 80% minimum. The highest model in development was CNN with GRU on raw EEG at 81% (80% on the new children). Round one, from game behaviour, reached 54% on a new study.
 
-**The 95% and more that papers report on this data do not hold when children are kept apart.** Those papers cut each recording into windows and split the windows at random, so the model is tested on children it trained on. Split by child, every model family here lands between 61% and 81% in development.
+**Split by child, every model family here lands between 61% and 81% in development.** Published scores on this data vary widely. Two studies that also keep children apart report 82% ([T-GARNet](https://www.mdpi.com/2227-7390/13/24/4026)) and 93%, or 99% with data augmentation ([ADHDeepNet, a preprint](https://arxiv.org/html/2509.08779v1)). Not every paper says how it split the data. If windows are split at random, a model is tested on children it trained on, which can raise the score. We have not measured how much on this data.
 
 On the new children the winner finds 13 of 15 children with ADHD and clears 8 of 15 without.
 
@@ -73,13 +73,13 @@ Nasrabadi and others, IEEE DataPort 2020 (DOI 10.21227/rzfh-zn36), single-file c
 | Question | Answer |
 |---|---|
 | Does the app collect the inputs? | No. The app cannot record EEG, and should not ask families to. |
-| What is it for? | The paper only: a clean example of how much a split by child lowers published EEG scores. |
+| What is it for? | The paper only: seven model families compared on one public EEG set, with children kept apart. |
 | What must it not show? | Anything about ADHD for a child. |
 | Licence limit? | IEEE DataPort open access (CC BY). |
 
 ## What this adds for the paper
 
-- A like-for-like comparison of seven model families on a public ADHD EEG set with children kept apart, against published window-split scores.
+- A like-for-like comparison of seven model families on a public ADHD EEG set with children kept apart.
 - Together with round one: neither game behaviour (54%) nor a short EEG gives an ADHD answer good enough to show a family.
 
 ## Limits

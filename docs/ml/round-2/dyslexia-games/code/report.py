@@ -26,7 +26,7 @@ open(out / 'report.md', 'w').write(f"""# Dyslexia from a game-based test (second
 
 **This is at the 80% minimum and well short of the 90% target.** No model family did better: all seven land within a few points of each other and of the published result on this data (about 80%). That points to a limit in the data, not in the models.
 
-**Part of that 80% does not come from the games.** In this study 25% of the Spanish-only children have a diagnosis but only 6% of the bilingual children, so the language answer alone separates the classes. With the game answers only, the same model scores {G['macro_accuracy']:.0%} on the new children (AUROC {G['auroc']:.2f}); with age added, {GA['macro_accuracy']:.0%}. That is the honest figure for what the games measure.
+**Part of that 80% does not come from the games.** In this study 25% of the Spanish-only children have a diagnosis but only 6% of the bilingual children, so the native-language answer already helps to separate the classes. The model also sees what is very probably a school record (`Otherlang`, see Data). With the game answers only, the same model scores {G['macro_accuracy']:.0%} on the new children (AUROC {G['auroc']:.2f}); with age added, {GA['macro_accuracy']:.0%}. That is the honest figure for what the games measure.
 
 **The model does not carry over to another device.** On {T[w]['people']:,} children from a separate tablet study the desktop model scores only {T[w]['macro_accuracy']:.0%}. A model trained on tablet children themselves reaches {TT['macro_accuracy']:.0%}, so the tablet answers can be learned, but each device needs its own model.
 
@@ -34,7 +34,7 @@ On the new children the winner finds {L[w]['true_yes']:.0f} of {L[w]['yes']} chi
 
 ## Data
 
-[Rello and others, PLOS ONE 2020](https://doi.org/10.1371/journal.pone.0241687), data on Kaggle (DOI 10.34740/kaggle/dsv/1617514): a 15-minute online test of 32 game questions in Spanish. Desktop study: 3,644 children aged 7 to 17, 392 with a professional dyslexia diagnosis. Tablet study: 1,395 other children, 148 with a diagnosis. For each question: clicks, right answers, wrong answers, score, and the shares of right and wrong clicks (worked out again, because the file's own columns are damaged). Plus age, sex, whether Spanish is the child's only native language, and a second language answer whose meaning the data page does not state.
+[Rello and others, PLOS ONE 2020](https://doi.org/10.1371/journal.pone.0241687), data on Kaggle (DOI 10.34740/kaggle/dsv/1617514): a 15-minute online test of 32 game questions in Spanish. Desktop study: 3,644 children aged 7 to 17, 392 with a professional dyslexia diagnosis. Tablet study: 1,395 other children, 148 with a diagnosis. For each question: clicks, right answers, wrong answers, score, and the shares of right and wrong clicks (worked out again, because the file's own columns are damaged). Plus age, sex, whether Spanish is the child's only native language, and a column named `Otherlang`. The data page does not explain it. It is very probably the paper's "language subject" answer: whether the child has ever failed a language subject at school.
 
 | | Children | With dyslexia |
 |---|---|---|
@@ -89,7 +89,7 @@ On the new children the winner finds {L[w]['true_yes']:.0f} of {L[w]['yes']} chi
 ## What this adds for the paper
 
 - A dyslexia screen from game answers alone, with no eye tracker, tested on new children.
-- A second negative result: about 5 to 10 points of the published accuracy come from the language and sex answers, which reflect how children were recruited, not how they read.
+- A second negative result: about 5 to 10 points of our score come from the background answers, not from the games. They probably reflect both how children were recruited and their school record.
 - A clear negative result: a model trained on desktop answers fails on tablet answers, which published work on this data did not test.
 - A like-for-like comparison of seven model families against the original paper's random forest, with honest cut-offs.
 - Evidence that deeper models do not beat simple ones on this kind of data.

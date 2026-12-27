@@ -317,7 +317,7 @@ export const speechMarks = app.table('speech_marks', {
 
 // ---------- Model notes ----------
 
-export const modelHead = app.enum('model_head', ['speech', 'movement', 'touch', 'story', 'attention', 'dyslexia']);
+export const modelHead = app.enum('model_head', ['speech', 'movement', 'touch', 'story', 'attention', 'dyslexia', 'looking']);
 export const modelState = app.enum('model_state', ['done', 'waiting', 'no_answer']);
 
 /** A story as the child told it, typed by a grown-up from a Story Time round or a voice recording. A newer text for the same round counts. */

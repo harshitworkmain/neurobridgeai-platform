@@ -112,7 +112,7 @@ erDiagram
 |---|---|
 | `care` | Storing the child's details and answers, and letting chosen professionals see them |
 | `voice` | Recording the child's voice for the therapist |
-| `camera` | Camera measurements. The signed-in app does not measure with the camera today |
+| `camera` | Camera measurements: body points in Move Along, and where the child looks in three games. Looks need version 4 of the text or later |
 | `research` | Coded results in a research export. Voices are never included |
 
 ## How long things are kept
