@@ -41,8 +41,8 @@ html.nb {
   .nb body { line-height: 1.6; }
   .nb button { border-width: 0; cursor: pointer; }
   .nb button:disabled { cursor: not-allowed; }
-  .nb h1, .nb h2, .nb h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; }
-  .nb p { text-wrap: pretty; }
+  .nb h1, .nb h2, .nb h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; overflow-wrap: anywhere; }
+  .nb p { text-wrap: pretty; overflow-wrap: break-word; }
   .nb input[type=checkbox], .nb input[type=radio] { accent-color: var(--color-primary-700); }
   .nb *:focus-visible { outline: 3px solid var(--color-primary-500); outline-offset: 3px; border-radius: 0.5rem; }
   .nb .on-dark *:focus-visible, .nb .on-dark:focus-visible { outline-color: #ffd273; }

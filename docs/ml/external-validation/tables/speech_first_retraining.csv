@@ -1,0 +1,19 @@
+model,group,speakers,sounds,wrong,auroc,auroc_low,auroc_high,macro_accuracy,macro_accuracy_low,macro_accuracy_high,macro_f1,wrong_found,right_cleared,flags_that_are_right,log_loss,cut
+as it is in the app (speechocean762 only),"12 outside speakers not used for training (2 per first language), cut-off from the 12 others",12,22209,2902,0.584,0.5343,0.6251,0.5696,0.5337,0.5982,0.5471,0.3436,0.7956,0.2017,0.9456,0.0005
+as it is in the app (speechocean762 only),"unseen outside speakers, first language Arabic",2,3721,285,0.5998,0.5362,0.6867,0.5726,0.547,0.6089,0.5298,0.3263,0.819,0.1301,0.5662,0.0005
+as it is in the app (speechocean762 only),"unseen outside speakers, first language Hindi",2,3688,496,0.4991,0.4762,0.5415,0.5146,0.4946,0.5528,0.5119,0.1956,0.8336,0.1545,1.0469,0.0005
+as it is in the app (speechocean762 only),"unseen outside speakers, first language Korean",2,3716,337,0.5471,0.5401,0.5715,0.5412,0.5315,0.5602,0.5174,0.2671,0.8153,0.1261,0.6811,0.0005
+as it is in the app (speechocean762 only),"unseen outside speakers, first language Mandarin",2,3686,471,0.5346,0.5286,0.5434,0.5447,0.5372,0.5564,0.5288,0.2909,0.7984,0.1745,0.9528,0.0005
+as it is in the app (speechocean762 only),"unseen outside speakers, first language Spanish",2,3682,407,0.5784,0.5748,0.5901,0.5473,0.5462,0.5509,0.5196,0.317,0.7777,0.1505,0.8089,0.0005
+as it is in the app (speechocean762 only),"unseen outside speakers, first language Vietnamese",2,3716,906,0.6409,0.638,0.6503,0.6076,0.6,0.6177,0.5914,0.4978,0.7174,0.3622,1.6181,0.0005
+as it is in the app (speechocean762 only),125 locked speechocean762 speakers,125,47369,1412,0.9694,0.9593,0.9761,0.9086,0.8834,0.9247,0.6831,0.8938,0.9235,0.264,0.0673,0.0108
+as it is in the app (speechocean762 only),locked speechocean762 children under 16,64,21617,401,0.9628,0.9304,0.9755,0.882,0.798,0.9221,0.6461,0.8254,0.9386,0.2027,0.0555,0.0108
+trained again with 12 outside speakers added,"12 outside speakers not used for training (2 per first language), cut-off from the 12 others",12,22209,2902,0.8659,0.8443,0.8851,0.7853,0.7645,0.8047,0.6815,0.776,0.7946,0.3622,0.2748,0.11
+trained again with 12 outside speakers added,"unseen outside speakers, first language Arabic",2,3721,285,0.8645,0.822,0.8936,0.7994,0.7576,0.8279,0.6162,0.8211,0.7776,0.2345,0.2102,0.11
+trained again with 12 outside speakers added,"unseen outside speakers, first language Hindi",2,3688,496,0.8298,0.7882,0.8589,0.7451,0.7143,0.7697,0.6518,0.7157,0.7744,0.3302,0.3112,0.11
+trained again with 12 outside speakers added,"unseen outside speakers, first language Korean",2,3716,337,0.8746,0.8704,0.8802,0.7992,0.7901,0.8067,0.6591,0.7834,0.815,0.297,0.2185,0.11
+trained again with 12 outside speakers added,"unseen outside speakers, first language Mandarin",2,3686,471,0.8542,0.8446,0.8763,0.7714,0.7508,0.8046,0.6861,0.7219,0.8208,0.3712,0.2845,0.11
+trained again with 12 outside speakers added,"unseen outside speakers, first language Spanish",2,3682,407,0.8399,0.8264,0.8541,0.7587,0.758,0.7592,0.6353,0.7469,0.7704,0.2879,0.2651,0.11
+trained again with 12 outside speakers added,"unseen outside speakers, first language Vietnamese",2,3716,906,0.9021,0.8964,0.9082,0.8225,0.8204,0.8254,0.7799,0.8333,0.8117,0.588,0.3599,0.11
+trained again with 12 outside speakers added,125 locked speechocean762 speakers,125,47369,1412,0.965,0.9534,0.972,0.8967,0.8682,0.9139,0.6757,0.8718,0.9216,0.2547,0.0667,0.0221
+trained again with 12 outside speakers added,locked speechocean762 children under 16,64,21617,401,0.9562,0.9218,0.9717,0.8593,0.7702,0.9094,0.6415,0.7781,0.9405,0.1981,0.055,0.0221

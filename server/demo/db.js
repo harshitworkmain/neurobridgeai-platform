@@ -3,9 +3,10 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const dbPath = path.join(__dirname, '../neurobridge.db');
+// The tests use their own database, so they never touch the one the demo runs on
+const dbPath = process.env.DEMO_DATABASE || path.join(__dirname, '../neurobridge.db');
 
-const db = new Database(dbPath, { verbose: console.log });
+const db = new Database(dbPath);
 db.pragma('journal_mode = WAL');
 
 // Initialize Schema
@@ -575,6 +576,9 @@ function seedGames() {
   insertMany();
   db.exec('UPDATE game_progress SET current_level = 4 WHERE current_level > 4');
 }
+
+/** A moment the way SQLite writes it. Its times are compared as text, so 'T' and 'Z' would put a time on the wrong side of a limit. */
+export const sqlTime = ms => new Date(ms).toISOString().slice(0, 19).replace('T', ' ');
 
 function seedCommunityCategories() {
   const catCount = db.prepare('SELECT count(*) as count FROM community_categories').get();

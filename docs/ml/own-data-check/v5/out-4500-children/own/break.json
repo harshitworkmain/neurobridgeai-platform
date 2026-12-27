@@ -1,0 +1,164 @@
+{
+ "format": 1,
+ "head": "own-break",
+ "variant": "all games",
+ "kind": "logistic",
+ "inputs": [
+  "age_months",
+  "last_unfinished",
+  "level",
+  "measure",
+  "own_unfinished",
+  "same_game_run",
+  "sitting_minutes",
+  "sitting_rounds",
+  "sitting_unfinished"
+ ],
+ "fill": [
+  66.0,
+  0.0,
+  2.0,
+  0.0,
+  0.125,
+  0.0,
+  4.008400959962273,
+  2.0,
+  0.0
+ ],
+ "mean": [
+  66.44414670755178,
+  0.02831569932871074,
+  2.4296343361234656,
+  0.13042717570466955,
+  0.1351709641319666,
+  0.3387570559039384,
+  4.926922741895759,
+  2.2929638940302217,
+  0.061309244270099546
+ ],
+ "scale": [
+  17.75095924093731,
+  0.16587320609509618,
+  1.1460778309889197,
+  0.33677281295020967,
+  0.06386837320013024,
+  0.6565514753947962,
+  4.405061858864952,
+  1.9840017657380407,
+  0.2681018931586159
+ ],
+ "classes": [
+  0,
+  1
+ ],
+ "coef": [
+  [
+   -0.056289905522114915,
+   0.2130834898913088,
+   0.06378163705465136,
+   0.01916418957487393,
+   0.29650952621794086,
+   -0.004344567695824319,
+   0.026280545644846196,
+   0.6467608640629522,
+   -0.02826403005801079
+  ]
+ ],
+ "intercept": [
+  -2.158591928733146
+ ],
+ "cut": 0.20966736990206894,
+ "floor": null,
+ "trained_on": "MADE-UP DATA, for testing the code only: 134481 rounds of 4500 children on this platform, export simulated-1",
+ "scores": {
+  "train_rounds": 108597,
+  "train_children": 3637,
+  "auroc_folds": 0.7056134345445944,
+  "winner": "logistic regression",
+  "used": "logistic regression",
+  "candidates": [
+   {
+    "name": "logistic regression",
+    "score": 0.7056134345445944,
+    "gap_low": 0.0,
+    "gap_high": 0.0,
+    "level_with_best": true
+   },
+   {
+    "name": "additive model",
+    "score": 0.7051704307644417,
+    "gap_low": -6.176504766801925e-05,
+    "gap_high": 0.0009362815549361859,
+    "level_with_best": true
+   },
+   {
+    "name": "boosted trees",
+    "score": 0.7042402527841711,
+    "gap_low": 0.0005447642533892572,
+    "gap_high": 0.0023052534841630393,
+    "level_with_best": false
+   }
+  ],
+  "test_rounds": 25884,
+  "test_children": 863,
+  "auroc_test": 0.7026239347926737,
+  "brier_test": 0.0992521422392157,
+  "found_test": 0.33177132146204313,
+  "false_alarms_test": 0.10130935061499802,
+  "needed_auroc_test": 0.65
+ },
+ "examples": [
+  {
+   "raw": {
+    "age_months": 66.44414670755178,
+    "last_unfinished": 0.02831569932871074,
+    "level": 2.4296343361234656,
+    "measure": 0.13042717570466955,
+    "own_unfinished": 0.1351709641319666,
+    "same_game_run": 0.3387570559039384,
+    "sitting_minutes": 4.926922741895759,
+    "sitting_rounds": 2.2929638940302217,
+    "sitting_unfinished": 0.061309244270099546
+   },
+   "proba": [
+    0.8964689350286802,
+    0.10353106497131982
+   ]
+  },
+  {
+   "raw": {
+    "age_months": 48.693187466614475,
+    "last_unfinished": 0.1941889054238069,
+    "level": 1.2835565051345459,
+    "measure": 0.4671999886548792,
+    "own_unfinished": 0.07130259093183637,
+    "same_game_run": 0.9953085312987346,
+    "sitting_minutes": 0.5218608830308069,
+    "sitting_rounds": 4.276965659768262,
+    "sitting_unfinished": -0.20679264888851634
+   },
+   "proba": [
+    0.8300449303360671,
+    0.16995506966393292
+   ]
+  },
+  {
+   "raw": {
+    "age_months": 75.31962632802043,
+    "last_unfinished": -0.05462090371883735,
+    "level": 3.0026732516179253,
+    "measure": -0.03795923077043528,
+    "own_unfinished": 0.16710515073203172,
+    "same_game_run": 0.010481318206540302,
+    "sitting_minutes": 7.1294536713282355,
+    "sitting_rounds": 1.3009630111612014,
+    "sitting_unfinished": 0.19536019084940748
+   },
+   "proba": [
+    0.920188800667263,
+    0.07981119933273693
+   ]
+  }
+ ],
+ "simulated": true
+}

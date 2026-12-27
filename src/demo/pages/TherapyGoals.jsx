@@ -58,7 +58,7 @@ const TherapyGoals = () => {
             const res = await fetch(`${API}/goals`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ ...newGoal, user_id: 1, target_value: parseFloat(newGoal.target_value) || 0 })
+                body: JSON.stringify({ ...newGoal, target_value: parseFloat(newGoal.target_value) || 0 })
             });
             if (res.ok) {
                 setShowCreateModal(false);

@@ -90,3 +90,10 @@ The winner's inputs, scaling and weights are in [model/winner.json](model/winner
 - `figures/`: each figure as png (300 dpi) and pdf
 - `code/`: scripts and package versions
 
+## Added on 27 December 2026: macro accuracy and what came after
+
+This report was written before macro accuracy (the average of the accuracy on each class) became the project's main score.
+
+- Macro accuracy, with the cut-off chosen on the development people: **54.1% on the second study (70.7% in development)**.
+- No larger public data on play behaviour exists. On 27 December the reverse direction and a pooled fit were tried and stay at guess level on the second study: `../external-validation/`. The model is in the app as advice only.
+- All models side by side, with the latest numbers: `../README.md`.

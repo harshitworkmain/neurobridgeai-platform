@@ -1,0 +1,22 @@
+model,trained_on,macro_accuracy,macro_accuracy_low,macro_accuracy_high,accuracy,macro_f1,columns_only,rows_only,error_cm,error_cm_median,error_degrees,log_loss,looks,people,auroc
+Head and face position only,webcam only (round 3),0.1639,0.1337,0.196,0.1684,0.1238,0.5022,0.3295,15.0826,14.5452,12.6294,2.0302,564,33,0.6806
+Head and face position only,GazeCapture only,0.1199,0.1111,0.1323,0.1223,0.0388,0.3452,0.3333,20.2737,20.1437,16.7001,2.8175,564,33,0.5881
+Head and face position only,both together,0.156,0.128,0.1917,0.1613,0.1101,0.4585,0.3542,16.1267,16.459,13.5102,2.1272,564,33,0.6482
+Ridge on eye and head measures,webcam only (round 3),0.6138,0.5376,0.6843,0.6135,0.6229,0.9454,0.6437,7.2438,6.2694,6.1523,1.0327,564,33,0.9409
+Ridge on eye and head measures,GazeCapture only,0.269,0.2478,0.289,0.2713,0.1417,0.7713,0.3333,15.425,14.5371,12.8858,2.2784,564,33,0.8044
+Ridge on eye and head measures,both together,0.5557,0.4844,0.6279,0.5585,0.5444,0.965,0.5715,7.6697,6.588,6.6078,1.1117,564,33,0.9357
+Gradient boosting on measures,webcam only (round 3),0.5668,0.4706,0.6519,0.5638,0.5631,0.9146,0.6139,7.6913,6.6772,6.5834,1.1499,564,33,0.9217
+Gradient boosting on measures,GazeCapture only,0.2422,0.2207,0.2637,0.2447,0.128,0.7039,0.3333,15.0649,15.3156,12.6196,2.2427,564,33,0.8307
+Gradient boosting on measures,both together,0.5719,0.4925,0.6563,0.5691,0.5653,0.9511,0.5958,7.5519,6.8933,6.4788,1.1017,564,33,0.9301
+Small CNN on the eyes,webcam only (round 3),0.7394,0.6528,0.8192,0.7376,0.7371,0.9224,0.802,5.9517,4.7761,5.1161,0.8048,564,33,0.9654
+Small CNN on the eyes,GazeCapture only,0.3066,0.2899,0.3223,0.3085,0.1631,0.8993,0.3333,13.3021,12.4577,11.0882,2.0734,564,33,0.8798
+Small CNN on the eyes,"GazeCapture, then webcam",0.7614,0.68,0.8356,0.7589,0.7554,0.9685,0.7834,5.2724,4.179,4.5424,0.702,564,33,0.9738
+Small CNN on the eyes,"GazeCapture, then webcam + GazeCapture",0.7479,0.6612,0.8235,0.7482,0.7423,0.9716,0.7669,5.3694,4.4274,4.631,0.7098,564,33,0.9737
+Wider CNN on the eyes,GazeCapture only,0.2761,0.2532,0.2963,0.2784,0.1588,0.814,0.3367,12.7577,11.8456,10.6109,1.9711,564,33,0.8734
+Wider CNN on the eyes,"GazeCapture, then webcam",0.7625,0.6873,0.8309,0.7606,0.7539,0.9685,0.7855,5.1871,4.3446,4.4421,0.6892,564,33,0.9747
+Three-stream CNN (eyes and face),webcam only (round 3),0.6723,0.5816,0.7576,0.672,0.6691,0.8666,0.7469,6.8156,5.9017,5.9125,0.9226,564,33,0.9541
+Three-stream CNN (eyes and face),GazeCapture only,0.2976,0.2774,0.3162,0.2996,0.1611,0.8726,0.3333,13.1318,12.6934,10.9306,2.044,564,33,0.8829
+Three-stream CNN (eyes and face),"GazeCapture, then webcam",0.7696,0.7074,0.8291,0.7642,0.7559,0.9528,0.8117,5.2651,4.3285,4.4868,0.6451,564,33,0.9804
+iTracker (published model),as published,0.4012,0.362,0.4444,0.406,0.3222,0.8729,0.4458,11.0189,10.1979,9.1452,1.5906,564,33,0.8974
+iTracker (published model),new last layer,0.6721,0.5857,0.7489,0.672,0.6671,0.8651,0.7903,7.4424,6.1716,6.3768,1.0006,564,33,0.9438
+Blend of two,blend,0.7634,0.6797,0.8374,0.7624,0.7658,0.9722,0.7823,5.7457,4.8387,4.924,0.7408,564,33,0.974

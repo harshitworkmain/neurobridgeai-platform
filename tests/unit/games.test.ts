@@ -1,9 +1,11 @@
 /** Plays each game with made-up touches and checks what it reports. */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { nextLevel, randomFrom, stateAt, withChance, type Game, type GameEvent } from '../../src/portal/games/engine.ts';
+import { fitting, LONGEST, MOST_EVENTS, nextLevel, randomFrom, stateAt, withChance, type Game, type GameEvent } from '../../src/portal/games/engine.ts';
 import { all, COLORS, STORIES, telling, WORDS } from '../support/games.ts';
+import { voiceFor } from '../../src/portal/games/speak.ts';
 import { poseData } from '../../src/portal/games/moves.logic.ts';
+import { MOVES_ADVISED } from '../../server/models/accuracy.ts';
 import { body, lettersPlan, lettersRound } from '../support/rounds.ts';
 
 const { memory, day, bubbles, stars, listen, look, copy, switch: switchIt, rhyme, names, trace, story, garden, mirror } = all;
@@ -245,6 +247,24 @@ test('mirror: it only counts faces tried, and moves on without judging', () => {
     assert.deepEqual(nextLevel({ level: 2, success: 1, finished: true, unscored: true }), { level: 3, levelReason: 'more' });
 });
 
+test('a round longer than the server takes is cut and counts as stopped', () => {
+    const round = (n: number, step = 1) => ({ endReason: 'finished' as const, events: Array.from({ length: n }, (_, i) => ({ t: i * step, type: 'tap', data: {} })) });
+    const full = round(MOST_EVENTS);
+    assert.equal(fitting(full), full);
+    const cut = fitting(round(MOST_EVENTS + 5));
+    assert.deepEqual([cut.events.length, cut.endReason], [MOST_EVENTS, 'stopped']);
+    const late = fitting(round(3, LONGEST * 0.6));
+    assert.deepEqual([late.events.length, late.endReason], [2, 'stopped']);
+});
+
+test('words typed for a child are only read by a voice on the device itself', () => {
+    const voices = [{ lang: 'en-US', localService: false }, { lang: 'hi-IN', localService: false }, { lang: 'en-IN', localService: true }];
+    Object.assign(globalThis, { window: { speechSynthesis: { getVoices: () => voices } } });
+    assert.deepEqual([voiceFor('en', true), voiceFor('en', false)], [voices[2], voices[2]]);
+    assert.deepEqual([voiceFor('hi', true), voiceFor('hi', false)], [undefined, voices[1]]);
+    delete (globalThis as { window?: unknown }).window;
+});
+
 test('levels move one step at a time and say why', () => {
     assert.deepEqual(nextLevel(), { level: 1, levelReason: 'first' });
     assert.deepEqual(nextLevel({ level: 2, success: 0.9, finished: true }), { level: 3, levelReason: 'easy' });
@@ -341,8 +361,15 @@ test('letters: the letters to remember can only be touched once they are hidden'
 test('moves: the move is shown first, the camera only counts while the child copies, and "again" starts the turn afresh', () => {
     const { moves } = all;
     let s = moves.start(5, 3);
-    assert.equal(s.turns.length, 4);
-    assert.ok(s.turns.every((m, i) => i === 0 || m !== s.turns[i - 1]), 'never the same move twice in a row');
+    const claps = new Set<number>();
+    for (let level = 1; level <= 5; level++) for (let seed = 0; seed < 400; seed++) {
+        const { turns } = moves.start(seed, level), counted = turns.filter(m => !MOVES_ADVISED.includes(m));
+        assert.equal(counted.length, 4, 'every round has four moves the model can read');
+        assert.ok(counted.every((m, i) => i === 0 || m !== counted[i - 1]), 'never the same move twice in a row');
+        assert.ok(turns.length <= 5, 'one clap at most');
+        claps.add(turns.length - 4);
+    }
+    assert.deepEqual([...claps].sort(), [0, 1]);
     const pose = (t: number) => at(t, 'pose', poseData(body(0.1), 0.5, 0.4, 0.2));
     // Before the move was shown nothing counts
     assert.deepEqual(moves.apply(s, pose(100)), s);

@@ -1,0 +1,324 @@
+[
+ {
+  "head": "speech",
+  "state": "done",
+  "model": "GRU over the sounds of the sentence",
+  "model_id": "9f66439b10e2",
+  "output": {
+   "cut": 0.002415623050183058,
+   "words": [
+    {
+     "word": "three",
+     "sounds": [
+      {
+       "end": 1.2,
+       "sound": "TH",
+       "start": 1.06,
+       "chance": 0.007961248978972435
+      },
+      {
+       "end": 1.3,
+       "sound": "R",
+       "start": 1.2,
+       "chance": 0.0018559603486210108
+      },
+      {
+       "end": 1.5,
+       "sound": "IY",
+       "start": 1.3,
+       "chance": 0.0004409508255776018
+      }
+     ]
+    },
+    {
+     "word": "six",
+     "sounds": [
+      {
+       "end": 1.78,
+       "sound": "S",
+       "start": 1.5,
+       "chance": 0.0003616135218180716
+      },
+      {
+       "end": 1.94,
+       "sound": "IH",
+       "start": 1.78,
+       "chance": 0.0003695277264341712
+      },
+      {
+       "end": 2.06,
+       "sound": "K",
+       "start": 1.94,
+       "chance": 0.000756189925596118
+      },
+      {
+       "end": 2.28,
+       "sound": "S",
+       "start": 2.06,
+       "chance": 0.0006469091749750078
+      }
+     ]
+    },
+    {
+     "word": "four",
+     "sounds": [
+      {
+       "end": 2.5,
+       "sound": "F",
+       "start": 2.28,
+       "chance": 0.000423428020440042
+      },
+      {
+       "end": 2.64,
+       "sound": "AO",
+       "start": 2.5,
+       "chance": 0.0016632338520139456
+      },
+      {
+       "end": 2.84,
+       "sound": "R",
+       "start": 2.64,
+       "chance": 0.0017506120493635535
+      }
+     ]
+    },
+    {
+     "word": "six",
+     "sounds": [
+      {
+       "end": 3.02,
+       "sound": "S",
+       "start": 2.84,
+       "chance": 0.00038995081558823586
+      },
+      {
+       "end": 3.2,
+       "sound": "IH",
+       "start": 3.02,
+       "chance": 0.00031660194508731365
+      },
+      {
+       "end": 3.32,
+       "sound": "K",
+       "start": 3.2,
+       "chance": 0.00030503232846967876
+      },
+      {
+       "end": 3.42,
+       "sound": "S",
+       "start": 3.32,
+       "chance": 0.00035551362088881433
+      }
+     ]
+    }
+   ],
+   "sounds": 14,
+   "flagged": [
+    {
+     "word": "three",
+     "sound": "TH",
+     "chance": 0.007961248978972435
+    }
+   ]
+  },
+  "happened_at": "2026-12-27 11:05:37.323+00",
+  "child_id": "4da54516-228e-4bfd-8e81-990c8e8fd94c"
+ },
+ {
+  "head": "movement",
+  "state": "done",
+  "model": "mp13, logistic regression on 139 measures of 13 body points",
+  "model_id": "6e62f7b4e6d5",
+  "output": {
+   "moves": [
+    {
+     "mark": "copied",
+     "seen": "squat",
+     "asked": "clap",
+     "chance": 0.0000524637165924973,
+     "seenChance": 0.692293234722217
+    },
+    {
+     "mark": "copied",
+     "seen": "squat",
+     "asked": "squat",
+     "chance": 0.6682977339319673,
+     "seenChance": 0.6682977339319673
+    },
+    {
+     "mark": "copied",
+     "seen": "squat",
+     "asked": "chest",
+     "chance": 0.021101819362962283,
+     "seenChance": 0.5718785424963079
+    },
+    {
+     "mark": "copied",
+     "seen": "squat",
+     "asked": "armSwing",
+     "chance": 0.0316400256471909,
+     "seenChance": 0.5507311710362788
+    }
+   ],
+   "matched": 1,
+   "followed": 4
+  },
+  "happened_at": "2026-12-27 11:06:28.209+00",
+  "child_id": "4da54516-228e-4bfd-8e81-990c8e8fd94c"
+ },
+ {
+  "head": "touch",
+  "state": "done",
+  "model": "phone, taps",
+  "model_id": "401ee8e5a9ae",
+  "output": {
+   "cut": 0.5535189162493144,
+   "from": "taps",
+   "chance": 0.7767733223568144,
+   "device": "phone",
+   "flagged": true
+  },
+  "happened_at": "2026-12-27 11:07:00.109+00",
+  "child_id": "4da54516-228e-4bfd-8e81-990c8e8fd94c"
+ },
+ {
+  "head": "touch",
+  "state": "done",
+  "model": "phone, drags",
+  "model_id": "401ee8e5a9ae",
+  "output": {
+   "cut": 0.42364157180723955,
+   "from": "drags",
+   "chance": 0.39919901140564906,
+   "device": "phone",
+   "flagged": false
+  },
+  "happened_at": "2026-12-27 11:07:11.631+00",
+  "child_id": "4da54516-228e-4bfd-8e81-990c8e8fd94c"
+ },
+ {
+  "head": "touch",
+  "state": "done",
+  "model": "phone, drags",
+  "model_id": "401ee8e5a9ae",
+  "output": {
+   "cut": 0.42364157180723955,
+   "from": "drags",
+   "chance": 0.3754219371314582,
+   "device": "phone",
+   "flagged": false
+  },
+  "happened_at": "2026-12-27 11:07:18.955+00",
+  "child_id": "4da54516-228e-4bfd-8e81-990c8e8fd94c"
+ },
+ {
+  "head": "story",
+  "state": "done",
+  "model": "Logistic regression",
+  "model_id": "245ca4e48950",
+  "output": {
+   "parts": {
+    "IE": {
+     "score": 2,
+     "there": true,
+     "chances": [
+      0.01894547572082893,
+      0.15050209121399696,
+      0.5646958716526231,
+      0.2658565614125509
+     ]
+    },
+    "Act": {
+     "score": 2,
+     "there": true,
+     "chances": [
+      0.024680659396125203,
+      0.1801768502661503,
+      0.636300204366165,
+      0.15884228597155953
+     ]
+    },
+    "Con": {
+     "score": 1,
+     "there": true,
+     "chances": [
+      0.46230299616414877,
+      0.18550058832698446,
+      0.20270746629856376,
+      0.14948894921030298
+     ]
+    },
+    "ENP": {
+     "score": 2,
+     "there": true,
+     "chances": [
+      0.0019985533395560015,
+      0.09137276472093993,
+      0.6712634699436338,
+      0.23536521199587015
+     ]
+    },
+    "Char": {
+     "score": 1,
+     "there": false,
+     "chances": [
+      0.007692010385786961,
+      0.965583195211361,
+      0.012282389314942386,
+      0.014442405087909659
+     ]
+    },
+    "Plan": {
+     "score": 1,
+     "there": true,
+     "chances": [
+      0.40071166131449537,
+      0.19753027497799952,
+      0.3949899568917445,
+      0.006768106815760513
+     ]
+    },
+    "Sett": {
+     "score": 1,
+     "there": true,
+     "chances": [
+      0.1454109212843708,
+      0.8216899814565901,
+      0.03090308927500713,
+      0.001996007984031936
+     ]
+    }
+   },
+   "words": 87
+  },
+  "happened_at": "2026-12-27 11:07:19.787+00",
+  "child_id": "4da54516-228e-4bfd-8e81-990c8e8fd94c"
+ },
+ {
+  "head": "attention",
+  "state": "waiting",
+  "model": "",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "measures": {
+    "errors": 0,
+    "missed": 0.2916666666666667,
+    "median_rt": 0.644,
+    "rt_variation": 0.13535215215981672
+   }
+  },
+  "happened_at": "2026-12-27 11:08:11.553+00",
+  "child_id": "4da54516-228e-4bfd-8e81-990c8e8fd94c"
+ },
+ {
+  "head": "dyslexia",
+  "state": "no_answer",
+  "model": "",
+  "model_id": "99bcec6af7ca",
+  "output": {
+   "reason": "phone"
+  },
+  "happened_at": "2026-12-27 11:07:46.055+00",
+  "child_id": "4da54516-228e-4bfd-8e81-990c8e8fd94c"
+ }
+]

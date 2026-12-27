@@ -7,6 +7,7 @@
 | [architecture.md](architecture.md) | How the parts fit together and how records are protected |
 | [data-model.md](data-model.md) | Every table, consent and export file |
 | [developer-guide.md](developer-guide.md) | Setting up, testing, adding a route, a table or a game |
+| [testing/README.md](testing/README.md) | The platform test: what was tried, the results, the bugs fixed and what is not tested |
 | [ml/architecture.md](ml/architecture.md) | The models, how they run in the app, datasets and rules |
 | [ml/own-data.md](ml/own-data.md) | The models that will learn from play on the platform itself |
 | [ml/own-data-check/README.md](ml/own-data-check/README.md) | The check of those models on made-up children |

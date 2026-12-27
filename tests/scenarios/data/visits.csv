@@ -1,0 +1,21 @@
+id,source,scenario,hours_from_now,starts_at,minutes,place,by,expect
+V01,made-up,tomorrow at the clinic,24,,30,clinic,guardian,booked
+V02,made-up,by phone in an hour,1,,15,phone,guardian,booked
+V03,made-up,at home in a year,8760,,60,home,linked professional,booked
+V04,made-up,shortest visit,24,,5,video,guardian,booked
+V05,made-up,longest visit,24,,240,video,guardian,booked
+V06,made-up,too short,24,,4,clinic,guardian,bad
+V07,made-up,too long,24,,241,clinic,guardian,bad
+V08,made-up,no length,24,,0,clinic,guardian,bad
+V09,made-up,half a minute more,24,,30.5,clinic,guardian,bad
+V10,made-up,yesterday,-24,,30,clinic,guardian,bad
+V11,made-up,one minute ago,-0.016666666666666666,,30,clinic,guardian,bad
+V12,made-up,on the moon,24,,30,moon,guardian,bad
+V13,made-up,by a professional who is not linked,24,,30,clinic,professional who is not linked,not found
+V14,made-up,by another family,24,,30,clinic,another family,not found
+V15,made-up,over midnight,23.9,,60,video,guardian,booked
+V16,made-up,29 February 2028,0,2028-02-29T10:00:00Z,30,clinic,guardian,booked
+V17,made-up,29 February 2027 does not exist,0,2027-02-29T10:00:00Z,30,clinic,guardian,bad
+V18,made-up,time with an offset,0,2028-03-01T10:00:00+05:30,30,clinic,guardian,bad
+V19,made-up,only a day,0,2028-03-01,30,clinic,guardian,bad
+V20,made-up,words,0,tomorrow-ish,30,clinic,guardian,bad

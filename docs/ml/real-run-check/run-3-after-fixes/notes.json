@@ -1,0 +1,1117 @@
+[
+ {
+  "head": "speech",
+  "state": "done",
+  "model": "GRU over the sounds of the sentence",
+  "model_id": "9f66439b10e2",
+  "output": {
+   "cut": 0.002415623050183058,
+   "words": [
+    {
+     "word": "three",
+     "sounds": [
+      {
+       "end": 1.2,
+       "sound": "TH",
+       "start": 1.06,
+       "chance": 0.007961248978972435
+      },
+      {
+       "end": 1.3,
+       "sound": "R",
+       "start": 1.2,
+       "chance": 0.0018559603486210108
+      },
+      {
+       "end": 1.5,
+       "sound": "IY",
+       "start": 1.3,
+       "chance": 0.0004409508255776018
+      }
+     ]
+    },
+    {
+     "word": "six",
+     "sounds": [
+      {
+       "end": 1.78,
+       "sound": "S",
+       "start": 1.5,
+       "chance": 0.0003616135218180716
+      },
+      {
+       "end": 1.94,
+       "sound": "IH",
+       "start": 1.78,
+       "chance": 0.0003695277264341712
+      },
+      {
+       "end": 2.06,
+       "sound": "K",
+       "start": 1.94,
+       "chance": 0.000756189925596118
+      },
+      {
+       "end": 2.28,
+       "sound": "S",
+       "start": 2.06,
+       "chance": 0.0006469091749750078
+      }
+     ]
+    },
+    {
+     "word": "four",
+     "sounds": [
+      {
+       "end": 2.5,
+       "sound": "F",
+       "start": 2.28,
+       "chance": 0.000423428020440042
+      },
+      {
+       "end": 2.64,
+       "sound": "AO",
+       "start": 2.5,
+       "chance": 0.0016632338520139456
+      },
+      {
+       "end": 2.84,
+       "sound": "R",
+       "start": 2.64,
+       "chance": 0.0017506120493635535
+      }
+     ]
+    },
+    {
+     "word": "six",
+     "sounds": [
+      {
+       "end": 3.02,
+       "sound": "S",
+       "start": 2.84,
+       "chance": 0.00038995081558823586
+      },
+      {
+       "end": 3.2,
+       "sound": "IH",
+       "start": 3.02,
+       "chance": 0.00031660194508731365
+      },
+      {
+       "end": 3.32,
+       "sound": "K",
+       "start": 3.2,
+       "chance": 0.00030503232846967876
+      },
+      {
+       "end": 3.42,
+       "sound": "S",
+       "start": 3.32,
+       "chance": 0.00035551362088881433
+      }
+     ]
+    }
+   ],
+   "sounds": 14,
+   "flagged": [
+    {
+     "word": "three",
+     "sound": "TH",
+     "chance": 0.007961248978972435
+    }
+   ]
+  },
+  "happened_at": "2026-12-27 11:05:37.323+00",
+  "child_id": "4da54516-228e-4bfd-8e81-990c8e8fd94c"
+ },
+ {
+  "head": "movement",
+  "state": "done",
+  "model": "mp13, logistic regression on 139 measures of 13 body points",
+  "model_id": "6e62f7b4e6d5",
+  "output": {
+   "moves": [
+    {
+     "mark": "copied",
+     "seen": "squat",
+     "asked": "clap",
+     "chance": 0.0000524637165924973,
+     "seenChance": 0.692293234722217
+    },
+    {
+     "mark": "copied",
+     "seen": "squat",
+     "asked": "squat",
+     "chance": 0.6682977339319673,
+     "seenChance": 0.6682977339319673
+    },
+    {
+     "mark": "copied",
+     "seen": "squat",
+     "asked": "chest",
+     "chance": 0.021101819362962283,
+     "seenChance": 0.5718785424963079
+    },
+    {
+     "mark": "copied",
+     "seen": "squat",
+     "asked": "armSwing",
+     "chance": 0.0316400256471909,
+     "seenChance": 0.5507311710362788
+    }
+   ],
+   "matched": 1,
+   "followed": 4
+  },
+  "happened_at": "2026-12-27 11:06:28.209+00",
+  "child_id": "4da54516-228e-4bfd-8e81-990c8e8fd94c"
+ },
+ {
+  "head": "touch",
+  "state": "done",
+  "model": "phone, taps",
+  "model_id": "401ee8e5a9ae",
+  "output": {
+   "cut": 0.5535189162493144,
+   "from": "taps",
+   "chance": 0.7767733223568144,
+   "device": "phone",
+   "flagged": true
+  },
+  "happened_at": "2026-12-27 11:07:00.109+00",
+  "child_id": "4da54516-228e-4bfd-8e81-990c8e8fd94c"
+ },
+ {
+  "head": "touch",
+  "state": "done",
+  "model": "phone, drags",
+  "model_id": "401ee8e5a9ae",
+  "output": {
+   "cut": 0.42364157180723955,
+   "from": "drags",
+   "chance": 0.39919901140564906,
+   "device": "phone",
+   "flagged": false
+  },
+  "happened_at": "2026-12-27 11:07:11.631+00",
+  "child_id": "4da54516-228e-4bfd-8e81-990c8e8fd94c"
+ },
+ {
+  "head": "touch",
+  "state": "done",
+  "model": "phone, drags",
+  "model_id": "401ee8e5a9ae",
+  "output": {
+   "cut": 0.42364157180723955,
+   "from": "drags",
+   "chance": 0.3754219371314582,
+   "device": "phone",
+   "flagged": false
+  },
+  "happened_at": "2026-12-27 11:07:18.955+00",
+  "child_id": "4da54516-228e-4bfd-8e81-990c8e8fd94c"
+ },
+ {
+  "head": "story",
+  "state": "done",
+  "model": "Logistic regression",
+  "model_id": "245ca4e48950",
+  "output": {
+   "parts": {
+    "IE": {
+     "score": 2,
+     "there": true,
+     "chances": [
+      0.01894547572082893,
+      0.15050209121399696,
+      0.5646958716526231,
+      0.2658565614125509
+     ]
+    },
+    "Act": {
+     "score": 2,
+     "there": true,
+     "chances": [
+      0.024680659396125203,
+      0.1801768502661503,
+      0.636300204366165,
+      0.15884228597155953
+     ]
+    },
+    "Con": {
+     "score": 1,
+     "there": true,
+     "chances": [
+      0.46230299616414877,
+      0.18550058832698446,
+      0.20270746629856376,
+      0.14948894921030298
+     ]
+    },
+    "ENP": {
+     "score": 2,
+     "there": true,
+     "chances": [
+      0.0019985533395560015,
+      0.09137276472093993,
+      0.6712634699436338,
+      0.23536521199587015
+     ]
+    },
+    "Char": {
+     "score": 1,
+     "there": false,
+     "chances": [
+      0.007692010385786961,
+      0.965583195211361,
+      0.012282389314942386,
+      0.014442405087909659
+     ]
+    },
+    "Plan": {
+     "score": 1,
+     "there": true,
+     "chances": [
+      0.40071166131449537,
+      0.19753027497799952,
+      0.3949899568917445,
+      0.006768106815760513
+     ]
+    },
+    "Sett": {
+     "score": 1,
+     "there": true,
+     "chances": [
+      0.1454109212843708,
+      0.8216899814565901,
+      0.03090308927500713,
+      0.001996007984031936
+     ]
+    }
+   },
+   "words": 87
+  },
+  "happened_at": "2026-12-27 11:07:19.787+00",
+  "child_id": "4da54516-228e-4bfd-8e81-990c8e8fd94c"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": true,
+   "score": 0.5292395572420019,
+   "measures": {
+    "errors": 0,
+    "missed": 0.2916666666666667,
+    "median_rt": 0.644,
+    "rt_variation": 0.13535215215981672
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:08:11.553+00",
+  "child_id": "4da54516-228e-4bfd-8e81-990c8e8fd94c"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.48420974251966215,
+   "measures": {
+    "errors": 0,
+    "missed": 0.20833333333333334,
+    "median_rt": 0.586,
+    "rt_variation": 0.11998185501100592
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:08:43.141+00",
+  "child_id": "e4fa195c-d9c7-4287-adb1-fa15f4a1261d"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": true,
+   "score": 0.5378343107245256,
+   "measures": {
+    "drift": 0.030314285714285703,
+    "errors": 0,
+    "lapses": 0.05,
+    "missed": 0.16666666666666666,
+    "too_fast": 0,
+    "median_rt": 0.541,
+    "slow_tail": 0.05656531397902604,
+    "rt_variation": 0.14460657615301684,
+    "trial_to_trial": 0.19066403287410386,
+    "slowing_after_error": null
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:09:08.489+00",
+  "child_id": "e4fa195c-d9c7-4287-adb1-fa15f4a1261d"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.4357236903375038,
+   "measures": {
+    "drift": -0.03202000000000001,
+    "errors": 0,
+    "lapses": 0,
+    "missed": 0,
+    "too_fast": 0,
+    "median_rt": 0.649,
+    "slow_tail": 0.04282948062803572,
+    "rt_variation": 0.17147800443050865,
+    "trial_to_trial": 0.2884743261026111,
+    "slowing_after_error": null
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:09:31.397+00",
+  "child_id": "e4fa195c-d9c7-4287-adb1-fa15f4a1261d"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.3266397239916211,
+   "measures": {
+    "drift": -0.17455999999999997,
+    "errors": 0,
+    "lapses": 0,
+    "missed": 0,
+    "too_fast": 0,
+    "median_rt": 0.8654999999999999,
+    "slow_tail": 0.06605840410758082,
+    "rt_variation": 0.140715719652442,
+    "trial_to_trial": 0.15878894170008706,
+    "slowing_after_error": null
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:10:01.415+00",
+  "child_id": "8bb0cb1c-8e80-44bc-8868-a3d9cd323da1"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.4181813460927363,
+   "measures": {
+    "drift": -0.04528458498023716,
+    "errors": 0,
+    "lapses": 0,
+    "missed": 0.08333333333333333,
+    "too_fast": 0,
+    "median_rt": 0.8145,
+    "slow_tail": 0.06147221927192996,
+    "rt_variation": 0.15359693526012516,
+    "trial_to_trial": 0.23068580749402318,
+    "slowing_after_error": null
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:10:28.797+00",
+  "child_id": "8bb0cb1c-8e80-44bc-8868-a3d9cd323da1"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.39800207393565273,
+   "measures": {
+    "drift": 0.022891304347826092,
+    "errors": 0,
+    "lapses": 0,
+    "missed": 0.041666666666666664,
+    "too_fast": 0,
+    "median_rt": 0.91,
+    "slow_tail": 0.02529700302029948,
+    "rt_variation": 0.1679316745919311,
+    "trial_to_trial": 0.23455871024539793,
+    "slowing_after_error": null
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:10:58.579+00",
+  "child_id": "8bb0cb1c-8e80-44bc-8868-a3d9cd323da1"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.4300630836749591,
+   "measures": {
+    "drift": 0.16198814229249,
+    "errors": 0,
+    "lapses": 0,
+    "missed": 0.08333333333333333,
+    "too_fast": 0,
+    "median_rt": 1.0234999999999999,
+    "slow_tail": 0.03177818566391005,
+    "rt_variation": 0.1931723089069286,
+    "trial_to_trial": 0.2638588057030549,
+    "slowing_after_error": null
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:11:39.625+00",
+  "child_id": "41d4694a-de1a-43f5-b3c7-38d22dd610bb"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.4096856169679905,
+   "measures": {
+    "drift": 0.09049350649350656,
+    "errors": 0,
+    "lapses": 0,
+    "missed": 0.125,
+    "too_fast": 0,
+    "median_rt": 1.019,
+    "slow_tail": 0.07253669433357979,
+    "rt_variation": 0.17251941255260084,
+    "trial_to_trial": 0.21118066423525786,
+    "slowing_after_error": null
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:12:17.112+00",
+  "child_id": "41d4694a-de1a-43f5-b3c7-38d22dd610bb"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.39098627268223907,
+   "measures": {
+    "drift": 0.025339920948616652,
+    "errors": 0,
+    "lapses": 0,
+    "missed": 0.08333333333333333,
+    "too_fast": 0,
+    "median_rt": 1.083,
+    "slow_tail": 0.07278943713090559,
+    "rt_variation": 0.1558444428157423,
+    "trial_to_trial": 0.24901705527978057,
+    "slowing_after_error": null
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:12:55.773+00",
+  "child_id": "41d4694a-de1a-43f5-b3c7-38d22dd610bb"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.33242602396048193,
+   "measures": {
+    "drift": -0.22196000000000007,
+    "errors": 0,
+    "lapses": 0,
+    "missed": 0,
+    "too_fast": 0,
+    "median_rt": 1.2610000000000001,
+    "slow_tail": 0.035037565246337866,
+    "rt_variation": 0.16936579924740736,
+    "trial_to_trial": 0.2400949992580984,
+    "slowing_after_error": null
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:13:39.24+00",
+  "child_id": "f90c7378-17ff-479c-9d81-e5fb35b809c7"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.339019026974578,
+   "measures": {
+    "drift": -0.09958102766798416,
+    "errors": 0,
+    "lapses": 0,
+    "missed": 0.08333333333333333,
+    "too_fast": 0,
+    "median_rt": 1.2035,
+    "slow_tail": 0.06292523223821397,
+    "rt_variation": 0.1421729228354833,
+    "trial_to_trial": 0.18212414997666979,
+    "slowing_after_error": null
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:14:17.135+00",
+  "child_id": "f90c7378-17ff-479c-9d81-e5fb35b809c7"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.3144596750131857,
+   "measures": {
+    "drift": -0.07373000000000002,
+    "errors": 0,
+    "lapses": 0,
+    "missed": 0,
+    "too_fast": 0,
+    "median_rt": 1.222,
+    "slow_tail": 0.03493442261280801,
+    "rt_variation": 0.16889569676982993,
+    "trial_to_trial": 0.1901962857464448,
+    "slowing_after_error": null
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:14:55.498+00",
+  "child_id": "f90c7378-17ff-479c-9d81-e5fb35b809c7"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.3799925934565629,
+   "measures": {
+    "drift": 0.21992207792207794,
+    "errors": 0,
+    "lapses": 0,
+    "missed": 0.125,
+    "too_fast": 0,
+    "median_rt": 1.211,
+    "slow_tail": 0.07715617413315065,
+    "rt_variation": 0.15838846539771947,
+    "trial_to_trial": 0.21434201720844864,
+    "slowing_after_error": null
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:15:40.522+00",
+  "child_id": "86dfe786-b9ae-42fe-b3c7-f959975e30c4"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.33539964131660915,
+   "measures": {
+    "drift": -0.2262077922077922,
+    "errors": 0,
+    "lapses": 0,
+    "missed": 0.125,
+    "too_fast": 0,
+    "median_rt": 1.293,
+    "slow_tail": 0.02685818938195352,
+    "rt_variation": 0.1252919364903616,
+    "trial_to_trial": 0.1545810424592924,
+    "slowing_after_error": null
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:16:22.981+00",
+  "child_id": "86dfe786-b9ae-42fe-b3c7-f959975e30c4"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.39105265005532586,
+   "measures": {
+    "drift": -0.13376623376623376,
+    "errors": 0,
+    "lapses": 0,
+    "missed": 0.125,
+    "too_fast": 0,
+    "median_rt": 1.226,
+    "slow_tail": 0.06356667075928356,
+    "rt_variation": 0.15474180953002795,
+    "trial_to_trial": 0.24088825726467547,
+    "slowing_after_error": null
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:17:07.547+00",
+  "child_id": "86dfe786-b9ae-42fe-b3c7-f959975e30c4"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.43411700801085934,
+   "measures": {
+    "errors": 0,
+    "missed": 0.25,
+    "median_rt": 1.241,
+    "rt_variation": 0.15842838406804308
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:17:57.061+00",
+  "child_id": "c028ea38-f490-4f72-84ff-ac1f6f4c9dfc"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.396693572504042,
+   "measures": {
+    "errors": 0,
+    "missed": 0.20833333333333334,
+    "median_rt": 1.238,
+    "rt_variation": 0.12128512292053856
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:18:42.778+00",
+  "child_id": "c028ea38-f490-4f72-84ff-ac1f6f4c9dfc"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.48611536213611184,
+   "measures": {
+    "errors": 0,
+    "missed": 0.4166666666666667,
+    "median_rt": 1.3465,
+    "rt_variation": 0.09635130482212549
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:19:31.023+00",
+  "child_id": "c028ea38-f490-4f72-84ff-ac1f6f4c9dfc"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.44991700863087075,
+   "measures": {
+    "errors": 0,
+    "missed": 0.375,
+    "median_rt": 1.392,
+    "rt_variation": 0.08015511048961127
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:20:25.792+00",
+  "child_id": "0b652c71-3de2-4221-b09b-1d400fc6dd20"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.46609979889736985,
+   "measures": {
+    "errors": 0,
+    "missed": 0.375,
+    "median_rt": 1.383,
+    "rt_variation": 0.11582145171618378
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:21:16.167+00",
+  "child_id": "0b652c71-3de2-4221-b09b-1d400fc6dd20"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.44715106262169285,
+   "measures": {
+    "errors": 0,
+    "missed": 0.3333333333333333,
+    "median_rt": 1.339,
+    "rt_variation": 0.11140103999667107
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:22:04.735+00",
+  "child_id": "0b652c71-3de2-4221-b09b-1d400fc6dd20"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.4232584687666975,
+   "measures": {
+    "errors": 0,
+    "missed": 0.2916666666666667,
+    "median_rt": 1.29,
+    "rt_variation": 0.09301553621029532
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:22:55.938+00",
+  "child_id": "d5e3d6e4-c31a-497a-ab16-4e4c52f5510a"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": true,
+   "score": 0.5698863025663621,
+   "measures": {
+    "errors": 0,
+    "missed": 0.5833333333333334,
+    "median_rt": 1.428,
+    "rt_variation": 0.10189469434908491
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:23:43.014+00",
+  "child_id": "d5e3d6e4-c31a-497a-ab16-4e4c52f5510a"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.5190062036203673,
+   "measures": {
+    "errors": 0,
+    "missed": 0.4583333333333333,
+    "median_rt": 1.375,
+    "rt_variation": 0.12842675013407856
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:24:30.697+00",
+  "child_id": "d5e3d6e4-c31a-497a-ab16-4e4c52f5510a"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.35220004270268895,
+   "measures": {
+    "drift": -0.05289723320158105,
+    "errors": 0,
+    "lapses": 0,
+    "missed": 0.08333333333333333,
+    "too_fast": 0,
+    "median_rt": 1.2215,
+    "slow_tail": 0.09635905919120351,
+    "rt_variation": 0.1558987366874342,
+    "trial_to_trial": 0.21563967899957115,
+    "slowing_after_error": null
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:25:25.277+00",
+  "child_id": "8c47a221-1faa-465b-88dc-58f41bcd7cc0"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.3192292736306893,
+   "measures": {
+    "drift": 0.04012648221343874,
+    "errors": 0,
+    "lapses": 0,
+    "missed": 0.08333333333333333,
+    "too_fast": 0,
+    "median_rt": 1.3105,
+    "slow_tail": 0.026174959970848576,
+    "rt_variation": 0.12478583162384196,
+    "trial_to_trial": 0.16661170460011168,
+    "slowing_after_error": null
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:26:16.51+00",
+  "child_id": "8c47a221-1faa-465b-88dc-58f41bcd7cc0"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.4387286679755415,
+   "measures": {
+    "errors": 0,
+    "missed": 0.2916666666666667,
+    "median_rt": 1.262,
+    "rt_variation": 0.12125297834581532
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:27:09.057+00",
+  "child_id": "8c47a221-1faa-465b-88dc-58f41bcd7cc0"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.47235717111317643,
+   "measures": {
+    "errors": 0,
+    "missed": 0.3333333333333333,
+    "median_rt": 1.281,
+    "rt_variation": 0.1526207185747412
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:28:06.526+00",
+  "child_id": "4f087648-132e-4ce8-8f47-b34f5448b2ac"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.5190062036203673,
+   "above": false,
+   "score": 0.4302803519531268,
+   "measures": {
+    "errors": 0,
+    "missed": 0.3333333333333333,
+    "median_rt": 1.474,
+    "rt_variation": 0.11475436204434862
+   },
+   "reference": {
+    "rounds": 30,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:29:00.37+00",
+  "child_id": "4f087648-132e-4ce8-8f47-b34f5448b2ac"
+ },
+ {
+  "head": "attention",
+  "state": "done",
+  "model": "one load, 10 inputs (low and high load trials of a run pooled)",
+  "model_id": "bc5b6275445f",
+  "output": {
+   "cut": 0.51972027512007,
+   "above": false,
+   "score": 0.39104506617538365,
+   "measures": {
+    "errors": 0,
+    "missed": 0.20833333333333334,
+    "median_rt": 1.285,
+    "rt_variation": 0.12087434251242045
+   },
+   "reference": {
+    "rounds": 31,
+    "children": 11
+   }
+  },
+  "happened_at": "2026-12-27 11:29:52.434+00",
+  "child_id": "4f087648-132e-4ce8-8f47-b34f5448b2ac"
+ },
+ {
+  "head": "dyslexia",
+  "state": "no_answer",
+  "model": "",
+  "model_id": "99bcec6af7ca",
+  "output": {
+   "reason": "phone"
+  },
+  "happened_at": "2026-12-27 11:07:46.055+00",
+  "child_id": "4da54516-228e-4bfd-8e81-990c8e8fd94c"
+ }
+]

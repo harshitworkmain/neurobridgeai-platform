@@ -10,10 +10,12 @@ import * as s from '../database/schema.ts';
 import { DAYS_BEFORE_DELETION } from '../database/cleanup.ts';
 import type { FileStore } from '../files.ts';
 import { canEmail } from '../email.ts';
+import { LONGEST, MOST_EVENTS } from '../../src/portal/games/engine.ts';
 import { exchange, leave, relays, signal } from './calls.ts';
 import type { Caller, Transaction } from '../database/session.ts';
 import { summarise, type Note } from '../models/heads.ts';
-import { ADVISORY, HEADS, ownModels, pick, type Head, type Shelf } from '../models/portable.ts';
+import { ADVISORY } from '../models/accuracy.ts';
+import { HEADS, ownModels, pick, type Head, type Shelf } from '../models/portable.ts';
 
 export class ApiError extends Error {
     status: number;
@@ -99,9 +101,9 @@ const gameBody = z.strictObject({
         width: z.number(), height: z.number(), pixelRatio: z.number(), touch: z.boolean(), language: z.string().max(10), frameMs: z.number().nullable(), calm: z.boolean().optional()
     }),
     events: z.array(z.strictObject({
-        t: z.int().min(0).max(3_600_000), type: z.string().max(20),
+        t: z.int().min(0).max(LONGEST), type: z.string().max(20),
         data: z.record(z.string().max(20), z.union([z.number(), z.string().max(60), z.boolean(), z.null()]))
-    })).max(3000).refine(list => list.every((e, i) => i === 0 || e.t >= list[i - 1].t), 'must be in order')
+    })).max(MOST_EVENTS).refine(list => list.every((e, i) => i === 0 || e.t >= list[i - 1].t), 'must be in order')
 });
 
 const menuBody = z.strictObject({
@@ -175,7 +177,8 @@ export const routes: Route[] = [
         .from(s.children).innerJoin(s.childIdentities, eq(s.childIdentities.childId, s.children.id))
         .where(isNull(s.children.archivedAt))),
     send('post', '/children', z.strictObject({
-        name, birthDate: z.iso.date().refine(d => d <= new Date().toISOString().slice(0, 10), 'must not be in the future'),
+        name, // A day ahead, because the family's day can start before the server's. The form has the same first day.
+        birthDate: z.iso.date().refine(d => d >= '2000-01-01' && d <= new Date(Date.now() + 86_400_000).toISOString().slice(0, 10), 'must be a child\'s, and not in the future'),
         homeLanguages: z.array(z.string().regex(/^[a-z]{2,3}$/)).max(10), relationship: z.string().trim().min(1).max(50)
     }), async ({ tx, body }) => {
         const languages = sql.param(body.homeLanguages, { mapToDriverValue: (v: string[]) => `{${v.join(',')}}` });

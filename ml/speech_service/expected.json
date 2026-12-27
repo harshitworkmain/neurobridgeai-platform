@@ -11,21 +11,21 @@
       "sound": "TH",
       "start": 0.64,
       "end": 0.78,
-      "chance_wrong": 0.012156788259744644,
+      "chance_wrong": 0.02070613019168377,
       "wrong_by_experts": 1
      },
      {
       "sound": "R",
       "start": 0.78,
       "end": 0.88,
-      "chance_wrong": 0.002007036469876766,
+      "chance_wrong": 0.0018432475626468658,
       "wrong_by_experts": 0
      },
      {
       "sound": "IY",
       "start": 0.88,
       "end": 1.1,
-      "chance_wrong": 0.0005530682392418385,
+      "chance_wrong": 0.0007097228080965579,
       "wrong_by_experts": 0
      }
     ]
@@ -37,28 +37,28 @@
       "sound": "S",
       "start": 1.1,
       "end": 1.38,
-      "chance_wrong": 0.00039266073144972324,
+      "chance_wrong": 0.00042876775842159986,
       "wrong_by_experts": 0
      },
      {
       "sound": "IH",
       "start": 1.38,
       "end": 1.52,
-      "chance_wrong": 0.00038200875860638916,
+      "chance_wrong": 0.0005445010610856116,
       "wrong_by_experts": 0
      },
      {
       "sound": "K",
       "start": 1.52,
       "end": 1.64,
-      "chance_wrong": 0.0005370259750634432,
+      "chance_wrong": 0.000534184044227004,
       "wrong_by_experts": 0
      },
      {
       "sound": "S",
       "start": 1.64,
       "end": 1.88,
-      "chance_wrong": 0.0006311580073088408,
+      "chance_wrong": 0.000534987892024219,
       "wrong_by_experts": 0
      }
     ]
@@ -70,14 +70,14 @@
       "sound": "F",
       "start": 1.88,
       "end": 2.08,
-      "chance_wrong": 0.0003979621978942305,
+      "chance_wrong": 0.0004652721108868718,
       "wrong_by_experts": 0
      },
      {
       "sound": "AO",
       "start": 2.08,
       "end": 2.34,
-      "chance_wrong": 0.0011616037227213383,
+      "chance_wrong": 0.0006657844060100615,
       "wrong_by_experts": 0
      }
     ]
@@ -89,28 +89,28 @@
       "sound": "S",
       "start": 2.34,
       "end": 2.62,
-      "chance_wrong": 0.0004190480103716254,
+      "chance_wrong": 0.0005279309116303921,
       "wrong_by_experts": 0
      },
      {
       "sound": "IH",
       "start": 2.62,
       "end": 2.78,
-      "chance_wrong": 0.00030076864641159773,
+      "chance_wrong": 0.000698823481798172,
       "wrong_by_experts": 0
      },
      {
       "sound": "K",
       "start": 2.78,
       "end": 2.9,
-      "chance_wrong": 0.00029381783679127693,
+      "chance_wrong": 0.0005669296951964498,
       "wrong_by_experts": 0
      },
      {
       "sound": "S",
       "start": 2.9,
       "end": 3.0,
-      "chance_wrong": 0.0003664940013550222,
+      "chance_wrong": 0.0006328224553726614,
       "wrong_by_experts": 0
      }
     ]
@@ -129,14 +129,14 @@
       "sound": "IH",
       "start": 0.54,
       "end": 0.66,
-      "chance_wrong": 0.0003558215103112161,
+      "chance_wrong": 0.001113167149014771,
       "wrong_by_experts": 0
      },
      {
       "sound": "T",
       "start": 0.66,
       "end": 0.74,
-      "chance_wrong": 0.00028052058769389987,
+      "chance_wrong": 0.0009338745730929077,
       "wrong_by_experts": 0
      }
     ]
@@ -148,21 +148,21 @@
       "sound": "W",
       "start": 0.74,
       "end": 0.8,
-      "chance_wrong": 0.00024864680017344654,
+      "chance_wrong": 0.0004990502493456006,
       "wrong_by_experts": 0
      },
      {
       "sound": "AH",
       "start": 0.8,
       "end": 0.86,
-      "chance_wrong": 0.0002464165445417166,
+      "chance_wrong": 0.0006292140460573137,
       "wrong_by_experts": 0
      },
      {
       "sound": "Z",
       "start": 0.86,
       "end": 0.94,
-      "chance_wrong": 0.0002424307313049212,
+      "chance_wrong": 0.0009898467687889934,
       "wrong_by_experts": 0
      }
     ]
@@ -174,21 +174,21 @@
       "sound": "G",
       "start": 0.94,
       "end": 1.04,
-      "chance_wrong": 0.0002429877786198631,
+      "chance_wrong": 0.0005753354053013027,
       "wrong_by_experts": 0
      },
      {
       "sound": "UH",
       "start": 1.04,
       "end": 1.12,
-      "chance_wrong": 0.0004406858060974628,
+      "chance_wrong": 0.0008761514909565449,
       "wrong_by_experts": 0
      },
      {
       "sound": "D",
       "start": 1.12,
       "end": 1.22,
-      "chance_wrong": 0.00028026895597577095,
+      "chance_wrong": 0.0006095966091379523,
       "wrong_by_experts": 0
      }
     ]
@@ -200,21 +200,21 @@
       "sound": "F",
       "start": 1.22,
       "end": 1.28,
-      "chance_wrong": 0.00027840930852107704,
+      "chance_wrong": 0.00046211143489927053,
       "wrong_by_experts": 0
      },
      {
       "sound": "AO",
       "start": 1.28,
       "end": 1.36,
-      "chance_wrong": 0.00048502502613700926,
+      "chance_wrong": 0.0006395989912562072,
       "wrong_by_experts": 0
      },
      {
       "sound": "R",
       "start": 1.36,
       "end": 1.44,
-      "chance_wrong": 0.00037000415613874793,
+      "chance_wrong": 0.0012334305793046951,
       "wrong_by_experts": 0
      }
     ]
@@ -226,14 +226,14 @@
       "sound": "M",
       "start": 1.44,
       "end": 1.5,
-      "chance_wrong": 0.0002821721718646586,
+      "chance_wrong": 0.00044083024840801954,
       "wrong_by_experts": 0
      },
      {
       "sound": "IY",
       "start": 1.5,
       "end": 1.58,
-      "chance_wrong": 0.0003559906908776611,
+      "chance_wrong": 0.0005583147285506129,
       "wrong_by_experts": 0
      }
     ]
@@ -252,14 +252,14 @@
       "sound": "M",
       "start": 0.46,
       "end": 0.56,
-      "chance_wrong": 0.000374319264665246,
+      "chance_wrong": 0.0011117663234472275,
       "wrong_by_experts": 0
      },
      {
       "sound": "AY",
       "start": 0.56,
       "end": 0.66,
-      "chance_wrong": 0.00042499860865063965,
+      "chance_wrong": 0.00146041763946414,
       "wrong_by_experts": 0
      }
     ]
@@ -271,21 +271,21 @@
       "sound": "S",
       "start": 0.66,
       "end": 0.8,
-      "chance_wrong": 0.00042007252341136336,
+      "chance_wrong": 0.0016395035199820995,
       "wrong_by_experts": 0
      },
      {
       "sound": "AH",
       "start": 0.8,
       "end": 0.98,
-      "chance_wrong": 0.003087108489125967,
+      "chance_wrong": 0.007830683141946793,
       "wrong_by_experts": 1
      },
      {
       "sound": "NG",
       "start": 0.98,
       "end": 1.18,
-      "chance_wrong": 0.0012132099363952875,
+      "chance_wrong": 0.01265583373606205,
       "wrong_by_experts": 1
      }
     ]
@@ -297,14 +297,14 @@
       "sound": "M",
       "start": 1.18,
       "end": 1.28,
-      "chance_wrong": 0.00031690526520833373,
+      "chance_wrong": 0.0011641902383416891,
       "wrong_by_experts": 0
      },
      {
       "sound": "AY",
       "start": 1.28,
       "end": 1.38,
-      "chance_wrong": 0.00045333433081395924,
+      "chance_wrong": 0.0013497837353497744,
       "wrong_by_experts": 0
      }
     ]
@@ -316,21 +316,21 @@
       "sound": "S",
       "start": 1.38,
       "end": 1.54,
-      "chance_wrong": 0.00039667467353865504,
+      "chance_wrong": 0.0014547775499522686,
       "wrong_by_experts": 0
      },
      {
       "sound": "AH",
       "start": 1.54,
       "end": 1.7,
-      "chance_wrong": 0.002832640428096056,
+      "chance_wrong": 0.005040034651756287,
       "wrong_by_experts": 1
      },
      {
       "sound": "NG",
       "start": 1.7,
       "end": 2.02,
-      "chance_wrong": 0.001703009009361267,
+      "chance_wrong": 0.006930422503501177,
       "wrong_by_experts": 1
      }
     ]
@@ -342,21 +342,21 @@
       "sound": "AE",
       "start": 2.02,
       "end": 2.34,
-      "chance_wrong": 0.0003235213225707412,
+      "chance_wrong": 0.001125661889091134,
       "wrong_by_experts": 0
      },
      {
       "sound": "N",
       "start": 2.34,
       "end": 2.46,
-      "chance_wrong": 0.0005639002192765474,
+      "chance_wrong": 0.001173811499029398,
       "wrong_by_experts": 0
      },
      {
       "sound": "D",
       "start": 2.46,
       "end": 2.66,
-      "chance_wrong": 0.0016596829518675804,
+      "chance_wrong": 0.0024401256814599037,
       "wrong_by_experts": 0
      }
     ]
@@ -368,14 +368,14 @@
       "sound": "AO",
       "start": 2.66,
       "end": 2.84,
-      "chance_wrong": 0.0028679894749075174,
+      "chance_wrong": 0.002980561926960945,
       "wrong_by_experts": 0
      },
      {
       "sound": "L",
       "start": 2.84,
       "end": 2.9,
-      "chance_wrong": 0.009197553619742393,
+      "chance_wrong": 0.008548207581043243,
       "wrong_by_experts": 0
      }
     ]
@@ -387,21 +387,21 @@
       "sound": "DH",
       "start": 2.9,
       "end": 2.98,
-      "chance_wrong": 0.001353152678348124,
+      "chance_wrong": 0.006900839041918516,
       "wrong_by_experts": 0
      },
      {
       "sound": "AE",
       "start": 2.98,
       "end": 3.14,
-      "chance_wrong": 0.006309750955551863,
+      "chance_wrong": 0.00872730277478695,
       "wrong_by_experts": 0
      },
      {
       "sound": "T",
       "start": 3.14,
       "end": 3.32,
-      "chance_wrong": 0.001309629064053297,
+      "chance_wrong": 0.0037060235626995564,
       "wrong_by_experts": 0
      }
     ]

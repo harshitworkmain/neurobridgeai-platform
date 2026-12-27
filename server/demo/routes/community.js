@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { requireClinician } from '../access.js';
+import { isClinician, requireClinician } from '../access.js';
 import {
     getCategories,
     getPosts,
@@ -85,7 +85,7 @@ router.get('/community/posts/:id', (req, res) => {
         if (isNaN(postId)) return res.status(400).json({ error: 'Invalid post ID' });
 
         const userId = getUserId(req);
-        const post = getPost(postId, userId);
+        const post = getPost(postId, userId, isClinician(req));
         if (!post) return res.status(404).json({ error: 'Post not found' });
 
         res.json({ success: true, post, disclaimer: MEDICAL_DISCLAIMER });
@@ -125,8 +125,9 @@ router.patch('/community/posts/:id', (req, res) => {
         if (isNaN(postId)) return res.status(400).json({ error: 'Invalid post ID' });
 
         const userId = getUserId(req);
-        const result = updatePost(postId, userId, req.body);
-        res.json(result);
+        const words = {};
+        for (const part of ['title', 'content']) if (typeof req.body?.[part] === 'string') words[part] = profanityFilter.clean(req.body[part]);
+        res.json(updatePost(postId, userId, words));
     } catch (error) {
         res.status(400).json({ error: error.message });
     }

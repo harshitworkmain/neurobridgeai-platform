@@ -1,0 +1,145 @@
+{
+ "format": 1,
+ "head": "own-level",
+ "variant": "bubbles",
+ "kind": "ability",
+ "difficulty": [
+  -2.0495716793846883,
+  -0.9915212992513105,
+  0.0,
+  0.9999906776688524,
+  1.9473588066214436
+ ],
+ "line": [
+  -2.461345750698661,
+  0.04458352944403305
+ ],
+ "within": 0.8293226751484695,
+ "between": 1.2054357010809338,
+ "trained_on": "MADE-UP DATA, for testing the code only: 134481 rounds of 4500 children on this platform, export simulated-1",
+ "scores": {
+  "winner": "ability and difficulty on one scale",
+  "used": "ability and difficulty on one scale",
+  "candidates": [
+   {
+    "name": "ability and difficulty on one scale",
+    "score": 0.5837919134216761,
+    "gap_low": 0.0,
+    "gap_high": 0.0,
+    "level_with_best": true
+   },
+   {
+    "name": "three bands, logistic regression",
+    "score": 0.5555125530053174,
+    "gap_low": 0.010991504116017323,
+    "gap_high": 0.04507927023557608,
+    "level_with_best": false
+   },
+   {
+    "name": "three bands, boosted trees",
+    "score": 0.567121441129892,
+    "gap_low": 0.001686231432982588,
+    "gap_high": 0.03359471482675035,
+    "level_with_best": false
+   }
+  ],
+  "train_rounds": 18966,
+  "train_children": 3426,
+  "test_rounds": 4392,
+  "test_children": 802,
+  "right_with_rule": 0.5498051950841291,
+  "right_with_model": 0.5884601158919985,
+  "rounds_that_tell_them_apart": 42,
+  "needed_rounds_that_tell_them_apart": 30,
+  "gain_low": 0.0027156796908790653,
+  "gain_high": 0.0778634071499349
+ },
+ "examples": [
+  {
+   "history": [
+    [
+     3,
+     0.7
+    ]
+   ],
+   "ageMonths": 55.20751231210748,
+   "level": 3,
+   "chance": 0.5271490628392603
+  },
+  {
+   "history": [
+    [
+     1,
+     0.95
+    ],
+    [
+     2,
+     0.9
+    ],
+    [
+     3,
+     0.4
+    ]
+   ],
+   "ageMonths": 55.20751231210748,
+   "level": 2,
+   "chance": 0.5299770913670823
+  },
+  {
+   "history": [
+    [
+     5,
+     1.0
+    ],
+    [
+     5,
+     1.0
+    ],
+    [
+     5,
+     1.0
+    ],
+    [
+     5,
+     1.0
+    ],
+    [
+     5,
+     1.0
+    ],
+    [
+     5,
+     1.0
+    ],
+    [
+     5,
+     1.0
+    ],
+    [
+     5,
+     1.0
+    ],
+    [
+     5,
+     1.0
+    ],
+    [
+     5,
+     1.0
+    ],
+    [
+     5,
+     1.0
+    ],
+    [
+     5,
+     1.0
+    ]
+   ],
+   "ageMonths": 55.20751231210748,
+   "level": 4,
+   "chance": 0.002081463041832345
+  }
+ ],
+ "simulated": true
+}

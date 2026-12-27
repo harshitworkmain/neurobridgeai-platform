@@ -1,0 +1,28 @@
+[WebServer] Models ready: attention/one load, 10 inputs (low and high load trials of a run pooled) | attention/two loads, 16 inputs (the round-one winner refitted the same way) | dyslexia/desktop games and age | dyslexia/desktop games only | dyslexia/tablet all answers (logistic regression without the missing-question markers) | dyslexia/tablet games and age (logistic regression without the missing-question markers) | dyslexia/tablet games only (logistic regression without the missing-question markers) | movement/mp13, logistic regression on 139 measures of 13 body points | story/Action (Act) | story/Character (Char) | story/Ending (Con) | story/Describing phrases (ENP) | story/Problem (IE) | story/Plan (Plan) | story/Setting (Sett) | touch/phone, drags | touch/phone, taps and drags | touch/phone, taps | touch/tablet, drags | touch/tablet, taps and drags | touch/tablet, taps
+
+Running 1 test using 1 worker
+
+[real] speech recorded
+[real] moves asked: Clap your hands | Squat down | Open your arms wide | Swing your arms; poses saved per turn: 60, 64, 64, 64
+[real] bubbles: 22 taps
+[real] trace done: Measure
+[real] trace done: Play
+[real] story saved
+[real] letters: 134 right touches, 2 wrong
+[real] stars: one round of this child
+[real] stars: child 1 of 10 done
+[real] stars: child 2 of 10 done
+[real] stars: child 3 of 10 done
+[real] stars: child 4 of 10 done
+[real] stars: child 5 of 10 done
+[real] stars: child 6 of 10 done
+[real] stars: child 7 of 10 done
+[real] stars: child 8 of 10 done
+[real] stars: child 9 of 10 done
+[real] stars: child 10 of 10 done
+[real] score job wrote {"written":2}
+  ✓  1 [phone] › tests/portal/real.spec.ts:50:1 › one family uses every head with real input, and the professional reads the notes (24.7m)
+
+  Slow test file: [phone] › tests/portal/real.spec.ts (24.7m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 passed (25.0m)

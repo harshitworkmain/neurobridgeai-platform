@@ -19,7 +19,9 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 app.use(cors());
-app.use(express.json({ limit: '10mb' }));
+// The signed-in API reads its own requests, with its own limit, and never writes a request it cannot read to the log
+const demoJson = express.json({ limit: '10mb' });
+app.use((req, res, next) => req.path.startsWith('/api/v2/') ? next() : demoJson(req, res, next));
 // One page of the demo asks for up to 10 things, so 100 left quick visitors with empty pages
 app.use(rateLimit({ windowMs: 60000, max: 300, skip: req => req.path.startsWith('/api/v2/'), standardHeaders: true, legacyHeaders: false, message: { error: true, message: 'Too many requests, please slow down.' } }));
 

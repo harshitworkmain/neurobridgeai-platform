@@ -117,3 +117,11 @@ This is the best candidate for the first model in the app. The therapist's own m
 - [DATA_LICENSE.txt](DATA_LICENSE.txt): credit to the dataset's authors, which must stay with these files
 
 The file with all the trained models (`models.joblib`) is not in this repository: opening that kind of file runs code, and the scripts can make it again.
+
+## Added on 27 December 2026: macro accuracy and what came after
+
+This report was written before macro accuracy (the average of the accuracy on each class) became the project's main score.
+
+- Macro accuracy, with the cut-off chosen on the development people: **84.6% on 125 new speakers (85.1% in development; children under 16: 83.2%)**.
+- Round two (`../round-2/speech-in-context/`) replaced this model: 90.9% on the same new speakers. Its test on a dataset from another source is in `../external-validation/`.
+- All models side by side, with the latest numbers: `../README.md`.

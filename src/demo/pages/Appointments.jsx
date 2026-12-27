@@ -24,6 +24,7 @@ const Appointments = () => {
         notes: ''
     });
     const [notesData, setNotesData] = useState({ content: '', follow_up_actions: '' });
+    const [formError, setFormError] = useState('');
     const [saving, setSaving] = useState(false);
     const [sessionNotes, setSessionNotes] = useState([]);
     const [viewMode, setViewMode] = useState('list'); // 'list' | 'calendar'
@@ -64,17 +65,21 @@ const Appointments = () => {
 
     const createAppointment = async (e) => {
         e.preventDefault();
+        setFormError('');
         setSaving(true);
         try {
             const res = await fetch(`${API}/appointments`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(formData)
+                // The form gives the time without a time zone, so send the exact moment
+                body: JSON.stringify({ ...formData, scheduled_at: new Date(formData.scheduled_at).toISOString() })
             });
             if (res.ok) {
                 setShowCreateModal(false);
                 setFormData({ patient_id: 1, clinician_id: 1, scheduled_at: '', duration_minutes: 30, type: 'consultation', notes: '' });
                 await loadAppointments();
+            } else {
+                setFormError('Please choose a date and time to come.');
             }
         } catch (e) {
             console.error('Create error:', e);
@@ -126,7 +131,8 @@ const Appointments = () => {
             scheduled: 'bg-blue-100 text-blue-700',
             in_progress: 'bg-amber-100 text-amber-700',
             completed: 'bg-emerald-100 text-emerald-700',
-            cancelled: 'bg-red-100 text-red-700'
+            cancelled: 'bg-red-100 text-red-700',
+            missed: 'bg-amber-100 text-amber-800'
         };
         return (
             <span className={`text-xs px-2.5 py-1 rounded-full font-semibold uppercase tracking-wide ${styles[status] || 'bg-slate-100 text-slate-600'}`}>
@@ -281,7 +287,8 @@ const Appointments = () => {
                     scheduled: 'bg-blue-100 border-blue-300 text-blue-800',
                     in_progress: 'bg-amber-100 border-amber-300 text-amber-800',
                     completed: 'bg-emerald-100 border-emerald-300 text-emerald-800',
-                    cancelled: 'bg-red-50 border-red-200 text-red-400 line-through'
+                    cancelled: 'bg-red-50 border-red-200 text-red-400 line-through',
+                    missed: 'bg-amber-50 border-amber-300 text-amber-800'
                 };
 
                 return (
@@ -557,6 +564,7 @@ const Appointments = () => {
                                     placeholder="Any notes for the clinician..."
                                 />
                             </div>
+                            {formError && <p role="alert" className="text-sm text-red-700">{formError}</p>}
                             <button
                                 type="submit"
                                 disabled={saving || !formData.scheduled_at}

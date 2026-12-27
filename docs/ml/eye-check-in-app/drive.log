@@ -1,0 +1,21 @@
+policy: default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font
+patched: true
+open: {"open":true,"testEyes":false,"runOnPrototype":true} in 1665 ms
+0 of 4011 pictures; 12 console lines
+400 of 4011 pictures; 12 console lines
+800 of 4011 pictures; 12 console lines
+1200 of 4011 pictures; 12 console lines
+1600 of 4011 pictures; 12 console lines
+2000 of 4011 pictures; 12 console lines
+2400 of 4011 pictures; 12 console lines
+2800 of 4011 pictures; 12 console lines
+3200 of 4011 pictures; 12 console lines
+3600 of 4011 pictures; 12 console lines
+4000 of 4011 pictures; 12 console lines
+done 4011 no face: 0 ms median: 56.2
+error: Failed to load resource: the server responded with a status of 404 (Not Found)
+warning: W1227 11:39:58.830000 1922656 face_landmarker_graph.cc:180] Sets FaceBlendshapesGraph acceleration to xnnpack by default.
+log: I1227 11:39:58.944000 1922656 gl_context.cc:386] GL version: 3.0 (OpenGL ES 3.0 (WebGL 2.0 (OpenGL ES 3.0 Chromium))), renderer: WebKit WebGL
+warning: W1227 11:39:58.948000 1922656 gl_context.cc:1072] OpenGL error checking is disabled
+log: Graph successfully started running.
+error: INFO: Created TensorFlow Lite XNNPACK delegate for CPU.

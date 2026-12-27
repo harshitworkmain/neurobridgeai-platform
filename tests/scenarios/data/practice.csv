@@ -1,0 +1,12 @@
+id,source,scenario,times_a_week,days,expect,expect_this_week
+P01,made-up,three of three this week,3,0 -1 -2,saved,3
+P02,made-up,once of seven,7,0,saved,1
+P03,made-up,more than asked,1,0 -1 -2 -3,saved,4
+P04,made-up,twice on one day,14,0 0,saved,2
+P05,made-up,"twenty-one a week, once done",21,0,saved,1
+P06,made-up,six days back counts,1,-6,saved,1
+P07,made-up,"a week back is saved, but belongs to last week",1,-7,saved,0
+P08,made-up,eight days back is too late,1,-8,refused,0
+P09,made-up,"tomorrow, for a family whose day starts earlier",1,1,saved,1
+P10,made-up,in two days,1,2,refused,0
+P11,made-up,a year back,1,-365,refused,0

@@ -5,7 +5,7 @@ import jwt from 'jsonwebtoken';
 import db from './db.js';
 import { initSocketServer } from './socketManager.js';
 import { initScheduler } from './scheduler.js';
-import { clinicianLogin, clinicianLoginLimiter, ownRecordOrClinician, requireClinician } from './access.js';
+import { clinicianLogin, clinicianLoginLimiter, isClinician, ownRecordOrClinician, requireClinician } from './access.js';
 import teleconsultRoutes from './routes/teleconsult.js';
 import gameRoutes from './routes/games.js';
 import communityRoutes from './routes/community.js';
@@ -89,7 +89,8 @@ export function addDemo(app) {
     app.post('/api/auth/register', (req, res) => {
         try {
             const { name, email, password, age_string } = req.body;
-            if (!name || !password) return res.status(400).json({ error: 'Name and password required' });
+            if (!name || typeof password !== 'string' || !password) return res.status(400).json({ error: 'Name and password required' });
+            if (email && db.prepare('SELECT id FROM users WHERE parent_email = ?').get(email)) return res.status(409).json({ error: 'This email already has an account' });
 
             const hash = bcrypt.hashSync(password, 8);
 
@@ -107,6 +108,7 @@ export function addDemo(app) {
         try {
             const { email, password } = req.body;
             // Looking up by email or name for now (demo flexibility)
+            if (typeof email !== 'string' || typeof password !== 'string') return res.status(400).json({ error: 'Email and password required' });
             const user = db.prepare('SELECT * FROM users WHERE parent_email = ? OR name = ?').get(email, email);
 
             if (!user || !user.password_hash || !bcrypt.compareSync(password, user.password_hash)) {
@@ -405,7 +407,11 @@ export function addDemo(app) {
     app.post('/api/consent', (req, res) => {
         try {
             const { user_id, consent_type, consent_given } = req.body;
-            const actualUserId = user_id || getUserId(req);
+            const actualUserId = getUserId(req);
+            // Only the family itself can agree to something, so a clinician cannot do it either
+            if (isClinician(req) || (user_id != null && String(user_id) !== String(actualUserId))) {
+                return res.status(403).json({ error: 'Only the family can give or withdraw consent' });
+            }
 
             const stmt = db.prepare(`
             INSERT INTO consent_audit (user_id, consent_type, consent_given, ip_address, user_agent)
@@ -462,7 +468,10 @@ export function addDemo(app) {
 
     app.post('/api/therapy-progress', (req, res) => {
         try {
-            const { date, completedTasks, totalTasks, domains } = req.body;
+            const { date, completedTasks, totalTasks } = req.body;
+            if (!(Number.isInteger(totalTasks) && totalTasks > 0 && Number.isInteger(completedTasks) && completedTasks >= 0 && completedTasks <= totalTasks)) {
+                return res.status(400).json({ error: 'completedTasks must be a whole number from 0 to totalTasks' });
+            }
             console.log('Therapy Progress:', { date, completedTasks, totalTasks });
             // In a full implementation, we would save this to a 'therapy_logs' table
             // For now, logging and success is sufficient for the MVP requirements
@@ -882,9 +891,9 @@ export function addDemo(app) {
 
     // POST /api/v1/email/weekly-report — Send weekly report for current user
     app.post('/api/v1/email/weekly-report', async (req, res) => {
+        if (!req.user?.id) return res.status(401).json({ error: 'Please sign in first.' });
         try {
-            const userId = (req.user && req.user.id) ? req.user.id : 1;
-            const result = await sendWeeklyReport(userId);
+            const result = await sendWeeklyReport(req.user.id);
             res.json({ success: true, ...result });
         } catch (error) {
             res.status(500).json({ error: error.message });

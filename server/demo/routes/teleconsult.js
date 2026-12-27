@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { ownRecordOrClinician, requireClinician } from '../access.js';
+import { isClinician, ownRecordOrClinician, recordFor, requireClinician } from '../access.js';
 import { getIceServers } from '../../config.js';
 import {
     createAppointment,
@@ -9,13 +9,18 @@ import {
     saveSessionNotes,
     getPatientSessionNotes,
     generateRoomToken,
-    checkMissedAppointments
+    checkMissedAppointments,
+    takesPart
 } from '../engines/teleconsultEngine.js';
 
 const router = Router();
 router.param('userId', ownRecordOrClinician);
 router.param('patientId', ownRecordOrClinician);
 router.use('/appointments/clinician', requireClinician);
+router.post('/teleconsult/check-missed', requireClinician);
+
+const REFUSED = { error: 'You cannot change another family\'s record' };
+const mayChange = (req, appointmentId) => isClinician(req) || takesPart(appointmentId, recordFor(req));
 
 // ============================================
 // APPOINTMENT ROUTES
@@ -25,6 +30,8 @@ router.use('/appointments/clinician', requireClinician);
 router.post('/appointments', (req, res) => {
     try {
         const { patient_id, clinician_id, scheduled_at, duration_minutes, type, notes } = req.body;
+        // The demo has no separate clinician accounts, so a family plays both parts of its own visits
+        if (recordFor(req, patient_id) === null || recordFor(req, clinician_id) === null) return res.status(403).json(REFUSED);
         const result = createAppointment({ patient_id, clinician_id, scheduled_at, duration_minutes, type, notes });
         res.json({ success: true, ...result });
     } catch (error) {
@@ -64,6 +71,7 @@ router.patch('/appointments/:id/status', (req, res) => {
         const appointmentId = parseInt(req.params.id);
         if (isNaN(appointmentId)) return res.status(400).json({ error: 'Invalid appointment ID' });
 
+        if (!mayChange(req, appointmentId)) return res.status(404).json({ error: 'Appointment not found' });
         const { status } = req.body;
         const result = updateAppointmentStatus(appointmentId, status);
         res.json(result);
@@ -80,6 +88,7 @@ router.patch('/appointments/:id/status', (req, res) => {
 router.post('/session-notes', (req, res) => {
     try {
         const { appointment_id, clinician_id, patient_id, content, follow_up_actions, linked_screening_id } = req.body;
+        if (!mayChange(req, appointment_id)) return res.status(403).json(REFUSED);
         const result = saveSessionNotes({ appointment_id, clinician_id, patient_id, content, follow_up_actions, linked_screening_id });
         res.json(result);
     } catch (error) {

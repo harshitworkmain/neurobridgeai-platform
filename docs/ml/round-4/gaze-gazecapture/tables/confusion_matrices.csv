@@ -1,0 +1,73 @@
+part,dataset,true_zone,called top left,called top middle,called top right,called middle left,called middle middle,called middle right,called bottom left,called bottom middle,called bottom right
+development,mpiifacegaze,top left,2026,183,4,700,68,1,31,6,0
+development,mpiifacegaze,top middle,167,2013,226,58,523,64,5,10,5
+development,mpiifacegaze,top right,0,145,2378,1,59,528,0,2,11
+development,mpiifacegaze,middle left,387,33,1,1979,185,1,497,44,3
+development,mpiifacegaze,middle middle,25,362,39,160,1935,199,37,336,42
+development,mpiifacegaze,middle right,5,29,474,1,169,2025,1,45,307
+development,mpiifacegaze,bottom left,14,10,0,635,112,0,2075,211,3
+development,mpiifacegaze,bottom middle,2,10,0,43,701,83,205,1903,140
+development,mpiifacegaze,bottom right,0,10,13,0,118,975,0,238,1782
+development,webgazer,top left,59,3,0,1,0,0,0,0,0
+development,webgazer,top middle,4,56,2,0,2,0,0,0,0
+development,webgazer,top right,1,5,52,0,0,4,0,0,0
+development,webgazer,middle left,4,0,0,58,1,0,4,0,0
+development,webgazer,middle middle,0,4,0,2,54,3,0,1,2
+development,webgazer,middle right,0,0,2,0,4,48,0,1,8
+development,webgazer,bottom left,0,0,0,0,0,0,64,2,0
+development,webgazer,bottom middle,0,0,0,0,0,0,2,57,4
+development,webgazer,bottom right,0,0,0,0,0,1,0,4,45
+development,"gazecapture, phones",top left,232,117,10,99,76,23,66,48,15
+development,"gazecapture, phones",top middle,74,194,84,31,104,48,24,41,21
+development,"gazecapture, phones",top right,28,111,261,19,74,148,16,44,48
+development,"gazecapture, phones",middle left,109,33,9,200,86,26,118,58,17
+development,"gazecapture, phones",middle middle,43,88,45,89,229,86,69,113,66
+development,"gazecapture, phones",middle right,19,31,117,15,59,217,15,43,101
+development,"gazecapture, phones",bottom left,25,17,1,139,71,25,236,113,49
+development,"gazecapture, phones",bottom middle,9,11,13,49,128,47,76,185,91
+development,"gazecapture, phones",bottom right,9,22,33,20,82,165,21,107,247
+development,"gazecapture, tablets",top left,66,26,7,34,4,0,10,0,0
+development,"gazecapture, tablets",top middle,12,62,30,6,9,1,4,1,1
+development,"gazecapture, tablets",top right,0,5,82,16,16,22,1,1,4
+development,"gazecapture, tablets",middle left,21,14,3,31,9,0,17,1,0
+development,"gazecapture, tablets",middle middle,6,22,10,32,49,9,13,13,0
+development,"gazecapture, tablets",middle right,0,10,14,2,21,51,1,1,17
+development,"gazecapture, tablets",bottom left,2,15,7,50,21,0,57,10,0
+development,"gazecapture, tablets",bottom middle,0,3,6,11,30,4,17,34,3
+development,"gazecapture, tablets",bottom right,2,1,8,1,12,29,3,27,41
+locked_test,mpiifacegaze,top left,541,137,0,346,64,0,14,4,2
+locked_test,mpiifacegaze,top middle,36,640,51,20,244,42,1,12,4
+locked_test,mpiifacegaze,top right,0,63,668,1,37,196,0,1,10
+locked_test,mpiifacegaze,middle left,77,41,2,632,118,2,136,12,0
+locked_test,mpiifacegaze,middle middle,4,134,22,35,637,73,20,80,12
+locked_test,mpiifacegaze,middle right,1,21,214,0,60,565,0,12,102
+locked_test,mpiifacegaze,bottom left,5,6,1,206,75,0,573,120,2
+locked_test,mpiifacegaze,bottom middle,0,11,6,18,275,56,50,538,76
+locked_test,mpiifacegaze,bottom right,0,5,22,2,39,377,2,79,460
+locked_test,webgazer,top left,22,0,0,0,0,0,0,0,0
+locked_test,webgazer,top middle,2,18,0,0,2,0,0,0,0
+locked_test,webgazer,top right,0,5,12,1,0,2,0,0,0
+locked_test,webgazer,middle left,6,0,0,15,0,0,1,0,0
+locked_test,webgazer,middle middle,2,1,0,2,16,0,0,1,0
+locked_test,webgazer,middle right,0,0,0,0,4,17,0,0,1
+locked_test,webgazer,bottom left,2,0,0,3,0,0,14,1,0
+locked_test,webgazer,bottom middle,0,0,0,2,1,0,0,19,0
+locked_test,webgazer,bottom right,0,0,0,0,0,3,0,2,10
+locked_test,"gazecapture, phones",top left,768,282,35,364,190,30,127,74,31
+locked_test,"gazecapture, phones",top middle,271,534,193,99,291,80,39,99,59
+locked_test,"gazecapture, phones",top right,60,298,725,29,175,446,28,83,157
+locked_test,"gazecapture, phones",middle left,266,97,20,666,227,39,286,102,37
+locked_test,"gazecapture, phones",middle middle,137,263,116,218,617,225,108,293,132
+locked_test,"gazecapture, phones",middle right,32,97,243,54,207,616,34,129,356
+locked_test,"gazecapture, phones",bottom left,102,65,23,466,235,49,612,265,90
+locked_test,"gazecapture, phones",bottom middle,44,51,26,123,293,156,166,521,240
+locked_test,"gazecapture, phones",bottom right,32,55,85,49,201,460,45,262,712
+locked_test,"gazecapture, tablets",top left,328,103,4,97,38,6,30,17,3
+locked_test,"gazecapture, tablets",top middle,39,240,53,31,71,23,8,21,3
+locked_test,"gazecapture, tablets",top right,2,82,313,4,38,123,5,15,35
+locked_test,"gazecapture, tablets",middle left,107,38,4,223,45,7,84,15,1
+locked_test,"gazecapture, tablets",middle middle,16,88,20,47,217,39,27,61,20
+locked_test,"gazecapture, tablets",middle right,1,23,110,2,40,205,4,31,100
+locked_test,"gazecapture, tablets",bottom left,33,28,3,120,67,9,287,81,6
+locked_test,"gazecapture, tablets",bottom middle,3,17,14,20,96,26,46,221,62
+locked_test,"gazecapture, tablets",bottom right,2,18,24,8,55,131,5,64,313

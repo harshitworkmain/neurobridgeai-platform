@@ -1,0 +1,25 @@
+version,tested_on,cut_off,speakers,sounds,wrong,macro_accuracy,macro_accuracy_low,macro_accuracy_high,auroc,auroc_low,auroc_high,wrong_found,right_cleared,flags_that_are_right,cut
+attempt 2 (60 sentences per added speaker),12 L2-ARCTIC speakers never used for training,single cut-off,12,22209,2902,0.7804,0.7603,0.7972,0.8659,0.8443,0.8838,0.8511,0.7096,0.3058,0.0662
+attempt 2 (60 sentences per added speaker),12 L2-ARCTIC speakers never used for training,cut-off for this source,12,22209,2902,0.7853,0.7628,0.8045,0.8659,0.8437,0.8834,0.776,0.7946,0.3622,0.11
+attempt 2 (60 sentences per added speaker),125 locked speechocean762 speakers,single cut-off,125,47369,1412,0.8706,0.8305,0.8952,0.965,0.9532,0.9731,0.7861,0.955,0.3493,0.0662
+attempt 2 (60 sentences per added speaker),125 locked speechocean762 speakers,cut-off for this source,125,47369,1412,0.8967,0.8675,0.9157,0.965,0.9537,0.9728,0.8718,0.9216,0.2547,0.0221
+attempt 2 (60 sentences per added speaker),locked speechocean762 children under 16,children's cut-off,64,21617,401,0.8882,0.8335,0.9117,0.9562,0.9177,0.9716,0.9127,0.8636,0.1123,0.005
+attempt 2 (60 sentences per added speaker),locked speechocean762 children under 16,single cut-off,64,21617,401,0.8188,0.6818,0.8822,0.9562,0.9195,0.9732,0.6708,0.9669,0.2767,0.0662
+attempt 2 (60 sentences per added speaker),the 2 unseen speakers with first language Arabic,single cut-off,2,3721,285,0.7854,0.7538,0.8067,0.8645,0.822,0.8936,0.8737,0.697,0.193,0.0662
+attempt 2 (60 sentences per added speaker),the 2 unseen speakers with first language Hindi,single cut-off,2,3688,496,0.7391,0.7018,0.7648,0.8298,0.7882,0.8589,0.8085,0.6698,0.2756,0.0662
+attempt 2 (60 sentences per added speaker),the 2 unseen speakers with first language Korean,single cut-off,2,3716,337,0.8021,0.7917,0.8168,0.8746,0.8704,0.8802,0.8635,0.7408,0.2494,0.0662
+attempt 2 (60 sentences per added speaker),the 2 unseen speakers with first language Mandarin,single cut-off,2,3686,471,0.7712,0.7584,0.7958,0.8542,0.8446,0.8763,0.7962,0.7462,0.3149,0.0662
+attempt 2 (60 sentences per added speaker),the 2 unseen speakers with first language Spanish,single cut-off,2,3682,407,0.7562,0.752,0.7613,0.8399,0.8264,0.8541,0.8354,0.6769,0.2432,0.0662
+attempt 2 (60 sentences per added speaker),the 2 unseen speakers with first language Vietnamese,single cut-off,2,3716,906,0.8136,0.81,0.8173,0.9021,0.8964,0.9082,0.8985,0.7288,0.5165,0.0662
+attempt 3 (all 150 sentences per added speaker),12 L2-ARCTIC speakers never used for training,single cut-off,12,22209,2902,0.7911,0.7682,0.8106,0.8793,0.8545,0.9,0.866,0.7162,0.3144,0.0673
+attempt 3 (all 150 sentences per added speaker),12 L2-ARCTIC speakers never used for training,cut-off for this source,12,22209,2902,0.7974,0.7718,0.8163,0.8793,0.8555,0.8971,0.7891,0.8058,0.3791,0.1157
+attempt 3 (all 150 sentences per added speaker),125 locked speechocean762 speakers,single cut-off,125,47369,1412,0.8735,0.8376,0.8949,0.9636,0.953,0.9706,0.7989,0.9481,0.3212,0.0673
+attempt 3 (all 150 sentences per added speaker),125 locked speechocean762 speakers,cut-off for this source,125,47369,1412,0.8865,0.8563,0.9059,0.9636,0.952,0.9707,0.852,0.9209,0.2488,0.0321
+attempt 3 (all 150 sentences per added speaker),locked speechocean762 children under 16,children's cut-off,64,21617,401,0.8904,0.8147,0.9243,0.9587,0.9247,0.9748,0.8803,0.9004,0.1431,0.0121
+attempt 3 (all 150 sentences per added speaker),locked speechocean762 children under 16,single cut-off,64,21617,401,0.8224,0.6967,0.8834,0.9587,0.9257,0.9743,0.6833,0.9615,0.2511,0.0673
+attempt 3 (all 150 sentences per added speaker),the 2 unseen speakers with first language Arabic,single cut-off,2,3721,285,0.8005,0.7838,0.8154,0.874,0.8469,0.8948,0.8982,0.7029,0.2005,0.0673
+attempt 3 (all 150 sentences per added speaker),the 2 unseen speakers with first language Hindi,single cut-off,2,3688,496,0.733,0.7087,0.7523,0.8232,0.799,0.8435,0.7762,0.6898,0.28,0.0673
+attempt 3 (all 150 sentences per added speaker),the 2 unseen speakers with first language Korean,single cut-off,2,3716,337,0.8069,0.7997,0.8143,0.8847,0.8748,0.8963,0.8754,0.7384,0.2502,0.0673
+attempt 3 (all 150 sentences per added speaker),the 2 unseen speakers with first language Mandarin,single cut-off,2,3686,471,0.7882,0.7687,0.8192,0.8776,0.8597,0.91,0.8408,0.7356,0.3178,0.0673
+attempt 3 (all 150 sentences per added speaker),the 2 unseen speakers with first language Spanish,single cut-off,2,3682,407,0.7813,0.7795,0.7837,0.8646,0.8567,0.8729,0.8526,0.7099,0.2675,0.0673
+attempt 3 (all 150 sentences per added speaker),the 2 unseen speakers with first language Vietnamese,single cut-off,2,3716,906,0.8206,0.8206,0.8211,0.9149,0.9133,0.9186,0.9205,0.7206,0.5151,0.0673

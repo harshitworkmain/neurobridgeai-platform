@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AudioLines, Check, Ear, ListMusic, Mic, Minus, Play, Plus, Square, Star, Volume2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link, useParams } from 'react-router-dom';
+import { voiceFor } from '../games/speak.ts';
 import { get, post, remove } from '../api.ts';
 import { formatDate } from '../i18n.ts';
 import { check, type SoundProblem } from '../loudness.ts';
@@ -252,7 +253,7 @@ export function PractisePage() {
         if (recorder.current?.state === 'recording') recorder.current.stop();
     }
     function model() {
-        const voice = window.speechSynthesis?.getVoices().find(v => v.lang.toLowerCase().startsWith(target!.language));
+        const voice = voiceFor(target!.language, true);
         if (!voice) return setMicProblem(t('speech.noVoice'));
         const line = new SpeechSynthesisUtterance(item);
         Object.assign(line, { voice, lang: voice.lang, rate: 0.8 });

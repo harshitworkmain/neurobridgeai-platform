@@ -1,0 +1,21 @@
+n,method,error,error_in_age_bands,passes_gate,tail5,tail95,failed
+100,centiles of each year of age,0.0415,0.0599,,0.0927,0.0766,0.0
+100,"current: two curves, bell shape",0.0527,0.0661,0.6214,0.0287,0.0584,0.0
+100,growth-chart method (LMS),0.0405,0.0547,0.8143,0.0518,0.0524,0.0
+100,quantile regression,0.0413,0.0555,,0.0852,0.0717,0.0
+100,two curves after reshaping the values,0.0399,0.0549,0.7607,0.0551,0.0441,0.0
+300,centiles of each year of age,0.0355,0.0471,,0.0907,0.0821,0.0
+300,"current: two curves, bell shape",0.0512,0.0593,0.6286,0.0298,0.0596,0.0
+300,growth-chart method (LMS),0.0365,0.0455,0.8357,0.0456,0.0479,0.0
+300,quantile regression,0.0323,0.0436,,0.0795,0.0718,0.0
+300,two curves after reshaping the values,0.0369,0.0462,0.7786,0.0556,0.0456,0.0
+1000,centiles of each year of age,0.0297,0.0386,,0.0848,0.0742,0.0
+1000,"current: two curves, bell shape",0.0501,0.0569,0.5804,0.0302,0.0578,0.0
+1000,growth-chart method (LMS),0.0345,0.0421,0.8393,0.043,0.0451,0.0
+1000,quantile regression,0.0294,0.0383,,0.0792,0.0697,0.0
+1000,two curves after reshaping the values,0.0334,0.0426,0.7857,0.0557,0.0444,0.0
+2944,centiles of each year of age,0.0287,0.0362,,0.0797,0.0699,0.0
+2944,"current: two curves, bell shape",0.0496,0.057,0.5714,0.0281,0.0579,0.0
+2944,growth-chart method (LMS),0.0349,0.0426,0.8571,0.0422,0.0443,0.0
+2944,quantile regression,0.0283,0.0365,,0.0764,0.0677,0.0
+2944,two curves after reshaping the values,0.0338,0.0427,0.7857,0.0559,0.0435,0.0

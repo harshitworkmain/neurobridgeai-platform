@@ -259,6 +259,12 @@ function generateAlerts(userId) {
     return generated;
 }
 
+/** Which way the answers are going over the last questionnaires. Two are not a trend. */
+function trendDirection(analytics) {
+    if (!analytics || analytics.total_sessions < 3) return 'not enough data';
+    return analytics.risk_trend_slope > 3 ? 'worsening' : analytics.risk_trend_slope < -3 ? 'improving' : 'stable';
+}
+
 /**
  * Get clinician worklist — all patients sorted by urgency.
  * 
@@ -288,21 +294,13 @@ function getClinicianWorklist() {
             return (severityOrder[a.severity] || 0) > (severityOrder[max] || 0) ? a.severity : max;
         }, 'none');
 
-        // Determine trend direction
-        let trendDirection = analytics ? 'stable' : 'not enough data';
-        if (analytics) {
-            if (analytics.total_sessions < 3) trendDirection = 'not enough data';
-            else if (analytics.risk_trend_slope > 3) trendDirection = 'worsening';
-            else if (analytics.risk_trend_slope < -3) trendDirection = 'improving';
-        }
-
         return {
             user_id: user.id,
             name: user.name,
             age: user.age_string,
             current_risk: lastScreening ? lastScreening.overall_score : null,
             risk_level: lastScreening ? lastScreening.risk_level : 'Not assessed',
-            trend_direction: trendDirection,
+            trend_direction: trendDirection(analytics),
             last_session_date: lastScreening ? lastScreening.timestamp : null,
             alert_count: alerts.length,
             highest_severity: highestSeverity,
@@ -541,16 +539,16 @@ function checkAndGenerateReminders() {
             const nextReminderDate = new Date();
             nextReminderDate.setDate(nextReminderDate.getDate()); // Today
 
-            // Check if reminder already exists and not sent
+            // One reminder for each gap, so a dismissed one stays dismissed until the next screening
             const existing = db.prepare(`
-                SELECT id FROM reminders WHERE user_id = ? AND sent = 0
-            `).get(user.id);
+                SELECT id FROM reminders WHERE user_id = ? AND (sent = 0 OR last_session_date = ?)
+            `).get(user.id, lastSessionDate || 'never');
 
             if (!existing) {
                 db.prepare(`
                     INSERT INTO reminders (user_id, last_session_date, next_reminder_date, sent)
                     VALUES (?, ?, ?, 0)
-                `).run(user.id, lastSessionDate || 'never', nextReminderDate.toISOString().split('T')[0], 0);
+                `).run(user.id, lastSessionDate || 'never', nextReminderDate.toISOString().split('T')[0]);
             }
 
             reminders.push({
@@ -626,7 +624,7 @@ function bulkCreateUsers(csvText) {
             const line = lines[idx];
             try {
                 // Parse CSV line (handle quoted fields)
-                const parts = line.split(',').map(p => p.trim().replace(/^["']|["']$/g, ''));
+                const parts = [...line.matchAll(/(?:^|,)\s*(?:"((?:[^"]|"")*)"|([^,]*))/g)].map(m => (m[1]?.replaceAll('""', '"') ?? m[2]).trim());
 
                 if (parts.length < 1 || !parts[0]) {
                     errors.push({ line: idx + 1, error: 'Missing name', raw: line });
@@ -701,6 +699,7 @@ export {
     // Phase 2: Clinician Worklist + Alerts
     generateAlerts,
     getClinicianWorklist,
+    trendDirection,
     resolveAlert,
     resolveUserAlerts,
 

@@ -1,7 +1,7 @@
 /** Rounds wait on this device, scrambled, until the server has them, so a lost connection or a closed page loses nothing. */
 import { ApiFailure, post } from '../api.ts';
 import { seal, unseal } from '../vault.ts';
-import type { EndReason, GameEvent, Mode } from './engine.ts';
+import { fitting, type EndReason, type GameEvent, type Mode } from './engine.ts';
 
 export type Round = {
     id: string; gameKey: string; gameVersion: number; mode: Mode; level: number; levelReason: string; seed: number; startedAt: string;
@@ -48,7 +48,7 @@ export function sendWaiting(accountId: string) {
             const { childId, round, running, savedAt } = item;
             if (running && Date.now() - savedAt < ABANDONED) continue;
             try {
-                await post(`/children/${childId}/games`, running ? { ...round, endReason: 'closed' } : round);
+                await post(`/children/${childId}/games`, fitting(running ? { ...round, endReason: 'closed' } : round));
                 localStorage.removeItem(key);
             } catch (error) {
                 // Consent was withdrawn or access ended, so this round may not be kept anywhere

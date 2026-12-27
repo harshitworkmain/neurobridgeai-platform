@@ -67,7 +67,7 @@ If there is no normal hearing test on record, the app asks you to see about one 
 ### Follow the plan and visits
 
 - **Therapy plan** shows goals and things to do at home. Press **We did this** and say whether it was easy, just right or hard.
-- **Visits** lists coming and past visits. You can join a video visit from 15 minutes before. Nothing is recorded.
+- **Visits** lists coming and past visits. You can join a video visit from 15 minutes before. Nothing is recorded. If the professional already has a visit at the time you pick, the page asks for another time.
 - **Account** can send an email the day before a visit, if the server has email set up.
 
 ### Share, and stop sharing
@@ -112,8 +112,9 @@ Your home page then lists your patients, with recordings waiting for review and 
 Seven computer models read the games, recordings and typed stories and leave notes for you. The family does not see them.
 
 - They are **hints to check, never a diagnosis**. Each one says what it learned from and where it is weak.
-- The line at the top comes from speech, movement, touch and story only. **Attention, where the child looked, and reading are advice only**: they are not accurate enough to count, so they add a remark at most.
+- The line at the top comes from speech, movement and touch only. In their tests these were right for at least 75 of 100 new people. **Story, attention, where the child looked, and reading are advice only**: they stayed under that or have a weakness the app cannot notice, so they add a remark at most. The same goes for touch when it has only taps to go on.
 - A model gives no answer when it has too little to go on, and says why.
+- **Nothing noted does not mean no difficulty.** The reading model, for example, may miss a child who plays Letter Detective fast.
 - Where the child looked comes from the camera on a computer, when a grown-up switched it on. It learned from adults only and misses by about 6 cm, so it says roughly how long the child looked at the game and never what they read. Passing the nine dots does not prove that it works for that child. A child may look away for many good reasons.
 - You can type a story you heard at a visit under Story on that page.
 
@@ -149,7 +150,8 @@ Commands run on your own computer with the settings in `.env`:
 |---|---|
 | A professional sees no patients | Check that two-step sign-in is on, a clinic admin added them, the family gave access, and the family agreed to storing details |
 | "Saved on this device" | The internet is off or the server cannot be reached. Open the app again on the same device later, and the round is sent |
-| No voice in a game | The device has no voice for that language. A grown-up can read the text aloud |
+| No voice in a game or in speech practice | The device has no voice for that language. A grown-up can read the text aloud. Words that the therapist typed are only read by a voice on the device itself |
+| A round says "Stopped early" | It was stopped, or it reached 3,000 touches or one hour. It is saved |
 | Microphone or camera does not work | Allow it in the browser's settings for this site |
 | A video visit does not connect | Try another internet connection, or phone each other. There is no relay server yet |
 | Forgotten password | Use the reset link on the sign-in page |

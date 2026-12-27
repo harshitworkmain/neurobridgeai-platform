@@ -1,0 +1,6 @@
+test,children,adhd,auroc,auroc_low,auroc_high,macro_accuracy_at_the_middle
+"trained on ds002424 (working-memory task), tested on ds005899 (stop task)",61,26,0.533,0.3758,0.6934,0.4929
+"trained on ds005899 (stop task), tested on ds002424 (working-memory task)",79,35,0.5279,0.3926,0.6642,0.5328
+"both studies pooled, folds by child",140,61,0.6383,0.5422,0.7328,0.5944
+"both studies pooled, folds by child: children of ds002424 (working-memory task)",79,35,0.7338,0.6237,0.8417,0.661
+"both studies pooled, folds by child: children of ds005899 (stop task)",61,26,0.5,0.3438,0.6658,0.5264

@@ -91,7 +91,7 @@ function MovesView({ state: s, now, act, replay }: ViewProps<State>) {
     const last = replay && s.shown !== null ? poses.findLast(p => p.t <= now) : undefined;
     const button = 'min-h-14 rounded-2xl border-4 px-5 text-lg font-semibold';
     return (
-        <div className="mx-auto max-w-2xl space-y-5 text-center" data-turn={s.at} data-poses={poses.length}>
+        <div className="mx-auto max-w-2xl space-y-5 text-center" data-turn={s.at} data-turns={s.turns.length} data-poses={poses.length}>
             <p className="text-3xl font-bold">{name}</p>
             <div className="flex flex-wrap items-center justify-center gap-5">
                 {last ? <Body points={seen(last.points)} label={t('games.movesSeen')} /> : <Body points={figureOf(showing || copying ? move : undefined, (time % SHOW) / SHOW)} move={showing || copying ? move : undefined} label={showing || copying ? name : t('games.standing')} />}

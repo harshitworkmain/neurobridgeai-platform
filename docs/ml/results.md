@@ -1,6 +1,6 @@
 # Machine learning results
 
-**Six tournaments are done in round one, five more in round two and two in round three. Since 27 December 2026 the app uses the winners as seven heads: speech, movement, touch and story count for a child's summary, and attention, looking and dyslexia are advice only, because their scores are low.** How they run is in [architecture.md](architecture.md#how-the-heads-run-in-the-platform). The [models that will learn from the platform's own play data](#models-from-the-platforms-own-play-data) have only been tried on made-up children. The speech test on children in therapy (PERCEPT-R) has not been run. An empty cell means not run. Add a row for every run, also the poor ones.
+**Six tournaments are done in round one, five more in round two, two in round three and one in round four. Round five trained three of the models again. The app uses the winners as seven heads. Speech, movement and touch count for a child's summary. Story, attention, looking and dyslexia are advice only.** [Which heads count and why](architecture.md#how-the-heads-run-in-the-platform). How they run is in [architecture.md](architecture.md#how-the-heads-run-in-the-platform). The [models that will learn from the platform's own play data](#models-from-the-platforms-own-play-data) have only been tried on made-up children. The speech test on children in therapy (PERCEPT-R) has not been run. An empty cell means not run. Add a row for every run, also the poor ones.
 
 **Round one:**
 
@@ -9,7 +9,7 @@
 | [Attention](#attention-first-tournament-adhd-label-or-not) | Logistic regression | AUROC 0.75 | AUROC 0.53 on a new study, close to guessing | Yes, as advice only |
 | [Touch](#touch-first-tournament-which-age-group) | Random forest | AUROC 0.73 | AUROC 0.71 on new children from the same study | No. Not exact enough. Round two's model is used |
 | [Dyslexia reading](#dyslexia-reading-first-tournament-dyslexia-or-not) | Logistic regression | AUROC 0.94 | AUROC 0.78 on new children from the same study | No. Research only, needs an eye tracker |
-| [Story](#story-first-tournament-how-well-a-told-story-is-built) | BERT | Weighted kappa 0.59 | Weighted kappa 0.49 on new children from the same study, level with the simple models | Yes, the simple model for each story part, on stories typed under a Story Time round. A draft for a person to check |
+| [Story](#story-first-tournament-how-well-a-told-story-is-built) | BERT | Weighted kappa 0.59 | Weighted kappa 0.49 on new children from the same study, level with the simple models | Yes, the simple model for each story part, as advice only, on stories typed under a Story Time round. Joined with word counts in round five: right for 76% on average over the seven parts. A draft for a person to check |
 | [Speech sounds](#speech-sounds-first-tournament-which-sounds-were-said-wrongly) | Recogniser match | AUROC 0.92 | AUROC 0.92 on new speakers, 0.91 on the children among them | No. Round two's model is used |
 | [Movement](#movement-first-tournament-which-activity) | Temporal CNN | AUROC 0.82 | AUROC 0.84 on new children from the same study, level with logistic regression | No. Names the activity, not how well it was done. Round two's model is used |
 | [Speech sounds, "r"](#speech-sounds-still-to-run-r-sound-percept-r) | Not run | | | |
@@ -18,9 +18,9 @@
 
 | Tournament | Winner | Score in development | Score on the locked test | Used in the app |
 |---|---|---|---|---|
-| [Speech sounds, whole sentence](#speech-sounds-round-two-hearing-the-whole-sentence) | Sequence network (GRU) | 91% | 91% on new speakers, 88% on the children among them. Round one: 85% and 83% | Yes, for a linked professional only, through the separate speech service. Not tested on children in therapy |
-| [Movement, naming the move](#movement-round-two-naming-the-move) | Logistic regression | 85% | 91% on 8 new children from the same study | Yes, in the game Move Along. Non-commercial data |
-| [Touch, child or adult](#touch-round-two-child-or-adult) | Logistic regression | 95% | 31 of 31 new people from the same study | Yes, as a hint that a grown-up played. Not yet tested on the app's own rounds |
+| [Speech sounds, whole sentence](#speech-sounds-round-two-hearing-the-whole-sentence) | Sequence network (GRU) | 91% | 91% on new speakers, 88% on the children among them. Round one: 85% and 83% | The same network, [trained again](external-validation/report.md) with 12 more adults: 87% and 79% on new speakers of the two studies. For a linked professional only, through the separate speech service. Not tested on children in therapy |
+| [Movement, naming the move](#movement-round-two-naming-the-move) | Logistic regression | 85% | 91% on 8 new children from the same study | Yes, in the game Move Along, trained again in round five: 85%, and 93% on the same 8 children. Non-commercial data |
+| [Touch, child or adult](#touch-round-two-child-or-adult) | Logistic regression | 95% | 31 of 31 new people from the same study, on a tablet with taps and drags. On a phone with taps alone: 72% | Yes, as a hint that a grown-up played. A round with taps alone is advice only, on a tablet too: 71% in cross-validation. Not yet tested on the app's own rounds |
 | [Dyslexia, language games](#dyslexia-round-two-language-games) | Logistic regression | 79% | 80% on new children from the same study, 57% on tablets | Yes, as advice only, on a mouse or keyboard, for ages 7 to 17. Spanish children only |
 | [Attention, EEG](#attention-round-two-eeg) | EEGNet | 78% | 70% on 30 new children from the same study | No. Paper only |
 
@@ -30,6 +30,12 @@
 |---|---|---|---|---|
 | [Dyslexia, games on a tablet](#dyslexia-from-games-on-a-tablet) | Logistic regression | 71% | 75% on 279 new tablet children | Yes, as advice only, on a tablet and not on a phone, for ages 7 to 17. Spanish children only |
 | [Eye tracking with an ordinary camera](#eye-tracking-with-an-ordinary-camera) | Small CNN on the eyes | 87% over 9 screen zones | 76% on 11 new people. Left, middle or right: 88% | Yes, as advice only: how long the child looked at the game, on a computer. Never tested on children |
+
+**Round four**, scored the same way:
+
+| Tournament | Winner | Score in development | Score on the locked test | Used in the app |
+|---|---|---|---|---|
+| [Eye tracking with GazeCapture added](#eye-tracking-with-gazecapture-added) | The small CNN of round three, trained on webcams only | 87% over 9 screen zones | 76% on 11 new people | Nothing changes |
 
 ## Attention, first tournament (ADHD label or not)
 
@@ -749,6 +755,44 @@ A small network on the two eye pictures names the right one of nine screen zones
 
 ![Macro accuracy of every camera eye-tracking model, in development and on the locked test](round-3/gaze-webcam/figures/1_macro_accuracy_all_models.png)
 
+## Round four
+
+### Eye tracking with GazeCapture added
+
+Run on 27 December 2026. **Read the [full report](round-4/gaze-gazecapture/report.md).**
+
+Question: does learning from 1,268 more people, on phones and tablets, make the camera eye tracking better? **On computers, not beyond what chance can explain.** The webcam-only network of round three stays the winner with 87% in development and 76% on 11 new people, still under the 80% minimum.
+
+- **A lead, not a result.** A wider network that learned from GazeCapture first and webcams after reached 81.5% on the 11 locked people (68% to 92%). The rule did not choose it, and these 11 people had been scored before. A fresh group of webcam users is needed to claim it.
+- **Phones and tablets:** off by 1.6 cm on phones and 2.8 cm on tablets, on 150 new people. A phone is so small that this names only 43% of nine zones right (64% on tablets). The app keeps eye tracking to computers.
+- **The data** came from an unofficial copy of GazeCapture on Hugging Face, because the official registration page did not load. A paper must say so and cite Krafka and others (CVPR 2016). It is for research only. The pictures and the models trained on them are not in this repository.
+
 ## Models from the platform's own play data
 
-These six models (round checker, personal progress, level chooser, break predictor, play by age, play-style map) learn from families' play on the platform. **No real family has played yet, so there is no result on real children.** The training code was run three times on the cloud with 500 made-up children. The last run passed: 26 of 32 pieces were made and 6 were held back by their own checks, which is what should happen. **Read the [check on made-up children](own-data-check/README.md)**, the [full list](own-data-check/report.md) and [how the models work](own-data.md).
+These six models (round checker, personal progress, level chooser, break predictor, play by age, play-style map) learn from families' play on the platform. **No real family has played yet, so there is no result on real children.** The training code was run on the cloud with 500 and with 4,500 made-up children. It passed: of 32 pieces, 26 and 28 were made, and the rest were held back by their own checks, which is what should happen. **On 27 December 2026 the methods were compared with others**, on open school data and made-up children, and seven of the eight suggested changes are in the code. The eighth needed none. What was found, and what each change is worth, is in the [comparison](own-data-research/report.md). **Read the [check on made-up children](own-data-check/README.md)**, the [full list](own-data-check/report.md) and [how the models work](own-data.md).
+
+## Round five: training again to raise the accuracy
+
+27 December 2026. After the [tests on other studies](external-validation/report.md) came out lower, the models that could gain from it were trained again. Choices were made in cross-validation only. The locked people had been used twice before, so their numbers are no longer a first look. The squat videos had been used once, and their first result is what led to this round. **[Full report](round-5/report.md)** and the [plan](round-5/protocol.md).
+
+| Model | Cross-validation, before and after | Locked people, before and after (third use) | Other studies | In the app |
+|---|---|---|---|---|
+| Movement, trained with six varied copies of every clip | 84% and 85% (80 to 92) | 91% and 93% (88 to 96), 8 children | Squats 76% and 89% (81 to 96). Clapping 11% and 4% (0 to 11), where a guess gives 12.5% | Yes. Turns that ask for clapping are shown and not counted |
+| Story, word counts joined with the measures | 75% and 77% (74 to 79) | 74% and 76% (71 to 80), 83 stories. The gain of 2.1 points (-1.9 to +6.0) may be chance, and the part "problem" got worse (71% to 66%) | None exist | Yes, as advice only |
+| Touch from taps alone, with how long and how far the finger stays down | Phone 77% and 87%, tablet 71% and 80% | Phone 72% and 89%, tablet 87% and 89%, 31 people | None exist | **No.** It learned from still targets. In Bubble Pop the bubble moves and is gone at the first touch |
+
+**Eye tracking: one new idea, and it failed.** A personal calibration on the network's inner numbers was right for 72% to 83% in cross-validation, where today's calibration reaches 87%. Nothing changed in the app.
+
+**Was it overfitting?** Partly. Overfitting shows as a high score on the people a model learned from and a lower one on others of the same study. A drop that comes only on another study means that the people, the device or the task differ.
+
+| Model | People it learned from | Cross-validation | New people | Another study | Reading |
+|---|---|---|---|---|---|
+| Eye tracking | 99% | 87% | 76% | 37% (phones and tablets) | Overfitting |
+| Movement, before | 96% | 84% | 91% | 76% (squats only) | Overfitting |
+| Movement, now | 91% | 85% | 93% | 89% (squats only) | The gap is half as large |
+| Speech, before | 95% | 91% | 91% | 53% | The other study differs |
+| Dyslexia on computers | 83% | 76% | 76% | 51% (tablets) | The other study differs, with some overfitting |
+| Speech, now | 96% and 81% | 89% and 76% | 87% and 79% | None left | Some overfitting on the first study, none on the second |
+| Attention | 71% | 64% | None held out | 46% | The other study differs, with some overfitting |
+| Story, before | 77% | 75% | 74% | None exists | No overfitting |
+| Touch, taps and drags | 95% | 90% to 92% | 98% to 100% | None exists | No overfitting |

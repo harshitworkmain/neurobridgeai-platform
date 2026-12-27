@@ -1,6 +1,7 @@
 import { Router } from 'express';
-import { isClinician, ownRecordOrClinician, requireClinician } from '../access.js';
-import db from '../db.js';
+import { isClinician, ownRecordOrClinician, recordFor, requireClinician } from '../access.js';
+import db, { sqlTime } from '../db.js';
+import { trendDirection } from '../engines/workflowEngine.js';
 
 const router = Router();
 router.param('userId', ownRecordOrClinician);
@@ -114,7 +115,7 @@ router.get('/digest/weekly/:userId', (req, res) => {
         const userId = parseInt(req.params.userId);
         if (isNaN(userId)) return res.status(400).json({ error: 'Invalid user ID' });
 
-        const oneWeekAgo = new Date(Date.now() - 7 * 86400000).toISOString();
+        const oneWeekAgo = sqlTime(Date.now() - 7 * 86400000);
 
         // User info
         const user = db.prepare('SELECT name, age_string FROM users WHERE id = ?').get(userId);
@@ -136,7 +137,7 @@ router.get('/digest/weekly/:userId', (req, res) => {
         };
 
         // Previous week for comparison
-        const twoWeeksAgo = new Date(Date.now() - 14 * 86400000).toISOString();
+        const twoWeeksAgo = sqlTime(Date.now() - 14 * 86400000);
         const prevSessions = db.prepare(`
       SELECT accuracy_score FROM game_sessions
       WHERE user_id = ? AND started_at > ? AND started_at <= ?
@@ -150,7 +151,7 @@ router.get('/digest/weekly/:userId', (req, res) => {
         const therapyTasks = db.prepare(`
       SELECT * FROM therapy_completion
       WHERE user_id = ? AND date > ?
-    `).all(userId, oneWeekAgo.split('T')[0]);
+    `).all(userId, oneWeekAgo.split(' ')[0]);
 
         const completedTasks = therapyTasks.filter(t => t.status === 'completed');
         const therapyStats = {
@@ -164,7 +165,7 @@ router.get('/digest/weekly/:userId', (req, res) => {
         // Appointments this week
         const appointments = db.prepare(`
       SELECT * FROM appointments
-      WHERE (patient_id = ? OR clinician_id = ?) AND scheduled_at > ?
+      WHERE (patient_id = ? OR clinician_id = ?) AND datetime(scheduled_at) > ?
       ORDER BY scheduled_at ASC
     `).all(userId, userId, oneWeekAgo);
 
@@ -202,7 +203,7 @@ router.get('/digest/weekly/:userId', (req, res) => {
             success: true,
             digest: {
                 user: user || {},
-                period: { from: oneWeekAgo, to: new Date().toISOString() },
+                period: { from: `${oneWeekAgo.replace(' ', 'T')}Z`, to: new Date().toISOString() },
                 games: gameStats,
                 therapy: therapyStats,
                 appointments: appointmentStats,
@@ -396,7 +397,7 @@ router.get('/patient360/:userId', (req, res) => {
                 total_appointments: appointments.length,
                 total_game_sessions: gameSessions.length,
                 total_alerts: alerts.length,
-                risk_trend: analytics?.risk_trend || null,
+                risk_trend: trendDirection(analytics),
                 engagement_trend: analytics?.engagement_trend || null,
                 latest_risk_level: screenings[0]?.risk_level || 'Unknown',
                 game_progress: gameProgress
@@ -420,10 +421,10 @@ router.get('/consent/status/:userId', (req, res) => {
         if (isNaN(userId)) return res.status(400).json({ error: 'Invalid user ID' });
 
         const consents = db.prepare(`
-      SELECT consent_type, consent_given, MAX(timestamp) as last_updated
+      -- The latest answer by its number: two answers can carry the same second
+      SELECT consent_type, consent_given, timestamp as last_updated
       FROM consent_audit
-      WHERE user_id = ?
-      GROUP BY consent_type
+      WHERE id IN (SELECT MAX(id) FROM consent_audit WHERE user_id = ? GROUP BY consent_type)
     `).all(userId);
 
         const consentMap = {};
@@ -567,7 +568,7 @@ router.get('/previsit/:appointmentId', (req, res) => {
                 clinical_snapshot: {
                     latest_screening: latestScreening || null,
                     screening_trend: screeningTrend,
-                    risk_trend: analytics?.risk_trend || null,
+                    risk_trend: trendDirection(analytics),
                     engagement_trend: analytics?.engagement_trend || null,
                     active_alerts: activeAlerts
                 },
@@ -642,9 +643,12 @@ router.post('/goals', (req, res) => {
         const userId = getUserId(req);
         const { user_id, title, description, domain, target_metric, target_value, priority, due_date } = req.body;
 
-        if (!title) return res.status(400).json({ error: 'Title is required' });
+        if (!title || typeof title !== 'string') return res.status(400).json({ error: 'Title is required' });
+        if (target_value != null && !(Number.isFinite(target_value) && target_value >= 0)) return res.status(400).json({ error: 'The target must be a number, 0 or more' });
 
-        const targetUserId = user_id || userId;
+        const targetUserId = recordFor(req, user_id);
+        if (targetUserId === null) return res.status(403).json({ error: 'You cannot write in another family\'s record' });
+        if (!db.prepare('SELECT id FROM users WHERE id = ?').get(targetUserId)) return res.status(404).json({ error: 'User not found' });
 
         const result = db.prepare(`
       INSERT INTO therapy_goals (user_id, created_by, title, description, domain, target_metric, target_value, priority, due_date)

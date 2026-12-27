@@ -1,0 +1,53 @@
+id,name,age,condition,screen,advice,touch,attention,reading,story,movement,overall,first,remarks
+C01,Aarav,4.2,no concern,phone,routine,like an adult (0.74),as steady as most (0.41),age,4 of 7 parts there,3 of 5 moves matched,watch,movement,story
+C02,Mia,6.5,no concern,tablet,routine,like an adult (0.67),as steady as most (0.33),age,4 of 7 parts there,no note,nothing,,story
+C03,Kabir,9.1,no concern,tablet,routine,like an adult (0.67),as steady as most (0.41),nothing noted (0.06),4 of 7 parts there,3 of 4 moves matched,nothing,,story
+C04,Zara,12.4,no concern,laptop,routine,not_touch,as steady as most (0.36),nothing noted (0.10),4 of 7 parts there,no note,unknown,,story
+C05,Leo,7.3,no concern,phone,monitor,like an adult (0.74),as steady as most (0.43),phone,too_short,no note,nothing,,
+C06,Diya,2.6,autism,tablet,urgent,like an adult (0.67),helped,helped,no note,2 of 4 moves matched,nothing,,
+C07,Rohan,4,autism,phone,urgent,like an adult (0.74),as steady as most (0.41),age,too_short,no note,nothing,,
+C08,Ella,7.8,autism,tablet,urgent,like an adult (0.67),as steady as most (0.43),nothing noted (0.30),0 of 7 parts there,4 of 5 moves matched,nothing,,story
+C09,Ishaan,10.6,autism,laptop,monitor,not_touch,as steady as most (0.43),nothing noted (0.47),4 of 7 parts there,no note,unknown,,story
+C10,Noah,5.1,speech sounds,phone,monitor,like an adult (0.74),as steady as most (0.36),age,4 of 7 parts there,no note,nothing,,story
+C11,Tara,6.9,speech sounds,tablet,routine,like an adult (0.67),as steady as most (0.40),age,4 of 7 parts there,no note,nothing,,story
+C12,Vihaan,3.4,speech sounds,phone,monitor,like an adult (0.74),as steady as most (0.42),age,language,no note,nothing,,
+C13,Aisha,5.8,language,tablet,monitor,like an adult (0.67),as steady as most (0.26),age,too_short,no note,nothing,,
+C14,Sam,8.2,language,tablet,monitor,like an adult (0.67),as steady as most (0.28),nothing noted (0.15),0 of 7 parts there,3 of 5 moves matched,nothing,,story
+C15,Arjun,7.4,ADHD,tablet,monitor,like an adult (0.67),less steady than most (0.71),nothing noted (0.08),4 of 7 parts there,3 of 5 moves matched,nothing,,story
+C16,Olivia,9.9,ADHD,laptop,routine,not_touch,less steady than most (0.78),nothing noted (0.07),4 of 7 parts there,no note,unknown,,story
+C17,Reyansh,5.5,ADHD,phone,monitor,like an adult (0.74),helped,helped,too_short,no note,nothing,,
+C18,Max,13.2,ADHD,tablet,routine,like an adult (0.67),less steady than most (0.90),nothing noted (0.03),4 of 7 parts there,4 of 5 moves matched,nothing,,story
+C19,Anaya,8,dyslexia,tablet,routine,like an adult (0.67),as steady as most (0.29),nothing noted (0.18),4 of 7 parts there,no note,nothing,,story
+C20,Finn,10.5,dyslexia,laptop,routine,not_touch,as steady as most (0.29),worth a check (0.73),4 of 7 parts there,no note,unknown,,story dyslexia
+C21,Kiara,7.1,dyslexia,phone,routine,like an adult (0.74),as steady as most (0.29),phone,4 of 7 parts there,no note,nothing,,story
+C22,Theo,11.7,dyslexia,tablet,routine,like an adult (0.67),helped,helped,4 of 7 parts there,no note,nothing,,story
+C23,Aditya,6,movement,phone,monitor,like a child (0.53),as steady as most (0.47),age,4 of 7 parts there,2 of 5 moves matched,watch,movement,story
+C24,Ruby,8.8,movement,tablet,routine,like a child (0.43),as steady as most (0.55),nothing noted (0.17),4 of 7 parts there,3 of 5 moves matched,nothing,,story
+C25,Dev,4.7,movement,tablet,monitor,like a child (0.43),as steady as most (0.43),age,too_short,no note,nothing,,
+C26,Saanvi,5.9,global delay,tablet,urgent,like an adult (0.54),helped,helped,no note,3 of 5 moves matched,nothing,,
+C27,Jack,9.4,global delay,tablet,urgent,like an adult (0.54),as steady as most (0.57),worth a check (0.83),too_short,no note,nothing,,dyslexia
+C28,Meera,7.7,autism and ADHD,tablet,urgent,like an adult (0.67),less steady than most (0.79),nothing noted (0.14),4 of 7 parts there,3 of 5 moves matched,nothing,,story
+C29,Oscar,8.9,ADHD and dyslexia,laptop,monitor,not_touch,less steady than most (0.88),nothing noted (0.10),4 of 7 parts there,no note,unknown,,story
+C30,Pari,6.2,Down syndrome,tablet,urgent,like an adult (0.54),helped,helped,too_short,no note,nothing,,
+C31,Ivy,7.5,cerebral palsy,tablet,routine,like a child (0.36),as steady as most (0.55),nothing noted (0.31),4 of 7 parts there,3 of 5 moves matched,nothing,,story
+C32,Krish,5.3,hearing loss,phone,urgent,like an adult (0.74),as steady as most (0.45),age,too_short,no note,nothing,,
+C33,Lily,8.4,stammer,tablet,routine,like an adult (0.67),as steady as most (0.42),nothing noted (0.13),4 of 7 parts there,no note,nothing,,story
+C34,Nisha,6.6,selective mutism,tablet,monitor,like an adult (0.67),as steady as most (0.24),age,no note,no note,nothing,,
+C35,Lowest,7.6,answers nothing right,tablet,urgent,too_few,less steady than most (0.97),worth a check (0.81),too_short,2 of 5 moves matched,nothing,,attention dyslexia
+C36,Highest,7.6,perfect and fast,tablet,routine,like an adult (0.81),as steady as most (0.23),nothing noted (0.00),1 of 7 parts there,3 of 5 moves matched,watch,movement,story
+C37,Just born,0.01,global delay,phone,incomplete,like an adult (0.63),helped,helped,no note,no note,nothing,,
+C38,Two months before seven,6.8,dyslexia,tablet,routine,like an adult (0.67),as steady as most (0.33),age,4 of 7 parts there,no note,nothing,,story
+C39,Just seven,7.1,dyslexia,tablet,routine,like an adult (0.67),as steady as most (0.33),worth a check (0.63),4 of 7 parts there,no note,nothing,,story dyslexia
+C40,Almost eighteen,17.8,dyslexia,laptop,routine,not_touch,as steady as most (0.27),worth a check (0.99),4 of 7 parts there,no note,unknown,,story dyslexia
+C41,Eighteen,18.2,dyslexia,laptop,routine,not_touch,as steady as most (0.33),age,4 of 7 parts there,no note,unknown,,story
+C42,Phone held sideways,8.1,movement,phone sideways,routine,like a child (0.36),as steady as most (0.46),phone,4 of 7 parts there,no note,nothing,,story
+C43,Smallest screen,7.9,dyslexia,small phone,routine,like an adult (0.74),as steady as most (0.37),phone,4 of 7 parts there,no note,nothing,,story
+C44,Tablet held sideways,9.6,no concern,tablet sideways,routine,like an adult (0.61),as steady as most (0.47),nothing noted (0.03),4 of 7 parts there,3 of 5 moves matched,nothing,,story
+C45,Half the questions,5,autism,tablet,incomplete,like an adult (0.67),as steady as most (0.30),age,too_short,no note,nothing,,
+C46,"One concern, rest open",5,autism,tablet,monitor,like an adult (0.67),as steady as most (0.40),age,too_short,no note,nothing,,
+C47,"Three concerns, rest open",5,autism,tablet,urgent,like an adult (0.67),as steady as most (0.43),age,too_short,no note,nothing,,
+C48,आरोही शर्मा,7.2,dyslexia,tablet,routine,like an adult (0.67),as steady as most (0.31),nothing noted (0.40),language,no note,nothing,,
+C49,👧🏽 Émilie-Łucja O’Connor,8.3,no concern,tablet,routine,like an adult (0.67),as steady as most (0.44),nothing noted (0.09),4 of 7 parts there,no note,nothing,,story
+C50,<script>alert(1)</script>,7.5,no concern,tablet,routine,like an adult (0.67),as steady as most (0.47),nothing noted (0.11),4 of 7 parts there,no note,nothing,,story
+C51,Robert'); DROP TABLE children;--,7.5,ADHD,tablet,routine,like an adult (0.67),less steady than most (0.91),nothing noted (0.10),4 of 7 parts there,no note,nothing,,story
+C52,NNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNNN,7.5,no concern,tablet,routine,like an adult (0.67),as steady as most (0.33),nothing noted (0.12),4 of 7 parts there,no note,nothing,,story

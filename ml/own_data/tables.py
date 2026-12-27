@@ -4,7 +4,7 @@ import math
 from collections import defaultdict
 from pathlib import Path
 
-FORMAT = 1
+FORMAT = 2
 BANDS = ['hard', 'right', 'easy']
 
 
@@ -46,6 +46,15 @@ def level_rows(rows):
     return dict(games)
 
 
+def play_rows(rows):
+    """For each game: every finished Play round the child played alone. The ability kind of level chooser learns from all of them."""
+    games = defaultdict(list)
+    for r in rows:
+        if r['mode'] == 'play' and r['endReason'] == 'finished' and own_play(r) and r['success'] is not None:
+            games[r['game']].append(r)
+    return dict(games)
+
+
 def measure_rounds(rows):
     """Finished Measure rounds that show the child's own play, for each game and child, oldest first."""
     found = defaultdict(list)
@@ -58,7 +67,7 @@ def measure_rounds(rows):
 
 
 def progress_pairs(rows):
-    """For each number of each game: the first Measure round of a child and the next one 1 to 30 days later."""
+    """For each number of each game: the first Measure round of a child, the next one 1 to 30 days later, and the age at the first."""
     pairs = defaultdict(list)
     for (game, version, _child), rounds in measure_rounds(rows).items():
         second = next((r for r in rounds if 0 < r['day'] - rounds[0]['day'] <= 30), None)
@@ -67,7 +76,7 @@ def progress_pairs(rows):
         for name, a in rounds[0]['measures'].items():
             b = second['measures'].get(name)
             if a is not None and b is not None:
-                pairs[(game, version, name)].append((a, b))
+                pairs[(game, version, name)].append((a, b, rounds[0]['ageMonths']))
     return dict(pairs)
 
 
@@ -77,11 +86,11 @@ def steadiness(pairs):
     The same sums as `steadiness` in server/research/repeat.ts.
     """
     n = len(pairs)
-    grand = sum(a + b for a, b in pairs) / (2 * n)
-    between = 2 * sum(((a + b) / 2 - grand) ** 2 for a, b in pairs) / (n - 1)
-    within = sum((a - b) ** 2 / 2 for a, b in pairs) / n
+    grand = sum(a + b for a, b, _ in pairs) / (2 * n)
+    between = 2 * sum(((a + b) / 2 - grand) ** 2 for a, b, _ in pairs) / (n - 1)
+    within = sum((a - b) ** 2 / 2 for a, b, _ in pairs) / n
     icc = (between - within) / (between + within) if between + within else 0.0
-    return {'pairs': n, 'icc': icc, 'error': math.sqrt(within), 'practice': sum(b - a for a, b in pairs) / n}
+    return {'pairs': n, 'icc': icc, 'error': math.sqrt(within), 'practice': sum(b - a for a, b, _ in pairs) / n}
 
 
 def age_rows(rows):

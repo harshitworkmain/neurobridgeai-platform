@@ -1,0 +1,16 @@
+head,file,people,training_macro_accuracy
+story,"the seven part files, averaged",330,0.7713
+dyslexia,desktop-all-answers,2915,0.8313
+dyslexia,desktop-games-only,2915,0.7578
+dyslexia,desktop-games-and-age,2915,0.8343
+dyslexia,tablet-all-answers,1116,0.767
+dyslexia,tablet-games-only,1116,0.763
+dyslexia,tablet-games-and-age,1116,0.7619
+attention,one-load,79,0.7068
+attention,two-loads,79,0.7266
+touch,phone-taps,88,0.8182
+touch,phone-drags,88,0.947
+touch,phone-taps-and-drags,88,0.947
+touch,tablet-taps,88,0.7727
+touch,tablet-drags,88,0.9545
+touch,tablet-taps-and-drags,88,0.9545

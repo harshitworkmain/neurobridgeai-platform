@@ -1,0 +1,11 @@
+part,check,people,looks,macro_accuracy
+development,"WebGazer, laptop",14,226,0.8114
+development,"WebGazer, pc",19,338,0.9115
+development,"WebGazer, contacts",5,78,0.8007
+development,"WebGazer, glasses",11,192,0.8216
+development,"WebGazer, normal",17,294,0.9214
+locked_test,"WebGazer, laptop",6,99,0.6074
+locked_test,"WebGazer, pc",5,88,0.9222
+locked_test,"WebGazer, contacts",1,14,1.0
+locked_test,"WebGazer, glasses",6,105,0.6944
+locked_test,"WebGazer, normal",4,68,0.8148

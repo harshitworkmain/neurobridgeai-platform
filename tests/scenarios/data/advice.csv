@@ -1,0 +1,13 @@
+id,source,head,device,from,expect
+L01,made-up,speech,,,counts
+L02,made-up,movement,,,counts
+L03,made-up,touch,phone,taps,advises
+L04,made-up,touch,phone,drags,counts
+L05,made-up,touch,phone,both,counts
+L06,made-up,touch,tablet,taps,advises
+L07,made-up,touch,tablet,drags,counts
+L08,made-up,touch,tablet,both,counts
+L09,made-up,story,,,advises
+L10,made-up,attention,,,advises
+L11,made-up,looking,,,advises
+L12,made-up,dyslexia,,,advises

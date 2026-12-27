@@ -8,9 +8,9 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { GameEvent, Logic } from '../../src/portal/games/engine.ts';
-import { checkerInputs, chooserInputs, pauseInputs, type Past, type Raw } from '../../src/portal/games/own.ts';
+import { checkerInputs, chooserInputs, pauseInputs, ABILITY_ROUNDS, type Past, type Raw, type Scored } from '../../src/portal/games/own.ts';
 
-export const FEATURES_FORMAT = 1;
+export const FEATURES_FORMAT = 2;
 export type ExportRound = {
     child: string; ageMonths: number; day: number; gapMinutes: number | null; round: string; game: string; gameVersion: number; mode: string; level: number; levelReason: string;
     ruleLevel: number | null; levelByChance: boolean | null; levelProbability: number | null; levelModel?: string | null; seed: number; endReason: string; helped: boolean | null;
@@ -21,10 +21,10 @@ type StateAt = <S>(game: Pick<Logic<S>, 'start' | 'apply'>, seed: number, level:
 
 /** One row for each round played with the present version of its game. Rounds must be in the order of the export. */
 export function featureRows(rounds: ExportRound[], sets: Map<string, string>, games: Games, stateAt: StateAt) {
-    const before = new Map<string, { past: Past[]; now: number; last: Map<string, { level: number; success: number | null; finished: boolean; n: number }> }>();
+    const before = new Map<string, { past: Past[]; now: number; last: Map<string, { level: number; success: number | null; finished: boolean; n: number }>; own: Map<string, (Scored & { helped: boolean })[]>; answers: (boolean | null)[] }>();
     const rows = [];
     for (const r of rounds) {
-        if (!before.has(r.child)) before.set(r.child, { past: [], now: 0, last: new Map() });
+        if (!before.has(r.child)) before.set(r.child, { past: [], now: 0, last: new Map(), own: new Map(), answers: [] });
         const child = before.get(r.child)!;
         child.now += r.gapMinutes ?? 0;
         const game = games[r.game];
@@ -38,13 +38,18 @@ export function featureRows(rounds: ExportRound[], sets: Map<string, string>, ga
                 child: r.child, set: sets.get(r.child) ?? 'train', ageMonths: r.ageMonths, day: r.day, game: r.game, gameVersion: r.gameVersion, mode: r.mode, level: r.level,
                 levelReason: r.levelReason, ruleLevel: r.ruleLevel, levelByChance: r.levelByChance, levelProbability: r.levelProbability, levelModel: r.levelModel ?? null,
                 endReason: r.endReason, helped: r.helped, calm: !!r.device.calm, success, measures: game.measures(state) as Raw,
-                checker: checkerInputs(r.events, { level: r.level, success, touch: !!r.device.touch }, r.ageMonths),
+                checker: checkerInputs(r.events, { level: r.level, success, touch: !!r.device.touch }, r.ageMonths, child.answers),
                 pause: pauseInputs(child.past, child.now, r, r.ageMonths),
                 // Only where the app would ask the model: after a finished, scored Play round of the same game
-                chooser: last && last.finished && last.success !== null ? chooserInputs(r.level, { level: last.level, success: last.success }, last.n, r.ageMonths) : null
+                chooser: last && last.finished && last.success !== null ? chooserInputs(r.level, { level: last.level, success: last.success }, last.n, r.ageMonths) : null,
+                // What the ability kind of level chooser would have seen: [level, share right], oldest first, the last round always among them
+                history: last && last.finished && last.success !== null
+                    ? [...(child.own.get(r.game) ?? []).slice(0, -1).filter(x => !x.helped), child.own.get(r.game)!.at(-1)!].slice(-ABILITY_ROUNDS).map(x => [x.level, x.success]) : null
             });
             if (r.mode === 'play') child.last.set(r.game, { level: r.level, success, finished, n: (child.last.get(r.game)?.n ?? 0) + 1 });
+            if (r.mode === 'play' && finished && success !== null) child.own.set(r.game, [...(child.own.get(r.game) ?? []), { level: r.level, success, helped: r.helped === true }]);
         }
+        child.answers.push(r.helped);
         child.past.push({ game: r.game, mode: r.mode, level: r.level, finished, at: child.now });
     }
     return rows;

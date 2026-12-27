@@ -12,7 +12,7 @@ cp .env.example .env
 Fill in `.env`. The signed-in app needs a Supabase project for sign-in (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`). For the data, choose one:
 
 - **On your computer:** set `LOCAL_DATABASE=.local-db`. Nothing reaches the internet database.
-- **Supabase:** set `DATABASE_URL` and `SUPABASE_SECRET_KEY`, then run `npm run db:migrate`.
+- **Supabase:** set `DATABASE_URL` and `SUPABASE_SECRET_KEY`, then run `npm run db:migrate`. Run it again after every update: the server expects the newest migration, today 0012.
 
 Start the server and the website in two terminals:
 
@@ -36,11 +36,12 @@ Open <http://localhost:5173/app> for the signed-in app or <http://localhost:5173
 | `npm run typecheck` | Checks the TypeScript |
 | `npm test` | Unit, database and API tests. Needs no database: Postgres runs in memory |
 | `npm run test:browser` | The signed-in app in a real browser, on desktop and phone, with a pretend sign-in service |
+| `npm run test:scenarios` | Tables of made-up children, roles, visits and worst cases through the whole platform, in memory. See [the platform test](testing/README.md) |
 | `npm run test:demo` | The old demo. Start the server and `npm run dev` first |
 | `npm run build` | Builds the website into `dist/` |
 | `npm run docs:api` | Rewrites `docs/openapi.json` |
 | `npm run docs:pictures` | Takes the pictures in `docs/assets/` again, with invented people |
-| `npm run db:generate`, `db:migrate` | Writes a migration after a table change, applies new ones |
+| `npm run db:generate`, `db:migrate` | Writes a migration after a table change, applies new ones. If one fails, the database stays as it was and the command says why |
 | `npm run pose:files` | Fetches the body and eye trackers into `public/pose/` and `public/gaze/` |
 | `npm run research:features` | Turns a research export into rows for training. See [ml/own_data](../ml/own_data/README.md) |
 

@@ -1,0 +1,5 @@
+score,sounds,share,flagged,median_chance
+clearly wrong (under 0.5),1412.0,0.0298,0.8945,0.4776
+accented (0.6 to 1.4),1860.0,0.0393,0.4774,0.0086
+slightly off (1.6 to 1.8),5602.0,0.1183,0.1448,0.0006
+right (2.0),38495.0,0.8127,0.0473,0.0004

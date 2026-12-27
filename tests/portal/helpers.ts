@@ -39,6 +39,7 @@ export async function codeOf(page: Page) {
 export async function secondStep(page: Page) {
     await page.getByLabel('6-digit code').fill('123456');
     await page.getByRole('button', { name: 'Confirm' }).click();
+    await expect(page.getByLabel('6-digit code')).toHaveCount(0); // or the next step could cut it short
 }
 export async function addChild(page: Page, name: string, born = '2022-05-17') {
     await page.getByRole('link', { name: 'Add a child' }).click();

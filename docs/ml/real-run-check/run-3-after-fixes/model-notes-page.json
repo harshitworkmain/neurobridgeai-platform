@@ -1,0 +1,28 @@
+{
+ "top": "Something stands out. Look first at: Copying moves, Speech sounds, Touch, Story telling.",
+ "level": "look",
+ "speech": {
+  "signal": "some",
+  "text": "Stands out a little From voice recordings of English words and sentences. Trained on children and adults in China reading English sentences aloud, not on children in speech therapy. About one of four sounds it points to is really wrong. It helps a therapist choose what to listen to first, and is never a mark. Sounds to listen to first: TH. Latest notes 1 of 14 sounds to listen to. TH (three) Model: GRU over the sounds of the sentence 27 Dec 2026"
+ },
+ "movement": {
+  "signal": "clear",
+  "text": "Stands out From Move Along, with the camera on. Trained on one study of 32 children in therapy, filmed by a camera in the room. It has never been tried on this app’s camera. In 3 of 4 moves the camera saw another move than the one asked. Latest notes 1 of 4 moves seen as asked Model: mp13, logistic regression on 139 measures of 13 body points 27 Dec 2026"
+ },
+ "touch": {
+  "signal": "some",
+  "text": "Stands out a little From Bubble Pop and Trace Trail on a phone or tablet. Learned from children of 3 to 6 years and from adults. It tells a young child’s hand from an adult’s, and says nothing about skill or about older children. From taps alone it is right about three times in four. In 1 of the last 3 rounds the touch looked like an adult’s hand. A grown-up may have played or helped. Latest notes Adult’s hand: 38% chance (cut-off 42%) Model: phone, drags 27 Dec 2026 Adult’s hand: 40% chance (cut-off 42%) Model: phone, drags 27 Dec 2026 Adult’s hand: 78% chance (cut-off 55%) Model: phone, taps 27 Dec 2026"
+ },
+ "story": {
+  "signal": "some",
+  "text": "Stands out a little From stories typed in English. Trained on 413 children in the USA telling one picture story. A draft for a person to check. The newest story seems to miss: Character. Add a story Latest notes 87 words. Found: Setting, Problem, Plan, Action, Ending, Describing phrases. Not found: Character. Model: Logistic regression 27 Dec 2026"
+ },
+ "attention": {
+  "signal": "none",
+  "text": "Nothing stands out Advice only From Star Catcher, beside other children on this platform at the same level. On a new study it was no better than a guess, so it counts for very little. This model is less exact, so it never sets the overall line. It can only add a remark. In 1 of the last 1 rounds the answers were among the least steady tenth at the same level. Latest notes Score 53% (nine in ten are at 52% or lower), beside 30 rounds of 11 children Model: one load, 10 inputs (low and high load trials of a run pooled) 27 Dec 2026"
+ },
+ "dyslexia": {
+  "signal": "unknown",
+  "text": "Nothing to go on yet Advice only From Letter Detective. Trained on Spanish-speaking children of 7 to 17 years playing a Spanish game, where it was right for about three children in four. The English questions here have never been tested. This model is less exact, so it never sets the overall line. It can only add a remark. Latest notes The model learned from computers and tablets, not from phones 27 Dec 2026"
+ }
+}

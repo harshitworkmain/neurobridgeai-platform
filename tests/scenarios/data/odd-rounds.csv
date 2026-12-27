@@ -1,0 +1,27 @@
+id,source,scenario,game,how,head,expect
+R01,made-up,no events at all,bubbles,nothing,touch,too_few
+R02,made-up,no events at all,trace,nothing,touch,too_few
+R03,made-up,no events at all,stars,nothing,attention,too_few
+R04,made-up,no events at all,letters,nothing,dyslexia,not_finished
+R05,made-up,every touch in one place,bubbles,same place,touch,too_few
+R06,made-up,touches far outside the board,bubbles,far away,touch,too_few
+R07,made-up,touches without a place,bubbles,no place,touch,too_few
+R08,made-up,places written as words,bubbles,words,touch,too_few
+R09,made-up,line drawn in no time at all,trace,no time,touch,a finite answer
+R10,made-up,lines drawn a thousand times too slowly,trace,very slow,touch,a finite answer
+R11,made-up,a tap every ten milliseconds,stars,hammering,attention,a finite answer
+R12,made-up,round given up after five seconds,stars,given up,attention,not_finished
+R13,made-up,only clouds touched,stars,clouds only,attention,a finite answer
+R14,made-up,a tile that is not there,letters,no such tile,dyslexia,a finite answer
+R15,made-up,nothing touched in 32 questions,letters,no touch,dyslexia,a finite answer
+R16,made-up,stopped after ten questions,letters,ten questions,dyslexia,not_finished
+R17,made-up,the body never moves,moves,still,movement,a finite answer
+R18,made-up,the body is one point,moves,one point,movement,no_camera
+R19,made-up,a body as large as a house,moves,huge,movement,a finite answer
+R20,made-up,points jump from place to place,moves,jumping,movement,a finite answer
+R21,made-up,half of the points missing,moves,half,movement,no_camera
+R22,made-up,camera lost after one second,moves,one second,movement,no_camera
+R23,made-up,"3,000 events, the most a round may hold",stars,most,attention,a finite answer
+R24,made-up,looks away the whole round,stars,away,looking,a finite answer
+R25,made-up,"19 looks, one too few",stars,19 looks,looking,too_few
+R26,made-up,"20 looks, just enough",stars,20 looks,looking,a finite answer

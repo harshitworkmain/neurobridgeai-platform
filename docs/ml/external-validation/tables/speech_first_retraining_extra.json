@@ -1,0 +1,16 @@
+{
+ "auroc_gain_on_unseen_outside_speakers": [
+  0.24737027984267732,
+  0.3247184634479443
+ ],
+ "refit_check_largest_gap": 0.708060085773468,
+ "refit_check_correlation": 0.9837048857416084,
+ "sentences": 1436,
+ "sounds": 44449,
+ "wrong_share": 0.13737091948075322,
+ "cut_of_the_app": 0.010789979249238968,
+ "alignment_median_gap_to_marked_start_s": 0.010000000000000231,
+ "cut_l2_app": 0.0005328565603122115,
+ "cut_l2_joint": 0.11003662645816803,
+ "cut_so_joint": 0.02208729088306427
+}

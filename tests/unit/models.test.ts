@@ -8,11 +8,13 @@ import { stateAt } from '../../src/portal/games/engine.ts';
 import { lettersLogic, QUESTIONS } from '../../src/portal/games/letters.logic.ts';
 import { MOVES, movesLogic } from '../../src/portal/games/moves.logic.ts';
 import {
-    attentionAnswer, attentionMeasured, dyslexiaAnswer, fingerprint, movementAnswer, reference, speechAnswer, storyAnswer, summarise, touchAnswer, type Note
+    attentionAnswer, attentionMeasured, dyslexiaAnswer, fingerprint, movementAnswer, reference, speechAnswer, STORY_PARTS, storyAnswer, summarise, touchAnswer, type Note
 } from '../../server/models/heads.ts';
 import { attentionMeasures, boardShare, dragMeasures, dyslexiaInputs, evenPoses, movementMeasures, storyMeasures, tabletQuestions, tapMeasures } from '../../server/models/inputs.ts';
 import { verified } from '../../server/models/heads.ts';
-import { ADVISORY, chances, HEADS, parseModel, pick, readModels, type Head } from '../../server/models/portable.ts';
+import { ACCURACY, ADVISORY, counts, MINIMUM } from '../../server/models/accuracy.ts';
+import { chances, HEADS, parseModel, pick, readModels, type Head } from '../../server/models/portable.ts';
+import { joinWords, parseWords } from '../../server/models/words.ts';
 import { speechService } from '../../server/models/speech.ts';
 import { clapping, fixtures, LONG_STORY, shelfOf, yesNo } from '../support/models.ts';
 import { body, bubbleRound, lettersRound, movesRound, starRound, steadyStars, traceRound } from '../support/rounds.ts';
@@ -59,16 +61,24 @@ test('a changed file gives a head a new fingerprint, so its notes are made again
     assert.equal(fingerprint(shelf, 'story'), fingerprint(other, 'story'));
 });
 
-test('attention, looking and dyslexia are the advisory heads, and no other', () => {
-    assert.deepEqual([...ADVISORY].sort(), ['attention', 'dyslexia', 'looking']);
+test('a head whose model is right for fewer than 75% of new people, or is held back for a reason, is advisory, and no other', () => {
+    assert.deepEqual(['story', 'attention', 'looking', 'dyslexia'].filter(head => !ADVISORY.includes(head as Head)), []);
+    assert.deepEqual(['movement', 'touch'].filter(head => ADVISORY.includes(head as Head)), []);
+    // Just over the line, and held for a weakness the app cannot notice
+    assert.ok(ACCURACY.looking.right >= MINIMUM && ACCURACY.looking.held);
     assert.equal(HEADS.length, 7);
+    assert.equal(MINIMUM, 0.75);
+    for (const [head, { right, held }] of Object.entries(ACCURACY)) assert.equal(ADVISORY.includes(head as Head), right < 0.75 || !!held, head);
+    // The touch models are not equally good: taps alone are right for 71% and 72%
+    assert.deepEqual([['phone', 'taps'], ['phone', 'drags'], ['phone', 'both'], ['tablet', 'taps'], ['watch', 'taps']].map(([device, from]) => counts('touch', { device, from })), [false, true, true, false, false]);
 });
 
 test('touch: the size of the board comes from the touches themselves', () => {
     const events = bubbleRound(5, 2, 0.5);
-    close(boardShare(events)!, 0.8, 1e-9);
-    assert.equal(boardShare(events.slice(0, 1)), null);
-    assert.equal(boardShare([]), null);
+    close(boardShare(events, tablet)!, 0.8, 1e-9);
+    close(boardShare(events, { width: 1100, height: 820 })!, 0.8 * 1100 / 820, 1e-9); // on its side, measured by the shorter side
+    assert.equal(boardShare(events.slice(0, 1), tablet), null);
+    assert.equal(boardShare([], tablet), null);
 });
 
 test('touch: Bubble Pop gives how far from the middle the finger lands, in screen widths', () => {
@@ -87,6 +97,8 @@ test('touch: a hand close to the middle counts as an adult’s, on the model for
     assert.deepEqual([far.state, far.output.flagged], ['done', false]);
     assert.ok((near.output.chance as number) > (far.output.chance as number));
     assert.equal(answer(0.05, tablet).model, 'tablet taps');
+    assert.equal(answer(0.05, { width: 800, height: 380, touch: true }).model, 'phone taps', 'a phone on its side is still a phone');
+    assert.equal(answer(0.05, { width: 1100, height: 820, touch: true }).model, 'tablet taps');
     assert.deepEqual(answer(0.05, laptop).output, { reason: 'not_touch' });
     assert.deepEqual(touchAnswer(shelf, 'bubbles', { seed: 5, level: 2, events: bubbleRound(5, 2, 0.05, 3), device: phone }).output, { reason: 'too_few' });
     assert.deepEqual(touchAnswer(shelfOf([]), 'bubbles', { seed: 5, level: 2, events: bubbleRound(5, 2, 0.05), device: phone }).output, { reason: 'no_model' });
@@ -229,6 +241,43 @@ test('story: only English stories of 15 words or more are read, part by part', (
     assert.deepEqual(storyAnswer(shelfOf(fixtures().filter(f => !f.includes('(Plan)'))), LONG_STORY, 'en').output, { reason: 'no_model' });
 });
 
+test('story: the word counts join the part files, and a file that does not repeat its examples is refused', () => {
+    const plain = storyAnswer(shelf, LONG_STORY, 'en').output.parts as Record<string, { chances: number[]; score: number; there: boolean }>;
+    // Only "alien" is known here, and it speaks for the highest score. The weight of the part file is 1 and that of the words 2.
+    const write = (edit: (examples: Record<string, unknown>[]) => void = () => {}) => {
+        const parts = Object.fromEntries(Object.entries(STORY_PARTS).map(([part, from]) => {
+            const measures = plain[part].chances.slice(from).reduce((a, b) => a + b, 0), p = [0, 1, 2, 3].map(k => Math.exp(k === 3 ? -9 : 0)), sum = p.reduce((a, b) => a + b, 0);
+            const four = p.map(v => Math.max(0.002, v / sum)), words = four.slice(from).reduce((a, b) => a + b, 0) / four.reduce((a, b) => a + b, 0);
+            const kept = Math.min(0.9999, measures), joined = Math.log(kept / (1 - kept)) + 2 * Math.log(words / (1 - words));
+            return [part.toLowerCase(), {
+                clearly_there_from_score: from, classes: [0, 1, 2, 3], coef: [[0], [0], [0], [-9]], intercept: [0, 0, 0, 0], join: { measures: 1, words: 2, constant: 0 }, cut: 100,
+                examples: [{ story_number_in_the_examples_of_the_part_file: 0, chance_measures: measures, chance_words: words, joined, clearly_there: false }]
+            }];
+        }));
+        edit(Object.values(parts).flatMap(p => p.examples));
+        return parseWords(JSON.stringify({ format: 1, head: 'story', variant: 'made up', floor: 0.002, trained_on: 'made up', words: { vocabulary: { alien: 0 }, idf: [2] }, parts }));
+    };
+    const joined = verified({ ...shelf, words: write() });
+    assert.deepEqual(joined.refused, []);
+    const answer = storyAnswer(joined, LONG_STORY, 'en'), parts = answer.output.parts as typeof plain;
+    assert.match(answer.model, /word counts/);
+    // The scores stay those of the part files. Only "clearly there" follows the joined number, and nothing reaches a cut of 100.
+    assert.deepEqual(Object.values(parts).map(p => [p.score, p.there]), Object.values(plain).map(p => [p.score, false]));
+    assert.ok(Object.values(plain).some(p => p.there));
+    assert.notEqual(fingerprint(joined, 'story'), fingerprint(shelf, 'story'), 'old notes are made again');
+    assert.equal(fingerprint(joined, 'touch'), fingerprint(shelf, 'touch'));
+
+    const wrong = verified({ ...shelf, words: write(e => { e[0].chance_words = 0.5; }) });
+    assert.deepEqual([wrong.words, wrong.refused.length], [undefined, 1]);
+    assert.equal(storyAnswer(wrong, LONG_STORY, 'en').model, 'Logistic regression');
+    assert.equal(verified({ ...shelfOf([]), words: write() }).words, undefined, 'without the part files there is nothing to join');
+    // A word every JavaScript object has, and apostrophes the training stories did not have
+    const model = { ...write(), words: { vocabulary: { didnt: 0 }, idf: [2] } };
+    assert.equal(joinWords(model, 'Char', 'constructor', 0.5)!.words, joinWords(model, 'Char', 'nothing known', 0.5)!.words);
+    assert.equal(joinWords(model, 'Char', 'didn’t', 0.5)!.words, joinWords(model, 'Char', "Didn't", 0.5)!.words);
+    assert.notEqual(joinWords(model, 'Char', 'didn’t', 0.5)!.words, joinWords(model, 'Char', 'nothing known', 0.5)!.words);
+});
+
 test('story: a part the training stories never scored still gets a small chance', () => {
     const noThree = JSON.parse(fixtures().find(f => f.includes('(Char)'))!);
     const three = { ...noThree, classes: [0, 1, 2], all_classes: [0, 1, 2, 3], coef: noThree.coef.slice(0, 3), intercept: [0, 0, 0], examples: [{ raw: { words: 3 }, proba: [0, 0, 0] }] };
@@ -269,6 +318,13 @@ test('movement: the camera’s answer is set beside the move that was asked, and
     assert.ok(moves[0].seenChance! > 0.5 && moves[0].seenChance! <= 1 && moves[0].chance! <= moves[0].seenChance!);
     assert.ok(Object.keys(MOVES).includes(moves[0].seen!));
 
+    // A round with a clap has a fifth turn, so one round is enough for a clear sign
+    const five = movesRound(1, 3, Array(5).fill('copied'), [0, 1, 2, 3, 4]), done = stateAt(movesLogic, 1, 3, five.events);
+    assert.ok(five.turns.includes('clap') && movesLogic.done(done));
+    assert.equal(movesLogic.success(done), 1);
+    const noted = summarise([note('movement', movementAnswer(shelf, five.turns.map((move, i) => ({ move, mark: done.results[i], poses: done.poses[i] }))).output)]).heads.find(h => h.head === 'movement')!;
+    assert.deepEqual([noted.signal, noted.facts], ['clear', { notes: 1, moves: 4, other: 3 }]);
+
     const without = movesRound(5, 3, ['copied', 'copied', 'copied', 'copied']);
     const plain = stateAt(movesLogic, 5, 3, without.events);
     assert.deepEqual(movementAnswer(shelf, without.turns.map((move, i) => ({ move, mark: plain.results[i], poses: plain.poses[i] }))).output, { reason: 'no_camera' });
@@ -297,17 +353,20 @@ test('speech: sounds at or above the cut-off are the ones to listen to first', a
 });
 
 const note = (head: Head, output: Record<string, unknown>, state: Note['state'] = 'done'): Note => ({ head, state, output, happenedAt: '2026-12-26T10:00:00Z' });
+const touched = (flagged: boolean, from = 'drags') => note('touch', { flagged, device: 'phone', from });
 const times = (n: number, make: () => Note) => Array.from({ length: n }, make);
 
-test('the overall line: only the four main heads set it', () => {
+test('the overall line: only heads that are accurate enough set it', () => {
     assert.deepEqual(summarise([]).overall, { level: 'unknown', first: [], advisory: [] });
-    const calm = [note('touch', { flagged: false }), note('story', { parts: { Char: { there: true } } })];
+    const calm = [touched(false), note('story', { parts: { Char: { there: true } } })];
     assert.equal(summarise(calm).overall.level, 'nothing');
-    const some = summarise([...calm, note('touch', { flagged: true })]);
+    const some = summarise([...calm, touched(true)]);
     assert.deepEqual([some.overall.level, some.overall.first], ['watch', ['touch']]);
-    const clear = summarise([...times(3, () => note('speech', { flagged: [{ sound: 'k' }, { sound: 'k' }, { sound: 's' }] })), note('touch', { flagged: true })]);
-    assert.deepEqual([clear.overall.level, clear.overall.first], ['look', ['speech', 'touch']]);
-    assert.deepEqual(clear.heads.find(h => h.head === 'speech')!.facts, { notes: 3, sounds: [{ sound: 'k', times: 3 }, { sound: 's', times: 3 }] });
+    const clear = summarise([note('movement', { moves: Array(4).fill({ asked: 'squat', seen: 'clap' }) }), touched(true)]);
+    assert.deepEqual([clear.overall.level, clear.overall.first], ['look', ['movement', 'touch']]);
+    const spoken = summarise(times(3, () => note('speech', { flagged: [{ sound: 'k' }, { sound: 'k' }, { sound: 's' }] })));
+    assert.deepEqual(spoken.overall, ADVISORY.includes('speech') ? { level: 'unknown', first: [], advisory: ['speech'] } : { level: 'look', first: ['speech'], advisory: [] });
+    assert.deepEqual(spoken.heads.find(h => h.head === 'speech')!.facts, { notes: 3, sounds: [{ sound: 'k', times: 3 }, { sound: 's', times: 3 }] });
     // Notes that are waiting or have no answer count for nothing
     assert.equal(summarise([note('touch', { reason: 'too_few' }, 'no_answer'), note('attention', { measures: {} }, 'waiting')]).overall.level, 'unknown');
 });
@@ -316,8 +375,8 @@ test('the overall line: attention and dyslexia can only add a remark, however st
     const loud = [...times(10, () => note('attention', { above: true })), note('dyslexia', { flagged: true })];
     const alone = summarise(loud);
     assert.deepEqual(alone.overall, { level: 'unknown', first: [], advisory: ['attention', 'dyslexia'] });
-    assert.ok(alone.heads.filter(h => h.advisory && h.head !== 'looking').every(h => h.signal === 'some'), 'an advisory head never stands out clearly');
-    const withOthers = summarise([...loud, note('touch', { flagged: false }), note('movement', { moves: [] })]);
+    assert.ok(alone.heads.filter(h => ['attention', 'dyslexia'].includes(h.head)).every(h => h.signal === 'some'), 'an advisory head never stands out clearly');
+    const withOthers = summarise([...loud, touched(false), note('movement', { moves: [] })]);
     assert.equal(withOthers.overall.level, 'nothing');
     assert.deepEqual(withOthers.overall.first, []);
     const remarks = Object.fromEntries(withOthers.heads.map(h => [h.head, h.remarks]));
@@ -328,15 +387,30 @@ test('the overall line: attention and dyslexia can only add a remark, however st
     assert.deepEqual(summarise([note('attention', { above: true }), note('attention', { above: true })]).overall.advisory, [], 'two rounds are too few to say anything');
 });
 
-test('the overall line: the story head reads the newest story, and movement needs four moves', () => {
+test('the overall line: touch counts by the model that was used', () => {
+    const touchOf = (notes: Note[]) => { const { heads, overall } = summarise(notes), { advisory, signal } = heads.find(h => h.head === 'touch')!; return [advisory, signal, overall.level, overall.advisory]; };
+    // Three phone rounds of taps alone would be a clear sign, but that model is not good enough to say so
+    assert.deepEqual(touchOf(times(3, () => touched(true, 'taps'))), [true, 'some', 'unknown', ['touch']]);
+    // Once there is a round for a better model, the weaker notes are left out
+    assert.deepEqual(touchOf([...times(3, () => touched(true, 'taps')), touched(false)]), [false, 'none', 'nothing', []]);
+});
+
+test('the overall line: the story head reads the newest story and only adds a remark, and movement needs four moves', () => {
     const parts = (missing: number) => Object.fromEntries(['Char', 'Sett', 'IE', 'Plan', 'Act', 'Con', 'ENP'].map((p, i) => [p, { there: i >= missing }]));
-    assert.equal(summarise([note('story', { parts: parts(4) }), note('story', { parts: parts(0) })]).overall.level, 'look');
-    assert.equal(summarise([note('story', { parts: parts(1) })]).overall.level, 'watch');
-    const moves = (other: number, of: number) => note('movement', { moves: Array.from({ length: of }, (_, i) => ({ asked: 'clap', seen: i < other ? 'squat' : 'clap' })) });
+    const story = (missing: number[]) => summarise(missing.map(n => note('story', { parts: parts(n) })));
+    assert.deepEqual(story([4, 0]).overall, { level: 'unknown', first: [], advisory: ['story'] });
+    const [speech, , , told] = story([4, 0]).heads;
+    assert.deepEqual([told.head, told.advisory, told.signal, speech.remarks], ['story', true, 'some', ['story']]);
+    assert.deepEqual([story([1]).overall.advisory, story([0, 7]).overall.advisory], [['story'], []]);
+    const moves = (other: number, of: number) => note('movement', { moves: Array.from({ length: of }, (_, i) => ({ asked: 'squat', seen: i < other ? 'clap' : 'squat' })) });
     assert.equal(summarise([moves(2, 3)]).overall.level, 'nothing');
     assert.equal(summarise([moves(1, 4)]).overall.level, 'watch');
     assert.equal(summarise([moves(2, 4)]).overall.level, 'look');
-    assert.equal(summarise([note('movement', { moves: [{ asked: 'clap', seen: null }, { asked: 'clap', seen: null }, { asked: 'clap', seen: null }, { asked: 'clap', seen: null }] })]).overall.level, 'nothing');
+    assert.equal(summarise([note('movement', { moves: [{ asked: 'squat', seen: null }, { asked: 'squat', seen: null }] })]).overall.level, 'unknown');
+    // The model did not recognise clapping on another study's videos, so those turns say nothing about the child
+    const claps = note('movement', { moves: Array(4).fill({ asked: 'clap', seen: 'squat' }) });
+    assert.equal(summarise([claps]).overall.level, 'unknown');
+    assert.deepEqual(summarise([claps, moves(1, 4)]).heads.find(h => h.head === 'movement')!.facts, { notes: 2, moves: 4, other: 1 });
 });
 
 // The trained files are not in the repository. On a machine that has them in models/, this tries each of them on a round played by a script.
@@ -375,6 +449,7 @@ test('the trained model files load, repeat their own examples and answer', { ski
     chance(byFinger.output.chance);
     assert.equal(dyslexiaAnswer(real, counts, null, laptop).model, 'desktop games only');
 
+    assert.ok(real.words, 'the word counts repeat the 42 examples of their file');
     const story = storyAnswer(real, LONG_STORY, 'en');
     const parts = story.output.parts as Record<string, { chances: number[]; score: number }>;
     assert.equal(Object.keys(parts).length, 7);

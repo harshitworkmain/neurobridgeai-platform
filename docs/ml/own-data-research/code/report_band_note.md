@@ -1,0 +1,3 @@
+- With the inputs the present chooser has (the round before, the level, experience), every model type ends at the same place: 0.68 to 0.69, and logistic regression is within 0.01 of the best at every size. Under 300 children the flexible ones are worse.
+- So on these inputs the model type is not what limits the level chooser. What the model is told about the child is. That fits the made-up children, where the gain came from using all of a child's rounds.
+- The ability and difficulty model itself could not be tested on this data, because exercises there are not levels of one game.

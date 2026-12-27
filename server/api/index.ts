@@ -1,4 +1,4 @@
-import express, { type Request, type Response } from 'express';
+import express, { type NextFunction, type Request, type Response } from 'express';
 import { eq, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import * as s from '../database/schema.ts';
@@ -15,8 +15,19 @@ function toApiError(err: unknown): ApiError {
     const code = ((err as Error).cause as { code?: string } | undefined)?.code ?? (err as { code?: string }).code;
     if (code === '42501') return new ApiError(403, 'You are not allowed to do this');
     if (code === '23505') return new ApiError(409, 'This already exists');
+    // The database cannot keep a character with the number zero, which some old programs put into copied text
+    if (code === '22021' || code === '22P05') return new ApiError(400, 'Please take out the unseen characters');
+    if (code === '23P01') return new ApiError(409, 'This professional already has a visit at that time');
     if (code === '23503') return new ApiError(400, 'Something this refers to does not exist');
     return new ApiError(500, 'Something went wrong');
+}
+
+/** A request that cannot be read at all, such as broken JSON. Without this, Express answers with a page that shows where the code is. */
+function unreadable(err: { status?: number; message: string }, _req: Request, res: Response, next: NextFunction) {
+    if (res.headersSent) return next(err);
+    const status = err.status && err.status < 500 ? err.status : 500;
+    if (status === 500) console.error('Request error', err.message);
+    res.status(status).json({ error: status === 413 ? 'This is too large' : status === 500 ? 'Something went wrong' : 'This request could not be read' });
 }
 
 /** `onSaved` is told which child got something new for the models to read. */
@@ -67,5 +78,6 @@ export function createApi(db: Database, verifyToken: VerifyToken, files: FileSto
 
     for (const route of routes) api[route.method](route.path, handle(route));
     api.use((_req, res) => void res.status(404).json({ error: 'Not found' }));
+    api.use(unreadable);
     return api;
 }

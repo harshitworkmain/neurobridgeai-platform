@@ -9,7 +9,8 @@ import * as schema from '../../server/database/schema.ts';
 import { routes } from '../../server/api/routes.ts';
 import { all } from '../support/games.ts';
 
-const pages = ['README.md', ...readdirSync('docs', { recursive: true, encoding: 'utf8' }).filter(f => f.endsWith('.md')).map(f => join('docs', f))];
+// Markdown inside a code folder is a template that a script fills in, not a page
+const pages = ['README.md', ...readdirSync('docs', { recursive: true, encoding: 'utf8' }).filter(f => f.endsWith('.md') && !/[\\/]code[\\/]/.test(f)).map(f => join('docs', f))];
 const read = (file: string) => readFileSync(file, 'utf8');
 const anchor = (heading: string) => heading.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s/g, '-');
 

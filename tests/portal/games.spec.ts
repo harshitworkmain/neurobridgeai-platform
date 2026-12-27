@@ -110,6 +110,21 @@ test('bubbles: touching one pops it, and the round runs to its end', async ({ br
     await expect(number(page, 'Bubbles popped')).toHaveText('3');
 });
 
+test('a round with more touches than the server takes is closed and saved, and says so', async ({ browser }) => {
+    const { page } = await newPerson(browser, 'Tapper');
+    await toGames(page);
+    await page.getByRole('link', { name: 'Measure: Bubble Pop' }).click();
+    await start(page);
+    await page.getByRole('img', { name: 'Bubbles' }).evaluate(board => {
+        for (let i = 0; i < 3100; i++) board.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: 5, clientY: 5 }));
+    });
+    await finish(page);
+    await expect(page.getByText('Saved.')).toBeVisible();
+    await page.getByRole('link', { name: 'Back to the games' }).click();
+    await page.getByRole('link', { name: /Watch: Bubble Pop/ }).click();
+    await expect(page.getByText('Stopped early')).toBeVisible();
+});
+
 test('stars: a touch on a star is timed', async ({ browser }) => {
     const { page } = await newPerson(browser, 'Stars');
     await toGames(page);

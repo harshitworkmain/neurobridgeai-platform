@@ -1,7 +1,7 @@
 /**
  * The seven heads. Each one reads one thing the app saved, a game round, a typed story or a voice recording, and writes a note
  * for the child's professionals. A note is a hint for a person to check, never a diagnosis, and there is no combined score.
- * Attention, looking and dyslexia are advisory: their accuracy is low, so they only add a remark and never decide anything.
+ * A model that is not good enough on new people is advisory: it only adds a remark and never decides anything (accuracy.ts).
  */
 import { createHash } from 'node:crypto';
 import { lookingIn } from '../../src/portal/gaze.logic.ts';
@@ -10,10 +10,13 @@ import {
     ATTENTION_NAMES, attentionMeasures, dragMeasures, DYSLEXIA_AGES, dyslexiaInputs, evenPoses, movementMeasures, storyMeasures, tapMeasures, touchDevice, type Answers, type Device, type Frame, type RoundIn
 } from './inputs.ts';
 import type { GameEvent } from '../../src/portal/games/engine.ts';
-import { ADVISORY, chances, HEADS, known, largestGap, pick, type Head, type Portable, type Raw, type Shelf } from './portable.ts';
+import type { StoryWords } from './words.ts';
+import { ADVISORY, counts, MOVES_ADVISED } from './accuracy.ts';
+import { joinWords } from './words.ts';
+import { chances, HEADS, known, largestGap, pick, type Head, type Portable, type Raw, type Shelf } from './portable.ts';
 
 /** Raise this when a change here or in inputs.ts could alter a note, so that old notes are made again. */
-const CODE = 3;
+const CODE = 5;
 
 export type State = 'done' | 'waiting' | 'no_answer';
 export type Answer = { state: State; model: string; output: Record<string, unknown> };
@@ -24,7 +27,7 @@ const done = (model: Portable | string, output: Record<string, unknown>): Answer
 
 /** A note made with other model files or other code is made again. */
 export const fingerprint = (shelf: Shelf, head: Head) =>
-    createHash('sha256').update([CODE, ...pick(shelf, head).map(m => m.id).sort()].join(' ')).digest('hex').slice(0, 12);
+    createHash('sha256').update([CODE, ...pick(shelf, head).map(m => m.id).sort(), ...head === 'story' && shelf.words ? [shelf.words.id] : []].join(' ')).digest('hex').slice(0, 12);
 
 // ---------- Touch: does the hand look like an adult's? ----------
 
@@ -44,7 +47,7 @@ export function touchAnswer(shelf: Shelf, game: 'bubbles' | 'trace', round: Roun
     return done(model, { chance: adult, cut, flagged: adult >= cut, device, from: both(model) ? 'both' : game === 'bubbles' ? 'taps' : 'drags' });
 }
 
-// ---------- Attention (advisory): how steady were the answers, beside other children on this platform? ----------
+// ---------- Attention: how steady were the answers, beside other children on this platform? ----------
 
 /** The model saw each study's task beside that task's own average. Here the average comes from the platform's rounds at the same level. */
 export type Reference = { rounds: number; children: number; mean: Record<string, number>; all: Raw[] };
@@ -92,7 +95,7 @@ export function attentionAnswer(shelf: Shelf, measures: Raw, ref: Reference | nu
     return done(model, { score, cut: line, above: line !== null && score > line + 1e-9, measures, reference: { rounds: ref.rounds, children: ref.children } });
 }
 
-// ---------- Looking (advisory): was the child looking at the game? ----------
+// ---------- Looking: was the child looking at the game? ----------
 
 /**
  * The eye model runs in the browser, so the server reads only its looks, one a second. It says how long the child looked at the game,
@@ -107,17 +110,15 @@ export function lookingAnswer(game: string, events: GameEvent[]): Answer {
 /** Looking away for this share of a round, in most of the latest rounds, is worth a remark. Set by hand. */
 const AWAY = 1 / 3;
 
-// ---------- Dyslexia (advisory): the 32 questions of Letter Detective ----------
+// ---------- Dyslexia: the 32 questions of Letter Detective ----------
 
-/** The shorter side of a tablet's screen, at least. A phone held sideways is wide too, so the width alone does not tell. */
-const TABLET_SIDE = 600;
 /** The study had one game for computers and one for tablets, and each has its own model. Nobody in it played on a phone. */
 export function dyslexiaAnswer(shelf: Shelf, answers: Answers | null, ageYears: number | null, device: Device): Answer {
     const { touch } = device;
     const raw = answers && dyslexiaInputs(answers, ageYears, touch);
     if (!raw) return none('not_finished');
     if (ageYears !== null && (ageYears < DYSLEXIA_AGES[0] || ageYears >= DYSLEXIA_AGES[1])) return none('age');
-    if (touch && Math.min(device.width, device.height) < TABLET_SIDE) return none('phone');
+    if (touchDevice(device) === 'phone') return none('phone');
     // Only a model that needs nothing but the game and the age. The language answers of the study mean nothing here.
     const version = touch ? 'tablet' : 'desktop';
     const usable = pick(shelf, 'dyslexia', m => m.variant.toLowerCase().includes(version) && m.inputs.every(name => name in raw));
@@ -155,10 +156,11 @@ export function storyAnswer(shelf: Shelf, text: string, language: string): Answe
         const model = partModel(shelf, part);
         if (!model) return none('no_model');
         const p = fourScores(model, raw), score = Math.floor(p.reduce((sum, v, k) => sum + v * k, 0) + 0.5);
-        // The file's cut-off is for the chance that the part scores `from` or more
-        parts[part] = { chances: p, score, there: p.slice(from).reduce((a, b) => a + b, 0) >= (model.cut ?? 0.5) };
+        // The file's cut-off is for the chance that the part scores `from` or more. With the word counts beside it, their joined number decides.
+        const chance = p.slice(from).reduce((a, b) => a + b, 0);
+        parts[part] = { chances: p, score, there: (shelf.words && joinWords(shelf.words, part, text, chance)?.there) ?? chance >= (model.cut ?? 0.5) };
     }
-    return done('Logistic regression', { parts, words: Math.round(Math.exp(raw.words as number)) });
+    return done(shelf.words ? 'Logistic regression with word counts' : 'Logistic regression', { parts, words: Math.round(Math.exp(raw.words as number)) });
 }
 
 // ---------- Movement: which move did the camera see? ----------
@@ -223,7 +225,24 @@ export function verified(shelf: Shelf): Shelf {
         if (worst > 1e-4) refused.push({ file: `${model.head}/${model.variant}`, why: `an example comes out differently (by ${worst})` });
         return worst <= 1e-4;
     });
-    return { ...shelf, models, refused };
+    const { words, ...rest } = shelf;
+    const kept = words && wordsGap(words, { ...shelf, models });
+    if (words && !(kept! <= 1e-4)) refused.push({ file: `story/${words.variant}`, why: `an example comes out differently (by ${kept})` });
+    return { ...rest, models, refused, ...words && kept! <= 1e-4 ? { words } : {} };
+}
+/** The word counts have no stories of their own: their examples are about the stories of the part files. */
+function wordsGap(words: StoryWords, shelf: Shelf): number {
+    const gaps = Object.entries(STORY_PARTS).flatMap(([part, from]) => {
+        const model = partModel(shelf, part), mine = Object.entries(words.parts).find(([name]) => name.toLowerCase() === part.toLowerCase())?.[1];
+        if (!model || !mine || mine.clearly_there_from_score !== from) return [Infinity];
+        return mine.examples.map(e => {
+            const story = (model.examples[e.story_number_in_the_examples_of_the_part_file] as { text?: string } | undefined)?.text, raw = story && storyMeasures(story);
+            if (!raw) return Infinity;
+            const chance = fourScores(model, raw).slice(from).reduce((a, b) => a + b, 0), got = joinWords(words, part, story, chance)!;
+            return got.there === e.clearly_there ? Math.max(Math.abs(chance - e.chance_measures), Math.abs(got.words - e.chance_words)) : Infinity;
+        });
+    });
+    return Math.max(...gaps);
 }
 
 // ---------- The overall picture ----------
@@ -231,12 +250,22 @@ export function verified(shelf: Shelf): Shelf {
 export type Note = { head: Head; state: State; output: Record<string, any>; happenedAt: string };
 export type Signal = 'clear' | 'some' | 'none' | 'unknown';
 export type HeadSummary = { head: Head; advisory: boolean; signal: Signal; facts: Record<string, unknown>; remarks: Head[] };
-/** Which other heads an advisory head speaks to */
-const ADVISES: Partial<Record<Head, Head[]>> = { attention: ['touch', 'movement', 'dyslexia'], looking: ['attention', 'dyslexia'], dyslexia: ['speech', 'story'] };
+/** Which other heads a head speaks to while it is advisory */
+const ADVISES: Record<Head, Head[]> = {
+    speech: ['story'], movement: ['attention'], touch: ['attention', 'dyslexia'], story: ['speech'],
+    attention: ['touch', 'movement', 'dyslexia'], looking: ['attention', 'dyslexia'], dyslexia: ['speech', 'story']
+};
 const RECENT = 10;
 
+/** Only notes from models that count are used where there are any. A head with none, such as touch on a phone with taps alone, is advisory for this child. */
+function weigh(head: Head, notes: Note[]) {
+    const done = notes.filter(n => n.state === 'done'), strong = done.filter(n => counts(head, n.output));
+    const advisory = done.length ? !strong.length : ADVISORY.includes(head);
+    const { signal, facts } = signalOf(head, strong.length ? strong : done);
+    return { advisory, facts, signal: advisory && signal === 'clear' ? 'some' as const : signal };
+}
 function signalOf(head: Head, notes: Note[]): { signal: Signal; facts: Record<string, unknown> } {
-    const recent = notes.filter(n => n.state === 'done').slice(0, RECENT);
+    const recent = notes.slice(0, RECENT);
     if (!recent.length) return { signal: 'unknown', facts: { notes: 0 } };
     const share = (hits: number, of: number) => of ? hits / of : 0;
     if (head === 'touch') {
@@ -256,7 +285,8 @@ function signalOf(head: Head, notes: Note[]): { signal: Signal; facts: Record<st
         return { signal: missing.length >= 4 ? 'clear' : missing.length ? 'some' : 'none', facts: { notes: recent.length, missing } };
     }
     if (head === 'movement') {
-        const moves = recent.flatMap(n => (n.output.moves as { asked: string; seen: string | null }[]).filter(m => m.seen !== null));
+        const moves = recent.flatMap(n => (n.output.moves as { asked: string; seen: string | null }[]).filter(m => m.seen !== null && !MOVES_ADVISED.includes(m.asked)));
+        if (!moves.length) return { signal: 'unknown', facts: { notes: recent.length, moves: 0, other: 0 } };
         const other = moves.filter(m => m.seen !== m.asked).length;
         return { signal: moves.length >= 4 && share(other, moves.length) >= 0.5 ? 'clear' : moves.length >= 4 && share(other, moves.length) >= 0.25 ? 'some' : 'none', facts: { notes: recent.length, moves: moves.length, other } };
     }
@@ -274,13 +304,13 @@ function signalOf(head: Head, notes: Note[]): { signal: Signal; facts: Record<st
 export type Overall = { level: 'look' | 'watch' | 'nothing' | 'unknown'; first: Head[]; advisory: Head[] };
 
 /**
- * What stands out, head by head, newest notes first. Only the four main heads set the overall level. An advisory head
+ * What stands out, head by head, newest notes first. Only heads whose models are accurate enough set the overall level. An advisory head
  * can add a remark to the heads it speaks to and to the overall picture, and can never raise the level by itself.
  */
 export function summarise(notes: Note[]): { heads: HeadSummary[]; overall: Overall } {
-    const heads: HeadSummary[] = HEADS.map(head => ({ head, advisory: ADVISORY.includes(head), remarks: [], ...signalOf(head, notes.filter(n => n.head === head)) }));
+    const heads: HeadSummary[] = HEADS.map(head => ({ head, remarks: [], ...weigh(head, notes.filter(n => n.head === head)) }));
     const speaking = heads.filter(h => h.advisory && h.signal === 'some');
-    for (const h of heads) h.remarks = speaking.filter(a => ADVISES[a.head]?.includes(h.head)).map(a => a.head);
+    for (const h of heads) h.remarks = speaking.filter(a => ADVISES[a.head].includes(h.head)).map(a => a.head);
     const main = heads.filter(h => !h.advisory);
     const level = main.some(h => h.signal === 'clear') ? 'look' : main.some(h => h.signal === 'some') ? 'watch' : main.every(h => h.signal === 'unknown') ? 'unknown' : 'nothing';
     const first = [...main.filter(h => h.signal === 'clear'), ...main.filter(h => h.signal === 'some')].map(h => h.head);

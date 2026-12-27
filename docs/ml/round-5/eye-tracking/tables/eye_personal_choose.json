@@ -1,0 +1,64 @@
+{
+ "calibration of today (shift, stretch and slant of the answer)": {
+  "macro_accuracy": 0.8744927455848656,
+  "interval": [
+   0.8163283674465042,
+   0.9275957703119463
+  ],
+  "error_cm": 4.586273129246623,
+  "people": 33,
+  "looks": 564
+ },
+ "ridge on the inner numbers, strength 3": {
+  "macro_accuracy": 0.7168017819867444,
+  "interval": [
+   0.6173820401613898,
+   0.8027685504967981
+  ],
+  "error_cm": 7.069416049203958,
+  "gain": -0.15972860572746686,
+  "gain_interval": [
+   -0.23786002870142547,
+   -0.08669725184117248
+  ]
+ },
+ "ridge on the inner numbers, strength 10": {
+  "macro_accuracy": 0.7461094908415764,
+  "interval": [
+   0.6494377131748459,
+   0.8271116622052047
+  ],
+  "error_cm": 6.569318847890928,
+  "gain": -0.13021866058540094,
+  "gain_interval": [
+   -0.20246830733591642,
+   -0.06504039168389653
+  ]
+ },
+ "ridge on the inner numbers, strength 30": {
+  "macro_accuracy": 0.7971013666056597,
+  "interval": [
+   0.7187931059453181,
+   0.8682643767996324
+  ],
+  "error_cm": 5.978256787277552,
+  "gain": -0.07837197555716235,
+  "gain_interval": [
+   -0.1329261740159576,
+   -0.028562584091320842
+  ]
+ },
+ "ridge on the inner numbers, strength 100": {
+  "macro_accuracy": 0.8336447650303774,
+  "interval": [
+   0.7661115260899986,
+   0.8919401233653004
+  ],
+  "error_cm": 5.333603107623539,
+  "gain": -0.04158152615928032,
+  "gain_interval": [
+   -0.08418608622636353,
+   -0.001988699977561991
+  ]
+ }
+}

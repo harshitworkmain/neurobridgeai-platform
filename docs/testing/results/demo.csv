@@ -1,0 +1,53 @@
+id,condition,advice,areas_high,minutes_a_day,level_change,pdf_bytes
+C01,no concern,routine,0,33,up,2754
+C02,no concern,routine,0,33,up,2750
+C03,no concern,routine,0,33,up,2752
+C04,no concern,routine,0,33,up,2750
+C05,no concern,monitor,0,38,up,2724
+C06,autism,urgent,3,61,up,2805
+C07,autism,urgent,3,61,up,2785
+C08,autism,urgent,1,53,up,2788
+C09,autism,monitor,0,43,up,2732
+C10,speech sounds,monitor,0,38,up,2724
+C11,speech sounds,routine,0,33,up,2749
+C12,speech sounds,monitor,0,38,up,2727
+C13,language,monitor,0,43,hold,2730
+C14,language,monitor,0,38,hold,2723
+C15,ADHD,monitor,0,38,hold,2723
+C16,ADHD,routine,0,33,hold,2750
+C17,ADHD,monitor,0,43,hold,2734
+C18,ADHD,routine,0,33,hold,2749
+C19,dyslexia,routine,0,33,up,2749
+C20,dyslexia,routine,0,33,up,2747
+C21,dyslexia,routine,0,33,up,2752
+C22,dyslexia,routine,0,33,up,2751
+C23,movement,monitor,0,38,up,2722
+C24,movement,routine,0,33,up,2748
+C25,movement,monitor,0,43,up,2730
+C26,global delay,urgent,3,61,hold,2811
+C27,global delay,urgent,3,61,hold,2780
+C28,autism and ADHD,urgent,2,58,hold,2791
+C29,ADHD and dyslexia,monitor,0,38,hold,2725
+C30,Down syndrome,urgent,2,58,hold,2791
+C31,cerebral palsy,routine,0,33,up,2749
+C32,hearing loss,urgent,1,53,hold,2791
+C33,stammer,routine,0,33,up,2750
+C34,selective mutism,monitor,0,43,up,2731
+C35,answers nothing right,urgent,4,69,down,2816
+C36,perfect and fast,routine,0,33,up,2751
+C37,global delay,incomplete,0,33,hold,0
+C38,dyslexia,routine,0,33,up,2762
+C39,dyslexia,routine,0,33,up,2754
+C40,dyslexia,routine,0,33,up,2759
+C41,dyslexia,routine,0,33,up,2752
+C42,movement,routine,0,33,up,2769
+C43,dyslexia,routine,0,33,up,2752
+C44,no concern,routine,0,33,up,2766
+C45,autism,incomplete,0,33,up,0
+C46,autism,monitor,1,41,up,2733
+C47,autism,urgent,3,61,up,2791
+C48,dyslexia,routine,0,33,up,2763
+C49,no concern,routine,0,33,up,2780
+C50,no concern,routine,0,33,up,2768
+C51,ADHD,routine,0,33,hold,2784
+C52,no concern,routine,0,33,up,2764

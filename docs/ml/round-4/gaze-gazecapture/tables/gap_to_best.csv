@@ -1,0 +1,8 @@
+model,stands_with,gap_low,gap_high
+Ridge on eye and head measures,both together,0.0761,0.1856
+Gradient boosting on measures,both together,0.0956,0.206
+Small CNN on the eyes,webcam only (round 3),-0.0246,0.0835
+Wider CNN on the eyes,"GazeCapture, then webcam",0.0047,0.0769
+Three-stream CNN (eyes and face),"GazeCapture, then webcam",-0.0282,0.0383
+iTracker (published model),as published,0.0485,0.1388
+Blend of two,both together,0.0,0.0

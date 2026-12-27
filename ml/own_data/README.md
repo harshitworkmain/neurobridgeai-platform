@@ -2,7 +2,7 @@
 
 Six small models that learn from rounds played on Neurobridge itself. **None of them exists yet**, because no real family has played. This folder holds the code that makes them once there is enough data, and until then the app keeps to its hand-written rules.
 
-The research behind the choices, with sources, is in [docs/ml/own-data.md](../../docs/ml/own-data.md).
+The research behind the choices, with sources, is in [docs/ml/own-data.md](../../docs/ml/own-data.md), and the comparison with other methods in [docs/ml/own-data-research](../../docs/ml/own-data-research/report.md).
 
 | Model | File it writes | The app uses it to |
 |---|---|---|
@@ -28,6 +28,7 @@ Then a person reads `OUT/report.md` and copies the folder `OUT/own` into the ser
 ## What keeps a bad model out
 
 - **A minimum amount of data** for every model, in [gates.py](gates.py). With less, the report says "waiting" and what is short.
+- **A small tournament on the training side.** For four of the six, several kinds of model compete, and the simplest one that is level with the best is used. The report lists them all.
 - **A check on families the model has not seen.** The export puts every family on the training or the testing side for good, and brothers and sisters stay together. A model that is not good enough there is "held back" and no file is written.
   - Round checker and break predictor: how well they rank test rounds (AUROC). The break predictor's cut-off is set so that at most one finished round in ten would have been interrupted.
   - Level chooser: would children have had more "about right" rounds with the model than with the hand-written rule? The app picks a nearby level by chance in one Play round of ten and saves how likely each level was, and that is what makes this question answerable. The model is used only if enough test rounds can tell the two apart and even the careful end of the range is above no gain.
@@ -40,14 +41,15 @@ Then a person reads `OUT/report.md` and copies the folder `OUT/own` into the ser
 ```
 cd ml
 python -m unittest own_data.test_tables     # needs only Python
-python -m unittest own_data.test_fit        # needs numpy and scikit-learn: for the training machine
+python -m unittest own_data.test_fit        # needs numpy, scipy and scikit-learn: for the training machine
 ```
 
-`test_fit` trains all six on 500 made-up children. On 27 December 2026 it passed on the cloud, and the files it made were read by the server's own code. The cloud run also reviewed the statistics, and the level chooser's check was made stricter after it. A second run on 27 December passed too. It showed that a level chooser made from 500 children is luck (a gain of 9 points resting on 7 rounds), so the rounds that count are now only those played at the model's level where the rule wanted another, and 30 of them are needed. In the made-up data that takes about 3,750 children. The comparison by age is now also held back when almost no test child lies on one side. A third run confirmed it: with 500 made-up children 26 pieces are made and 6 held back, and no level chooser is made. That shows the code works. It says nothing about how good the models will be on real children.
+`test_fit` trains all six on 500 made-up children. On 27 December 2026 it passed on the cloud, and the files it made were read by the server's own code. The cloud run also reviewed the statistics, and the level chooser's check was made stricter after it. A second run on 27 December passed too. It showed that a level chooser made from 500 children is luck (a gain of 9 points resting on 7 rounds), so the rounds that count are now only those played at the model's level where the rule wanted another, and 30 of them are needed. In the made-up data that takes about 3,750 children. The comparison by age is now also held back when almost no test child lies on one side. A third run confirmed it: with 500 made-up children 26 pieces are made and 6 held back, and no level chooser is made. With several kinds of model competing, `test_fit` passed again the same day, and so did whole runs with 500 and 4,500 made-up children: [the check](../../docs/ml/own-data-check/README.md). That shows the code works. It says nothing about how good the models will be on real children.
 
 ## Limits
 
+- Boosted trees can win the tournament, but the app cannot run them. The report then says so, and the best of the other kinds is used.
 - The numbers in `gates.py` are a judgement, not a result.
 - A suggested break is not saved anywhere yet, so once the break predictor is in use, later training sees fewer of the rounds it would have stopped.
-- The comparison by age assumes that children of one age are spread like a bell curve around the usual value. The check on test children catches the worst of it, not all.
+- The comparison by age assumes that children of one age are spread like a bell curve around the usual value, if need be after straightening a lopsided number. The check on test children catches the worst of it, not all.
 - The play-style map is a plain summary (principal components). A model that reads the whole sequence of moves needs far more rounds than the first families will give.

@@ -1,0 +1,61 @@
+12:42:39 measures: floor on GazeCapture, 1 s
+12:42:44 measures: floor on both, 5 s
+12:42:47 measures: ridge on GazeCapture, 2 s
+12:43:02 measures: ridge on both, 15 s
+12:43:07 current: done
+12:43:42 measures: boost on GazeCapture, 41 s
+12:47:43 net:small: pass 1 of 8, training loss 0.0372
+12:47:50 measures: boost on both, 248 s
+12:49:44 net:three: pass 1 of 8, training loss 0.0364
+12:52:54 net:small: pass 2 of 8, training loss 0.0239
+12:53:14 net:wide: pass 1 of 8, training loss 0.0321
+12:56:52 net:three: pass 2 of 8, training loss 0.0234
+12:58:04 net:small: pass 3 of 8, training loss 0.0218
+12:59:54 net:wide: pass 2 of 8, training loss 0.0219
+13:04:14 net:small: pass 4 of 8, training loss 0.0202
+13:05:19 net:three: pass 3 of 8, training loss 0.0210
+13:07:04 net:wide: pass 3 of 8, training loss 0.0196
+13:10:37 net:small: pass 5 of 8, training loss 0.0190
+13:13:47 net:three: pass 4 of 8, training loss 0.0193
+13:14:35 net:wide: pass 4 of 8, training loss 0.0177
+13:16:35 net:small: pass 6 of 8, training loss 0.0179
+13:21:47 net:wide: pass 5 of 8, training loss 0.0163
+13:22:40 net:three: pass 5 of 8, training loss 0.0180
+13:22:52 net:small: pass 7 of 8, training loss 0.0168
+13:28:46 net:small: pass 8 of 8, training loss 0.0161
+13:29:10 net:wide: pass 6 of 8, training loss 0.0150
+13:30:14 net:small: done in 2855 s
+13:30:47 net:three: pass 6 of 8, training loss 0.0167
+13:35:07 tune:small:plain: fold 0 in 283 s
+13:39:34 tune:small:plain: fold 1 in 267 s
+13:40:43 net:three: pass 7 of 8, training loss 0.0155
+13:43:50 tune:small:plain: fold 2 in 256 s
+13:47:59 tune:small:plain: fold 3 in 248 s
+13:49:55 net:three: pass 8 of 8, training loss 0.0147
+13:52:04 tune:small:plain: fold 4 in 245 s
+13:53:27 net:three: done in 4248 s
+13:54:39 net:wide: pass 7 of 8, training loss 0.0138
+13:58:55 tune:small:plain: fold -1 in 411 s
+14:01:18 tune:three:plain: fold 0 in 461 s
+14:11:04 tune:three:plain: fold 1 in 586 s
+14:11:49 tune:small:mixed: fold 0 in 753 s
+14:16:00 tune:three:plain: fold 2 in 297 s
+14:20:28 tune:three:plain: fold 3 in 267 s
+14:24:55 tune:three:plain: fold 4 in 267 s
+14:29:00 net:wide: pass 8 of 8, training loss 0.0129
+14:31:59 tune:three:plain: fold -1 in 424 s
+14:32:47 net:wide: done in 6608 s
+14:45:43 tune:wide:plain: fold 0 in 768 s
+14:45:55 tune:wide:plain: fold 2 in 780 s
+14:45:59 tune:wide:plain: fold 4 in 784 s
+14:47:45 tune:small:mixed: fold 0 in 753 s
+14:47:54 tune:small:mixed: fold 4 in 762 s
+14:48:01 tune:small:mixed: fold 2 in 767 s
+14:59:02 tune:wide:plain: fold 3 in 788 s
+14:59:26 tune:wide:plain: fold 1 in 824 s
+14:59:27 tune:small:mixed: fold 3 in 686 s
+15:00:23 tune:small:mixed: fold 1 in 758 s
+15:02:23 tune:small:mixed: fold -1 in 869 s
+15:03:43 tune:wide:plain: fold -1 in 1065 s
+15:03:56 tune:wide:plain: 3 parts joined, 133255 points
+15:04:02 tune:small:mixed: 3 parts joined, 133255 points

@@ -96,13 +96,17 @@ test('a family adds a child, answers, shares with a clinician and stops sharing'
     await expect(doctor.getByText('We could not find that.')).toBeVisible();
 });
 
+/** A name longer than a phone is wide must not push the page sideways */
+const LONG = 'Venkatanarasimharajuvaripetachandrasekhar';
 test('a skipped question gives no reassurance', async ({ browser }) => {
     const { page } = await newPerson(browser, 'Meera');
-    await addChild(page, 'Kid');
+    await addChild(page, LONG);
     await page.getByRole('link', { name: 'Review permissions' }).click();
     await page.getByRole('button', { name: 'Yes, I agree: Store' }).click();
-    await page.getByRole('link', { name: 'Back to Kid' }).click();
+    await page.getByRole('link', { name: `Back to ${LONG}` }).click();
+    await accessible(page);
     await page.getByRole('link', { name: 'Start the questions' }).click();
+    await accessible(page);
     await page.getByRole('button', { name: 'Begin' }).click();
     for (let n = 1; n <= 10; n++) {
         await expect(page.getByText(`Question ${n} of 10`)).toBeVisible();

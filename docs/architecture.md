@@ -66,6 +66,7 @@ server/jobs.ts, email.ts, files.ts   Background work, email, private file storag
 server/demo/                Old demo's server
 tests/unit, database, api   Tests without a browser
 tests/portal, tests/demo    Browser tests for each app
+tests/scenarios/            Tables of cases sent through the whole platform. Results in docs/testing/
 docs/                       These documents; docs/archive/ holds the old ones
 ```
 
@@ -107,9 +108,9 @@ Each game in `src/portal/games/` is a pure function of a seed, a level and a lis
 
 ## Models
 
-Six trained models ("heads") read what the app saved and write notes for the child's professionals. Their files hold only numbers and live in the folder `models/`, outside the repository. `server/models/portable.ts` reads them at start and recomputes the worked examples in each file, and refuses a file whose examples come out differently. `server/models/score.ts` runs a moment after a round, recording or story is saved and again every ten minutes. Speech is the exception: its model needs Python, so the server sends the recording to the small service in `ml/speech_service/` (`SPEECH_MODEL_URL`).
+Seven trained models ("heads") read what the app saved and write notes for the child's professionals. Their files hold only numbers and live in the folder `models/`, outside the repository. `server/models/portable.ts` reads them at start and recomputes the worked examples in each file, and refuses a file whose examples come out differently. `server/models/score.ts` runs a moment after a round, recording or story is saved and again every ten minutes. Speech is the exception: its model needs Python, so the server sends the recording to the small service in `ml/speech_service/` (`SPEECH_MODEL_URL`).
 
-Speech, movement, touch and story set the one-line summary. Attention, looking and dyslexia are advisory: `summarise` in `server/models/heads.ts` lets them add a remark and never more. Families get no model notes.
+A model counts for the one-line summary only if it was right for at least 75% of people it had not learned from, and its lowest result counts. The accuracies are one table, `server/models/accuracy.ts`, and moving a model means changing its number there. Today speech, movement and touch count. Story, attention, looking and dyslexia are advisory, and so is touch when it has only taps to go on: `summarise` in `server/models/heads.ts` lets them add a remark and never more. Families get no model notes.
 
 Move Along follows the body in the browser (MediaPipe Pose, files fetched once with `npm run pose:files`) and saves 13 points ten times a second, never a picture.
 
@@ -119,7 +120,7 @@ Models that learn from the platform's own play do not exist yet. When their file
 
 ## Speech
 
-A therapist makes a practice list. The browser records one word, sentence or story at a time and warns when it is too quiet, too loud or noisy. The sound goes to private storage and the facts about it to Postgres. A therapist listens and marks it. A daily job deletes sounds after 180 days. No model listens to recordings today.
+A therapist makes a practice list. The browser records one word, sentence or story at a time and warns when it is too quiet, too loud or noisy. The sound goes to private storage and the facts about it to Postgres. A therapist listens and marks it. A daily job deletes sounds after 180 days. The speech model may point the therapist to sounds worth hearing again (see [Models](#models)). It never marks a recording.
 
 ## Video visits
 
@@ -148,6 +149,10 @@ The devices connect directly with WebRTC. The server passes only the introductio
 ## Known limits
 
 - One server process, because calls and request limits are kept in memory.
+- Video calls ask Google's address lookup server (STUN) for each device's internet address, unless `STUN_URLS` names another one or a relay is set. Google then sees that address, but nothing of the call.
+- On a device without a voice of its own, the browser may send a game's fixed words to its maker's server to be spoken. Words a professional typed are never sent.
+- The reading model depends on how fast a child plays, and the usual speed in our game is not known yet. Nothing noted does not mean no difficulty.
+- The old demo says at registration when an email already has an account, so a stranger can find out who has one.
 - Free hosting has no backups and can fall asleep.
 - Anyone holding the database owner's address gets past the row rules, so it must stay on the server.
 - See the [risk file](safety/risks.md) for the rest.

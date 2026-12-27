@@ -1,0 +1,110 @@
+{
+  "ran": "2026-12-27T20:08:01.332Z",
+  "models": "trained",
+  "parts": "all",
+  "checks": 2161,
+  "asExpected": 2161,
+  "crashed": [],
+  "areas": [
+    {
+      "area": "Questionnaire",
+      "checks": 4,
+      "asExpected": 4
+    },
+    {
+      "area": "Therapy suggestions",
+      "checks": 4,
+      "asExpected": 4
+    },
+    {
+      "area": "Games",
+      "checks": 2,
+      "asExpected": 2
+    },
+    {
+      "area": "Models",
+      "checks": 475,
+      "asExpected": 475
+    },
+    {
+      "area": "Children",
+      "checks": 756,
+      "asExpected": 756
+    },
+    {
+      "area": "Access",
+      "checks": 417,
+      "asExpected": 417
+    },
+    {
+      "area": "Calendar",
+      "checks": 33,
+      "asExpected": 33
+    },
+    {
+      "area": "Therapy plan",
+      "checks": 30,
+      "asExpected": 30
+    },
+    {
+      "area": "Speech",
+      "checks": 16,
+      "asExpected": 16
+    },
+    {
+      "area": "Community",
+      "checks": 7,
+      "asExpected": 7
+    },
+    {
+      "area": "Broken input",
+      "checks": 31,
+      "asExpected": 31
+    },
+    {
+      "area": "Worst cases for the models",
+      "checks": 51,
+      "asExpected": 51
+    },
+    {
+      "area": "Daily jobs",
+      "checks": 6,
+      "asExpected": 6
+    },
+    {
+      "area": "Older demo: screening",
+      "checks": 52,
+      "asExpected": 52
+    },
+    {
+      "area": "Older demo: activity plan",
+      "checks": 104,
+      "asExpected": 104
+    },
+    {
+      "area": "Older demo: games",
+      "checks": 52,
+      "asExpected": 52
+    },
+    {
+      "area": "Older demo: report",
+      "checks": 104,
+      "asExpected": 104
+    },
+    {
+      "area": "Older demo: bulk upload",
+      "checks": 4,
+      "asExpected": 4
+    },
+    {
+      "area": "Older demo: worklist",
+      "checks": 1,
+      "asExpected": 1
+    },
+    {
+      "area": "Public data",
+      "checks": 12,
+      "asExpected": 12
+    }
+  ]
+}

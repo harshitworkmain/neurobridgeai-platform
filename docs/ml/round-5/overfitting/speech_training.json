@@ -1,0 +1,23 @@
+{
+ "retrained model on its training rows: so_dev": {
+  "macro_accuracy": 0.9572230632835004,
+  "auroc": 0.9899218770148266,
+  "sounds": 47076
+ },
+ "retrained model on its training rows: l2_train_60": {
+  "macro_accuracy": 0.8120857936824609,
+  "auroc": 0.9132031260042409,
+  "sounds": 22240
+ },
+ "retrained model on its training rows: l2_train_rest": {
+  "macro_accuracy": 0.8045055030291155,
+  "auroc": 0.9145429796844288,
+  "sounds": 37196
+ },
+ "model before on its training rows: so_dev": {
+  "macro_accuracy": 0.9537306199958147,
+  "auroc": 0.994643947001832,
+  "sounds": 47076,
+  "cut": 0.010789979249238968
+ }
+}

@@ -1,0 +1,5 @@
+The files in tables/ and figures/ hold only the models' answers and scores. No picture and no trained model is stored here. For research only.
+
+GazeCapture and iTracker, by Krafka and others (CVPR 2016), research use only
+MPIIFaceGaze, by Zhang and others (2017), CC BY-NC-SA 4.0
+WebGazer dataset, by Papoutsaki and others (ETRA 2018), for research

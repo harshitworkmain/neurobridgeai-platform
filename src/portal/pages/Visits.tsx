@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
-import { get, post, remove } from '../api.ts';
+import { ApiFailure, get, post, remove } from '../api.ts';
 import { formatDate } from '../i18n.ts';
 import { useMe } from '../session.tsx';
 import { CalendarDays, CalendarPlus, History, Video, X } from 'lucide-react';
@@ -57,7 +57,7 @@ export function VisitsPage() {
                         const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
                         add.mutate({ accountId: data.accountId, place: data.place, minutes: Number(data.minutes), startsAt: new Date(`${data.day}T${data.time}`).toISOString() }, { onSuccess: () => form.reset() });
                     }}>
-                        <Problem>{add.error && problem(add.error)}</Problem>
+                        <Problem>{add.error && (add.error instanceof ApiFailure && add.error.status === 409 ? t('visits.busyThen') : problem(add.error))}</Problem>
                         <Select label={t('visits.with')} name="accountId" options={people} />
                         <div className="grid gap-4 sm:grid-cols-2">
                             <Field label={t('visits.day')} name="day" type="date" min={new Date(now).toLocaleDateString('en-CA')} required />

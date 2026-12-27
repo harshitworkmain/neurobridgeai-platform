@@ -1,0 +1,148 @@
+{
+ "as it is": {
+  "unvaried clips": {
+   "clips": 1319.0,
+   "macro_accuracy": 0.8424,
+   "macro_accuracy_low": 0.7919,
+   "macro_accuracy_high": 0.919,
+   "macro_accuracy_within_group": 0.8868,
+   "within_low": 0.84,
+   "within_high": 0.9395,
+   "macro_f1": 0.8365,
+   "auroc": 0.9658,
+   "log_loss": 0.7587,
+   "difference_to_the_apps_model": 0.0,
+   "difference_interval": [
+    0.0,
+    0.0
+   ]
+  },
+  "strongly varied clips": {
+   "clips": 1319.0,
+   "macro_accuracy": 0.169,
+   "macro_accuracy_low": 0.1455,
+   "macro_accuracy_high": 0.1865,
+   "macro_accuracy_within_group": 0.4066,
+   "within_low": 0.3691,
+   "within_high": 0.4433,
+   "macro_f1": 0.0771,
+   "auroc": 0.797,
+   "log_loss": 6.3452,
+   "difference_to_the_apps_model": 0.0,
+   "difference_interval": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "no variation": {
+  "unvaried clips": {
+   "clips": 1319.0,
+   "macro_accuracy": 0.843,
+   "macro_accuracy_low": 0.7916,
+   "macro_accuracy_high": 0.9182,
+   "macro_accuracy_within_group": 0.889,
+   "within_low": 0.8419,
+   "within_high": 0.9414,
+   "macro_f1": 0.8372,
+   "auroc": 0.9654,
+   "log_loss": 0.7613,
+   "difference_to_the_apps_model": 0.0006,
+   "difference_interval": [
+    -0.0028,
+    0.0039
+   ]
+  },
+  "strongly varied clips": {
+   "clips": 1319.0,
+   "macro_accuracy": 0.169,
+   "macro_accuracy_low": 0.1485,
+   "macro_accuracy_high": 0.1853,
+   "macro_accuracy_within_group": 0.4102,
+   "within_low": 0.3715,
+   "within_high": 0.4481,
+   "macro_f1": 0.0754,
+   "auroc": 0.7966,
+   "log_loss": 6.2831,
+   "difference_to_the_apps_model": -0.0001,
+   "difference_interval": [
+    -0.004,
+    0.0039
+   ]
+  }
+ },
+ "mild": {
+  "unvaried clips": {
+   "clips": 1319.0,
+   "macro_accuracy": 0.8551,
+   "macro_accuracy_low": 0.8053,
+   "macro_accuracy_high": 0.928,
+   "macro_accuracy_within_group": 0.8878,
+   "within_low": 0.843,
+   "within_high": 0.9395,
+   "macro_f1": 0.8442,
+   "auroc": 0.9652,
+   "log_loss": 0.7353,
+   "difference_to_the_apps_model": 0.0128,
+   "difference_interval": [
+    -0.0064,
+    0.036
+   ]
+  },
+  "strongly varied clips": {
+   "clips": 1319.0,
+   "macro_accuracy": 0.6983,
+   "macro_accuracy_low": 0.643,
+   "macro_accuracy_high": 0.752,
+   "macro_accuracy_within_group": 0.8333,
+   "within_low": 0.7864,
+   "within_high": 0.8699,
+   "macro_f1": 0.6805,
+   "auroc": 0.9506,
+   "log_loss": 1.1443,
+   "difference_to_the_apps_model": 0.5293,
+   "difference_interval": [
+    0.4821,
+    0.5925
+   ]
+  }
+ },
+ "strong": {
+  "unvaried clips": {
+   "clips": 1319.0,
+   "macro_accuracy": 0.8492,
+   "macro_accuracy_low": 0.7995,
+   "macro_accuracy_high": 0.9158,
+   "macro_accuracy_within_group": 0.8791,
+   "within_low": 0.8328,
+   "within_high": 0.9305,
+   "macro_f1": 0.836,
+   "auroc": 0.9671,
+   "log_loss": 0.754,
+   "difference_to_the_apps_model": 0.0068,
+   "difference_interval": [
+    -0.0205,
+    0.0334
+   ]
+  },
+  "strongly varied clips": {
+   "clips": 1319.0,
+   "macro_accuracy": 0.8098,
+   "macro_accuracy_low": 0.7674,
+   "macro_accuracy_high": 0.8746,
+   "macro_accuracy_within_group": 0.8637,
+   "within_low": 0.8206,
+   "within_high": 0.9108,
+   "macro_f1": 0.7855,
+   "auroc": 0.9645,
+   "log_loss": 0.925,
+   "difference_to_the_apps_model": 0.6408,
+   "difference_interval": [
+    0.5946,
+    0.7172
+   ]
+  }
+ },
+ "chosen": "strong",
+ "rule": "the strongest setting whose result on unvaried clips is not worse than the app's model (the interval of the difference reaches 0)"
+}

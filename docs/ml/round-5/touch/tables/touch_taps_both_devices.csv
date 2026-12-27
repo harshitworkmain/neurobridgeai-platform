@@ -1,0 +1,7 @@
+measures,inputs,macro_accuracy_both_devices,gain,gain_low,gain_high
+A: the two measures of today,2.0,0.7386,0.0,0.0,0.0
+"C: 12 measures (where the taps land, hold time, slide)",12.0,0.829,0.0903,0.0311,0.1517
+"E: A, hold time, its spread and slide (5)",5.0,0.8334,0.0948,0.0242,0.1634
+"F: A, hold time and its spread (4)",4.0,0.8295,0.0909,0.0204,0.1603
+E minus C,,,0.0044,-0.0238,0.0308
+F minus E,,,-0.0039,-0.0079,-0.0008

@@ -1,4 +1,4 @@
-import db from '../db.js';
+import db, { sqlTime } from '../db.js';
 import crypto from 'crypto';
 
 // ============================================
@@ -13,6 +13,11 @@ export function createAppointment({ patient_id, clinician_id, scheduled_at, dura
     if (!patient_id || !clinician_id || !scheduled_at) {
         throw new Error('patient_id, clinician_id, and scheduled_at are required');
     }
+    const starts = new Date(scheduled_at).getTime();
+    if (!(starts > Date.now())) throw new Error('scheduled_at must be a date and time to come');
+    if (duration_minutes != null && !(Number(duration_minutes) > 0)) throw new Error('duration_minutes must be more than 0');
+    const exists = db.prepare('SELECT id FROM users WHERE id = ?');
+    if (!exists.get(patient_id) || !exists.get(clinician_id)) throw new Error('Unknown patient or clinician');
 
     const meeting_room_id = crypto.randomUUID();
 
@@ -91,6 +96,10 @@ export function getClinicianSchedule(clinicianId) {
   `).all(clinicianId);
 }
 
+/** Whether this user is one of the two people of an appointment. */
+export const takesPart = (appointmentId, userId) =>
+    Boolean(db.prepare('SELECT id FROM appointments WHERE id = ? AND (patient_id = ? OR clinician_id = ?)').get(appointmentId, userId, userId));
+
 /**
  * Update appointment status
  */
@@ -129,6 +138,10 @@ export function updateAppointmentStatus(appointmentId, status) {
 export function saveSessionNotes({ appointment_id, clinician_id, patient_id, content, follow_up_actions, linked_screening_id }) {
     if (!appointment_id || !clinician_id || !patient_id) {
         throw new Error('appointment_id, clinician_id, and patient_id are required');
+    }
+    const appointment = db.prepare('SELECT patient_id, clinician_id FROM appointments WHERE id = ?').get(appointment_id);
+    if (appointment?.patient_id !== Number(patient_id) || appointment.clinician_id !== Number(clinician_id)) {
+        throw new Error('These people did not have this appointment');
     }
 
     const stmt = db.prepare(`
@@ -205,16 +218,17 @@ export function generateRoomToken(appointmentId, userId) {
  * Check for missed appointments and generate alerts
  */
 export function checkMissedAppointments() {
-    const now = new Date();
-    const thirtyMinutesAgo = new Date(now.getTime() - 30 * 60000).toISOString();
+    const thirtyMinutesAgo = sqlTime(Date.now() - 30 * 60000);
 
     const missed = db.prepare(`
     SELECT * FROM appointments 
     WHERE status = 'scheduled' 
-    AND scheduled_at < ?
+    AND datetime(scheduled_at) < ?
   `).all(thirtyMinutesAgo);
 
     for (const appointment of missed) {
+        // Marked as missed, so an alert that was dealt with does not come back
+        db.prepare("UPDATE appointments SET status = 'missed' WHERE id = ?").run(appointment.id);
         // Check if alert already exists
         const existingAlert = db.prepare(`
       SELECT id FROM alerts 

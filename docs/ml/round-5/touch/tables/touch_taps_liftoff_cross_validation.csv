@@ -1,0 +1,11 @@
+device,measures,model,macro_accuracy,low,high,auroc,gain_over_todays_file,gain_low,gain_high
+Smartphone,A: the two measures of today,Logistic regression,0.7674,0.664,0.8599,0.8869,0.0,0.0,0.0
+Smartphone,D: A and slide,Logistic regression,0.8174,0.7328,0.8881,0.9189,0.0514,-0.0067,0.1126
+Smartphone,"E: A, hold time, its spread and slide",Logistic regression,0.8689,0.7877,0.942,0.9388,0.1024,-0.0145,0.2254
+Smartphone,"F: A, hold time and its spread",Logistic regression,0.8644,0.7839,0.9391,0.9362,0.0978,-0.0173,0.2206
+Smartphone,G: hold time and its spread only,Logistic regression,0.853,0.7709,0.9283,0.9158,0.086,-0.0368,0.2164
+Tablet,A: the two measures of today,Logistic regression,0.7106,0.6061,0.8074,0.8207,0.0,0.0,0.0
+Tablet,D: A and slide,Logistic regression,0.7341,0.634,0.8224,0.8393,0.0227,-0.0061,0.0524
+Tablet,"E: A, hold time, its spread and slide",Logistic regression,0.7985,0.7154,0.8697,0.8307,0.0871,0.0298,0.15
+Tablet,"F: A, hold time and its spread",Logistic regression,0.7955,0.7124,0.8666,0.8311,0.0839,0.0259,0.1471
+Tablet,G: hold time and its spread only,Logistic regression,0.7167,0.6498,0.7771,0.7439,0.0058,-0.0932,0.1111

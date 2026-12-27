@@ -86,7 +86,7 @@ test('each person who asked gets one reminder, without a word about the child', 
 });
 
 test('no reminder after access ended or while a record waits to be deleted', async () => {
-    await db.insert(s.appointments).values([refused, sibling].map(childId => ({ childId, accountId: therapist, startsAt: inHours(10), minutes: 30, place: 'clinic' as const, createdBy: mother })));
+    await db.insert(s.appointments).values([refused, sibling].map((childId, i) => ({ childId, accountId: therapist, startsAt: inHours(10 + i), minutes: 30, place: 'clinic' as const, createdBy: mother })));
     await db.update(s.careLinks).set({ endedAt: new Date() }).where(eq(s.careLinks.childId, refused));
     await db.update(s.children).set({ deleteRequestedAt: new Date() }).where(eq(s.children.id, sibling));
     assert.equal(await sendVisitReminders(db, async () => 'x@example.test', async () => assert.fail('must not send')), 0);

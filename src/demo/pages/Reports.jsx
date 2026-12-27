@@ -28,7 +28,9 @@ const Reports = () => {
                 // API returns { success: true, report: { ... } }
                 setReportData(data.report || data);
             } else {
-                setError('Could not load report data');
+                // A family without a result is told what to do first
+                const { error } = await res.json().catch(() => ({}));
+                setError(res.status === 404 && error || 'Could not load report data');
             }
         } catch (e) {
             setError(e.message);

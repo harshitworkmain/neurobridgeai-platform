@@ -1,0 +1,11 @@
+shown,model,choice,clips,clips_followed,videos,named_right,low,high,named_most_often_instead
+Drumming,logistic regression (in the app),among all 11 moves,161,127,25,0.2047,0.0559,0.3802,Sing and clap
+Drumming,logistic regression (in the app),among the 5 moves of the study's own session ('within a game'),161,127,25,0.4488,0.2536,0.6283,Body swing
+Drumming,small transformer,among all 11 moves,161,127,25,0.3622,0.198,0.5299,Frog pose
+Drumming,small transformer,among the 5 moves of the study's own session ('within a game'),161,127,25,0.5354,0.3645,0.7025,Body swing
+Squat,logistic regression (in the app),among all 11 moves,112,112,25,0.75,0.5861,0.9018,Body swing
+Squat,logistic regression (in the app),among the 5 moves of the study's own session ('within a game'),112,112,25,0.8393,0.6937,0.9474,Body swing
+Squat,logistic regression (in the app),among the 8 moves the app asks for,112,112,25,0.7589,0.5789,0.9189,Body swing
+Squat,small transformer,among all 11 moves,112,112,25,0.6696,0.5504,0.7815,Maracas shaking
+Squat,small transformer,among the 5 moves of the study's own session ('within a game'),112,112,25,0.75,0.6396,0.8509,Arm swing
+Squat,small transformer,among the 8 moves the app asks for,112,112,25,0.7143,0.5982,0.8269,Tree pose

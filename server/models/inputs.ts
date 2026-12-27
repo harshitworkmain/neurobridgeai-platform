@@ -78,21 +78,21 @@ export function attentionMeasures({ seed, level, events }: RoundIn): Raw | null 
 export const TOUCH_TAPS = 8, TOUCH_DRAGS = 2;
 
 /**
- * The board's width as a share of the screen's. Every touch saves its place twice, on the board and on the screen,
+ * The board's width as a share of the screen's shorter side. The studies held every device upright, so a screen on its side is measured the same way. Every touch saves its place twice, on the board and on the screen,
  * so the size of the board follows from any two touches that differ.
  */
-export function boardShare(events: GameEvent[]): number | null {
+export function boardShare(events: GameEvent[], { width, height }: Pick<Device, 'width' | 'height'>): number | null {
     const both = events.flatMap(e => typeof e.data.x === 'number' && typeof e.data.px === 'number' ? [[e.data.x, e.data.px]] : []);
     const mx = mean(both.map(p => p[0])), mp = mean(both.map(p => p[1]));
     const across = sum(both.map(p => (p[0] - mx) ** 2));
     const slope = sum(both.map(p => (p[0] - mx) * (p[1] - mp))) / across;
-    return both.length >= 2 && across > 1e-4 && slope > 0.05 && slope <= 1.01 ? Math.min(1, slope) : null;
+    return both.length >= 2 && across > 1e-4 && slope > 0.05 && slope <= 1.01 ? Math.min(1, slope) * width / Math.min(width, height) : null;
 }
 
 /** Bubble Pop: how far from the middle of a bubble the finger lands, in screen widths. */
-export function tapMeasures({ seed, level, events }: RoundIn): Raw | null {
+export function tapMeasures({ seed, level, events, device }: RoundIn): Raw | null {
     const s = stateAt(bubblesLogic, seed, level, events);
-    const share = boardShare(events);
+    const share = boardShare(events, device);
     if (share === null || s.offCenter.length < TOUCH_TAPS) return null;
     const miss = s.offCenter.map(part => part * s.size / 2 * share);
     return { tap_miss_w: mean(miss), tap_miss_spread_w: sd(miss) };
@@ -118,8 +118,8 @@ function drag(p: Mark[], start: [number, number], stop: [number, number], share:
 }
 
 /** Trace Trail: only the two straight lines, drawn in one go, are like the study's drags. */
-export function dragMeasures({ seed, level, events }: RoundIn): Raw | null {
-    const share = boardShare(events);
+export function dragMeasures({ seed, level, events, device }: RoundIn): Raw | null {
+    const share = boardShare(events, device);
     if (share === null) return null;
     const drags: ReturnType<typeof drag>[] = [];
     let s: TraceState = traceLogic.start(seed, level);
@@ -141,8 +141,9 @@ export function dragMeasures({ seed, level, events }: RoundIn): Raw | null {
     });
 }
 
-/** The studies used a phone 330 units wide and a tablet 810 wide. A screen in between counts as the nearer one. */
-export const touchDevice = (device: Device) => !device.touch ? null : device.width < 600 ? 'phone' : 'tablet';
+/** The shorter side of a tablet's screen, at least. The studies used a phone 330 units wide and a tablet 810 wide. A phone on its side is wide too, so the width alone does not tell. */
+const TABLET_SIDE = 600;
+export const touchDevice = (device: Device) => !device.touch ? null : Math.min(device.width, device.height) < TABLET_SIDE ? 'phone' : 'tablet';
 
 // ---------- Story: docs/ml/story/code/features.py, clean and measures ----------
 

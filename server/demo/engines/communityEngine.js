@@ -99,7 +99,7 @@ export function getPosts({ category, page = 1, userId }) {
             author_display: post.author_display_name || post.author_name,
             user_liked: !!userLiked,
             user_bookmarked: !!userBookmarked,
-            has_crisis_content: checkCrisisContent(post.content),
+            has_crisis_content: checkCrisisContent(`${post.title} ${post.content}`),
             disclaimer: shouldShowDisclaimer(post.category_id) ? MEDICAL_DISCLAIMER : null
         };
     });
@@ -118,7 +118,7 @@ export function getPosts({ category, page = 1, userId }) {
 /**
  * Get single post with comments
  */
-export function getPost(postId, userId) {
+export function getPost(postId, userId, seesAll = false) {
     const post = db.prepare(`
     SELECT 
       p.*,
@@ -133,7 +133,8 @@ export function getPost(postId, userId) {
     WHERE p.id = ? AND p.status != 'removed'
   `).get(postId);
 
-    if (!post) return null;
+    // A post that waits for a check, or was hidden, is only for its author and the moderators
+    if (!post || (post.status !== 'active' && post.author_id !== userId && !seesAll)) return null;
 
     // Get comments
     const comments = db.prepare(`
@@ -166,6 +167,7 @@ export function getPost(postId, userId) {
         return {
             ...c,
             author_display: c.author_display_name || c.author_name,
+            has_crisis_content: checkCrisisContent(c.content),
             user_liked: !!commentLiked
         };
     });
@@ -175,10 +177,39 @@ export function getPost(postId, userId) {
         author_display: post.author_display_name || post.author_name,
         user_liked: !!userLiked,
         user_bookmarked: !!userBookmarked,
-        has_crisis_content: checkCrisisContent(post.content),
+        has_crisis_content: checkCrisisContent(`${post.title} ${post.content}`),
         disclaimer: shouldShowDisclaimer(post.category_id) ? MEDICAL_DISCLAIMER : null,
         comments: enrichedComments
     };
+}
+
+function refuseRestricted(userId) {
+    const status = db.prepare('SELECT account_status FROM users WHERE id = ?').get(userId)?.account_status;
+    if (status === 'banned' || status === 'suspended') throw new Error('Your account is currently restricted from posting');
+}
+
+/** What every post goes through, new or edited. The first posts of a family always wait for a person to read them. */
+function checkPost(authorId, title, content) {
+    refuseRestricted(authorId);
+    const text = `${title} ${content}`, quickCheck = quickToxicityCheck(text);
+    if (quickCheck.toxic && quickCheck.severity === 'high') {
+        throw new Error('Your post contains content that violates community guidelines and cannot be published.');
+    }
+    const posts = db.prepare('SELECT COUNT(*) as count FROM community_posts WHERE author_id = ?').get(authorId).count;
+    const hasWatchlistContent = checkWatchlistContent(text);
+    return { status: posts < 3 || hasWatchlistContent || quickCheck.toxic ? 'under_review' : 'active', quickCheck, hasWatchlistContent };
+}
+
+/** The slower model reads the post after it is saved, so the family does not wait for it. */
+function reviewLater(postId, title, content) {
+    analyzeToxicity(`${title} ${content}`).then(analysis => {
+        if (!analysis.toxic) return;
+        const action = getRecommendedAction(analysis);
+        if (action === 'review' || action === 'block') {
+            db.prepare("UPDATE community_posts SET status = 'under_review' WHERE id = ? AND status = 'active'").run(postId);
+        }
+        console.log(`🧠 ML Moderation [Post ${postId}]: ${analysis.labels.join(', ')} (${analysis.severity}) → ${action}`);
+    }).catch(() => { });
 }
 
 /**
@@ -199,38 +230,7 @@ export async function createPost({ author_id, category_id, title, content }) {
         throw new Error(`Daily post limit reached (${MAX_POSTS_PER_DAY} posts/day)`);
     }
 
-    // Check user status
-    const user = db.prepare('SELECT account_status, role FROM users WHERE id = ?').get(author_id);
-    if (user?.account_status === 'banned' || user?.account_status === 'suspended') {
-        throw new Error('Your account is currently restricted from posting');
-    }
-
-    // Check "Ask a Clinician" category restriction
-    if (category_id === 'ask_clinician' && user?.role !== 'clinician' && user?.role !== 'admin') {
-        // Allow questions, but note that only clinicians can answer
-    }
-
-    // --- ML Toxicity Check ---
-    const combinedText = title + ' ' + content;
-    const quickCheck = quickToxicityCheck(combinedText);
-
-    // Block severe content immediately
-    if (quickCheck.toxic && quickCheck.severity === 'high') {
-        throw new Error('Your post contains content that violates community guidelines and cannot be published.');
-    }
-
-    // Determine initial status (first-post moderation)
-    const postCount = db.prepare('SELECT COUNT(*) as count FROM community_posts WHERE author_id = ?').get(author_id);
-    let status = postCount.count < 3 ? 'under_review' : 'active';
-
-    // Check for watchlist keywords
-    const hasWatchlistContent = checkWatchlistContent(combinedText);
-    if (hasWatchlistContent) status = 'under_review';
-
-    // Quick toxicity check overrides
-    if (quickCheck.toxic && quickCheck.severity === 'medium') {
-        status = 'under_review';
-    }
+    const { status, quickCheck, hasWatchlistContent } = checkPost(author_id, title, content);
 
     const stmt = db.prepare(`
     INSERT INTO community_posts (author_id, category_id, title, content, status)
@@ -239,17 +239,7 @@ export async function createPost({ author_id, category_id, title, content }) {
 
     const info = stmt.run(author_id, category_id, title, content, status);
 
-    // Run full ML analysis async (doesn't block post creation)
-    analyzeToxicity(combinedText).then(analysis => {
-        if (analysis.toxic) {
-            const action = getRecommendedAction(analysis);
-            if (action === 'review' || action === 'block') {
-                db.prepare("UPDATE community_posts SET status = 'under_review' WHERE id = ? AND status = 'active'")
-                    .run(info.lastInsertRowid);
-            }
-            console.log(`🧠 ML Moderation [Post ${info.lastInsertRowid}]: ${analysis.labels.join(', ')} (${analysis.severity}) → ${action}`);
-        }
-    }).catch(() => { });
+    reviewLater(info.lastInsertRowid, title, content);
 
     return {
         id: info.lastInsertRowid,
@@ -267,10 +257,16 @@ export function updatePost(postId, userId, { title, content }) {
     const post = db.prepare('SELECT * FROM community_posts WHERE id = ?').get(postId);
     if (!post) throw new Error('Post not found');
     if (post.author_id !== userId) throw new Error('You can only edit your own posts');
+    if (post.status === 'removed') throw new Error('Post not found');
 
+    const words = [title || post.title, content || post.content];
+    const { status } = checkPost(userId, ...words);
+    // An edit can send a post back for a check, but never bring a hidden one back. A clinician's tick was for the old words.
     db.prepare(`
-    UPDATE community_posts SET title = ?, content = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?
-  `).run(title || post.title, content || post.content, postId);
+    UPDATE community_posts SET title = ?, content = ?, status = CASE status WHEN 'active' THEN ? ELSE status END,
+      is_verified = 0, verified_by = NULL, updated_at = CURRENT_TIMESTAMP WHERE id = ?
+  `).run(...words, status, postId);
+    reviewLater(postId, ...words);
 
     return { success: true, id: postId };
 }
@@ -302,6 +298,7 @@ export async function addComment({ post_id, author_id, content, parent_comment_i
     if (!post_id || !author_id || !content) {
         throw new Error('post_id, author_id, and content are required');
     }
+    refuseRestricted(author_id);
 
     // Post must exist and be active
     const post = db.prepare("SELECT * FROM community_posts WHERE id = ? AND status = 'active'").get(post_id);
@@ -620,14 +617,9 @@ export function resolveReport(reportId, reviewerId, action) {
 }
 
 /**
- * Verify a post as clinician-approved
+ * Verify a post as clinician-approved. The route lets only a signed-in clinician through.
  */
 export function verifyPost(postId, clinicianId) {
-    const clinician = db.prepare('SELECT role FROM users WHERE id = ?').get(clinicianId);
-    if (!clinician || (clinician.role !== 'clinician' && clinician.role !== 'admin')) {
-        throw new Error('Only clinicians can verify posts');
-    }
-
     db.prepare('UPDATE community_posts SET is_verified = 1, verified_by = ? WHERE id = ?').run(clinicianId, postId);
 
     // Notify author
@@ -656,13 +648,13 @@ export function approvePost(postId, reviewerId) {
 // ============================================
 
 function checkWatchlistContent(text) {
-    const lower = text.toLowerCase();
-    return WATCHLIST_KEYWORDS.some(kw => lower.includes(kw));
+    // Whole words only: "mms" is also the end of "comms"
+    return new RegExp(`\\b(${WATCHLIST_KEYWORDS.join('|')})\\b`, 'i').test(text);
 }
 
 function checkCrisisContent(text) {
     if (!text) return false;
-    const lower = text.toLowerCase();
+    const lower = text.toLowerCase().replaceAll('’', "'"); // phones type a curly apostrophe
     return CRISIS_KEYWORDS.some(kw => lower.includes(kw));
 }
 

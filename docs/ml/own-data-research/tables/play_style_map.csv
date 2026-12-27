@@ -1,0 +1,16 @@
+n,method,kept,age,label,same_again
+300,all 192 numbers (ceiling),1.0,0.366,0.733,
+300,factor analysis,0.285,0.481,0.67,0.979
+300,independent components,0.287,0.478,0.655,0.987
+300,principal components (current),0.287,0.478,0.655,0.987
+300,small autoencoder,0.202,0.403,0.62,0.735
+1000,all 192 numbers (ceiling),1.0,0.485,0.747,
+1000,factor analysis,0.29,0.49,0.701,0.994
+1000,independent components,0.291,0.486,0.69,0.996
+1000,principal components (current),0.291,0.487,0.69,0.996
+1000,small autoencoder,0.251,0.416,0.677,0.81
+2944,all 192 numbers (ceiling),1.0,0.533,0.774,
+2944,factor analysis,0.292,0.492,0.709,0.999
+2944,independent components,0.293,0.488,0.697,0.999
+2944,principal components (current),0.293,0.488,0.697,0.999
+2944,small autoencoder,0.295,0.463,0.689,0.957

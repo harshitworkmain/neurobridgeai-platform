@@ -119,3 +119,12 @@ For a first version, logistic regression on 21 simple story measures is the prac
 - [DATA_LICENSE.txt](DATA_LICENSE.txt): credit to the dataset's authors, which must stay with these files
 
 Two model files are not in this repository. `bert_trained_half.safetensors` is 86 MB, which is too large (the other half is the public bert-base-uncased). `small_models.joblib` holds all the other models, and opening that kind of file runs code. The scripts can make both again.
+
+## Added on 27 December 2026: macro accuracy and what came after
+
+This report was written before macro accuracy (the average of the accuracy on each class) became the project's main score.
+
+- Macro accuracy for the yes or no question "is this part of the story clearly there", averaged over the seven parts, taken from each model's final score with no tuned cut-off: **70.9% on 83 new children for the winner, BERT (74.7% in development)**; logistic regression 67.3% (70.6%).
+- **The model in the app is the logistic regression, not BERT** (BERT needs a Python server). With the cut-off on its chance that the app uses, chosen on the development children, the same seven models reach **73.7% on the same 83 new children (75.4% in development)**: character 91.4%, ending 75.2%, plan 74.4%, describing phrases 71.1%, problem 71.0%, action 68.5%, setting 64.1% (`../portable/story/*.json`, `scores`). Use 73.7% when the text is about the app, and 70.9% only for BERT in the tournament table. Both are under the 80% minimum.
+- There was no second round for stories: no larger public data with the same scoring, and two human raters agree only to a weighted kappa of 0.59. The model is in the app as advice only.
+- All models side by side, with the latest numbers: `../README.md`.

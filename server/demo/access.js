@@ -22,6 +22,13 @@ export function ownRecordOrClinician(req, res, next, value) {
     res.status(403).json({ error: 'You cannot open another family\'s record' });
 }
 
+/** Whose record a request writes to: the family's own unless a clinician names another. Null when that is not allowed. */
+export function recordFor(req, asked) {
+    const ownId = req.user?.id ?? DEMO_USER_ID;
+    if (asked == null || String(asked) === String(ownId)) return ownId;
+    return isClinician(req) ? Number(asked) : null;
+}
+
 export const clinicianLoginLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
     max: 10,

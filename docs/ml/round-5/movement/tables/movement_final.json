@@ -1,0 +1,148 @@
+{
+ "the app's model": {
+  "training (the development children it was fitted on)": {
+   "clips": 1319.0,
+   "macro_accuracy": 0.9604,
+   "macro_accuracy_low": 0.9377,
+   "macro_accuracy_high": 0.9765,
+   "macro_accuracy_within_group": 0.9674,
+   "within_low": 0.9432,
+   "within_high": 0.9833,
+   "macro_f1": 0.9472,
+   "auroc": 0.9959,
+   "log_loss": 0.4608
+  },
+  "locked children": {
+   "clips": 371.0,
+   "macro_accuracy": 0.9082,
+   "macro_accuracy_low": 0.8632,
+   "macro_accuracy_high": 0.9644,
+   "macro_accuracy_within_group": 0.9363,
+   "within_low": 0.8656,
+   "within_high": 0.9881,
+   "macro_f1": 0.8978,
+   "auroc": 0.9928,
+   "log_loss": 0.6116
+  },
+  "locked children, strongly varied clips": {
+   "clips": 371.0,
+   "macro_accuracy": 0.168,
+   "macro_accuracy_low": 0.1587,
+   "macro_accuracy_high": 0.2351,
+   "macro_accuracy_within_group": 0.416,
+   "within_low": 0.3688,
+   "within_high": 0.4452,
+   "macro_f1": 0.054,
+   "auroc": 0.8838,
+   "log_loss": 6.4673
+  },
+  "outside clips: Squat (ucf)": {
+   "clips": 112,
+   "clips_followed": 112,
+   "source_videos": 25,
+   "among all 11 moves": {
+    "named_right": 0.75,
+    "low": 0.5755,
+    "high": 0.8975
+   },
+   "among the app's 8 moves": {
+    "named_right": 0.7589,
+    "low": 0.5862,
+    "high": 0.9066
+   },
+   "within the game's group of moves": {
+    "named_right": 0.8393,
+    "low": 0.7009,
+    "high": 0.9464
+   }
+  },
+  "outside clips: Sing and clap (hmdb)": {
+   "clips": 130,
+   "clips_followed": 90,
+   "source_videos": 30,
+   "among all 11 moves": {
+    "named_right": 0.1,
+    "low": 0.0375,
+    "high": 0.1744
+   },
+   "among the app's 8 moves": {
+    "named_right": 0.1111,
+    "low": 0.044,
+    "high": 0.1899
+   }
+  }
+ },
+ "trained with varied copies (strong)": {
+  "training (the development children it was fitted on)": {
+   "clips": 1319.0,
+   "macro_accuracy": 0.9124,
+   "macro_accuracy_low": 0.876,
+   "macro_accuracy_high": 0.9508,
+   "macro_accuracy_within_group": 0.9254,
+   "within_low": 0.8891,
+   "within_high": 0.9617,
+   "macro_f1": 0.8926,
+   "auroc": 0.9883,
+   "log_loss": 0.5779
+  },
+  "locked children": {
+   "clips": 371.0,
+   "macro_accuracy": 0.9289,
+   "macro_accuracy_low": 0.8806,
+   "macro_accuracy_high": 0.9618,
+   "macro_accuracy_within_group": 0.9465,
+   "within_low": 0.8978,
+   "within_high": 0.9851,
+   "macro_f1": 0.9035,
+   "auroc": 0.9962,
+   "log_loss": 0.59
+  },
+  "locked children, strongly varied clips": {
+   "clips": 371.0,
+   "macro_accuracy": 0.889,
+   "macro_accuracy_low": 0.8301,
+   "macro_accuracy_high": 0.9296,
+   "macro_accuracy_within_group": 0.9204,
+   "within_low": 0.862,
+   "within_high": 0.9657,
+   "macro_f1": 0.8331,
+   "auroc": 0.9893,
+   "log_loss": 0.8339
+  },
+  "outside clips: Squat (ucf)": {
+   "clips": 112,
+   "clips_followed": 112,
+   "source_videos": 25,
+   "among all 11 moves": {
+    "named_right": 0.8929,
+    "low": 0.8065,
+    "high": 0.9616
+   },
+   "among the app's 8 moves": {
+    "named_right": 0.8929,
+    "low": 0.8065,
+    "high": 0.9616
+   },
+   "within the game's group of moves": {
+    "named_right": 0.9018,
+    "low": 0.8288,
+    "high": 0.963
+   }
+  },
+  "outside clips: Sing and clap (hmdb)": {
+   "clips": 130,
+   "clips_followed": 90,
+   "source_videos": 30,
+   "among all 11 moves": {
+    "named_right": 0.0222,
+    "low": 0.0,
+    "high": 0.0588
+   },
+   "among the app's 8 moves": {
+    "named_right": 0.0444,
+    "low": 0.0,
+    "high": 0.1112
+   }
+  }
+ }
+}

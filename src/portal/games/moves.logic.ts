@@ -12,6 +12,8 @@ export type Move = keyof typeof MOVES;
 const ORDER = Object.keys(MOVES) as Move[];
 /** How many different moves a level uses */
 const KINDS = [3, 4, 5, 6, 8];
+/** The movement model cannot tell clapping, so a clap is an extra turn: every round has four others that it can read. At most one clap in a round. */
+export const EXTRA: Move = 'clap';
 export const TURNS = 4;
 /** A pause, then the figure shows the move, then the child has this long to copy it: the length of the clips the movement model learned from */
 export const WAIT = 800, SHOW = 4000, CLIP = 6500;
@@ -39,19 +41,20 @@ function readPose(t: number, data: EventData): Pose | null {
 }
 
 export const movesLogic: Logic<State> = {
-    key: 'moves', version: 1, measureLevel: 3, moving: true, waits: true,
+    key: 'moves', version: 2, measureLevel: 3, moving: true, waits: true,
     start(seed, level) {
         const random = randomFrom(seed);
         const kinds = KINDS[level - 1];
         const turns: Move[] = [];
-        while (turns.length < TURNS) {
+        while (turns.filter(m => m !== EXTRA).length < TURNS) {
             const move = ORDER[Math.floor(random() * kinds)];
-            if (move !== turns.at(-1)) turns.push(move);
+            // Never the same move twice in a row, also not with only a clap between
+            if (move === EXTRA ? !turns.includes(EXTRA) : move !== turns.findLast(m => m !== EXTRA)) turns.push(move);
         }
         return { kinds, turns, at: 0, from: 0, shown: null, poses: turns.map(() => []), results: [], camera: false };
     },
     apply(s, { t, type, data }) {
-        if (s.at >= TURNS) return s;
+        if (s.at >= s.turns.length) return s;
         if (type === 'camera') return { ...s, camera: true };
         if (type === 'shown') return { ...s, shown: t };
         if (s.shown === null) return s;
@@ -64,9 +67,9 @@ export const movesLogic: Logic<State> = {
         if (type !== 'mark' || !(RESULTS as readonly string[]).includes(String(data.result))) return s;
         return { ...s, at: s.at + 1, from: t, shown: null, results: [...s.results, String(data.result)] };
     },
-    next: s => s.at < TURNS && s.shown === null ? { at: s.from + WAIT + SHOW, type: 'shown' } : null,
-    done: s => s.at === TURNS,
-    success: s => (s.results.filter(r => r === 'copied').length + s.results.filter(r => r === 'partly').length / 2) / TURNS,
+    next: s => s.at < s.turns.length && s.shown === null ? { at: s.from + WAIT + SHOW, type: 'shown' } : null,
+    done: s => s.at === s.turns.length,
+    success: s => (s.results.filter(r => r === 'copied').length + s.results.filter(r => r === 'partly').length / 2) / s.turns.length,
     measures: s => ({
         movesShown: s.at, copied: s.results.filter(r => r === 'copied').length, partly: s.results.filter(r => r === 'partly').length,
         differentMoves: s.kinds, movesFollowed: s.poses.filter(list => list.length >= 20).length

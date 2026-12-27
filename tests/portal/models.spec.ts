@@ -112,7 +112,9 @@ test('a family plays the two new games and types a story, and only the child’s
     await parent.getByRole('button', { name: 'Turn the camera on' }).click();
     await expect(parent.getByText('The camera follows 13 points of the body.')).toBeVisible();
     await expect(parent.locator('video')).toBeVisible();
-    for (let turn = 0; turn < 4; turn++) {
+    // Four turns, and one more when a clap is among them
+    const turns = Number(await parent.locator('[data-turns]').getAttribute('data-turns'));
+    for (let turn = 0; turn < turns; turn++) {
         await expect(parent.locator(`[data-turn="${turn}"]`)).toBeVisible();
         await parent.clock.runFor(5000);
         await expect(parent.getByText('Your turn!')).toBeVisible();
@@ -122,7 +124,7 @@ test('a family plays the two new games and types a story, and only the child’s
         await parent.getByRole('button', { name: 'Copied', exact: true }).click();
     }
     await watch(parent, 'Move Along');
-    await expect(number(parent, 'Moves followed by the camera')).toHaveText('4');
+    await expect(number(parent, 'Moves followed by the camera')).toHaveText(String(turns));
     await parent.getByRole('slider').fill('8000');
     await expect(parent.getByRole('img', { name: 'What the camera followed' })).toBeVisible();
     await parent.getByRole('link', { name: 'Back to the games' }).click();

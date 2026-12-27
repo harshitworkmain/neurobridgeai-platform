@@ -1,6 +1,6 @@
 # Master context
 
-Everything about Neurobridge in one file, for a new teammate, a reviewer or an AI assistant. **As of 25 December 2026.** After each large piece of work, update this page, the date above and the [change log](#change-log).
+Everything about Neurobridge in one file, for a new teammate or a reviewer. **As of 27 December 2026.** After each large piece of work, update this page, the date above and the [change log](#change-log).
 
 Contents: [Goal](#goal) · [Status](#status) · [What it can do](#what-it-can-do) · [Games](#games) · [Questions and results](#questions-and-results) · [Architecture](#architecture) · [Data](#data) · [Security and privacy](#security-and-privacy) · [Machine learning](#machine-learning) · [Numbers](#numbers) · [Decisions](#decisions) · [What is left](#what-is-left) · [Words to use](#words-to-use) · [Change log](#change-log)
 
@@ -18,7 +18,7 @@ One place where families in India, their therapists and their clinics can plan t
 | Old demo at `/` | Kept for showing. To be switched off or moved before real families join |
 | Attention, learning, movement | Locked drafts until a specialist approves them |
 | Questions, consent texts, stories, rhymes, Hindi | Drafts. No clinician, lawyer or language expert has reviewed them |
-| Machine learning | Three rounds of tournaments done. Seven heads run in the app as hints for professionals: speech, movement, touch and story count for the summary, attention, looking (camera eye tracking) and dyslexia are advice only. Not tested on children in therapy. Models that learn from the platform's own play are written, not trained |
+| Machine learning | Four rounds of tournaments done, and a fifth that trained models again. Seven heads run in the app as hints for professionals: speech, movement and touch count for the summary, and story, attention, looking (camera eye tracking) and dyslexia are advice only. Not tested on children in therapy. Models that learn from the platform's own play are written, not trained |
 | Real users | None |
 | Clinic or hospital partner | None |
 
@@ -55,7 +55,7 @@ Every touch is saved with its time, so a round can be replayed exactly. **Play**
 | `garden` | Grow a Flower | Patience | Flowers grown, let go too early, time to start |
 | `mirror` | Face Mirror | Faces and feelings | Faces tried. No right or wrong, no Measure mode, and no picture is saved |
 | `letters` | Letter Detective | Letters and sounds | Questions done, touches, right, wrong. A check of 32 questions, Measure mode only |
-| `moves` | Move Along | Copying whole-body moves | Copied, partly copied, moves the camera followed. A grown-up marks it. The camera is optional and saves 13 body points, never a picture |
+| `moves` | Move Along | Copying four whole-body moves, and a clap as a fifth in some rounds | Copied, partly copied, moves the camera followed. A grown-up marks it. The camera is optional and saves 13 body points, never a picture |
 
 **Choosing a level in Play:** 85% right or more goes up one, under 50% goes down one, anything else stays. In 10% of eligible rounds chance picks between that level and its neighbours. The rule's level, the level used and its probability are saved. It never happens in Measure, in a first round or after an unfinished one.
 
@@ -104,13 +104,15 @@ React 19, Vite 7, Tailwind 4, Express 5, Drizzle, Zod, Node 22.18 or newer. Deta
 
 ## Machine learning
 
-A tournament for each skill: several model families get the same data and split, and one winner serves that skill, if it also works on a study it has never seen. Attention was run first and no model passed. Touch was second, and its winner is not exact enough to use. Dyslexia reading was third, for research only. Story was fourth: its winner was level with the simple models on new children, and the app has no typed transcripts to score. Speech sounds were fifth: the winner held up on new speakers and new children, and is the best candidate for the app, but only to help a therapist. Movement was sixth: its winner names the activity, not how well it was done. The speech test on children in therapy, with PERCEPT-R, is still to run.
+A tournament for each skill: several model families get the same data and split, and one winner serves that skill, if it also works on a study it has never seen. Attention was run first and no model passed. Touch was second, and its winner is not exact enough to use. Dyslexia reading was third, for research only. Story was fourth: its winner was level with the simple models on new children. Speech sounds were fifth: the winner held up on new speakers and new children. Movement was sixth: its winner names the activity, not how well it was done. The speech test on children in therapy, with PERCEPT-R, is still to run.
 
-A second round asked sharper questions, with a target of 90% macro accuracy (the average of the share of each class named correctly). Speech, movement and touch reached it on their locked tests. Dyslexia from language games and ADHD from EEG did not. No winner has yet held up on a second study.
+A second round asked sharper questions, with a target of 90% macro accuracy (the average of the share of each class named correctly). Speech, movement and touch reached it on their locked tests. Dyslexia from language games and ADHD from EEG did not. No winner has yet held up on a second study: attention fell to 46% and speech to 53%. Speech was then trained again with speakers of that second study.
 
 A third round looked for what the platform lacked: a dyslexia model for tablets (75% on new children, under the 80% minimum) and eye tracking with an ordinary camera (76% on new people, under the minimum, in the app as advice only).
 
-**Since 27 December 2026 seven heads run in the app,** as hints for a child's professionals and never for the family. Speech, movement, touch and story can set the one-line summary. Attention, looking and dyslexia are advice only, because their accuracy is low. Looking uses the webcam on a computer to say how long a child looked at the game. Each note says what the model learned from and where it is weak. How each head gets its input is in [ml/architecture.md](ml/architecture.md#how-the-heads-run-in-the-platform).
+A fourth round added GazeCapture (1,468 people on phones and tablets) to the eye tracking. The model of round three stays the winner, so nothing changed in the app.
+
+**Since 27 December 2026 seven heads run in the app,** as hints for a child's professionals and never for the family. A head counts for the one-line summary when its model was right for at least 75% of people it had not learned from, by its lowest result. Speech (76% in cross-validation on 12 adults of a second study, 87% on 125 new speakers of the first), movement (85% in cross-validation, 93% on only 8 new children, without the turns that ask for clapping) and touch with drags (90% and more) count. Touch from taps alone (71%) is advice only. Story (76%, too close to the line), dyslexia (68% in cross-validation on tablets, 75% on new children) and attention (46%) are advice only. So is looking: 76%, but very wrong for one adult without any sign of it. Looking uses the webcam on a computer to say how long a child looked at the game. Each note says what the model learned from and where it is weak. How each head gets its input is in [ml/architecture.md](ml/architecture.md#how-the-heads-run-in-the-platform).
 
 | Speech dataset | Speakers | Recordings | Hours |
 |---|---|---|---|
@@ -208,14 +210,15 @@ Every model, figure and table is in [ml/results.md](ml/results.md).
 
 | What | Result |
 |---|---|
-| Server tests (79 unit, 47 database, 45 API) | 171 of 171 passed |
-| Browser tests of the signed-in app, on desktop and phone, with automatic accessibility checks (WCAG 2.2 AA) | 60 of 60 passed, on the cloud machine with Chromium 159 |
-| Browser tests of the old demo | 25 of 25 passed on 25 December. Not run again since |
+| Server tests (93 unit, 50 database, 48 API, 17 for the old demo) | 208 of 208 passed |
+| Scenarios: 52 made-up children, nine kinds of person, worst cases and rows from public studies through every feature | 2,161 of 2,161 as expected. See the [platform test](testing/README.md) |
+| Browser tests of the signed-in app, on desktop and phone, with automatic accessibility checks (WCAG 2.2 AA) | 62 of 62 passed, on the cloud machine with Chromium 159 |
+| Browser tests of the old demo | 25 of 25 passed, on the cloud machine, with the fixes of 27 December |
 | API routes, each called as every kind of person | 67 |
 | Tables, each with access rules | 35 |
 | Test restore of the development database | 169 rows came back the same. There were no recordings to restore |
 
-These numbers say the software does what it was built to do. They say nothing about whether it helps children.
+These numbers say the software does what it was built to do. They say nothing about whether it helps children, or whether a model is right about them: most of the scenarios are made up.
 
 ## Decisions
 
@@ -234,7 +237,7 @@ These numbers say the software does what it was built to do. They say nothing ab
 | Public datasets only | There is no clinic or hospital partner |
 | One model per skill, no "disorder score" | No public data supports such a score |
 | No ADHD score, risk or label in the app | The attention models failed on a new study, and EEG reached only 70% on new children |
-| Attention and dyslexia are advice only | Pranay's decision of 26 December 2026: their accuracy is low, so they may add a remark to the other heads and the summary and never raise it alone |
+| Only models that were right for at least 75% of new people count for the summary | Pranay's decision of 27 December 2026, first 80% and the same evening 75%. The tournaments' own minimum of 80%, fixed before training, did not change. The others may add a remark to other heads and to the summary and never raise it alone. The numbers are in `server/models/accuracy.ts` |
 | Model notes go to professionals, not families | A hint from a weak model needs someone who can check it |
 | The trained files stay out of the repository | Several come from data that may not be passed on, and a file is checked against its own worked examples when the server starts |
 | Play-data models are trained on the cloud, by schedule, and held back unless they pass a check | No training on a personal computer, and a model no better than the hand-written rule should not replace it |
@@ -274,6 +277,9 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 | Date | What changed |
 |---|---|
+| 27 December 2026 | Platform test: every feature, condition, role and model tried with tables of cases ([report](testing/README.md), `npm run test:scenarios`). Eleven bugs fixed. The most serious: a professional could be booked twice for the same time. **Migration 0012 is new, so run `npm run db:migrate`.** Broken requests get a plain answer, a phone held sideways is read as a phone, very long rounds are saved as stopped early, typed practice words are read only by a voice on the device, long names wrap, and the old demo sends no email without its own mail server |
+| 27 December 2026 | Faults fixed in the old demo: a family could write into another family's record, posts waiting for a check could be read by anyone, the reminders page and three timed jobs failed, and visits could be booked in the past. 15 new tests cover them and run with `npm test` |
+| 27 December 2026 | Only models at 75% or more on new people count for the summary, from one table in the code: story moved to advice only, and so did touch from taps alone. Speech fell to 53% on another study, was trained again with 12 of its speakers, and counts with 76%. Tests on other studies are in `docs/ml/external-validation/`. Movement was trained again with varied copies of its clips, and Move Along (now version 2) adds a turn to a round with a clap, because the model cannot tell clapping, and story got word counts beside its measures (`docs/ml/round-5/`). All models side by side: `docs/ml/README.md`. The play-data models were compared with other methods and improved: a child's own habits as inputs, a small tournament between kinds of model, an ability model for the level, better rules for lopsided numbers. Eye tracking round four added: no change in the app. Development computers now use Node 24, like the checks on GitHub |
 | 27 December 2026 | Wording corrected in the ML reports, their scripts and the results page, after checking published papers: EEG attention, named moves, dyslexia games. No score changed |
 | 27 December 2026 | Camera eye tracking is in the app as a seventh head, looking, advice only: Star Catcher, Letter Detective and Look Where? can follow the eyes on a computer after nine dots. Checked on the cloud with 4,011 real face pictures: the app matches the training code. New consent text for the camera (version 4). The touch head uses the model for taps and drags together when both games were played in one sitting. `npm run pose:files` refused Google's real files because of two empty bytes at their start; it now accepts them |
 | 27 December 2026 | Fixes after a run with the real models: voice recordings skip the browser's sound clean-up; attention marks only the least steady tenth; Trace Trail (now version 2) opens its Measure round with two straight lines for the touch model; no reading note on a phone; the therapist's review card shows which sounds to listen to first |

@@ -16,6 +16,7 @@ import { routes } from '../../server/api/routes.ts';
 import { deleteOldRecordings, deleteRequestedRecords } from '../../server/database/cleanup.ts';
 import { memoryFiles } from '../../server/files.ts';
 import type { Database } from '../../server/database/session.ts';
+import { ADVISORY } from '../../server/models/accuracy.ts';
 import { scoreNew, scoreSoon, type Scorer } from '../../server/models/score.ts';
 import { fixtures, LONG_STORY, shelfOf, yesNo } from '../support/models.ts';
 import { bubbleRound, lettersRound, movesRound, steadyStars, traceRound } from '../support/rounds.ts';
@@ -83,7 +84,9 @@ const target = () => ({ title: 'K at the start', stage: 'practise', kind: 'word'
 const recording = (targetId: string, extra = {}) => ({ id: randomUUID(), targetId, item: 'cat', mimeType: 'audio/webm', durationMs: 900, helped: false, sound: SOUND, ...extra });
 
 const day = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
-const soon = () => new Date(Date.now() + 3 * 86_400_000).toISOString();
+/** In a few days, at an hour of its own, as a professional can be booked for one visit at a time */
+let hour = 72;
+const soon = () => new Date(Date.now() + hour++ * 3_600_000).toISOString();
 
 /** A valid body for every route that takes one, so a refusal can only come from the access rules. */
 const bodies: Record<string, () => unknown> = {
@@ -436,6 +439,37 @@ test('appointments: only with someone the family linked, and private notes stay 
     assert.equal((await ok(clinician, 'get', '/appointments')).length, 0);
 });
 
+test('a professional cannot be booked twice for the same time, also by another family', async () => {
+    const { parentA, clinician, unlinked } = people;
+    const [one, two] = [await sharedChild(), await sharedChild()].map(id => `/children/${id}/appointments`);
+    const start = Date.now() + 900 * 3_600_000;
+    const book = (at: string, minutes: number) => call(parentA, 'post', at, { accountId: clinician.id, startsAt: new Date(start + minutes * 60_000).toISOString(), minutes: 30, place: 'clinic' });
+    const first = await book(one, 0);
+    assert.equal(first.status, 200);
+    for (const minutes of [0, 15, -15]) assert.equal((await book(two, minutes)).status, 409, `${minutes} minutes`);
+    for (const minutes of [30, -30]) assert.equal((await book(two, minutes)).status, 200, `${minutes} minutes`);
+    await ok(parentA, 'delete', `${one}/${first.data.id}`);
+    // Two families at the same moment: one of them gets it
+    assert.deepEqual((await Promise.all([book(one, 0), book(two, 0)])).map(r => r.status).sort(), [200, 409]);
+    assert.equal((await call(unlinked, 'get', one)).status, 404);
+    // A family the professional does not work with learns nothing about their calendar: a taken time and a free one get the same answer
+    const stranger = (await ok(people.parentB, 'post', '/children', bodies['post /children']())).id;
+    const probe = (minutes: number) => call(people.parentB, 'post', `/children/${stranger}/appointments`, { accountId: clinician.id, startsAt: new Date(start + minutes * 60_000).toISOString(), minutes: 30, place: 'clinic' });
+    assert.deepEqual([(await probe(0)).status, (await probe(6000)).status], [403, 403]);
+});
+
+test('what cannot be read or kept gets a plain answer, never a page or error 500', async () => {
+    const send = async (body: string) => {
+        const res = await fetch(`${base}/children`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${people.parentA.token}` }, body });
+        return [res.status, await res.json()];
+    };
+    assert.deepEqual(await send('{"name": "An'), [400, { error: 'This request could not be read' }]);
+    assert.deepEqual(await send(`"${'x'.repeat(5_000_000)}"`), [413, { error: 'This is too large' }]);
+    const child = bodies['post /children']() as object;
+    assert.equal((await call(people.parentA, 'post', '/children', { ...child, name: 'An\u0000u' })).status, 400);
+    for (const birthDate of ['1890-01-01', '1999-12-31', day(3)]) assert.equal((await call(people.parentA, 'post', '/children', { ...child, birthDate })).status, 400, birthDate);
+});
+
 test('the worklist lists only linked children', async () => {
     const child = await sharedChild();
     const listed = (await ok(people.clinician, 'get', '/worklist')).map((r: { childId: string }) => r.childId);
@@ -546,7 +580,7 @@ test('each model reads its own source and writes a note, which only a linked pro
     assert.equal(await scoreNew(db, files, scorer, { childId: child }), 0);
     await ok(parentA, 'post', `${at}/consents`, { purpose: 'care', documentId: docs.care, granted: true });
     assert.equal(await scoreNew(db, files, scorer, { childId: child }), 1);
-    assert.deepEqual((await notesOf(clinician, child)).touch.facts, { notes: 3, flagged: 2 });
+    assert.deepEqual((await notesOf(clinician, child)).touch.facts, { notes: 1, flagged: 1 });
 
     // At four, the child's real age, the reading model says nothing
     await db.update(s.children).set({ birthMonth: '2022-05-01' }).where(eq(s.children.id, child));
@@ -559,7 +593,7 @@ test('body points and voices reach a model only with the family’s consent to t
     const { parentA, clinician } = people;
     const child = await sharedChild(), at = `/children/${child}`;
     const consent = (purpose: string, granted: boolean) => ok(parentA, 'post', `${at}/consents`, { purpose, documentId: docs[purpose], granted });
-    const moves = () => round({ gameKey: 'moves', level: 3, seed: 5, mode: 'measure', levelReason: 'measure', device: phone, events: movesRound(5, 3, ['copied', 'not', 'partly', 'copied'], [0, 2]).events });
+    const moves = () => round({ gameKey: 'moves', gameVersion: 2, level: 3, seed: 5, mode: 'measure', levelReason: 'measure', device: phone, events: movesRound(5, 3, ['copied', 'not', 'partly', 'copied'], [0, 2]).events });
     const types = async (id: string) => new Set((await ok(parentA, 'get', `${at}/games/${id}`)).events.map((e: any) => e.type));
 
     // Without consent to the camera the body points are not even stored
@@ -597,7 +631,9 @@ test('body points and voices reach a model only with the family’s consent to t
     assert.deepEqual(await hints(clinician), { cat: [{ word: 'cat', sound: 'k' }], key: null, 'कमल': null });
     assert.deepEqual(await hints(parentA), { cat: null, key: null, 'कमल': null });
     assert.deepEqual(speech.notes.map((x: any) => x.output.reason ?? x.output.flagged).sort(), [[{ word: 'cat', sound: 'k', chance: 0.9 }], 'too_few'].sort());
-    assert.deepEqual([speech.signal, speech.facts.sounds, overall.level, overall.first], ['some', [{ sound: 'k', times: 1 }], 'watch', ['speech']]);
+    assert.deepEqual([speech.signal, speech.facts.sounds], ['some', [{ sound: 'k', times: 1 }]]);
+    // One table says whether the speech model is good enough to set the level
+    assert.deepEqual(ADVISORY.includes('speech') ? overall.advisory : overall.first, ['speech']);
     await consent('voice', false);
     assert.deepEqual((await notesOf(clinician, child)).speech.notes, []);
     // The speech service is switched off or cannot be reached: nothing is written, and the job does not fail for the other heads
@@ -689,7 +725,7 @@ test('the list of models says which run on this server, and nothing about a chil
     // No model has learned from play on this platform yet, so the app keeps to its hand-written rules
     assert.deepEqual(own, { level: [], pause: null, checker: null, tables: null });
     assert.deepEqual(heads.map((h: any) => [h.head, h.advisory, h.ready]),
-        [['speech', false, true], ['movement', false, true], ['touch', false, true], ['story', false, true], ['attention', true, true], ['looking', true, true], ['dyslexia', true, true]]);
+        [['speech', ADVISORY.includes('speech'), true], ['movement', false, true], ['touch', false, true], ['story', true, true], ['attention', true, true], ['looking', true, true], ['dyslexia', true, true]]);
     assert.equal(refused, 0);
 });
 
@@ -827,9 +863,9 @@ test('a video call opens only for the two sides of that visit, around its time',
     await ok(parentA, 'delete', `${at}/care-links/${link.id}`);
     assert.equal((await call(admin, 'post', soonVisit, say(randomUUID()))).status, 404);
     assert.equal((await call(parentA, 'post', `${at}/appointments/${await plan(new Date(Date.now() + 3 * 3_600_000))}/call`, say(p))).status, 409);
-    assert.equal((await call(parentA, 'post', `${at}/appointments/${await plan(new Date(Date.now() + 5 * 60_000), 'phone')}/call`, say(p))).status, 404);
     await ok(parentA, 'delete', soonVisit.replace('/call', ''));
     assert.equal((await call(clinician, 'post', soonVisit, say(c, { received: 0 }))).status, 404, 'a cancelled visit ends the call');
+    assert.equal((await call(parentA, 'post', `${at}/appointments/${await plan(new Date(Date.now() + 5 * 60_000), 'phone')}/call`, say(p))).status, 404);
 });
 
 test('the health check needs no sign-in and says nothing else', async () => {

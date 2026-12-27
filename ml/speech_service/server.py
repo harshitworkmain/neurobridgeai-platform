@@ -8,7 +8,7 @@ POST /score  {"audio": base64, "mimeType": "audio/webm" | "audio/ogg" | "audio/m
   422  {"error": why}   the recording was read but cannot be scored: an unknown word, too short, no sound
 GET /health  {"ready": true}
 
-`chance` is the chance that an expert would mark the sound as said wrongly, and `cut` is the cut-off chosen on children.
+`chance` is the chance that an expert would mark the sound as said wrongly, and `cut` is the one cut-off for everybody, the one its published accuracy was measured with.
 The platform sets SPEECH_MODEL_URL to this address, and SPEECH_MODEL_KEY to the same secret as here.
 Nothing is kept: a recording is held in memory while it is scored, and no request is written to a log."""
 import base64
@@ -101,7 +101,7 @@ def real_score():
                 result = scorer.scores(wav, words, pronunciations)
         except ValueError as err:  # an unknown word, or a recording too short for its sounds
             raise CannotScore(str(err)[:200]) from None
-        return result, infer.CUT_CHILD
+        return result, infer.CUT
 
     return score
 

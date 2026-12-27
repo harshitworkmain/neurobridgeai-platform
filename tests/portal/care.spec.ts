@@ -55,6 +55,11 @@ test('plan, home practice, a visit with notes, and a printed summary', async ({ 
     await parent.getByRole('button', { name: 'Save' }).click();
     // The time the family typed is the time it sees
     await expect(parent.getByRole('listitem').getByText('10:30 am')).toBeVisible();
+    // The same time again is refused in plain words
+    await parent.getByLabel('Day').fill(new Date(Date.now() + 5 * 86_400_000).toISOString().slice(0, 10));
+    await parent.getByLabel('Time').fill('10:45');
+    await parent.getByRole('button', { name: 'Save' }).click();
+    await expect(parent.getByText('already has a visit at that time')).toBeVisible();
     await accessible(parent);
 
     await pro.getByRole('link', { name: 'Neurobridge' }).click();

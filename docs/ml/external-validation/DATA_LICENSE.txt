@@ -1,0 +1,12 @@
+The files in tables/ and figures/ hold only the models' answers and scores. No recording, picture or video is stored here.
+They were made from these datasets. The strictest licence applies to the folder as a whole: non-commercial, share alike.
+
+L2-ARCTIC, by Zhao and others (Interspeech 2018), CC BY-NC 4.0
+speechocean762, by Zhang and others (Interspeech 2021), CC BY 4.0
+UCF101, by Soomro, Zamir and Shah (2012), web videos for research
+MMASD, by Li and others (2023). The data page states no licence and the paper is CC BY-NC-SA 4.0
+Dyslexia game data, by Rello and others (2020), on Kaggle
+OpenNeuro ds002424 and ds005899, CC0
+GazeCapture, by Krafka and others (CVPR 2016), research use only
+MPIIFaceGaze, by Zhang and others (2017), CC BY-NC-SA 4.0
+WebGazer dataset, by Papoutsaki and others (ETRA 2018), for research

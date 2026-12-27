@@ -96,3 +96,11 @@ The file with all the trained models (`models.joblib`) is not in this repository
 - `figures/`: each figure as png (300 dpi) and pdf
 - `code/`: scripts and package versions
 - [DATA_LICENSE.txt](DATA_LICENSE.txt): credit to the dataset's authors, which must stay with these files
+
+## Added on 27 December 2026: macro accuracy and what came after
+
+This report was written before macro accuracy (the average of the accuracy on each class) became the project's main score.
+
+- Macro accuracy, with the cut-off chosen on the development people: **61.1% on 18 new children (90.4% in development; reading time alone: 72.2%)**.
+- Round two (`../round-2/dyslexia-games/`, desktop) and round three (`../round-3/dyslexia-tablet/`) use the larger game data and are the models in the app, as advice only.
+- All models side by side, with the latest numbers: `../README.md`.

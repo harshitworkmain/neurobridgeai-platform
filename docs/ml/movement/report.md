@@ -115,3 +115,11 @@ On the new children, logistic regression on simple movement measures did as well
 - [DATA_LICENSE.txt](DATA_LICENSE.txt): credit to the dataset's authors and the licence, non-commercial and share alike, which must stay with these files
 
 The file with the trained models (`models.joblib`) is not in this repository: opening that kind of file runs code, and the scripts can make it again.
+
+## Added on 27 December 2026: macro accuracy and what came after
+
+This report was written before macro accuracy (the average of the accuracy on each class) became the project's main score.
+
+- Macro accuracy, with the cut-off chosen on the development people: **68.7% on 14 new children for the winner, the temporal CNN (66.8% in development)**.
+- Round two (`../round-2/movement-named-moves/`) asks a different question on other data (which of 11 named moves) and is the model in the app: 91% on 8 new children.
+- All models side by side, with the latest numbers: `../README.md`.

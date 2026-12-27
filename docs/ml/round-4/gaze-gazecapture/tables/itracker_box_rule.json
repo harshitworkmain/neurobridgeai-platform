@@ -1,0 +1,29 @@
+{
+ "face_size": 0.8997242642220127,
+ "face_centre": [
+  0.0017025015037339525,
+  -0.02485540251983547
+ ],
+ "eye_size": 0.30050163811993463,
+ "left_centre": [
+  -0.03023583162892249,
+  -0.012081499929165651
+ ],
+ "left_spread_in_face_widths": [
+  0.116,
+  0.067
+ ],
+ "right_centre": [
+  -0.0388356627663051,
+  -0.011195008539685252
+ ],
+ "right_spread_in_face_widths": [
+  0.139,
+  0.066
+ ],
+ "face_size_spread": 0.1044384565850371,
+ "pictures": 46879,
+ "people": 1268,
+ "grid_formula_agrees": 0.9999786684869558,
+ "grid_formula_within_one_cell": 1.0
+}

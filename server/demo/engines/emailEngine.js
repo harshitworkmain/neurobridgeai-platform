@@ -5,16 +5,15 @@
 // ============================================
 
 import nodemailer from 'nodemailer';
-import db from '../db.js';
+import db, { sqlTime } from '../db.js';
 
-// Email configuration (uses Ethereal in dev, real SMTP in production)
+// Email configuration (off until SMTP_HOST is set)
 let transporter = null;
 let emailReady = false;
 
 /**
  * Initialize email transporter
- * In development: uses Ethereal (fake SMTP — emails viewable at ethereal.email)
- * In production: uses configured SMTP (Gmail, SendGrid, etc.)
+ * Uses the configured SMTP server (Gmail, SendGrid, etc.). Without one, no email is sent.
  */
 export async function initEmailTransporter() {
     try {
@@ -31,19 +30,9 @@ export async function initEmailTransporter() {
             });
             console.log('📧 Email: Production SMTP configured');
         } else {
-            // Development — use Ethereal test account
-            const testAccount = await nodemailer.createTestAccount();
-            transporter = nodemailer.createTransport({
-                host: 'smtp.ethereal.email',
-                port: 587,
-                secure: false,
-                auth: {
-                    user: testAccount.user,
-                    pass: testAccount.pass
-                }
-            });
-            console.log('📧 Email: Dev mode (Ethereal) — view at https://ethereal.email');
-            console.log(`   User: ${testAccount.user}`);
+            // An outside test mailbox would get the names of children, so without a mail server nothing is sent
+            console.log('📧 Email: off, because SMTP_HOST is not set');
+            return;
         }
 
         emailReady = true;
@@ -71,40 +60,34 @@ async function sendEmail({ to, subject, html, text }) {
             text: text || subject
         });
 
-        // For Ethereal dev mode, log the preview URL
-        const previewUrl = nodemailer.getTestMessageUrl(info);
-        if (previewUrl) {
-            console.log(`📧 Email preview: ${previewUrl}`);
-        }
-
-        return { sent: true, messageId: info.messageId, previewUrl: previewUrl || null };
+        return { sent: true, messageId: info.messageId };
     } catch (err) {
         console.error('Email send failed:', err.message);
         return { sent: false, error: err.message };
     }
 }
 
-/**
- * Generate and send weekly progress report email
- */
-export async function sendWeeklyReport(userId) {
+const escaped = text => String(text).replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+
+/** What the weekly email says, or null for a family without an address. */
+export function weeklyReport(userId) {
     const user = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
-    if (!user || !user.email) return { sent: false, reason: 'no_email' };
+    if (!user?.parent_email) return null;
 
     // Gather weekly data
-    const oneWeekAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const oneWeekAgo = sqlTime(Date.now() - 7 * 24 * 60 * 60 * 1000);
 
     const screenings = db.prepare(
-        'SELECT COUNT(*) as count FROM screenings WHERE user_id = ? AND created_at > ?'
+        'SELECT COUNT(*) as count FROM screenings WHERE user_id = ? AND timestamp > ?'
     ).get(userId, oneWeekAgo);
 
     const gameSessions = db.prepare(
-        'SELECT COUNT(*) as count, ROUND(AVG(accuracy_score), 1) as avg_accuracy FROM game_sessions WHERE user_id = ? AND started_at > ?'
+        'SELECT COUNT(*) as count, ROUND(AVG(accuracy_score) * 100) as avg_accuracy FROM game_sessions WHERE user_id = ? AND started_at > ?'
     ).get(userId, oneWeekAgo);
 
     const therapyTasks = db.prepare(
-        'SELECT COUNT(*) as total, SUM(CASE WHEN completed = 1 THEN 1 ELSE 0 END) as completed FROM therapy_completion WHERE user_id = ? AND date > ?'
-    ).get(userId, oneWeekAgo.split('T')[0]);
+        `SELECT COUNT(*) as total, SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END) as completed FROM therapy_completion WHERE user_id = ? AND date > ?`
+    ).get(userId, oneWeekAgo.slice(0, 10));
 
     const communityPosts = db.prepare(
         'SELECT COUNT(*) as count FROM community_posts WHERE author_id = ? AND created_at > ?'
@@ -140,7 +123,7 @@ export async function sendWeeklyReport(userId) {
         <div class="container">
             <div class="header">
                 <h1>🧠 Weekly Progress Report</h1>
-                <p>NeuroBridge AI — ${childName}'s week in review</p>
+                <p>NeuroBridge AI — ${escaped(childName)}'s week in review</p>
             </div>
 
             <div class="metrics">
@@ -185,46 +168,18 @@ export async function sendWeeklyReport(userId) {
     </html>
     `;
 
-    return sendEmail({
-        to: user.email,
+    return {
+        to: user.parent_email,
         subject: `📊 ${childName}'s Weekly Progress — NeuroBridge AI`,
         html,
         text: `Weekly Progress Report for ${childName}: ${screenings?.count || 0} screenings, ${gameSessions?.count || 0} game sessions, ${therapyTasks?.completed || 0}/${therapyTasks?.total || 0} therapy tasks completed.`
-    });
+    };
 }
 
-/**
- * Send appointment reminder email
- */
-export async function sendAppointmentReminderEmail(userId, appointment) {
-    const user = db.prepare('SELECT * FROM users WHERE id = ?').get(userId);
-    if (!user || !user.email) return { sent: false, reason: 'no_email' };
-
-    const clinician = db.prepare('SELECT name, display_name FROM users WHERE id = ?').get(appointment.clinician_id);
-    const clinicianName = clinician?.display_name || clinician?.name || 'your clinician';
-    const appointmentTime = new Date(appointment.scheduled_at).toLocaleString();
-
-    const html = `
-    <div style="font-family: -apple-system, sans-serif; max-width: 500px; margin: 0 auto; padding: 24px;">
-        <h2 style="color: #667eea;">📅 Appointment Reminder</h2>
-        <p>You have an upcoming teleconsultation session:</p>
-        <div style="background: #f8f9ff; padding: 20px; border-radius: 12px; margin: 16px 0;">
-            <p><strong>Clinician:</strong> ${clinicianName}</p>
-            <p><strong>Time:</strong> ${appointmentTime}</p>
-            <p><strong>Type:</strong> ${appointment.type || 'Consultation'}</p>
-            <p><strong>Duration:</strong> ${appointment.duration_minutes || 30} minutes</p>
-        </div>
-        <a href="${process.env.VITE_APP_URL || 'https://neurobridge-app.onrender.com'}/appointments" 
-           style="display: inline-block; background: #667eea; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none;">
-            View Appointment →
-        </a>
-    </div>`;
-
-    return sendEmail({
-        to: user.email,
-        subject: `📅 Appointment Reminder — ${clinicianName} at ${appointmentTime}`,
-        html
-    });
+/** Generate and send weekly progress report email */
+export async function sendWeeklyReport(userId) {
+    const report = weeklyReport(userId);
+    return report ? sendEmail(report) : { sent: false, reason: 'no_email' };
 }
 
 /**
@@ -233,6 +188,6 @@ export async function sendAppointmentReminderEmail(userId, appointment) {
 export function getEmailStatus() {
     return {
         ready: emailReady,
-        mode: process.env.SMTP_HOST ? 'production' : 'development'
+        mode: process.env.SMTP_HOST ? 'production' : 'off'
     };
 }

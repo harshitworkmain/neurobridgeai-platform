@@ -211,7 +211,7 @@ const Community = () => {
                 </button>
 
                 {/* Crisis banner */}
-                {selectedPost.has_crisis_content && (
+                {(selectedPost.has_crisis_content || selectedPost.comments?.some(c => c.has_crisis_content)) && (
                     <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
                         <div className="flex items-start gap-3">
                             <Phone className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />

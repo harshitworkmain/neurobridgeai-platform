@@ -1,4 +1,4 @@
-import db from '../db.js';
+import db, { sqlTime } from '../db.js';
 
 // ============================================
 // GAME ENGINE
@@ -34,6 +34,9 @@ export function saveGameSession({
     // Validate game exists
     const game = db.prepare('SELECT * FROM games WHERE id = ?').get(game_id);
     if (!game) throw new Error(`Game not found: ${game_id}`);
+
+    if (accuracy_score != null && !(accuracy_score >= 0 && accuracy_score <= 1)) throw new Error('accuracy_score must be from 0 to 1');
+    if (duration_seconds != null && !(duration_seconds >= 0)) throw new Error('duration_seconds must be 0 or more');
 
     // Calculate difficulty adjustment
     const difficulty_adjustment = calculateDifficultyAdjustment(user_id, game_id, accuracy_score ?? null);
@@ -138,6 +141,8 @@ export function getGameHistory(userId, gameId) {
  * Get adaptive game recommendations for a user
  */
 export function getRecommendations(userId) {
+    // Worked out when asked for, because "has not played for three days" becomes true without any new round
+    updateRecommendations(userId);
     const recs = db.prepare(`
     SELECT 
       gr.*,
@@ -254,7 +259,7 @@ function calculateDifficultyAdjustment(userId, gameId, currentAccuracy) {
     const recentSessions = db.prepare(`
     SELECT accuracy_score FROM game_sessions
     WHERE user_id = ? AND game_id = ? AND accuracy_score IS NOT NULL
-    ORDER BY started_at DESC
+    ORDER BY id DESC
     LIMIT 3
   `).all(userId, gameId);
 
@@ -346,9 +351,9 @@ function updateRecommendations(userId) {
         const recommendations = [];
 
         // Rule 2: If no game played in 3+ days → recommend easiest unplayed
-        const threeDaysAgo = new Date(Date.now() - 3 * 86400000).toISOString();
+        const threeDaysAgo = sqlTime(Date.now() - 3 * 86400000);
         const recentSession = db.prepare('SELECT id FROM game_sessions WHERE user_id = ? AND started_at > ?').get(userId, threeDaysAgo);
-        if (!recentSession) {
+        if (!recentSession && progress.length) {
             const unplayed = db.prepare('SELECT id FROM games WHERE is_active = 1').all()
                 .filter(g => !playedGameIds.has(g.id));
             if (unplayed.length > 0) {
@@ -425,7 +430,7 @@ function checkAndNotifyMilestones(userId, gameId) {
 
     // Level up
     if (progress.current_level > 1) {
-        const prevSession = db.prepare('SELECT level FROM game_sessions WHERE user_id = ? AND game_id = ? ORDER BY started_at DESC LIMIT 1 OFFSET 1').get(userId, gameId);
+        const prevSession = db.prepare('SELECT level FROM game_sessions WHERE user_id = ? AND game_id = ? ORDER BY id DESC LIMIT 1 OFFSET 1').get(userId, gameId);
         if (prevSession && progress.current_level > prevSession.level) {
             createNotification(userId, 'milestone', 'games', '⬆️ Level Up!', `You reached Level ${progress.current_level} in ${gameName}!`, `/games/${gameId}`);
         }

@@ -1,0 +1,15 @@
+model,device,held,people,looks,macro_accuracy,error_cm
+Wider CNN on the eyes / gc,Phone,upright,121,6025,0.473,1.63
+Wider CNN on the eyes / gc,Phone,"sideways, camera left",121,5191,0.4006,1.693
+Wider CNN on the eyes / gc,Phone,"sideways, camera right",121,5396,0.4077,1.568
+Wider CNN on the eyes / gc,Tablet,upright,29,1417,0.6616,2.565
+Wider CNN on the eyes / gc,Tablet,upside down,28,1358,0.6509,2.837
+Wider CNN on the eyes / gc,Tablet,"sideways, camera left",28,1189,0.6186,2.899
+Wider CNN on the eyes / gc,Tablet,"sideways, camera right",28,1102,0.5899,2.788
+Small CNN on the eyes / webcam,Phone,upright,121,6025,0.375,2.494
+Small CNN on the eyes / webcam,Phone,"sideways, camera left",121,5191,0.3217,2.547
+Small CNN on the eyes / webcam,Phone,"sideways, camera right",121,5396,0.3403,2.472
+Small CNN on the eyes / webcam,Tablet,upright,29,1417,0.5737,4.42
+Small CNN on the eyes / webcam,Tablet,upside down,28,1358,0.3767,5.833
+Small CNN on the eyes / webcam,Tablet,"sideways, camera left",28,1189,0.4547,4.38
+Small CNN on the eyes / webcam,Tablet,"sideways, camera right",28,1102,0.4161,4.887

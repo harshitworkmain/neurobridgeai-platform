@@ -1,0 +1,117 @@
+{
+ "pictures": 4011,
+ "no_face_in_app": 0,
+ "head": [
+  {
+   "head number": "head_turn",
+   "spread in training pipeline": 0.09083971412447434,
+   "mean difference": 1.1554461907285302e-05,
+   "largest difference": 0.007590758614242077,
+   "difference as share of spread": 0.00012719615003909684,
+   "correlation": 0.9999988328243784
+  },
+  {
+   "head number": "head_nod",
+   "spread in training pipeline": 0.08318916044594667,
+   "mean difference": 1.690040000822723e-05,
+   "largest difference": 0.009461028559599072,
+   "difference as share of spread": 0.00020315627562089058,
+   "correlation": 0.9999971494815585
+  },
+  {
+   "head number": "head_tilt",
+   "spread in training pipeline": 0.04993773302027594,
+   "mean difference": 7.48312978842935e-06,
+   "largest difference": 0.00534442812204361,
+   "difference as share of spread": 0.00014984920892165883,
+   "correlation": 0.9999974466552973
+  },
+  {
+   "head number": "head_x",
+   "spread in training pipeline": 1.898966591422463,
+   "mean difference": 5.920845444022316e-05,
+   "largest difference": 0.042276859283447266,
+   "difference as share of spread": 3.1179302841695474e-05,
+   "correlation": 0.9999998973637695
+  },
+  {
+   "head number": "head_y",
+   "spread in training pipeline": 4.584889806608927,
+   "mean difference": 0.00010295478918254599,
+   "largest difference": 0.06206798553466797,
+   "difference as share of spread": 2.2455237426675113e-05,
+   "correlation": 0.9999999521068843
+  },
+  {
+   "head number": "head_z",
+   "spread in training pipeline": 8.765268323518619,
+   "mean difference": 0.0002309836761162662,
+   "largest difference": 0.15774154663085938,
+   "difference as share of spread": 2.6352151193877318e-05,
+   "correlation": 0.9999999585528269
+  },
+  {
+   "head number": "face_x",
+   "spread in training pipeline": 0.03480713687275607,
+   "mean difference": 7.11330018772267e-05,
+   "largest difference": 0.0006283223628997803,
+   "difference as share of spread": 0.0020436326646821466,
+   "correlation": 0.9999969485278735
+  },
+  {
+   "head number": "face_y",
+   "spread in training pipeline": 0.07317334883168236,
+   "mean difference": 5.4247846362062355e-05,
+   "largest difference": 0.0016096234321594238,
+   "difference as share of spread": 0.0007413607170945045,
+   "correlation": 0.9999994990147856
+  },
+  {
+   "head number": "eye_distance",
+   "spread in training pipeline": 0.04479203803738534,
+   "mean difference": 0.00014000261730459437,
+   "largest difference": 0.0014244914054870605,
+   "difference as share of spread": 0.0031256139135205736,
+   "correlation": 0.9999927332814371
+  },
+  {
+   "head number": "nearness",
+   "spread in training pipeline": 1.7588192226781318,
+   "mean difference": 0.006486526126428841,
+   "largest difference": 0.04226398468017578,
+   "difference as share of spread": 0.0036880004737223017,
+   "correlation": 0.9999869548572311
+  }
+ ],
+ "eye_mean_abs_diff": [
+  0.006729053696085764,
+  0.00596418929973822
+ ],
+ "point_distance_cm": {
+  "mean": 0.016974162018260724,
+  "median": 0.012317099262125453,
+  "p95": 0.04430765123036684,
+  "max": 1.2269083211061251
+ },
+ "ms": {
+  "median": 56.200000000186265,
+  "mean": 60.082897033154055,
+  "p95": 83.44999999995343
+ },
+ "zones": {
+  "training pipeline (Python)": {
+   "macro_accuracy": 0.758922558922559,
+   "accuracy": 0.7647058823529411,
+   "error_cm": 5.764781531350822,
+   "looks": 187,
+   "people": 11
+  },
+  "app in Chromium": {
+   "macro_accuracy": 0.758922558922559,
+   "accuracy": 0.7647058823529411,
+   "error_cm": 5.764927906339977,
+   "looks": 187,
+   "people": 11
+  }
+ }
+}

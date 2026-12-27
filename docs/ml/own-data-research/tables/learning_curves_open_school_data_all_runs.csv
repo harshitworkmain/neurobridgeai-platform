@@ -1,0 +1,664 @@
+question,children,repeat,rounds,family,seconds,auroc,log_loss,brier,macro_accuracy
+stop (shape of the break predictor),30,0,812,logistic regression (in use now),0.241,0.4847,0.625,0.2155,
+stop (shape of the break predictor),30,0,812,additive model (logistic regression on smooth curves),0.4915,0.4776,0.8531,0.2699,
+stop (shape of the break predictor),30,0,812,boosted trees,2.8272,0.4709,0.7701,0.2709,
+stop (shape of the break predictor),30,0,812,random forest,1.7345,0.4857,0.622,0.2148,
+stop (shape of the break predictor),30,0,812,small neural network,0.3379,0.5193,0.632,0.218,
+stop (shape of the break predictor),30,0,812,logistic regression with the child's own earlier rate,0.1739,0.5701,0.6227,0.2122,
+stop (shape of the break predictor),30,1,739,logistic regression (in use now),0.172,0.5047,0.6276,0.2175,
+stop (shape of the break predictor),30,1,739,additive model (logistic regression on smooth curves),0.6384,0.4832,0.7247,0.2536,
+stop (shape of the break predictor),30,1,739,boosted trees,1.9449,0.4854,0.7344,0.2604,
+stop (shape of the break predictor),30,1,739,random forest,1.8855,0.512,0.617,0.2126,
+stop (shape of the break predictor),30,1,739,small neural network,0.3663,0.5349,0.6195,0.2134,
+stop (shape of the break predictor),30,1,739,logistic regression with the child's own earlier rate,0.1751,0.588,0.6202,0.2119,
+stop (shape of the break predictor),30,2,666,logistic regression (in use now),0.1575,0.5232,0.6047,0.2068,
+stop (shape of the break predictor),30,2,666,additive model (logistic regression on smooth curves),0.496,0.4914,0.7562,0.2667,
+stop (shape of the break predictor),30,2,666,boosted trees,2.2266,0.4955,0.8565,0.3128,
+stop (shape of the break predictor),30,2,666,random forest,1.6312,0.4989,0.6491,0.2282,
+stop (shape of the break predictor),30,2,666,small neural network,0.4057,0.5218,0.633,0.2194,
+stop (shape of the break predictor),30,2,666,logistic regression with the child's own earlier rate,0.1917,0.5838,0.601,0.2057,
+stop (shape of the break predictor),30,3,2025,logistic regression (in use now),0.1767,0.5941,0.5835,0.1971,
+stop (shape of the break predictor),30,3,2025,additive model (logistic regression on smooth curves),0.606,0.5831,0.6132,0.2085,
+stop (shape of the break predictor),30,3,2025,boosted trees,2.768,0.557,0.6638,0.2223,
+stop (shape of the break predictor),30,3,2025,random forest,2.5093,0.5683,0.5961,0.2006,
+stop (shape of the break predictor),30,3,2025,small neural network,0.5193,0.4995,0.6188,0.2093,
+stop (shape of the break predictor),30,3,2025,logistic regression with the child's own earlier rate,0.1984,0.6443,0.5898,0.1995,
+stop (shape of the break predictor),30,4,679,logistic regression (in use now),0.1697,0.5675,0.596,0.2,
+stop (shape of the break predictor),30,4,679,additive model (logistic regression on smooth curves),0.5759,0.5255,0.6375,0.2173,
+stop (shape of the break predictor),30,4,679,boosted trees,3.1265,0.509,0.705,0.2377,
+stop (shape of the break predictor),30,4,679,random forest,1.9424,0.5378,0.5956,0.2022,
+stop (shape of the break predictor),30,4,679,small neural network,0.3995,0.5154,0.6401,0.2232,
+stop (shape of the break predictor),30,4,679,logistic regression with the child's own earlier rate,0.1774,0.6385,0.5744,0.1914,
+stop (shape of the break predictor),30,5,1422,logistic regression (in use now),0.1856,0.5671,0.5978,0.2018,
+stop (shape of the break predictor),30,5,1422,additive model (logistic regression on smooth curves),0.5734,0.5498,0.6207,0.2127,
+stop (shape of the break predictor),30,5,1422,boosted trees,2.7452,0.5162,0.6468,0.2223,
+stop (shape of the break predictor),30,5,1422,random forest,2.3118,0.5516,0.5926,0.2005,
+stop (shape of the break predictor),30,5,1422,small neural network,0.4457,0.4784,0.647,0.2234,
+stop (shape of the break predictor),30,5,1422,logistic regression with the child's own earlier rate,0.2174,0.6526,0.5645,0.1905,
+stop (shape of the break predictor),30,6,762,logistic regression (in use now),0.1807,0.5935,0.5891,0.1996,
+stop (shape of the break predictor),30,6,762,additive model (logistic regression on smooth curves),0.571,0.5521,0.6547,0.2287,
+stop (shape of the break predictor),30,6,762,boosted trees,2.692,0.5435,0.7136,0.2459,
+stop (shape of the break predictor),30,6,762,random forest,1.5093,0.5702,0.5947,0.2028,
+stop (shape of the break predictor),30,6,762,small neural network,0.3271,0.5207,0.646,0.2267,
+stop (shape of the break predictor),30,6,762,logistic regression with the child's own earlier rate,0.1571,0.6504,0.5724,0.1927,
+stop (shape of the break predictor),30,7,1335,logistic regression (in use now),0.1422,0.5865,0.5817,0.1973,
+stop (shape of the break predictor),30,7,1335,additive model (logistic regression on smooth curves),0.4545,0.5642,0.5962,0.2036,
+stop (shape of the break predictor),30,7,1335,boosted trees,1.8279,0.5289,0.6371,0.2204,
+stop (shape of the break predictor),30,7,1335,random forest,1.4031,0.5491,0.5924,0.2014,
+stop (shape of the break predictor),30,7,1335,small neural network,0.4089,0.5385,0.6203,0.2136,
+stop (shape of the break predictor),30,7,1335,logistic regression with the child's own earlier rate,0.1889,0.6297,0.5694,0.1922,
+stop (shape of the break predictor),30,8,764,logistic regression (in use now),0.1676,0.5663,0.6133,0.2052,
+stop (shape of the break predictor),30,8,764,additive model (logistic regression on smooth curves),0.5866,0.5359,0.7239,0.2479,
+stop (shape of the break predictor),30,8,764,boosted trees,2.1956,0.5465,0.6695,0.2216,
+stop (shape of the break predictor),30,8,764,random forest,1.7204,0.5664,0.5913,0.2,
+stop (shape of the break predictor),30,8,764,small neural network,0.4244,0.5327,0.6044,0.2058,
+stop (shape of the break predictor),30,8,764,logistic regression with the child's own earlier rate,0.1946,0.6374,0.5814,0.1937,
+stop (shape of the break predictor),30,9,882,logistic regression (in use now),0.1713,0.4933,0.6218,0.2152,
+stop (shape of the break predictor),30,9,882,additive model (logistic regression on smooth curves),0.5715,0.4973,0.6352,0.2212,
+stop (shape of the break predictor),30,9,882,boosted trees,2.7269,0.4592,0.7702,0.2797,
+stop (shape of the break predictor),30,9,882,random forest,2.2972,0.4902,0.6222,0.2153,
+stop (shape of the break predictor),30,9,882,small neural network,0.4084,0.5307,0.6135,0.2105,
+stop (shape of the break predictor),30,9,882,logistic regression with the child's own earlier rate,0.1966,0.5601,0.6166,0.2124,
+stop (shape of the break predictor),30,10,1194,logistic regression (in use now),0.1725,0.5866,0.5806,0.1964,
+stop (shape of the break predictor),30,10,1194,additive model (logistic regression on smooth curves),0.5856,0.5614,0.6104,0.2082,
+stop (shape of the break predictor),30,10,1194,boosted trees,2.7714,0.5398,0.6379,0.2169,
+stop (shape of the break predictor),30,10,1194,random forest,1.8971,0.5648,0.5863,0.1989,
+stop (shape of the break predictor),30,10,1194,small neural network,0.3748,0.5173,0.6156,0.2118,
+stop (shape of the break predictor),30,10,1194,logistic regression with the child's own earlier rate,0.1761,0.6433,0.5653,0.1904,
+stop (shape of the break predictor),30,11,1375,logistic regression (in use now),0.1587,0.5167,0.6123,0.2081,
+stop (shape of the break predictor),30,11,1375,additive model (logistic regression on smooth curves),0.5154,0.5279,0.6552,0.2265,
+stop (shape of the break predictor),30,11,1375,boosted trees,2.1876,0.5182,0.6578,0.2228,
+stop (shape of the break predictor),30,11,1375,random forest,1.7996,0.5311,0.6056,0.2046,
+stop (shape of the break predictor),30,11,1375,small neural network,0.3956,0.5056,0.6301,0.2163,
+stop (shape of the break predictor),30,11,1375,logistic regression with the child's own earlier rate,0.1747,0.6039,0.5869,0.1992,
+stop (shape of the break predictor),100,0,5679,logistic regression (in use now),0.1553,0.5915,0.586,0.1984,
+stop (shape of the break predictor),100,0,5679,additive model (logistic regression on smooth curves),0.5116,0.5926,0.585,0.1978,
+stop (shape of the break predictor),100,0,5679,boosted trees,1.7977,0.5637,0.6046,0.2042,
+stop (shape of the break predictor),100,0,5679,random forest,2.5802,0.5639,0.592,0.2,
+stop (shape of the break predictor),100,0,5679,small neural network,1.2323,0.574,0.5916,0.1998,
+stop (shape of the break predictor),100,0,5679,logistic regression with the child's own earlier rate,0.2039,0.6606,0.5625,0.1894,
+stop (shape of the break predictor),100,1,4038,logistic regression (in use now),0.2838,0.6043,0.5787,0.1957,
+stop (shape of the break predictor),100,1,4038,additive model (logistic regression on smooth curves),0.545,0.5867,0.5884,0.1999,
+stop (shape of the break predictor),100,1,4038,boosted trees,2.2442,0.5625,0.6136,0.2111,
+stop (shape of the break predictor),100,1,4038,random forest,2.7851,0.5676,0.5915,0.2012,
+stop (shape of the break predictor),100,1,4038,small neural network,0.6021,0.552,0.5977,0.2038,
+stop (shape of the break predictor),100,1,4038,logistic regression with the child's own earlier rate,0.1851,0.6598,0.5589,0.1879,
+stop (shape of the break predictor),100,2,3494,logistic regression (in use now),0.1582,0.5629,0.5865,0.1989,
+stop (shape of the break predictor),100,2,3494,additive model (logistic regression on smooth curves),0.4889,0.537,0.6024,0.206,
+stop (shape of the break predictor),100,2,3494,boosted trees,1.7146,0.5201,0.6467,0.2243,
+stop (shape of the break predictor),100,2,3494,random forest,2.618,0.5307,0.603,0.2059,
+stop (shape of the break predictor),100,2,3494,small neural network,0.5336,0.5403,0.5999,0.2039,
+stop (shape of the break predictor),100,2,3494,logistic regression with the child's own earlier rate,0.1885,0.6128,0.5827,0.1978,
+stop (shape of the break predictor),100,3,5991,logistic regression (in use now),0.1701,0.5966,0.5795,0.1961,
+stop (shape of the break predictor),100,3,5991,additive model (logistic regression on smooth curves),0.6079,0.5883,0.5885,0.2001,
+stop (shape of the break predictor),100,3,5991,boosted trees,1.9734,0.5773,0.5956,0.2026,
+stop (shape of the break predictor),100,3,5991,random forest,3.0473,0.5853,0.585,0.198,
+stop (shape of the break predictor),100,3,5991,small neural network,1.2066,0.592,0.5811,0.1969,
+stop (shape of the break predictor),100,3,5991,logistic regression with the child's own earlier rate,0.1927,0.6596,0.5581,0.1877,
+stop (shape of the break predictor),100,4,3663,logistic regression (in use now),0.1569,0.6045,0.5802,0.1964,
+stop (shape of the break predictor),100,4,3663,additive model (logistic regression on smooth curves),0.5301,0.5744,0.5966,0.2039,
+stop (shape of the break predictor),100,4,3663,boosted trees,1.8683,0.5599,0.6109,0.2089,
+stop (shape of the break predictor),100,4,3663,random forest,2.6559,0.5758,0.5895,0.2004,
+stop (shape of the break predictor),100,4,3663,small neural network,0.6461,0.5833,0.5872,0.1992,
+stop (shape of the break predictor),100,4,3663,logistic regression with the child's own earlier rate,0.1682,0.6607,0.5583,0.1877,
+stop (shape of the break predictor),100,5,3527,logistic regression (in use now),0.1673,0.6045,0.581,0.1966,
+stop (shape of the break predictor),100,5,3527,additive model (logistic regression on smooth curves),0.528,0.5712,0.6103,0.2087,
+stop (shape of the break predictor),100,5,3527,boosted trees,2.0934,0.5451,0.6167,0.2124,
+stop (shape of the break predictor),100,5,3527,random forest,2.8632,0.5756,0.5925,0.2017,
+stop (shape of the break predictor),100,5,3527,small neural network,0.5638,0.5461,0.5995,0.2042,
+stop (shape of the break predictor),100,5,3527,logistic regression with the child's own earlier rate,0.1923,0.6596,0.5581,0.1877,
+stop (shape of the break predictor),100,6,4145,logistic regression (in use now),0.1801,0.6035,0.5803,0.1962,
+stop (shape of the break predictor),100,6,4145,additive model (logistic regression on smooth curves),0.6315,0.5794,0.5961,0.2039,
+stop (shape of the break predictor),100,6,4145,boosted trees,1.9979,0.5653,0.6087,0.2086,
+stop (shape of the break predictor),100,6,4145,random forest,2.8102,0.5792,0.5879,0.1997,
+stop (shape of the break predictor),100,6,4145,small neural network,0.9725,0.5934,0.5839,0.1981,
+stop (shape of the break predictor),100,6,4145,logistic regression with the child's own earlier rate,0.1759,0.6585,0.56,0.1884,
+stop (shape of the break predictor),100,7,2446,logistic regression (in use now),0.1362,0.5899,0.5816,0.1971,
+stop (shape of the break predictor),100,7,2446,additive model (logistic regression on smooth curves),0.4903,0.5529,0.6232,0.2138,
+stop (shape of the break predictor),100,7,2446,boosted trees,1.757,0.5186,0.6469,0.225,
+stop (shape of the break predictor),100,7,2446,random forest,2.1961,0.5406,0.598,0.2039,
+stop (shape of the break predictor),100,7,2446,small neural network,0.6815,0.5686,0.5928,0.2006,
+stop (shape of the break predictor),100,7,2446,logistic regression with the child's own earlier rate,0.1995,0.6457,0.5669,0.191,
+stop (shape of the break predictor),100,8,3965,logistic regression (in use now),0.1459,0.5962,0.5807,0.1968,
+stop (shape of the break predictor),100,8,3965,additive model (logistic regression on smooth curves),0.4716,0.5712,0.6174,0.21,
+stop (shape of the break predictor),100,8,3965,boosted trees,2.1355,0.5559,0.6163,0.2111,
+stop (shape of the break predictor),100,8,3965,random forest,2.6284,0.5661,0.5907,0.2008,
+stop (shape of the break predictor),100,8,3965,small neural network,0.7837,0.5842,0.5861,0.199,
+stop (shape of the break predictor),100,8,3965,logistic regression with the child's own earlier rate,0.2045,0.648,0.566,0.1909,
+stop (shape of the break predictor),100,9,4575,logistic regression (in use now),0.1632,0.594,0.5837,0.1979,
+stop (shape of the break predictor),100,9,4575,additive model (logistic regression on smooth curves),0.527,0.6028,0.5803,0.1966,
+stop (shape of the break predictor),100,9,4575,boosted trees,2.3523,0.5822,0.5905,0.2006,
+stop (shape of the break predictor),100,9,4575,random forest,2.697,0.5834,0.5837,0.1978,
+stop (shape of the break predictor),100,9,4575,small neural network,0.6637,0.5471,0.5955,0.2025,
+stop (shape of the break predictor),100,9,4575,logistic regression with the child's own earlier rate,0.1597,0.653,0.563,0.1898,
+stop (shape of the break predictor),300,0,14020,logistic regression (in use now),0.1522,0.6048,0.5756,0.1946,
+stop (shape of the break predictor),300,0,14020,additive model (logistic regression on smooth curves),0.5459,0.6143,0.5731,0.1938,
+stop (shape of the break predictor),300,0,14020,boosted trees,1.4463,0.6015,0.5799,0.1965,
+stop (shape of the break predictor),300,0,14020,random forest,3.3789,0.601,0.5776,0.1954,
+stop (shape of the break predictor),300,0,14020,small neural network,1.8176,0.6011,0.5773,0.1954,
+stop (shape of the break predictor),300,0,14020,logistic regression with the child's own earlier rate,0.2038,0.6619,0.5569,0.1873,
+stop (shape of the break predictor),300,1,12102,logistic regression (in use now),0.1777,0.6064,0.5759,0.1947,
+stop (shape of the break predictor),300,1,12102,additive model (logistic regression on smooth curves),0.609,0.6077,0.5766,0.1951,
+stop (shape of the break predictor),300,1,12102,boosted trees,1.822,0.5938,0.5822,0.1972,
+stop (shape of the break predictor),300,1,12102,random forest,3.6415,0.5951,0.5801,0.1962,
+stop (shape of the break predictor),300,1,12102,small neural network,1.2456,0.5922,0.5795,0.196,
+stop (shape of the break predictor),300,1,12102,logistic regression with the child's own earlier rate,0.2002,0.662,0.5569,0.1873,
+stop (shape of the break predictor),300,2,11185,logistic regression (in use now),0.1582,0.6044,0.576,0.1946,
+stop (shape of the break predictor),300,2,11185,additive model (logistic regression on smooth curves),0.6457,0.611,0.5752,0.1946,
+stop (shape of the break predictor),300,2,11185,boosted trees,1.634,0.5972,0.5833,0.1974,
+stop (shape of the break predictor),300,2,11185,random forest,2.7254,0.598,0.5808,0.1964,
+stop (shape of the break predictor),300,2,11185,small neural network,1.2327,0.6014,0.5775,0.1954,
+stop (shape of the break predictor),300,2,11185,logistic regression with the child's own earlier rate,0.1448,0.6625,0.5567,0.1872,
+stop (shape of the break predictor),300,3,12744,logistic regression (in use now),0.1292,0.6022,0.5769,0.195,
+stop (shape of the break predictor),300,3,12744,additive model (logistic regression on smooth curves),0.5229,0.6088,0.5758,0.1947,
+stop (shape of the break predictor),300,3,12744,boosted trees,1.2746,0.5876,0.5865,0.199,
+stop (shape of the break predictor),300,3,12744,random forest,3.5057,0.5892,0.5832,0.1978,
+stop (shape of the break predictor),300,3,12744,small neural network,1.5007,0.5968,0.5789,0.196,
+stop (shape of the break predictor),300,3,12744,logistic regression with the child's own earlier rate,0.1914,0.6596,0.5587,0.188,
+stop (shape of the break predictor),300,4,12552,logistic regression (in use now),0.1699,0.6043,0.5761,0.1948,
+stop (shape of the break predictor),300,4,12552,additive model (logistic regression on smooth curves),0.6039,0.6152,0.5729,0.1937,
+stop (shape of the break predictor),300,4,12552,boosted trees,1.9187,0.6026,0.581,0.1968,
+stop (shape of the break predictor),300,4,12552,random forest,3.7957,0.6016,0.5779,0.1955,
+stop (shape of the break predictor),300,4,12552,small neural network,1.4842,0.5984,0.5777,0.1955,
+stop (shape of the break predictor),300,4,12552,logistic regression with the child's own earlier rate,0.195,0.6617,0.557,0.1873,
+stop (shape of the break predictor),300,5,8990,logistic regression (in use now),0.1798,0.5981,0.5772,0.1952,
+stop (shape of the break predictor),300,5,8990,additive model (logistic regression on smooth curves),0.596,0.5908,0.5813,0.1969,
+stop (shape of the break predictor),300,5,8990,boosted trees,1.9556,0.5735,0.5905,0.201,
+stop (shape of the break predictor),300,5,8990,random forest,3.3841,0.5788,0.5855,0.1983,
+stop (shape of the break predictor),300,5,8990,small neural network,1.1241,0.5933,0.5807,0.1966,
+stop (shape of the break predictor),300,5,8990,logistic regression with the child's own earlier rate,0.1695,0.6562,0.5595,0.1881,
+stop (shape of the break predictor),300,6,16279,logistic regression (in use now),0.1601,0.6049,0.5767,0.1951,
+stop (shape of the break predictor),300,6,16279,additive model (logistic regression on smooth curves),0.6365,0.6097,0.5755,0.1947,
+stop (shape of the break predictor),300,6,16279,boosted trees,1.6326,0.5988,0.5804,0.1966,
+stop (shape of the break predictor),300,6,16279,random forest,3.9391,0.5945,0.5809,0.1965,
+stop (shape of the break predictor),300,6,16279,small neural network,1.6397,0.5968,0.5787,0.1958,
+stop (shape of the break predictor),300,6,16279,logistic regression with the child's own earlier rate,0.2124,0.6627,0.5568,0.1872,
+stop (shape of the break predictor),300,7,14339,logistic regression (in use now),0.1786,0.6001,0.578,0.1955,
+stop (shape of the break predictor),300,7,14339,additive model (logistic regression on smooth curves),0.6837,0.6082,0.5753,0.1946,
+stop (shape of the break predictor),300,7,14339,boosted trees,1.9034,0.5899,0.5843,0.1981,
+stop (shape of the break predictor),300,7,14339,random forest,3.6633,0.5878,0.5823,0.197,
+stop (shape of the break predictor),300,7,14339,small neural network,1.3331,0.5828,0.582,0.1971,
+stop (shape of the break predictor),300,7,14339,logistic regression with the child's own earlier rate,0.1951,0.6621,0.5571,0.1873,
+stop (shape of the break predictor),1000,0,38988,logistic regression (in use now),0.2159,0.6078,0.575,0.1943,
+stop (shape of the break predictor),1000,0,38988,additive model (logistic regression on smooth curves),0.8841,0.6143,0.5733,0.1937,
+stop (shape of the break predictor),1000,0,38988,boosted trees,2.4201,0.608,0.5757,0.1946,
+stop (shape of the break predictor),1000,0,38988,random forest,6.5063,0.6021,0.5781,0.1955,
+stop (shape of the break predictor),1000,0,38988,small neural network,6.2432,0.6126,0.5735,0.1939,
+stop (shape of the break predictor),1000,0,38988,logistic regression with the child's own earlier rate,0.2714,0.6626,0.5566,0.1871,
+stop (shape of the break predictor),1000,1,42910,logistic regression (in use now),0.2398,0.6075,0.5754,0.1944,
+stop (shape of the break predictor),1000,1,42910,additive model (logistic regression on smooth curves),0.9167,0.6166,0.5729,0.1936,
+stop (shape of the break predictor),1000,1,42910,boosted trees,2.6029,0.6113,0.5747,0.1943,
+stop (shape of the break predictor),1000,1,42910,random forest,7.5177,0.6028,0.5781,0.1956,
+stop (shape of the break predictor),1000,1,42910,small neural network,4.8506,0.6127,0.5734,0.1939,
+stop (shape of the break predictor),1000,1,42910,logistic regression with the child's own earlier rate,0.2794,0.6624,0.5568,0.1872,
+stop (shape of the break predictor),1000,2,36110,logistic regression (in use now),0.2237,0.6082,0.5753,0.1943,
+stop (shape of the break predictor),1000,2,36110,additive model (logistic regression on smooth curves),0.9143,0.6132,0.574,0.194,
+stop (shape of the break predictor),1000,2,36110,boosted trees,2.3037,0.6078,0.5761,0.1949,
+stop (shape of the break predictor),1000,2,36110,random forest,5.0639,0.6026,0.5784,0.1957,
+stop (shape of the break predictor),1000,2,36110,small neural network,1.9442,0.5994,0.5772,0.1951,
+stop (shape of the break predictor),1000,2,36110,logistic regression with the child's own earlier rate,0.2279,0.6623,0.5568,0.1872,
+stop (shape of the break predictor),1000,3,41957,logistic regression (in use now),0.2049,0.6051,0.5754,0.1944,
+stop (shape of the break predictor),1000,3,41957,additive model (logistic regression on smooth curves),0.997,0.6157,0.5724,0.1935,
+stop (shape of the break predictor),1000,3,41957,boosted trees,2.303,0.6115,0.574,0.194,
+stop (shape of the break predictor),1000,3,41957,random forest,5.8634,0.6031,0.5777,0.1953,
+stop (shape of the break predictor),1000,3,41957,small neural network,2.7494,0.6093,0.5747,0.1944,
+stop (shape of the break predictor),1000,3,41957,logistic regression with the child's own earlier rate,0.2351,0.6616,0.557,0.1873,
+stop (shape of the break predictor),1000,4,41345,logistic regression (in use now),0.1976,0.6052,0.5755,0.1945,
+stop (shape of the break predictor),1000,4,41345,additive model (logistic regression on smooth curves),1.0074,0.6155,0.5724,0.1935,
+stop (shape of the break predictor),1000,4,41345,boosted trees,1.6354,0.6074,0.5765,0.1948,
+stop (shape of the break predictor),1000,4,41345,random forest,5.5966,0.5998,0.5785,0.1957,
+stop (shape of the break predictor),1000,4,41345,small neural network,7.1042,0.6094,0.5746,0.1943,
+stop (shape of the break predictor),1000,4,41345,logistic regression with the child's own earlier rate,0.3156,0.6619,0.5569,0.1873,
+stop (shape of the break predictor),3000,0,121478,logistic regression (in use now),0.4127,0.607,0.575,0.1943,
+stop (shape of the break predictor),3000,0,121478,additive model (logistic regression on smooth curves),1.8258,0.619,0.5713,0.1931,
+stop (shape of the break predictor),3000,0,121478,boosted trees,3.5825,0.6206,0.5707,0.1928,
+stop (shape of the break predictor),3000,0,121478,random forest,13.2559,0.6108,0.575,0.1945,
+stop (shape of the break predictor),3000,0,121478,small neural network,11.1857,0.6167,0.5719,0.1933,
+stop (shape of the break predictor),3000,0,121478,logistic regression with the child's own earlier rate,0.5237,0.6627,0.5565,0.1871,
+stop (shape of the break predictor),3000,1,127929,logistic regression (in use now),0.5007,0.6061,0.5754,0.1945,
+stop (shape of the break predictor),3000,1,127929,additive model (logistic regression on smooth curves),2.2663,0.6178,0.5718,0.1932,
+stop (shape of the break predictor),3000,1,127929,boosted trees,3.3437,0.6178,0.572,0.1933,
+stop (shape of the break predictor),3000,1,127929,random forest,16.6643,0.6089,0.576,0.1948,
+stop (shape of the break predictor),3000,1,127929,small neural network,11.4039,0.6158,0.5722,0.1934,
+stop (shape of the break predictor),3000,1,127929,logistic regression with the child's own earlier rate,0.5745,0.6625,0.5566,0.1871,
+stop (shape of the break predictor),3000,2,126502,logistic regression (in use now),0.4102,0.6061,0.5754,0.1945,
+stop (shape of the break predictor),3000,2,126502,additive model (logistic regression on smooth curves),2.1714,0.6183,0.5717,0.1932,
+stop (shape of the break predictor),3000,2,126502,boosted trees,3.3185,0.6202,0.5711,0.1929,
+stop (shape of the break predictor),3000,2,126502,random forest,15.2321,0.6102,0.5749,0.1944,
+stop (shape of the break predictor),3000,2,126502,small neural network,12.9261,0.6158,0.5721,0.1934,
+stop (shape of the break predictor),3000,2,126502,logistic regression with the child's own earlier rate,0.4452,0.6626,0.5565,0.1871,
+stop (shape of the break predictor),10000,0,150000,logistic regression (in use now),0.5443,0.6069,0.5751,0.1943,
+stop (shape of the break predictor),10000,0,150000,additive model (logistic regression on smooth curves),2.2557,0.6189,0.5713,0.1931,
+stop (shape of the break predictor),10000,0,150000,boosted trees,5.3033,0.6214,0.5705,0.1927,
+stop (shape of the break predictor),10000,0,150000,random forest,19.632,0.6113,0.5748,0.1943,
+stop (shape of the break predictor),10000,0,150000,small neural network,10.9628,0.6177,0.5727,0.1935,
+stop (shape of the break predictor),10000,0,150000,logistic regression with the child's own earlier rate,0.5344,0.6625,0.5566,0.1871,
+hint (shape of the round checker),30,0,318,logistic regression (in use now),0.148,0.7847,0.5635,0.1887,
+hint (shape of the round checker),30,0,318,additive model (logistic regression on smooth curves),0.4476,0.7779,0.5893,0.1939,
+hint (shape of the round checker),30,0,318,boosted trees,1.4151,0.8184,0.5881,0.1857,
+hint (shape of the round checker),30,0,318,random forest,1.471,0.8376,0.5033,0.1652,
+hint (shape of the round checker),30,0,318,small neural network,0.2862,0.4196,0.769,0.2853,
+hint (shape of the round checker),30,0,318,logistic regression with the child's own earlier rate,0.1735,0.8116,0.5338,0.1769,
+hint (shape of the round checker),30,1,1535,logistic regression (in use now),0.1675,0.7903,0.5795,0.1924,
+hint (shape of the round checker),30,1,1535,additive model (logistic regression on smooth curves),0.4496,0.8173,0.5383,0.1796,
+hint (shape of the round checker),30,1,1535,boosted trees,2.1062,0.8535,0.5258,0.1655,
+hint (shape of the round checker),30,1,1535,random forest,2.5394,0.8583,0.4848,0.1583,
+hint (shape of the round checker),30,1,1535,small neural network,0.3327,0.7836,0.6208,0.2124,
+hint (shape of the round checker),30,1,1535,logistic regression with the child's own earlier rate,0.1496,0.8088,0.5422,0.178,
+hint (shape of the round checker),30,2,3008,logistic regression (in use now),0.1403,0.7787,0.6199,0.1968,
+hint (shape of the round checker),30,2,3008,additive model (logistic regression on smooth curves),0.5117,0.7961,0.6416,0.1941,
+hint (shape of the round checker),30,2,3008,boosted trees,1.5546,0.847,0.5458,0.1718,
+hint (shape of the round checker),30,2,3008,random forest,2.3393,0.8628,0.4739,0.1542,
+hint (shape of the round checker),30,2,3008,small neural network,0.4344,0.7706,0.638,0.2066,
+hint (shape of the round checker),30,2,3008,logistic regression with the child's own earlier rate,0.1478,0.8124,0.5426,0.1741,
+hint (shape of the round checker),30,3,502,logistic regression (in use now),0.1323,0.7918,0.5574,0.1837,
+hint (shape of the round checker),30,3,502,additive model (logistic regression on smooth curves),0.4193,0.8246,0.5276,0.1735,
+hint (shape of the round checker),30,3,502,boosted trees,1.9402,0.8518,0.5366,0.1654,
+hint (shape of the round checker),30,3,502,random forest,1.4541,0.8497,0.4814,0.1577,
+hint (shape of the round checker),30,3,502,small neural network,0.286,0.7573,0.6296,0.2175,
+hint (shape of the round checker),30,3,502,logistic regression with the child's own earlier rate,0.1434,0.8106,0.5322,0.1749,
+hint (shape of the round checker),30,4,347,logistic regression (in use now),0.1337,0.792,0.5698,0.1909,
+hint (shape of the round checker),30,4,347,additive model (logistic regression on smooth curves),0.4153,0.7918,0.5361,0.1797,
+hint (shape of the round checker),30,4,347,boosted trees,1.4438,0.7602,0.6264,0.2062,
+hint (shape of the round checker),30,4,347,random forest,1.5254,0.8209,0.5256,0.1741,
+hint (shape of the round checker),30,4,347,small neural network,0.3206,0.715,0.6827,0.2451,
+hint (shape of the round checker),30,4,347,logistic regression with the child's own earlier rate,0.1764,0.803,0.5364,0.1798,
+hint (shape of the round checker),30,5,2253,logistic regression (in use now),0.1734,0.781,0.5936,0.2004,
+hint (shape of the round checker),30,5,2253,additive model (logistic regression on smooth curves),0.44,0.801,0.5925,0.1968,
+hint (shape of the round checker),30,5,2253,boosted trees,1.8393,0.8396,0.5485,0.1773,
+hint (shape of the round checker),30,5,2253,random forest,2.4681,0.841,0.5198,0.1729,
+hint (shape of the round checker),30,5,2253,small neural network,0.5768,0.7841,0.5913,0.1999,
+hint (shape of the round checker),30,5,2253,logistic regression with the child's own earlier rate,0.164,0.8127,0.5316,0.1762,
+hint (shape of the round checker),30,6,1105,logistic regression (in use now),0.1535,0.7934,0.553,0.1822,
+hint (shape of the round checker),30,6,1105,additive model (logistic regression on smooth curves),0.4709,0.8159,0.537,0.1765,
+hint (shape of the round checker),30,6,1105,boosted trees,1.882,0.8565,0.5082,0.1581,
+hint (shape of the round checker),30,6,1105,random forest,2.182,0.8603,0.4662,0.1514,
+hint (shape of the round checker),30,6,1105,small neural network,0.3222,0.7615,0.6347,0.2212,
+hint (shape of the round checker),30,6,1105,logistic regression with the child's own earlier rate,0.1564,0.8158,0.5232,0.1726,
+hint (shape of the round checker),30,7,1132,logistic regression (in use now),0.149,0.7805,0.5805,0.1917,
+hint (shape of the round checker),30,7,1132,additive model (logistic regression on smooth curves),0.4679,0.8037,0.5663,0.1843,
+hint (shape of the round checker),30,7,1132,boosted trees,1.7936,0.8291,0.5449,0.1747,
+hint (shape of the round checker),30,7,1132,random forest,1.7607,0.8376,0.5023,0.1659,
+hint (shape of the round checker),30,7,1132,small neural network,0.3684,0.7737,0.5846,0.1961,
+hint (shape of the round checker),30,7,1132,logistic regression with the child's own earlier rate,0.149,0.8106,0.5352,0.1765,
+hint (shape of the round checker),30,8,1532,logistic regression (in use now),0.1404,0.7939,0.6142,0.21,
+hint (shape of the round checker),30,8,1532,additive model (logistic regression on smooth curves),0.4391,0.8127,0.5667,0.1925,
+hint (shape of the round checker),30,8,1532,boosted trees,1.631,0.8343,0.5521,0.1776,
+hint (shape of the round checker),30,8,1532,random forest,1.8378,0.8382,0.5283,0.1774,
+hint (shape of the round checker),30,8,1532,small neural network,0.3835,0.7854,0.6272,0.2146,
+hint (shape of the round checker),30,8,1532,logistic regression with the child's own earlier rate,0.1505,0.8169,0.5408,0.18,
+hint (shape of the round checker),30,9,797,logistic regression (in use now),0.1393,0.7957,0.5582,0.1845,
+hint (shape of the round checker),30,9,797,additive model (logistic regression on smooth curves),0.4418,0.8039,0.5452,0.1803,
+hint (shape of the round checker),30,9,797,boosted trees,1.6821,0.8236,0.5641,0.1827,
+hint (shape of the round checker),30,9,797,random forest,1.7795,0.8396,0.4968,0.1638,
+hint (shape of the round checker),30,9,797,small neural network,0.4507,0.7871,0.5812,0.1932,
+hint (shape of the round checker),30,9,797,logistic regression with the child's own earlier rate,0.169,0.8181,0.5232,0.1729,
+hint (shape of the round checker),30,10,1309,logistic regression (in use now),0.148,0.7816,0.5708,0.1864,
+hint (shape of the round checker),30,10,1309,additive model (logistic regression on smooth curves),0.4638,0.8247,0.5082,0.1678,
+hint (shape of the round checker),30,10,1309,boosted trees,1.8393,0.8443,0.5111,0.1644,
+hint (shape of the round checker),30,10,1309,random forest,1.8591,0.8527,0.4761,0.1559,
+hint (shape of the round checker),30,10,1309,small neural network,0.3479,0.776,0.5862,0.1979,
+hint (shape of the round checker),30,10,1309,logistic regression with the child's own earlier rate,0.1604,0.8152,0.5238,0.1726,
+hint (shape of the round checker),30,11,3986,logistic regression (in use now),0.1548,0.7917,0.5552,0.1832,
+hint (shape of the round checker),30,11,3986,additive model (logistic regression on smooth curves),0.4923,0.8026,0.5463,0.184,
+hint (shape of the round checker),30,11,3986,boosted trees,1.6203,0.8555,0.4787,0.155,
+hint (shape of the round checker),30,11,3986,random forest,2.7072,0.865,0.4595,0.1487,
+hint (shape of the round checker),30,11,3986,small neural network,0.8657,0.7983,0.5371,0.1803,
+hint (shape of the round checker),30,11,3986,logistic regression with the child's own earlier rate,0.1555,0.8176,0.5202,0.171,
+hint (shape of the round checker),100,0,5605,logistic regression (in use now),0.1682,0.7928,0.5582,0.1844,
+hint (shape of the round checker),100,0,5605,additive model (logistic regression on smooth curves),0.5186,0.8314,0.499,0.1655,
+hint (shape of the round checker),100,0,5605,boosted trees,1.475,0.8643,0.4593,0.1496,
+hint (shape of the round checker),100,0,5605,random forest,3.1596,0.8674,0.4558,0.1479,
+hint (shape of the round checker),100,0,5605,small neural network,0.8179,0.8121,0.5257,0.1751,
+hint (shape of the round checker),100,0,5605,logistic regression with the child's own earlier rate,0.1789,0.8168,0.5232,0.1722,
+hint (shape of the round checker),100,1,4189,logistic regression (in use now),0.1515,0.7961,0.5506,0.1808,
+hint (shape of the round checker),100,1,4189,additive model (logistic regression on smooth curves),0.488,0.8436,0.4818,0.1589,
+hint (shape of the round checker),100,1,4189,boosted trees,1.5764,0.8706,0.4508,0.1462,
+hint (shape of the round checker),100,1,4189,random forest,3.2766,0.8696,0.4487,0.1457,
+hint (shape of the round checker),100,1,4189,small neural network,1.0528,0.813,0.5192,0.173,
+hint (shape of the round checker),100,1,4189,logistic regression with the child's own earlier rate,0.2058,0.818,0.5207,0.1708,
+hint (shape of the round checker),100,2,5755,logistic regression (in use now),0.2074,0.7928,0.556,0.1834,
+hint (shape of the round checker),100,2,5755,additive model (logistic regression on smooth curves),0.6715,0.8403,0.4893,0.1614,
+hint (shape of the round checker),100,2,5755,boosted trees,2.2967,0.8663,0.4561,0.1482,
+hint (shape of the round checker),100,2,5755,random forest,4.0282,0.87,0.4491,0.1459,
+hint (shape of the round checker),100,2,5755,small neural network,1.2747,0.8103,0.5253,0.1756,
+hint (shape of the round checker),100,2,5755,logistic regression with the child's own earlier rate,0.2129,0.819,0.5194,0.1704,
+hint (shape of the round checker),100,3,5900,logistic regression (in use now),0.1963,0.7572,0.5912,0.1991,
+hint (shape of the round checker),100,3,5900,additive model (logistic regression on smooth curves),0.642,0.8224,0.5105,0.1698,
+hint (shape of the round checker),100,3,5900,boosted trees,2.1453,0.8675,0.4563,0.1473,
+hint (shape of the round checker),100,3,5900,random forest,4.2336,0.8708,0.4536,0.1462,
+hint (shape of the round checker),100,3,5900,small neural network,0.7285,0.802,0.5372,0.1795,
+hint (shape of the round checker),100,3,5900,logistic regression with the child's own earlier rate,0.1477,0.8022,0.5347,0.1781,
+hint (shape of the round checker),100,4,4689,logistic regression (in use now),0.1573,0.785,0.5781,0.1937,
+hint (shape of the round checker),100,4,4689,additive model (logistic regression on smooth curves),0.5009,0.8151,0.6378,0.1818,
+hint (shape of the round checker),100,4,4689,boosted trees,1.3938,0.8605,0.4842,0.1573,
+hint (shape of the round checker),100,4,4689,random forest,2.5108,0.8658,0.4707,0.1529,
+hint (shape of the round checker),100,4,4689,small neural network,0.7505,0.8019,0.5502,0.184,
+hint (shape of the round checker),100,4,4689,logistic regression with the child's own earlier rate,0.1747,0.8154,0.5262,0.1734,
+hint (shape of the round checker),100,5,2935,logistic regression (in use now),0.1525,0.7961,0.5515,0.181,
+hint (shape of the round checker),100,5,2935,additive model (logistic regression on smooth curves),0.4792,0.8331,0.5087,0.1658,
+hint (shape of the round checker),100,5,2935,boosted trees,1.6154,0.864,0.4619,0.1499,
+hint (shape of the round checker),100,5,2935,random forest,2.4315,0.8656,0.4534,0.1481,
+hint (shape of the round checker),100,5,2935,small neural network,0.6827,0.8128,0.5211,0.1723,
+hint (shape of the round checker),100,5,2935,logistic regression with the child's own earlier rate,0.1423,0.8176,0.5215,0.1711,
+hint (shape of the round checker),100,6,2780,logistic regression (in use now),0.1351,0.7911,0.5577,0.1844,
+hint (shape of the round checker),100,6,2780,additive model (logistic regression on smooth curves),0.376,0.8345,0.4953,0.1636,
+hint (shape of the round checker),100,6,2780,boosted trees,1.5443,0.8592,0.467,0.1522,
+hint (shape of the round checker),100,6,2780,random forest,2.7041,0.8637,0.4606,0.1501,
+hint (shape of the round checker),100,6,2780,small neural network,0.5768,0.7982,0.5503,0.182,
+hint (shape of the round checker),100,6,2780,logistic regression with the child's own earlier rate,0.1625,0.8163,0.5226,0.1724,
+hint (shape of the round checker),100,7,2667,logistic regression (in use now),0.1559,0.7958,0.5504,0.1811,
+hint (shape of the round checker),100,7,2667,additive model (logistic regression on smooth curves),0.45,0.8359,0.4953,0.1639,
+hint (shape of the round checker),100,7,2667,boosted trees,2.001,0.8643,0.4642,0.1509,
+hint (shape of the round checker),100,7,2667,random forest,2.5972,0.8637,0.4568,0.1493,
+hint (shape of the round checker),100,7,2667,small neural network,0.6142,0.8111,0.5252,0.174,
+hint (shape of the round checker),100,7,2667,logistic regression with the child's own earlier rate,0.1579,0.8179,0.5194,0.171,
+hint (shape of the round checker),100,8,2434,logistic regression (in use now),0.1612,0.7968,0.559,0.1862,
+hint (shape of the round checker),100,8,2434,additive model (logistic regression on smooth curves),0.4579,0.838,0.4906,0.1628,
+hint (shape of the round checker),100,8,2434,boosted trees,1.6603,0.862,0.4617,0.1503,
+hint (shape of the round checker),100,8,2434,random forest,2.7927,0.8632,0.4667,0.1521,
+hint (shape of the round checker),100,8,2434,small neural network,0.5353,0.8017,0.565,0.1899,
+hint (shape of the round checker),100,8,2434,logistic regression with the child's own earlier rate,0.16,0.8162,0.5215,0.1726,
+hint (shape of the round checker),100,9,3398,logistic regression (in use now),0.1593,0.794,0.5614,0.1835,
+hint (shape of the round checker),100,9,3398,additive model (logistic regression on smooth curves),0.4645,0.8255,0.5154,0.1704,
+hint (shape of the round checker),100,9,3398,boosted trees,2.2308,0.8497,0.4858,0.1592,
+hint (shape of the round checker),100,9,3398,random forest,3.1771,0.8549,0.4744,0.1555,
+hint (shape of the round checker),100,9,3398,small neural network,0.4975,0.7941,0.5577,0.1859,
+hint (shape of the round checker),100,9,3398,logistic regression with the child's own earlier rate,0.1914,0.8175,0.5242,0.1715,
+hint (shape of the round checker),300,0,12549,logistic regression (in use now),0.1827,0.7969,0.5518,0.1804,
+hint (shape of the round checker),300,0,12549,additive model (logistic regression on smooth curves),0.6768,0.8501,0.4742,0.1559,
+hint (shape of the round checker),300,0,12549,boosted trees,2.2168,0.8759,0.4386,0.1423,
+hint (shape of the round checker),300,0,12549,random forest,5.0933,0.8734,0.4422,0.1434,
+hint (shape of the round checker),300,0,12549,small neural network,3.9158,0.853,0.4703,0.1543,
+hint (shape of the round checker),300,0,12549,logistic regression with the child's own earlier rate,0.1892,0.8184,0.5201,0.1708,
+hint (shape of the round checker),300,1,12113,logistic regression (in use now),0.2655,0.7933,0.5516,0.1821,
+hint (shape of the round checker),300,1,12113,additive model (logistic regression on smooth curves),0.6558,0.8489,0.4763,0.1566,
+hint (shape of the round checker),300,1,12113,boosted trees,1.8359,0.8782,0.434,0.1405,
+hint (shape of the round checker),300,1,12113,random forest,4.6631,0.8763,0.4374,0.1418,
+hint (shape of the round checker),300,1,12113,small neural network,3.5365,0.8702,0.448,0.1461,
+hint (shape of the round checker),300,1,12113,logistic regression with the child's own earlier rate,0.1888,0.8181,0.5182,0.1707,
+hint (shape of the round checker),300,2,13022,logistic regression (in use now),0.1752,0.7966,0.5542,0.1806,
+hint (shape of the round checker),300,2,13022,additive model (logistic regression on smooth curves),0.6641,0.8505,0.476,0.1565,
+hint (shape of the round checker),300,2,13022,boosted trees,2.0249,0.8784,0.4345,0.1408,
+hint (shape of the round checker),300,2,13022,random forest,6.4278,0.8752,0.4392,0.1422,
+hint (shape of the round checker),300,2,13022,small neural network,5.6273,0.8593,0.4653,0.1519,
+hint (shape of the round checker),300,2,13022,logistic regression with the child's own earlier rate,0.1898,0.8189,0.5207,0.1704,
+hint (shape of the round checker),300,3,11505,logistic regression (in use now),0.1724,0.7969,0.5495,0.1809,
+hint (shape of the round checker),300,3,11505,additive model (logistic regression on smooth curves),0.5718,0.849,0.4739,0.1563,
+hint (shape of the round checker),300,3,11505,boosted trees,1.5807,0.8756,0.4378,0.1423,
+hint (shape of the round checker),300,3,11505,random forest,4.4779,0.8744,0.4402,0.1431,
+hint (shape of the round checker),300,3,11505,small neural network,1.2885,0.8249,0.5031,0.1671,
+hint (shape of the round checker),300,3,11505,logistic regression with the child's own earlier rate,0.1538,0.8193,0.5184,0.1703,
+hint (shape of the round checker),300,4,10537,logistic regression (in use now),0.1489,0.7931,0.5632,0.1883,
+hint (shape of the round checker),300,4,10537,additive model (logistic regression on smooth curves),0.508,0.846,0.4845,0.1595,
+hint (shape of the round checker),300,4,10537,boosted trees,1.2772,0.8736,0.4449,0.1439,
+hint (shape of the round checker),300,4,10537,random forest,3.3028,0.8724,0.4506,0.1457,
+hint (shape of the round checker),300,4,10537,small neural network,1.307,0.827,0.5126,0.17,
+hint (shape of the round checker),300,4,10537,logistic regression with the child's own earlier rate,0.1609,0.8176,0.5188,0.1715,
+hint (shape of the round checker),300,5,15738,logistic regression (in use now),0.1556,0.7949,0.5534,0.181,
+hint (shape of the round checker),300,5,15738,additive model (logistic regression on smooth curves),0.6015,0.8383,0.4877,0.162,
+hint (shape of the round checker),300,5,15738,boosted trees,1.3395,0.878,0.4346,0.141,
+hint (shape of the round checker),300,5,15738,random forest,4.1015,0.8754,0.439,0.1421,
+hint (shape of the round checker),300,5,15738,small neural network,3.3931,0.8552,0.4687,0.1539,
+hint (shape of the round checker),300,5,15738,logistic regression with the child's own earlier rate,0.2063,0.8181,0.5196,0.1705,
+hint (shape of the round checker),300,6,13449,logistic regression (in use now),0.1558,0.7909,0.5572,0.1844,
+hint (shape of the round checker),300,6,13449,additive model (logistic regression on smooth curves),0.5477,0.8477,0.4772,0.1576,
+hint (shape of the round checker),300,6,13449,boosted trees,1.3491,0.8773,0.4364,0.1414,
+hint (shape of the round checker),300,6,13449,random forest,4.0198,0.8751,0.4406,0.1427,
+hint (shape of the round checker),300,6,13449,small neural network,2.9225,0.8608,0.46,0.1505,
+hint (shape of the round checker),300,6,13449,logistic regression with the child's own earlier rate,0.1621,0.8171,0.5217,0.1714,
+hint (shape of the round checker),300,7,11008,logistic regression (in use now),0.1475,0.7909,0.5544,0.1828,
+hint (shape of the round checker),300,7,11008,additive model (logistic regression on smooth curves),0.5032,0.8487,0.4754,0.1562,
+hint (shape of the round checker),300,7,11008,boosted trees,1.6696,0.878,0.434,0.141,
+hint (shape of the round checker),300,7,11008,random forest,4.1543,0.8742,0.4407,0.1432,
+hint (shape of the round checker),300,7,11008,small neural network,0.7399,0.8008,0.5356,0.1777,
+hint (shape of the round checker),300,7,11008,logistic regression with the child's own earlier rate,0.1605,0.8171,0.5192,0.1712,
+hint (shape of the round checker),1000,0,38644,logistic regression (in use now),0.2258,0.7969,0.5502,0.1813,
+hint (shape of the round checker),1000,0,38644,additive model (logistic regression on smooth curves),1.0672,0.8529,0.4708,0.1546,
+hint (shape of the round checker),1000,0,38644,boosted trees,1.8844,0.8837,0.4245,0.1372,
+hint (shape of the round checker),1000,0,38644,random forest,9.5878,0.879,0.4327,0.1401,
+hint (shape of the round checker),1000,0,38644,small neural network,10.105,0.8799,0.4321,0.1398,
+hint (shape of the round checker),1000,0,38644,logistic regression with the child's own earlier rate,0.2042,0.819,0.518,0.1705,
+hint (shape of the round checker),1000,1,39947,logistic regression (in use now),0.2456,0.7958,0.5509,0.1817,
+hint (shape of the round checker),1000,1,39947,additive model (logistic regression on smooth curves),1.0851,0.8511,0.4727,0.1551,
+hint (shape of the round checker),1000,1,39947,boosted trees,2.0151,0.8835,0.4247,0.1374,
+hint (shape of the round checker),1000,1,39947,random forest,9.2178,0.8797,0.4322,0.1398,
+hint (shape of the round checker),1000,1,39947,small neural network,10.3045,0.8804,0.4316,0.1396,
+hint (shape of the round checker),1000,1,39947,logistic regression with the child's own earlier rate,0.2051,0.8182,0.5182,0.1707,
+hint (shape of the round checker),1000,2,40480,logistic regression (in use now),0.1888,0.7953,0.5524,0.1809,
+hint (shape of the round checker),1000,2,40480,additive model (logistic regression on smooth curves),1.1275,0.8508,0.4726,0.1554,
+hint (shape of the round checker),1000,2,40480,boosted trees,1.8191,0.882,0.4269,0.1382,
+hint (shape of the round checker),1000,2,40480,random forest,8.7215,0.8788,0.4324,0.14,
+hint (shape of the round checker),1000,2,40480,small neural network,7.6376,0.8777,0.4338,0.1406,
+hint (shape of the round checker),1000,2,40480,logistic regression with the child's own earlier rate,0.2328,0.8177,0.5195,0.1708,
+hint (shape of the round checker),1000,3,42313,logistic regression (in use now),0.3433,0.797,0.55,0.1805,
+hint (shape of the round checker),1000,3,42313,additive model (logistic regression on smooth curves),1.4345,0.8517,0.4717,0.1548,
+hint (shape of the round checker),1000,3,42313,boosted trees,1.7942,0.8826,0.426,0.1379,
+hint (shape of the round checker),1000,3,42313,random forest,10.8881,0.8788,0.4337,0.1402,
+hint (shape of the round checker),1000,3,42313,small neural network,10.7908,0.8804,0.4295,0.1393,
+hint (shape of the round checker),1000,3,42313,logistic regression with the child's own earlier rate,0.2043,0.8195,0.5182,0.1701,
+hint (shape of the round checker),1000,4,40930,logistic regression (in use now),0.2157,0.7973,0.5501,0.1812,
+hint (shape of the round checker),1000,4,40930,additive model (logistic regression on smooth curves),1.1965,0.8533,0.47,0.1544,
+hint (shape of the round checker),1000,4,40930,boosted trees,1.8649,0.8836,0.4251,0.1375,
+hint (shape of the round checker),1000,4,40930,random forest,8.7141,0.8806,0.4305,0.1392,
+hint (shape of the round checker),1000,4,40930,small neural network,8.2934,0.8807,0.4302,0.1391,
+hint (shape of the round checker),1000,4,40930,logistic regression with the child's own earlier rate,0.2057,0.8192,0.5177,0.1703,
+hint (shape of the round checker),3000,0,124329,logistic regression (in use now),0.3774,0.797,0.5498,0.1808,
+hint (shape of the round checker),3000,0,124329,additive model (logistic regression on smooth curves),2.761,0.8537,0.4693,0.1541,
+hint (shape of the round checker),3000,0,124329,boosted trees,3.1265,0.885,0.4217,0.1365,
+hint (shape of the round checker),3000,0,124329,random forest,29.0208,0.8818,0.4278,0.1382,
+hint (shape of the round checker),3000,0,124329,small neural network,18.2256,0.8827,0.4263,0.138,
+hint (shape of the round checker),3000,0,124329,logistic regression with the child's own earlier rate,0.4311,0.8191,0.5179,0.1702,
+hint (shape of the round checker),3000,1,124577,logistic regression (in use now),0.4811,0.7969,0.5498,0.181,
+hint (shape of the round checker),3000,1,124577,additive model (logistic regression on smooth curves),2.5531,0.8534,0.4693,0.1541,
+hint (shape of the round checker),3000,1,124577,boosted trees,3.617,0.8853,0.4215,0.1362,
+hint (shape of the round checker),3000,1,124577,random forest,26.2153,0.8814,0.4284,0.1384,
+hint (shape of the round checker),3000,1,124577,small neural network,21.1724,0.882,0.4266,0.1382,
+hint (shape of the round checker),3000,1,124577,logistic regression with the child's own earlier rate,0.6169,0.8184,0.5179,0.1706,
+hint (shape of the round checker),3000,2,122220,logistic regression (in use now),0.3504,0.7971,0.5494,0.1807,
+hint (shape of the round checker),3000,2,122220,additive model (logistic regression on smooth curves),2.3677,0.8535,0.4692,0.154,
+hint (shape of the round checker),3000,2,122220,boosted trees,3.1373,0.885,0.4218,0.1364,
+hint (shape of the round checker),3000,2,122220,random forest,26.4272,0.882,0.4274,0.138,
+hint (shape of the round checker),3000,2,122220,small neural network,17.5974,0.8831,0.4247,0.1374,
+hint (shape of the round checker),3000,2,122220,logistic regression with the child's own earlier rate,0.3767,0.8188,0.5177,0.1704,
+hint (shape of the round checker),10000,0,150000,logistic regression (in use now),0.4609,0.7969,0.5497,0.181,
+hint (shape of the round checker),10000,0,150000,additive model (logistic regression on smooth curves),2.9702,0.8536,0.4694,0.154,
+hint (shape of the round checker),10000,0,150000,boosted trees,3.7623,0.8857,0.4206,0.136,
+hint (shape of the round checker),10000,0,150000,random forest,29.2353,0.8822,0.4271,0.138,
+hint (shape of the round checker),10000,0,150000,small neural network,16.8916,0.883,0.4252,0.1375,
+hint (shape of the round checker),10000,0,150000,logistic regression with the child's own earlier rate,0.4453,0.8189,0.5177,0.1705,
+band (shape of the level chooser),30,0,1768,logistic regression (in use now),1.5382,0.6541,0.9558,,0.4242
+band (shape of the level chooser),30,0,1768,additive model (logistic regression on smooth curves),1.6218,0.6516,0.9649,,0.4322
+band (shape of the level chooser),30,0,1768,boosted trees,5.3679,0.6182,1.0683,,0.4222
+band (shape of the level chooser),30,0,1768,random forest,2.9241,0.6637,0.9419,,0.4264
+band (shape of the level chooser),30,0,1768,small neural network,1.437,0.6449,0.9589,,0.4266
+band (shape of the level chooser),30,1,1218,logistic regression (in use now),1.7,0.6632,0.9463,,0.439
+band (shape of the level chooser),30,1,1218,additive model (logistic regression on smooth curves),1.8697,0.6437,0.9736,,0.4179
+band (shape of the level chooser),30,1,1218,boosted trees,5.4086,0.5916,1.1021,,0.3928
+band (shape of the level chooser),30,1,1218,random forest,2.4757,0.6604,0.9441,,0.4314
+band (shape of the level chooser),30,1,1218,small neural network,1.2927,0.5725,1.0123,,0.3961
+band (shape of the level chooser),30,2,1105,logistic regression (in use now),1.3719,0.6438,0.9751,,0.3978
+band (shape of the level chooser),30,2,1105,additive model (logistic regression on smooth curves),1.9684,0.6443,1.0389,,0.407
+band (shape of the level chooser),30,2,1105,boosted trees,6.7012,0.624,1.1076,,0.414
+band (shape of the level chooser),30,2,1105,random forest,2.9806,0.6597,0.9417,,0.3899
+band (shape of the level chooser),30,2,1105,small neural network,1.5178,0.5557,1.0294,,0.3646
+band (shape of the level chooser),30,3,1449,logistic regression (in use now),1.6603,0.6586,0.9569,,0.4238
+band (shape of the level chooser),30,3,1449,additive model (logistic regression on smooth curves),1.7949,0.6387,0.9855,,0.414
+band (shape of the level chooser),30,3,1449,boosted trees,5.3007,0.6184,1.0646,,0.414
+band (shape of the level chooser),30,3,1449,random forest,2.5412,0.6557,0.9522,,0.4155
+band (shape of the level chooser),30,3,1449,small neural network,1.3328,0.6365,0.9721,,0.4127
+band (shape of the level chooser),30,4,862,logistic regression (in use now),1.1324,0.663,0.9462,,0.4428
+band (shape of the level chooser),30,4,862,additive model (logistic regression on smooth curves),1.5813,0.6561,0.9643,,0.4506
+band (shape of the level chooser),30,4,862,boosted trees,6.5722,0.617,1.0899,,0.4286
+band (shape of the level chooser),30,4,862,random forest,2.8552,0.6728,0.932,,0.4392
+band (shape of the level chooser),30,4,862,small neural network,1.3697,0.6225,0.9745,,0.4079
+band (shape of the level chooser),30,5,1444,logistic regression (in use now),1.171,0.674,0.9337,,0.4217
+band (shape of the level chooser),30,5,1444,additive model (logistic regression on smooth curves),1.8041,0.6671,0.9508,,0.4363
+band (shape of the level chooser),30,5,1444,boosted trees,6.7026,0.6317,1.053,,0.426
+band (shape of the level chooser),30,5,1444,random forest,3.0535,0.6749,0.9275,,0.4251
+band (shape of the level chooser),30,5,1444,small neural network,1.3621,0.5752,1.0201,,0.3979
+band (shape of the level chooser),30,6,710,logistic regression (in use now),1.1552,0.6573,0.9576,,0.4527
+band (shape of the level chooser),30,6,710,additive model (logistic regression on smooth curves),1.5062,0.6386,1.0008,,0.434
+band (shape of the level chooser),30,6,710,boosted trees,5.7253,0.5656,1.1901,,0.3996
+band (shape of the level chooser),30,6,710,random forest,2.2204,0.6419,0.967,,0.4338
+band (shape of the level chooser),30,6,710,small neural network,1.3446,0.6192,1.0008,,0.4373
+band (shape of the level chooser),30,7,1740,logistic regression (in use now),1.1654,0.6716,0.954,,0.4327
+band (shape of the level chooser),30,7,1740,additive model (logistic regression on smooth curves),1.448,0.6174,1.2919,,0.4242
+band (shape of the level chooser),30,7,1740,boosted trees,5.7683,0.6309,1.0767,,0.416
+band (shape of the level chooser),30,7,1740,random forest,3.5697,0.6718,0.9379,,0.42
+band (shape of the level chooser),30,7,1740,small neural network,1.5121,0.557,1.0311,,0.402
+band (shape of the level chooser),30,8,1061,logistic regression (in use now),1.1848,0.6488,0.9642,,0.3959
+band (shape of the level chooser),30,8,1061,additive model (logistic regression on smooth curves),1.6106,0.6458,1.0412,,0.403
+band (shape of the level chooser),30,8,1061,boosted trees,6.2837,0.6126,1.1061,,0.3944
+band (shape of the level chooser),30,8,1061,random forest,3.4647,0.6633,0.9432,,0.3926
+band (shape of the level chooser),30,8,1061,small neural network,1.582,0.5922,0.9998,,0.3686
+band (shape of the level chooser),30,9,985,logistic regression (in use now),1.1735,0.6643,0.9542,,0.4277
+band (shape of the level chooser),30,9,985,additive model (logistic regression on smooth curves),1.5651,0.6493,0.9785,,0.4171
+band (shape of the level chooser),30,9,985,boosted trees,5.6951,0.613,1.091,,0.4068
+band (shape of the level chooser),30,9,985,random forest,2.6783,0.6638,0.9418,,0.421
+band (shape of the level chooser),30,9,985,small neural network,1.7645,0.6259,0.9753,,0.4108
+band (shape of the level chooser),30,10,1014,logistic regression (in use now),1.4141,0.6624,0.9513,,0.3971
+band (shape of the level chooser),30,10,1014,additive model (logistic regression on smooth curves),2.0884,0.6392,1.0024,,0.4108
+band (shape of the level chooser),30,10,1014,boosted trees,6.1263,0.6057,1.1538,,0.4079
+band (shape of the level chooser),30,10,1014,random forest,2.8044,0.6521,0.9518,,0.4022
+band (shape of the level chooser),30,10,1014,small neural network,1.4583,0.6491,0.9662,,0.4104
+band (shape of the level chooser),30,11,600,logistic regression (in use now),1.1513,0.6695,0.944,,0.4211
+band (shape of the level chooser),30,11,600,additive model (logistic regression on smooth curves),1.4949,0.655,0.9655,,0.4291
+band (shape of the level chooser),30,11,600,boosted trees,6.6128,0.6318,1.1249,,0.4216
+band (shape of the level chooser),30,11,600,random forest,3.5684,0.6677,0.9412,,0.4091
+band (shape of the level chooser),30,11,600,small neural network,2.0321,0.602,0.9944,,0.3939
+band (shape of the level chooser),100,0,4732,logistic regression (in use now),1.45,0.6741,0.9304,,0.4468
+band (shape of the level chooser),100,0,4732,additive model (logistic regression on smooth curves),2.0783,0.6783,0.9268,,0.4623
+band (shape of the level chooser),100,0,4732,boosted trees,4.8167,0.6489,0.9767,,0.4331
+band (shape of the level chooser),100,0,4732,random forest,2.8478,0.6747,0.9268,,0.449
+band (shape of the level chooser),100,0,4732,small neural network,1.5199,0.6577,0.9504,,0.4384
+band (shape of the level chooser),100,1,4489,logistic regression (in use now),1.1869,0.6803,0.9279,,0.4464
+band (shape of the level chooser),100,1,4489,additive model (logistic regression on smooth curves),1.5935,0.6725,0.9455,,0.4533
+band (shape of the level chooser),100,1,4489,boosted trees,5.05,0.6411,0.99,,0.4299
+band (shape of the level chooser),100,1,4489,random forest,3.4039,0.6738,0.9277,,0.4349
+band (shape of the level chooser),100,1,4489,small neural network,1.7217,0.6735,0.9299,,0.4455
+band (shape of the level chooser),100,2,2614,logistic regression (in use now),1.3079,0.6688,0.9358,,0.4374
+band (shape of the level chooser),100,2,2614,additive model (logistic regression on smooth curves),1.9195,0.6709,0.9342,,0.4399
+band (shape of the level chooser),100,2,2614,boosted trees,5.0545,0.6366,1.0133,,0.4199
+band (shape of the level chooser),100,2,2614,random forest,3.2129,0.6661,0.9354,,0.432
+band (shape of the level chooser),100,2,2614,small neural network,2.6414,0.6627,0.9379,,0.4405
+band (shape of the level chooser),100,3,5380,logistic regression (in use now),2.1241,0.6762,0.9301,,0.4122
+band (shape of the level chooser),100,3,5380,additive model (logistic regression on smooth curves),1.8375,0.6771,0.9321,,0.4291
+band (shape of the level chooser),100,3,5380,boosted trees,6.0015,0.6503,0.9786,,0.4279
+band (shape of the level chooser),100,3,5380,random forest,4.261,0.6735,0.9312,,0.4233
+band (shape of the level chooser),100,3,5380,small neural network,2.97,0.6683,0.9346,,0.4299
+band (shape of the level chooser),100,4,2272,logistic regression (in use now),2.1852,0.6663,0.9517,,0.4503
+band (shape of the level chooser),100,4,2272,additive model (logistic regression on smooth curves),2.8444,0.6695,0.9547,,0.4513
+band (shape of the level chooser),100,4,2272,boosted trees,8.3783,0.6464,1.0004,,0.4366
+band (shape of the level chooser),100,4,2272,random forest,4.8321,0.671,0.9363,,0.4403
+band (shape of the level chooser),100,4,2272,small neural network,2.5904,0.665,0.9444,,0.4439
+band (shape of the level chooser),100,5,5029,logistic regression (in use now),2.2416,0.673,0.9333,,0.4283
+band (shape of the level chooser),100,5,5029,additive model (logistic regression on smooth curves),2.7826,0.6684,0.9514,,0.4299
+band (shape of the level chooser),100,5,5029,boosted trees,6.7864,0.6526,0.9833,,0.4315
+band (shape of the level chooser),100,5,5029,random forest,2.7717,0.6738,0.9297,,0.4233
+band (shape of the level chooser),100,5,5029,small neural network,2.2086,0.6723,0.9367,,0.4372
+band (shape of the level chooser),100,6,3980,logistic regression (in use now),1.678,0.6746,0.9305,,0.4334
+band (shape of the level chooser),100,6,3980,additive model (logistic regression on smooth curves),2.1034,0.673,0.9293,,0.4464
+band (shape of the level chooser),100,6,3980,boosted trees,5.7258,0.6424,0.9808,,0.4358
+band (shape of the level chooser),100,6,3980,random forest,2.8169,0.6743,0.9298,,0.4439
+band (shape of the level chooser),100,6,3980,small neural network,1.3757,0.6002,0.9933,,0.3909
+band (shape of the level chooser),100,7,2924,logistic regression (in use now),1.2317,0.6702,0.9392,,0.4415
+band (shape of the level chooser),100,7,2924,additive model (logistic regression on smooth curves),1.6633,0.6693,0.9416,,0.4508
+band (shape of the level chooser),100,7,2924,boosted trees,4.2236,0.6451,0.9986,,0.4278
+band (shape of the level chooser),100,7,2924,random forest,2.5388,0.6718,0.9313,,0.437
+band (shape of the level chooser),100,7,2924,small neural network,1.5165,0.6143,0.9801,,0.401
+band (shape of the level chooser),100,8,6662,logistic regression (in use now),1.1211,0.6784,0.9301,,0.4244
+band (shape of the level chooser),100,8,6662,additive model (logistic regression on smooth curves),1.804,0.6797,0.9277,,0.4319
+band (shape of the level chooser),100,8,6662,boosted trees,5.4104,0.6541,0.9706,,0.4246
+band (shape of the level chooser),100,8,6662,random forest,2.8374,0.6779,0.9298,,0.4243
+band (shape of the level chooser),100,8,6662,small neural network,1.9597,0.6704,0.935,,0.4364
+band (shape of the level chooser),100,9,4270,logistic regression (in use now),1.2268,0.6799,0.9333,,0.463
+band (shape of the level chooser),100,9,4270,additive model (logistic regression on smooth curves),1.4397,0.675,0.93,,0.4565
+band (shape of the level chooser),100,9,4270,boosted trees,3.7796,0.6508,0.978,,0.4489
+band (shape of the level chooser),100,9,4270,random forest,2.6987,0.673,0.9326,,0.4605
+band (shape of the level chooser),100,9,4270,small neural network,1.4497,0.6709,0.937,,0.4622
+band (shape of the level chooser),300,0,12757,logistic regression (in use now),1.1166,0.68,0.9285,,0.4348
+band (shape of the level chooser),300,0,12757,additive model (logistic regression on smooth curves),1.6357,0.6823,0.9247,,0.451
+band (shape of the level chooser),300,0,12757,boosted trees,4.0992,0.6726,0.9421,,0.4347
+band (shape of the level chooser),300,0,12757,random forest,3.5175,0.6794,0.9246,,0.4324
+band (shape of the level chooser),300,0,12757,small neural network,2.1055,0.6791,0.9264,,0.4407
+band (shape of the level chooser),300,1,11320,logistic regression (in use now),1.1516,0.6774,0.9294,,0.4281
+band (shape of the level chooser),300,1,11320,additive model (logistic regression on smooth curves),1.7559,0.6826,0.9221,,0.4415
+band (shape of the level chooser),300,1,11320,boosted trees,5.4102,0.6688,0.9449,,0.4386
+band (shape of the level chooser),300,1,11320,random forest,3.1448,0.6777,0.9249,,0.433
+band (shape of the level chooser),300,1,11320,small neural network,2.2858,0.6796,0.9246,,0.4413
+band (shape of the level chooser),300,2,16038,logistic regression (in use now),1.2977,0.6795,0.9265,,0.4338
+band (shape of the level chooser),300,2,16038,additive model (logistic regression on smooth curves),1.9629,0.6843,0.919,,0.4505
+band (shape of the level chooser),300,2,16038,boosted trees,4.0932,0.6733,0.9332,,0.4408
+band (shape of the level chooser),300,2,16038,random forest,3.6548,0.6779,0.9235,,0.4395
+band (shape of the level chooser),300,2,16038,small neural network,2.2352,0.6791,0.9251,,0.449
+band (shape of the level chooser),300,3,13519,logistic regression (in use now),1.05,0.6816,0.9262,,0.4369
+band (shape of the level chooser),300,3,13519,additive model (logistic regression on smooth curves),1.6124,0.6869,0.9168,,0.4564
+band (shape of the level chooser),300,3,13519,boosted trees,3.9099,0.6755,0.9317,,0.4479
+band (shape of the level chooser),300,3,13519,random forest,3.9734,0.6815,0.9214,,0.4451
+band (shape of the level chooser),300,3,13519,small neural network,3.1742,0.6843,0.9229,,0.4398
+band (shape of the level chooser),300,4,11958,logistic regression (in use now),1.1241,0.6791,0.9277,,0.4195
+band (shape of the level chooser),300,4,11958,additive model (logistic regression on smooth curves),1.7069,0.6822,0.9231,,0.4369
+band (shape of the level chooser),300,4,11958,boosted trees,4.1319,0.6698,0.9401,,0.4327
+band (shape of the level chooser),300,4,11958,random forest,3.171,0.6784,0.9254,,0.4257
+band (shape of the level chooser),300,4,11958,small neural network,2.1094,0.6763,0.9279,,0.4317
+band (shape of the level chooser),300,5,13726,logistic regression (in use now),1.3026,0.6787,0.9257,,0.4212
+band (shape of the level chooser),300,5,13726,additive model (logistic regression on smooth curves),2.098,0.6858,0.9168,,0.4434
+band (shape of the level chooser),300,5,13726,boosted trees,5.0035,0.6751,0.9296,,0.44
+band (shape of the level chooser),300,5,13726,random forest,4.4647,0.6812,0.9213,,0.4305
+band (shape of the level chooser),300,5,13726,small neural network,3.3402,0.6832,0.9205,,0.4359
+band (shape of the level chooser),300,6,9731,logistic regression (in use now),1.3492,0.6774,0.9298,,0.4426
+band (shape of the level chooser),300,6,9731,additive model (logistic regression on smooth curves),1.7521,0.6825,0.9259,,0.4566
+band (shape of the level chooser),300,6,9731,boosted trees,4.6293,0.6672,0.9472,,0.4423
+band (shape of the level chooser),300,6,9731,random forest,3.188,0.6802,0.9233,,0.4499
+band (shape of the level chooser),300,6,9731,small neural network,1.8242,0.6792,0.9275,,0.4537
+band (shape of the level chooser),300,7,13683,logistic regression (in use now),1.1171,0.6798,0.925,,0.4309
+band (shape of the level chooser),300,7,13683,additive model (logistic regression on smooth curves),2.5321,0.6823,0.9195,,0.4495
+band (shape of the level chooser),300,7,13683,boosted trees,4.4316,0.6681,0.9443,,0.4396
+band (shape of the level chooser),300,7,13683,random forest,3.3195,0.6792,0.923,,0.4357
+band (shape of the level chooser),300,7,13683,small neural network,2.1893,0.6798,0.9229,,0.4406
+band (shape of the level chooser),1000,0,44273,logistic regression (in use now),1.2978,0.6804,0.9246,,0.4247
+band (shape of the level chooser),1000,0,44273,additive model (logistic regression on smooth curves),2.5109,0.6878,0.9152,,0.4428
+band (shape of the level chooser),1000,0,44273,boosted trees,4.7785,0.6844,0.9189,,0.445
+band (shape of the level chooser),1000,0,44273,random forest,5.5669,0.684,0.9184,,0.4417
+band (shape of the level chooser),1000,0,44273,small neural network,5.6593,0.6851,0.9186,,0.4338
+band (shape of the level chooser),1000,1,34229,logistic regression (in use now),1.7353,0.6808,0.9247,,0.4266
+band (shape of the level chooser),1000,1,34229,additive model (logistic regression on smooth curves),2.3119,0.6875,0.9153,,0.4424
+band (shape of the level chooser),1000,1,34229,boosted trees,6.0967,0.6827,0.9204,,0.4426
+band (shape of the level chooser),1000,1,34229,random forest,4.7647,0.6823,0.9196,,0.4381
+band (shape of the level chooser),1000,1,34229,small neural network,5.3312,0.6846,0.9191,,0.4432
+band (shape of the level chooser),1000,2,39881,logistic regression (in use now),1.2339,0.6813,0.9253,,0.4427
+band (shape of the level chooser),1000,2,39881,additive model (logistic regression on smooth curves),2.4271,0.6885,0.9144,,0.4603
+band (shape of the level chooser),1000,2,39881,boosted trees,4.7624,0.6861,0.9173,,0.4553
+band (shape of the level chooser),1000,2,39881,random forest,4.8377,0.6842,0.9185,,0.4518
+band (shape of the level chooser),1000,2,39881,small neural network,4.777,0.6864,0.9172,,0.4558
+band (shape of the level chooser),1000,3,49980,logistic regression (in use now),1.7148,0.6806,0.9255,,0.4371
+band (shape of the level chooser),1000,3,49980,additive model (logistic regression on smooth curves),3.3261,0.6863,0.9165,,0.4558
+band (shape of the level chooser),1000,3,49980,boosted trees,5.1404,0.6857,0.9179,,0.4592
+band (shape of the level chooser),1000,3,49980,random forest,5.5579,0.6837,0.9185,,0.4548
+band (shape of the level chooser),1000,3,49980,small neural network,6.0927,0.6851,0.9185,,0.4598
+band (shape of the level chooser),1000,4,44052,logistic regression (in use now),1.2639,0.681,0.9247,,0.4348
+band (shape of the level chooser),1000,4,44052,additive model (logistic regression on smooth curves),3.2162,0.6862,0.9164,,0.4532
+band (shape of the level chooser),1000,4,44052,boosted trees,5.6149,0.6838,0.9189,,0.4501
+band (shape of the level chooser),1000,4,44052,random forest,5.5604,0.6829,0.9188,,0.4455
+band (shape of the level chooser),1000,4,44052,small neural network,4.8535,0.686,0.9165,,0.4466
+band (shape of the level chooser),3000,0,127664,logistic regression (in use now),1.8397,0.6817,0.9244,,0.4357
+band (shape of the level chooser),3000,0,127664,additive model (logistic regression on smooth curves),5.1849,0.6887,0.9137,,0.4536
+band (shape of the level chooser),3000,0,127664,boosted trees,8.1457,0.6894,0.913,,0.4545
+band (shape of the level chooser),3000,0,127664,random forest,14.4291,0.6857,0.9167,,0.4513
+band (shape of the level chooser),3000,0,127664,small neural network,9.7799,0.6884,0.9143,,0.4525
+band (shape of the level chooser),3000,1,132010,logistic regression (in use now),1.7918,0.6817,0.9248,,0.4394
+band (shape of the level chooser),3000,1,132010,additive model (logistic regression on smooth curves),4.4797,0.6871,0.9154,,0.4567
+band (shape of the level chooser),3000,1,132010,boosted trees,10.1794,0.6875,0.9159,,0.4561
+band (shape of the level chooser),3000,1,132010,random forest,12.8181,0.6844,0.9183,,0.4541
+band (shape of the level chooser),3000,1,132010,small neural network,10.1145,0.6862,0.9172,,0.447
+band (shape of the level chooser),3000,2,123806,logistic regression (in use now),1.6688,0.6813,0.9245,,0.4357
+band (shape of the level chooser),3000,2,123806,additive model (logistic regression on smooth curves),4.7025,0.6886,0.9138,,0.4534
+band (shape of the level chooser),3000,2,123806,boosted trees,7.3878,0.6878,0.9145,,0.454
+band (shape of the level chooser),3000,2,123806,random forest,12.2997,0.6845,0.9176,,0.4528
+band (shape of the level chooser),3000,2,123806,small neural network,10.2993,0.6865,0.9158,,0.4525
+band (shape of the level chooser),10000,0,150000,logistic regression (in use now),2.1065,0.6814,0.9245,,0.4354
+band (shape of the level chooser),10000,0,150000,additive model (logistic regression on smooth curves),5.7482,0.6884,0.9138,,0.4556
+band (shape of the level chooser),10000,0,150000,boosted trees,8.8402,0.6895,0.9126,,0.4593
+band (shape of the level chooser),10000,0,150000,random forest,15.1643,0.6856,0.9164,,0.4528
+band (shape of the level chooser),10000,0,150000,small neural network,11.4779,0.6871,0.9152,,0.4489

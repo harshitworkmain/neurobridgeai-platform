@@ -41,12 +41,12 @@ class Tables(unittest.TestCase):
             a_round(day=5, measures={'pairs': 6, 'tries': 2}), a_round(day=9, measures={'pairs': 7, 'tries': 2}),
             a_round(child='b', day=0), a_round(child='b', day=40), a_round(child='c', mode='play'),
         ]
-        self.assertEqual(tables.progress_pairs(rounds), {('memory', 1, 'pairs'): [(4, 6)]})
+        self.assertEqual(tables.progress_pairs(rounds), {('memory', 1, 'pairs'): [(4, 6, 60)]})
 
     def test_steadiness_matches_the_servers_sums(self):
-        said = tables.steadiness([(1, 1), (5, 5), (9, 9)])
+        said = tables.steadiness([(1, 1, 60), (5, 5, 60), (9, 9, 60)])
         self.assertEqual([said['pairs'], said['icc'], said['error'], said['practice']], [3, 1, 0, 0])
-        said = tables.steadiness([(1, 3), (5, 7), (9, 11)])
+        said = tables.steadiness([(1, 3, 60), (5, 7, 60), (9, 11, 60)])
         self.assertAlmostEqual(said['error'], 2 ** 0.5)
         self.assertEqual(said['practice'], 2)
         self.assertAlmostEqual(said['icc'], (32 - 2) / (32 + 2))
@@ -64,7 +64,7 @@ class Tables(unittest.TestCase):
             self.assertEqual(rows, json.loads(json.dumps(made)))
             self.assertEqual(simulate.rows(12, 3), made, 'the same seed gives the same rows')
             self.assertTrue({'train', 'test'} >= {r['set'] for r in rows})
-            (Path(folder) / 'rows' / 'features.json').write_text('{"format": 2}')
+            (Path(folder) / 'rows' / 'features.json').write_text('{"format": 1}')
             with self.assertRaises(SystemExit):
                 tables.read(Path(folder) / 'rows')
 
@@ -74,6 +74,15 @@ class Tables(unittest.TestCase):
         self.assertEqual(len(simulate.sitting_of(before, 90)), 0)
         said = simulate.pause_inputs(before, 80, 'b', 'play', 2, 50)
         self.assertEqual([said['sitting_rounds'], said['sitting_unfinished'], said['last_unfinished'], said['sitting_minutes'], said['same_game_run']], [2, 1, 0, 40, 2])
+        self.assertEqual(said['own_unfinished'], 2 / 8)
+
+    def test_a_childs_own_habit_starts_from_a_middle_value(self):
+        self.assertEqual([simulate.helped_before([]), simulate.helped_before([None, True, False])], [0.1, 1.5 / 7])
+
+    def test_the_ability_kind_learns_from_first_rounds_too(self):
+        play = {'mode': 'play', 'levelProbability': 0.9}
+        found = tables.play_rows([a_round(**play), a_round(**play, helped=True), a_round(**play, endReason='idle'), a_round()])
+        self.assertEqual({game: len(rows) for game, rows in found.items()}, {'memory': 1})
 
 
 if __name__ == '__main__':

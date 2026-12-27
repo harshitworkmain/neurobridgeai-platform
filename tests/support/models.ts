@@ -2,6 +2,7 @@
 import { MOVES } from '../../src/portal/games/moves.logic.ts';
 import { STORY_PARTS, verified } from '../../server/models/heads.ts';
 import { ATTENTION_NAMES, movementMeasures, QUESTIONS, STEPS, storyMeasures } from '../../server/models/inputs.ts';
+import { rightChance, type Ability } from '../../src/portal/games/own.ts';
 import { chances, parseModel, type Portable, type Shelf } from '../../server/models/portable.ts';
 
 type Extra = Record<string, unknown>;
@@ -75,8 +76,18 @@ export const ownTables = () => {
 /** Thinks a level is about right when it is one above the last after an easy round, and the same otherwise. */
 export const ownLevel = (game = 'memory', step = 3) => withExample(
     base('own-level', game, ['last_success', 'step'], { kind: 'softmax', classes: ['easy', 'hard', 'right'], coef: [[0, -step], [0, step], [0, 0]], intercept: [0, 0, 1] }), rawExample);
+/** Calls a very short or a very long round helped. */
+export const ownAdditive = () => withExample(base('own-round-checker', 'made up', ['duration_s'],
+    { kind: 'additive', classes: [0, 1], fill: [60], mean: [60], scale: [30], curves: [{ at: [-1, 0, 3], to: [2, -2, 2] }], coef: [[1]], intercept: [0], cut: 0.5 }), rawExample);
+/** A usual child of 60 months has ability 0, and each level is one step harder than the one before. */
+export const ownAbility = (game = 'trace') => {
+    const model: Ability = { kind: 'ability', difficulty: [-2, -1, 0, 1, 2], line: [-3, 0.05], within: 0.5, between: 1 };
+    const history: [number, number][] = [[2, 0.8], [3, 0.6]];
+    return JSON.stringify({ format: 1, head: 'own-level', variant: game, ...model, trained_on: 'made up for a test',
+        examples: [{ history, ageMonths: 70, level: 3, chance: rightChance(model, 3, history.map(([level, success]) => ({ level, success })), 70) }] });
+};
 export const ownFiles = () => [
-    ownLevel(), ownTables(),
+    ownLevel(), ownAbility(), ownTables(),
     // A break after three rounds in one sitting, and "helped" for a round that went very well
     yesNo('own-break', 'all games', { sitting_rounds: 1 }, -2.5), yesNo('own-round-checker', 'all games', { success: 10 }, -9)
 ];

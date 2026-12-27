@@ -1,0 +1,25 @@
+device,measures,model,macro_accuracy,low,high,auroc,macro_f1,gain_over_todays_file,gain_low,gain_high
+Smartphone,A: the two measures of today,Logistic regression,0.7674,0.664,0.8599,0.8869,0.7414,0.0,0.0,0.0
+Smartphone,A: the two measures of today,Logistic regression with squares and products,0.7667,0.6624,0.8598,0.8865,0.7403,-0.0008,-0.0036,0.0016
+Smartphone,A: the two measures of today,Random forest,0.7856,0.6997,0.8627,0.8977,0.7464,0.0182,-0.0385,0.078
+Smartphone,A: the two measures of today,Gradient boosting,0.797,0.7142,0.8729,0.9028,0.77,0.0295,-0.0263,0.0888
+Smartphone,B: more about where the taps land,Logistic regression,0.7379,0.6356,0.8307,0.8647,0.6996,-0.0295,-0.0708,0.0076
+Smartphone,B: more about where the taps land,Logistic regression with squares and products,0.7705,0.675,0.8605,0.8667,0.7261,0.003,-0.0427,0.0507
+Smartphone,B: more about where the taps land,Random forest,0.7818,0.6923,0.8624,0.8719,0.7413,0.0144,-0.033,0.0729
+Smartphone,B: more about where the taps land,Gradient boosting,0.7667,0.6834,0.8446,0.8525,0.722,-0.0008,-0.0462,0.0508
+Smartphone,"C: B and the lift-off (hold time, slide)",Logistic regression,0.8902,0.8119,0.9569,0.9453,0.89,0.1227,0.024,0.2233
+Smartphone,"C: B and the lift-off (hold time, slide)",Logistic regression with squares and products,0.8795,0.7971,0.9504,0.944,0.874,0.1121,0.0097,0.2152
+Smartphone,"C: B and the lift-off (hold time, slide)",Random forest,0.8197,0.7363,0.8963,0.925,0.8101,0.0523,-0.0385,0.1486
+Smartphone,"C: B and the lift-off (hold time, slide)",Gradient boosting,0.8621,0.7821,0.9311,0.9259,0.8532,0.0947,-0.013,0.2037
+Tablet,A: the two measures of today,Logistic regression,0.7106,0.6061,0.8074,0.8207,0.6739,0.0,0.0,0.0
+Tablet,A: the two measures of today,Logistic regression with squares and products,0.7091,0.6061,0.8042,0.8202,0.6705,-0.0015,-0.0067,0.005
+Tablet,A: the two measures of today,Random forest,0.6955,0.5994,0.7833,0.7869,0.6384,-0.0152,-0.0653,0.0483
+Tablet,A: the two measures of today,Gradient boosting,0.6871,0.6012,0.7721,0.7997,0.6231,-0.0235,-0.0598,0.0147
+Tablet,B: more about where the taps land,Logistic regression,0.7038,0.5931,0.7938,0.7896,0.6563,-0.0068,-0.0409,0.0227
+Tablet,B: more about where the taps land,Logistic regression with squares and products,0.7061,0.6142,0.7882,0.7833,0.6525,-0.0045,-0.0432,0.0321
+Tablet,B: more about where the taps land,Random forest,0.7159,0.6156,0.8067,0.7895,0.6799,0.0053,-0.0447,0.0485
+Tablet,B: more about where the taps land,Gradient boosting,0.7212,0.6124,0.8209,0.7579,0.7068,0.0106,-0.032,0.049
+Tablet,"C: B and the lift-off (hold time, slide)",Logistic regression,0.7682,0.6794,0.8449,0.8373,0.7061,0.0576,-0.0031,0.1195
+Tablet,"C: B and the lift-off (hold time, slide)",Logistic regression with squares and products,0.7674,0.6785,0.8434,0.8337,0.7115,0.0568,-0.0018,0.1151
+Tablet,"C: B and the lift-off (hold time, slide)",Random forest,0.7636,0.6732,0.8487,0.8247,0.7181,0.053,0.0061,0.1065
+Tablet,"C: B and the lift-off (hold time, slide)",Gradient boosting,0.7242,0.6169,0.8214,0.7883,0.7059,0.0136,-0.0291,0.0507

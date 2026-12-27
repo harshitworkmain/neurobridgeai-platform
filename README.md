@@ -57,6 +57,7 @@ npm run dev
 | [Architecture](docs/architecture.md) | How the parts fit together |
 | [Data model](docs/data-model.md) | What is stored, and for how long |
 | [Developer guide](docs/developer-guide.md) | Setting up, testing, extending, hosting |
+| [Platform test](docs/testing/README.md) | Every feature, condition, role and model tried with tables of cases: results, bugs fixed, and what is not tested |
 | [Machine learning](docs/ml/architecture.md) | Models, datasets and rules. Seven models give hints to professionals, never a diagnosis |
 | [Machine learning results](docs/ml/results.md) | Every training result so far |
 | [Safety](docs/safety/running.md) | Running it, [risks](docs/safety/risks.md) and the [plan for a data breach](docs/safety/breach-plan.md) |
@@ -68,10 +69,21 @@ React 19, Vite, Tailwind CSS, Express 5, Postgres with row rules, Supabase, WebR
 ```text
 src/portal/   signed-in app          server/api/, server/database/   its server and database
 src/demo/     old public demo        server/demo/                    its server
-tests/        all tests              docs/                           all documents
+tests/        all tests              tests/scenarios/                tables of cases for the whole platform
+ml/           speech service and training code                       docs/   all documents
 ```
 
 The [old demo](https://neurobridge-app.onrender.com) is hosted on a free plan, so its first page can take about a minute.
+
+## Tested
+
+On 27 December 2026 all 208 server tests, 62 browser tests of the app, 25 of the older demo and 2,161 scenario checks passed. The scenarios send 52 made-up children, nine kinds of person, worst-case input and rows from public studies through every feature. **This shows that the software works, not that a model is right about real children.** Read the [full report](docs/testing/README.md).
+
+```bash
+npm test                  # server tests
+npm run test:browser      # the signed-in app in a browser
+npm run test:scenarios    # the tables of cases
+```
 
 ## Licence
 

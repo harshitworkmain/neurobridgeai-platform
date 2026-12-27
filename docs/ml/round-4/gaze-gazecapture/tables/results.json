@@ -1,0 +1,4857 @@
+{
+ "development": {
+  "Head and face position only|webcam": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.16379192367745316,
+    "macro_accuracy_low": 0.13497823943024567,
+    "macro_accuracy_high": 0.20328105918314066,
+    "accuracy": 0.16485728664893234,
+    "macro_f1": 0.12062635650087333,
+    "columns_only": 0.4598108522609965,
+    "rows_only": 0.35395476717032914,
+    "error_cm": 8.351453923430133,
+    "error_cm_median": 7.952786743186932,
+    "error_degrees": 9.634059592040826,
+    "log_loss": 2.1288035025896535,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.6404903514865874
+   },
+   "webgazer": {
+    "macro_accuracy": 0.299345129588369,
+    "macro_accuracy_low": 0.2431931204427853,
+    "macro_accuracy_high": 0.3572106368606883,
+    "accuracy": 0.30141843971631205,
+    "macro_f1": 0.2921322813908051,
+    "columns_only": 0.5736110817383948,
+    "rows_only": 0.5090336983127619,
+    "error_cm": 18.871498069871258,
+    "error_cm_median": 14.513802284122836,
+    "error_degrees": 15.16735991481286,
+    "log_loss": 2.1136256677336664,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.7357183643010958
+   }
+  },
+  "Head and face position only|gc": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.12643280130811554,
+    "macro_accuracy_low": 0.11270208942014755,
+    "macro_accuracy_high": 0.15005096284276376,
+    "accuracy": 0.12786684880293336,
+    "macro_f1": 0.06433984778004681,
+    "columns_only": 0.37474658592479687,
+    "rows_only": 0.3339510921486815,
+    "error_cm": 9.190291190151626,
+    "error_cm_median": 8.911907065835642,
+    "error_degrees": 10.608350471234706,
+    "log_loss": 2.2492053176310907,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.5453613191647833
+   },
+   "webgazer": {
+    "macro_accuracy": 0.20447552512499956,
+    "macro_accuracy_low": 0.15749545451201102,
+    "macro_accuracy_high": 0.2590230345015615,
+    "accuracy": 0.2074468085106383,
+    "macro_f1": 0.18842591485141483,
+    "columns_only": 0.5073835959254168,
+    "rows_only": 0.37379460370947465,
+    "error_cm": 29.051942828106473,
+    "error_cm_median": 20.351961050171695,
+    "error_degrees": 21.392510668884317,
+    "log_loss": 2.7377838832695827,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.6128115533886694
+   }
+  },
+  "Head and face position only|both": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.154373738307701,
+    "macro_accuracy_low": 0.12589510451295705,
+    "macro_accuracy_high": 0.19434457470523356,
+    "accuracy": 0.15561866417427564,
+    "macro_f1": 0.10196756424337033,
+    "columns_only": 0.44661971700053305,
+    "rows_only": 0.3417958908607061,
+    "error_cm": 8.686713173357829,
+    "error_cm_median": 8.214765582083299,
+    "error_degrees": 10.002062319214447,
+    "log_loss": 2.1863205321387578,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.6043716977295817
+   },
+   "webgazer": {
+    "macro_accuracy": 0.23798654745442985,
+    "macro_accuracy_low": 0.1861295115857004,
+    "macro_accuracy_high": 0.29601991568692393,
+    "accuracy": 0.2393617021276596,
+    "macro_f1": 0.2283017846392251,
+    "columns_only": 0.530126890134292,
+    "rows_only": 0.4058573356923982,
+    "error_cm": 30.617039211355294,
+    "error_cm_median": 18.633543502770717,
+    "error_degrees": 20.03236923341108,
+    "log_loss": 2.777121837174448,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.6432227552032327
+   }
+  },
+  "Ridge on eye and head measures|webcam": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.5252920369985978,
+    "macro_accuracy_low": 0.47348121672229515,
+    "macro_accuracy_high": 0.5719901628752104,
+    "accuracy": 0.5253792508447768,
+    "macro_f1": 0.5339555853597705,
+    "columns_only": 0.8375387938313185,
+    "rows_only": 0.6242549184442236,
+    "error_cm": 4.090214221106633,
+    "error_cm_median": 3.614799305553487,
+    "error_degrees": 4.7555271982806,
+    "log_loss": 1.1866535865374204,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9133241173848337
+   },
+   "webgazer": {
+    "macro_accuracy": 0.76459634754782,
+    "macro_accuracy_low": 0.699913309652613,
+    "macro_accuracy_high": 0.8252210089247787,
+    "accuracy": 0.7641843971631206,
+    "macro_f1": 0.7641722978994551,
+    "columns_only": 0.9434507067075536,
+    "rows_only": 0.8125630761305143,
+    "error_cm": 5.831805615397111,
+    "error_cm_median": 5.250584244744551,
+    "error_degrees": 5.132278853761994,
+    "log_loss": 0.705534194753515,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9770031288932746
+   }
+  },
+  "Ridge on eye and head measures|gc": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.2894734651997205,
+    "macro_accuracy_low": 0.25468374158981594,
+    "macro_accuracy_high": 0.32241015226287034,
+    "accuracy": 0.290495362714789,
+    "macro_f1": 0.22172621442150398,
+    "columns_only": 0.7793493422051171,
+    "rows_only": 0.3669421436774207,
+    "error_cm": 5.7106600353877335,
+    "error_cm_median": 5.4428268985540145,
+    "error_degrees": 6.58792570531803,
+    "log_loss": 1.6164754282428304,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.8274601461891528
+   },
+   "webgazer": {
+    "macro_accuracy": 0.4413539888051403,
+    "macro_accuracy_low": 0.3805006958084759,
+    "macro_accuracy_high": 0.5068429892493672,
+    "accuracy": 0.44858156028368795,
+    "macro_f1": 0.41952440361516413,
+    "columns_only": 0.9461414824997356,
+    "rows_only": 0.47177356355329225,
+    "error_cm": 8.596184387153306,
+    "error_cm_median": 8.261115659170638,
+    "error_degrees": 7.321377537232296,
+    "log_loss": 1.2552395435985728,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9065827454273556
+   }
+  },
+  "Ridge on eye and head measures|both": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.5108666369418914,
+    "macro_accuracy_low": 0.4581472092707698,
+    "macro_accuracy_high": 0.5585027152546868,
+    "accuracy": 0.511036019843267,
+    "macro_f1": 0.5187919044029284,
+    "columns_only": 0.8411700179565115,
+    "rows_only": 0.6015587802562664,
+    "error_cm": 4.14032448600511,
+    "error_cm_median": 3.683403174408305,
+    "error_degrees": 4.81246122433675,
+    "log_loss": 1.196129936499878,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9120063274457468
+   },
+   "webgazer": {
+    "macro_accuracy": 0.7697601769021886,
+    "macro_accuracy_low": 0.7025740631394194,
+    "macro_accuracy_high": 0.830492115580419,
+    "accuracy": 0.7695035460992907,
+    "macro_f1": 0.7710649274051237,
+    "columns_only": 0.9465232103203975,
+    "rows_only": 0.8028660667660401,
+    "error_cm": 5.976356443796349,
+    "error_cm_median": 5.230108227671065,
+    "error_degrees": 5.2657289482616445,
+    "log_loss": 0.7588450162376409,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9720691975904993
+   }
+  },
+  "Gradient boosting on measures|webcam": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.521972508234482,
+    "macro_accuracy_low": 0.4737801698714194,
+    "macro_accuracy_high": 0.5696697988745764,
+    "accuracy": 0.521748508160184,
+    "macro_f1": 0.5294362676513132,
+    "columns_only": 0.8299362392982094,
+    "rows_only": 0.6245870181408607,
+    "error_cm": 4.0647857247563035,
+    "error_cm_median": 3.62263760634675,
+    "error_degrees": 4.69571790975003,
+    "log_loss": 1.193790469315308,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9104308687921271
+   },
+   "webgazer": {
+    "macro_accuracy": 0.7338022028525157,
+    "macro_accuracy_low": 0.6749219252301634,
+    "macro_accuracy_high": 0.7935945494974117,
+    "accuracy": 0.7322695035460993,
+    "macro_f1": 0.7285893077059589,
+    "columns_only": 0.9330880124070354,
+    "rows_only": 0.7832704155529374,
+    "error_cm": 6.016771807423254,
+    "error_cm_median": 5.053460942589327,
+    "error_degrees": 5.277634433013175,
+    "log_loss": 0.7911311384753318,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9680102256530494
+   }
+  },
+  "Gradient boosting on measures|gc": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.342878982499754,
+    "macro_accuracy_low": 0.3035598243917743,
+    "macro_accuracy_high": 0.3796003556817904,
+    "accuracy": 0.34377022072039687,
+    "macro_f1": 0.3216854233993446,
+    "columns_only": 0.7496714160133603,
+    "rows_only": 0.4536019660825829,
+    "error_cm": 5.385296182427727,
+    "error_cm_median": 5.04031156499437,
+    "error_degrees": 6.199664366301774,
+    "log_loss": 1.546549727434319,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.8505164894281727
+   },
+   "webgazer": {
+    "macro_accuracy": 0.656945648296555,
+    "macro_accuracy_low": 0.5859549698669011,
+    "macro_accuracy_high": 0.7240690182347028,
+    "accuracy": 0.6578014184397163,
+    "macro_f1": 0.6632661526354776,
+    "columns_only": 0.9307486517923231,
+    "rows_only": 0.7099680343894231,
+    "error_cm": 6.825927036511932,
+    "error_cm_median": 5.968509058601091,
+    "error_degrees": 5.931287428931829,
+    "log_loss": 0.9150015045806958,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9556140214827573
+   }
+  },
+  "Gradient boosting on measures|both": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.5145194271423895,
+    "macro_accuracy_low": 0.4612281892074724,
+    "macro_accuracy_high": 0.5670303219274739,
+    "accuracy": 0.5144510748436264,
+    "macro_f1": 0.5228719719822401,
+    "columns_only": 0.8347118802622648,
+    "rows_only": 0.6104534072979134,
+    "error_cm": 4.057046593084751,
+    "error_cm_median": 3.6242269536706972,
+    "error_degrees": 4.6998763547874765,
+    "log_loss": 1.1963800441643044,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9107203941896738
+   },
+   "webgazer": {
+    "macro_accuracy": 0.753558271594903,
+    "macro_accuracy_low": 0.6854085893622313,
+    "macro_accuracy_high": 0.8074671535484947,
+    "accuracy": 0.75177304964539,
+    "macro_f1": 0.7475245105908147,
+    "columns_only": 0.9615307884811957,
+    "rows_only": 0.7792148930749622,
+    "error_cm": 5.939483436256534,
+    "error_cm_median": 5.157526955842673,
+    "error_degrees": 5.184861369310995,
+    "log_loss": 0.7365430922535487,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9730876803766506
+   }
+  },
+  "Small CNN on the eyes|webcam": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.6514109061943485,
+    "macro_accuracy_low": 0.6090419146403343,
+    "macro_accuracy_high": 0.6905622961083234,
+    "accuracy": 0.6512330145948666,
+    "macro_f1": 0.6551611713348247,
+    "columns_only": 0.8854385656993413,
+    "rows_only": 0.7317805479411468,
+    "error_cm": 3.016240927222704,
+    "error_cm_median": 2.614415628808082,
+    "error_degrees": 3.5077527840040337,
+    "log_loss": 0.9081625151862273,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9484271997998687
+   },
+   "webgazer": {
+    "macro_accuracy": 0.8744927455848656,
+    "macro_accuracy_low": 0.8163283674465042,
+    "macro_accuracy_high": 0.9275957703119463,
+    "accuracy": 0.874113475177305,
+    "macro_f1": 0.8723844525902918,
+    "columns_only": 0.9284092911776108,
+    "rows_only": 0.9415744365199007,
+    "error_cm": 4.586273149614906,
+    "error_cm_median": 3.7553757270433605,
+    "error_degrees": 4.070203559131956,
+    "log_loss": 0.47422457297384313,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9897362342635413
+   }
+  },
+  "Small CNN on the eyes|gc": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.5294603272722969,
+    "macro_accuracy_low": 0.4678941062400571,
+    "macro_accuracy_high": 0.5805643859888405,
+    "accuracy": 0.529980588108419,
+    "macro_f1": 0.5331424287657717,
+    "columns_only": 0.8518774386112072,
+    "rows_only": 0.6148472481782045,
+    "error_cm": 3.8103294607023575,
+    "error_cm_median": 3.4489361363787054,
+    "error_degrees": 4.4579929657891135,
+    "log_loss": 1.133175291027355,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9250211678720408
+   },
+   "webgazer": {
+    "macro_accuracy": 0.8229598711685254,
+    "macro_accuracy_low": 0.7572752325910623,
+    "macro_accuracy_high": 0.8785141097342717,
+    "accuracy": 0.8280141843971631,
+    "macro_f1": 0.8260230823284664,
+    "columns_only": 0.9326569384230377,
+    "rows_only": 0.8780788541363163,
+    "error_cm": 5.878686356947543,
+    "error_cm_median": 4.871733878553551,
+    "error_degrees": 5.122845368695091,
+    "log_loss": 0.7494702691725316,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9745827548507534
+   }
+  },
+  "Small CNN on the eyes|plain": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.6846260647564593,
+    "macro_accuracy_low": 0.6443951619043206,
+    "macro_accuracy_high": 0.7243295900480523,
+    "accuracy": 0.6844129700194119,
+    "macro_f1": 0.6869995664199001,
+    "columns_only": 0.903777849040314,
+    "rows_only": 0.7554655410894283,
+    "error_cm": 2.734809744693053,
+    "error_cm_median": 2.363473452573624,
+    "error_degrees": 3.1854500341395395,
+    "log_loss": 0.8326620861091362,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9565274734461133
+   },
+   "webgazer": {
+    "macro_accuracy": 0.8519649225709648,
+    "macro_accuracy_low": 0.7970534333836379,
+    "macro_accuracy_high": 0.9009657114476602,
+    "accuracy": 0.849290780141844,
+    "macro_f1": 0.8481835123712503,
+    "columns_only": 0.9466744210637623,
+    "rows_only": 0.9037815415841486,
+    "error_cm": 4.654379557827389,
+    "error_cm_median": 3.6384513254298163,
+    "error_degrees": 4.1155325574318296,
+    "log_loss": 0.526622168976891,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9875993178614036
+   }
+  },
+  "Small CNN on the eyes|mixed": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.6810954844288178,
+    "macro_accuracy_low": 0.6342449802694824,
+    "macro_accuracy_high": 0.7252917223344498,
+    "accuracy": 0.6809979150190524,
+    "macro_f1": 0.6838439598697241,
+    "columns_only": 0.9016656837149952,
+    "rows_only": 0.7521870758905717,
+    "error_cm": 2.7376069198567157,
+    "error_cm_median": 2.360631683211288,
+    "error_degrees": 3.190606345205687,
+    "log_loss": 0.8325798440433159,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9568267839095745
+   },
+   "webgazer": {
+    "macro_accuracy": 0.8642450906937946,
+    "macro_accuracy_low": 0.8182623816896194,
+    "macro_accuracy_high": 0.907833032593785,
+    "accuracy": 0.8634751773049646,
+    "macro_f1": 0.8626857192935586,
+    "columns_only": 0.9543688978181946,
+    "rows_only": 0.9067613389241481,
+    "error_cm": 4.616830061785537,
+    "error_cm_median": 3.736764913575175,
+    "error_degrees": 4.116056028865014,
+    "log_loss": 0.4998217642309565,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9889091231854983
+   }
+  },
+  "Wider CNN on the eyes|gc": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.5660815331949712,
+    "macro_accuracy_low": 0.506449668981571,
+    "macro_accuracy_high": 0.6200702195549962,
+    "accuracy": 0.566611546480696,
+    "macro_f1": 0.5734826928797769,
+    "columns_only": 0.8668689770464666,
+    "rows_only": 0.6467085701288915,
+    "error_cm": 3.5486074137732304,
+    "error_cm_median": 3.1419032187810343,
+    "error_degrees": 4.149121005025279,
+    "log_loss": 1.0542475930510637,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9346665364918452
+   },
+   "webgazer": {
+    "macro_accuracy": 0.8307355032217614,
+    "macro_accuracy_low": 0.7710244782043871,
+    "macro_accuracy_high": 0.8821783192670882,
+    "accuracy": 0.8333333333333334,
+    "macro_f1": 0.8319061597613772,
+    "columns_only": 0.9293539177328962,
+    "rows_only": 0.894534950334365,
+    "error_cm": 5.830961965178118,
+    "error_cm_median": 5.124769868269425,
+    "error_degrees": 5.088741627769882,
+    "log_loss": 0.7156822330279814,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9793584422565689
+   }
+  },
+  "Wider CNN on the eyes|plain": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.6971469932535994,
+    "macro_accuracy_low": 0.6667549883150402,
+    "macro_accuracy_high": 0.7289573363212084,
+    "accuracy": 0.6969228557049393,
+    "macro_f1": 0.6986136738268444,
+    "columns_only": 0.9013908667184123,
+    "rows_only": 0.770745762886016,
+    "error_cm": 2.6211074108027033,
+    "error_cm_median": 2.2636011918299435,
+    "error_degrees": 3.055150073139425,
+    "log_loss": 0.7937228752783736,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9603475461551658
+   },
+   "webgazer": {
+    "macro_accuracy": 0.8609196479664702,
+    "macro_accuracy_low": 0.8056586050990504,
+    "macro_accuracy_high": 0.9068118922298389,
+    "accuracy": 0.8617021276595744,
+    "macro_f1": 0.8590964667262695,
+    "columns_only": 0.9552835642028832,
+    "rows_only": 0.9049895770433148,
+    "error_cm": 4.622664138553918,
+    "error_cm_median": 3.6832398846005727,
+    "error_degrees": 4.075064970527445,
+    "log_loss": 0.5035857135478009,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9892425617437564
+   }
+  },
+  "Three-stream CNN (eyes and face)|webcam": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.6421916715978601,
+    "macro_accuracy_low": 0.5982794691406366,
+    "macro_accuracy_high": 0.6814792632650867,
+    "accuracy": 0.6419943921202099,
+    "macro_f1": 0.6463811648512789,
+    "columns_only": 0.8877410169896341,
+    "rows_only": 0.7202959523811373,
+    "error_cm": 2.9913356056252427,
+    "error_cm_median": 2.5851965842640423,
+    "error_degrees": 3.476095682097748,
+    "log_loss": 0.9191772888142372,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.947309211295416
+   },
+   "webgazer": {
+    "macro_accuracy": 0.8357437218089602,
+    "macro_accuracy_low": 0.7647088513034892,
+    "macro_accuracy_high": 0.8973817778697419,
+    "accuracy": 0.8351063829787234,
+    "macro_f1": 0.8338211939389065,
+    "columns_only": 0.9082961474745339,
+    "rows_only": 0.9169298797524389,
+    "error_cm": 5.063133658423812,
+    "error_cm_median": 3.898346116425583,
+    "error_degrees": 4.4963632814487635,
+    "log_loss": 0.5815198999170357,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9833586359012644
+   }
+  },
+  "Three-stream CNN (eyes and face)|gc": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.5417608526020895,
+    "macro_accuracy_low": 0.48506901795214985,
+    "macro_accuracy_high": 0.5905485450663488,
+    "accuracy": 0.542238838162341,
+    "macro_f1": 0.5488161765240308,
+    "columns_only": 0.8539700021762835,
+    "rows_only": 0.6277378216613657,
+    "error_cm": 3.7534377133094354,
+    "error_cm_median": 3.3791684347286437,
+    "error_degrees": 4.387978530307989,
+    "log_loss": 1.113492928812402,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9266635884925818
+   },
+   "webgazer": {
+    "macro_accuracy": 0.8922752456549199,
+    "macro_accuracy_low": 0.8380792971488503,
+    "macro_accuracy_high": 0.9315809068020663,
+    "accuracy": 0.8936170212765957,
+    "macro_f1": 0.8929984932432617,
+    "columns_only": 0.9398413873321348,
+    "rows_only": 0.9469235035210027,
+    "error_cm": 5.578659960914783,
+    "error_cm_median": 4.845201733260039,
+    "error_degrees": 4.896406106986131,
+    "log_loss": 0.6365510447792416,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9849976484065149
+   }
+  },
+  "Three-stream CNN (eyes and face)|plain": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.6784247032277888,
+    "macro_accuracy_low": 0.6427440171957521,
+    "macro_accuracy_high": 0.7131184632742216,
+    "accuracy": 0.6781580271766482,
+    "macro_f1": 0.6809029200004353,
+    "columns_only": 0.8995112212086003,
+    "rows_only": 0.752569986682439,
+    "error_cm": 2.757378810082892,
+    "error_cm_median": 2.3872483071614496,
+    "error_degrees": 3.2118473210786957,
+    "log_loss": 0.8381393605518538,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9556903801737633
+   },
+   "webgazer": {
+    "macro_accuracy": 0.8934939642680173,
+    "macro_accuracy_low": 0.8508734918458715,
+    "macro_accuracy_high": 0.9283310646996181,
+    "accuracy": 0.8918439716312057,
+    "macro_f1": 0.8908203632145177,
+    "columns_only": 0.9623168023686158,
+    "rows_only": 0.9315318720080624,
+    "error_cm": 4.539962423077109,
+    "error_cm_median": 3.696503871028121,
+    "error_degrees": 4.024827712768643,
+    "log_loss": 0.4716266599888939,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9911365315369862
+   }
+  },
+  "iTracker (published model)|published": {
+   "webgazer": {
+    "macro_accuracy": 0.8073109394936749,
+    "macro_accuracy_low": 0.7573822625465744,
+    "macro_accuracy_high": 0.8511269403643115,
+    "accuracy": 0.8102836879432624,
+    "macro_f1": 0.8059558882343834,
+    "columns_only": 0.9283902576574672,
+    "rows_only": 0.8720175634913597,
+    "error_cm": 5.969809687925722,
+    "error_cm_median": 5.104296083060365,
+    "error_degrees": 5.1834766479826655,
+    "log_loss": 0.7386064133612086,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9729497724736709
+   }
+  },
+  "iTracker (published model)|last": {
+   "webgazer": {
+    "macro_accuracy": 0.7300233346217136,
+    "macro_accuracy_low": 0.6576268974799602,
+    "macro_accuracy_high": 0.7961209238582315,
+    "accuracy": 0.7269503546099291,
+    "macro_f1": 0.7269124607080356,
+    "columns_only": 0.8802840929117761,
+    "rows_only": 0.8317600369342854,
+    "error_cm": 6.6586854799877315,
+    "error_cm_median": 6.065849551371365,
+    "error_degrees": 5.885722933941328,
+    "log_loss": 0.7890413276413523,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9710072572592858
+   }
+  },
+  "Blend of two|both": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.6616920784012336,
+    "macro_accuracy_low": 0.6189655637316425,
+    "macro_accuracy_high": 0.7033925487878687,
+    "accuracy": 0.6615141275433173,
+    "macro_f1": 0.6663804726733136,
+    "columns_only": 0.8926279814832262,
+    "rows_only": 0.7386069686954203,
+    "error_cm": 2.9055608865505307,
+    "error_cm_median": 2.503014621557506,
+    "error_degrees": 3.375075427461407,
+    "log_loss": 0.8690463698323891,
+    "looks": 27818,
+    "people": 11,
+    "auroc": 0.9530669454392675
+   },
+   "webgazer": {
+    "macro_accuracy": 0.9005536638982314,
+    "macro_accuracy_low": 0.8585641636367659,
+    "macro_accuracy_high": 0.9400677640474554,
+    "accuracy": 0.900709219858156,
+    "macro_f1": 0.8990340462948632,
+    "columns_only": 0.9514476049487152,
+    "rows_only": 0.9429165417460176,
+    "error_cm": 4.458950309508285,
+    "error_cm_median": 3.563113553638051,
+    "error_degrees": 3.965024496021728,
+    "log_loss": 0.42537829198887483,
+    "looks": 564,
+    "people": 33,
+    "auroc": 0.9931624525501765
+   }
+  }
+ },
+ "no_calibration": {
+  "Head and face position only|webcam": {
+   "macro_accuracy": 0.16388253238377617,
+   "macro_accuracy_low": 0.1336894452126558,
+   "macro_accuracy_high": 0.19595662123532884,
+   "accuracy": 0.16843971631205673,
+   "macro_f1": 0.1238126606497839,
+   "columns_only": 0.5021620668992987,
+   "rows_only": 0.3295477098350203,
+   "error_cm": 15.082565620932217,
+   "error_cm_median": 14.54519922723428,
+   "error_degrees": 12.629364271663501,
+   "log_loss": 2.030177043057953,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.6805922231267475
+  },
+  "Head and face position only|gc": {
+   "macro_accuracy": 0.11992945326278659,
+   "macro_accuracy_low": 0.1111111111111111,
+   "macro_accuracy_high": 0.13227513227513227,
+   "accuracy": 0.12234042553191489,
+   "macro_f1": 0.038775145055338286,
+   "columns_only": 0.3452380952380953,
+   "rows_only": 0.3333333333333333,
+   "error_cm": 20.273650751973115,
+   "error_cm_median": 20.14374351643341,
+   "error_degrees": 16.700138369925106,
+   "log_loss": 2.8175278653255704,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.5880956386080736
+  },
+  "Head and face position only|both": {
+   "macro_accuracy": 0.15599329248071425,
+   "macro_accuracy_low": 0.12802618154920611,
+   "macro_accuracy_high": 0.19168198137513603,
+   "accuracy": 0.16134751773049646,
+   "macro_f1": 0.11007770495056243,
+   "columns_only": 0.45850340136054424,
+   "rows_only": 0.3541824137062233,
+   "error_cm": 16.1266665536,
+   "error_cm_median": 16.459035021410727,
+   "error_degrees": 13.51023346126838,
+   "log_loss": 2.1272244919996277,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.6481570358327846
+  },
+  "Ridge on eye and head measures|webcam": {
+   "macro_accuracy": 0.6137605704699669,
+   "macro_accuracy_low": 0.5375866819956275,
+   "macro_accuracy_high": 0.68434249488937,
+   "accuracy": 0.6134751773049646,
+   "macro_f1": 0.6228643405237535,
+   "columns_only": 0.9453780268584117,
+   "rows_only": 0.6436608576805437,
+   "error_cm": 7.243753201085476,
+   "error_cm_median": 6.269362316355068,
+   "error_degrees": 6.152298761961063,
+   "log_loss": 1.0327160332553915,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.9408752206788178
+  },
+  "Ridge on eye and head measures|gc": {
+   "macro_accuracy": 0.2690163281561131,
+   "macro_accuracy_low": 0.2478285382678284,
+   "macro_accuracy_high": 0.2890065662954657,
+   "accuracy": 0.2712765957446808,
+   "macro_f1": 0.1417456034821745,
+   "columns_only": 0.7713341087730429,
+   "rows_only": 0.3333333333333333,
+   "error_cm": 15.42499700377733,
+   "error_cm_median": 14.537114017957261,
+   "error_degrees": 12.885755955301827,
+   "log_loss": 2.2783949096569454,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.8043805067871532
+  },
+  "Ridge on eye and head measures|both": {
+   "macro_accuracy": 0.5556517986395815,
+   "macro_accuracy_low": 0.48435782300270425,
+   "macro_accuracy_high": 0.6279374437310589,
+   "accuracy": 0.5585106382978723,
+   "macro_f1": 0.5443776633048433,
+   "columns_only": 0.9650114553593457,
+   "rows_only": 0.5715292117260726,
+   "error_cm": 7.669671380056222,
+   "error_cm_median": 6.588049550756642,
+   "error_degrees": 6.607766812530139,
+   "log_loss": 1.111700745633804,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.9357299583998332
+  },
+  "Gradient boosting on measures|webcam": {
+   "macro_accuracy": 0.5667807567906871,
+   "macro_accuracy_low": 0.47056019748893674,
+   "macro_accuracy_high": 0.6518509744827721,
+   "accuracy": 0.5638297872340425,
+   "macro_f1": 0.5631048468280686,
+   "columns_only": 0.9146036445666349,
+   "rows_only": 0.6139223535472538,
+   "error_cm": 7.691345032856337,
+   "error_cm_median": 6.6772416347074,
+   "error_degrees": 6.5834421173877695,
+   "log_loss": 1.149860604629553,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.9217492943245098
+  },
+  "Gradient boosting on measures|gc": {
+   "macro_accuracy": 0.24221994652102183,
+   "macro_accuracy_low": 0.22072965825460658,
+   "macro_accuracy_high": 0.2637048165954416,
+   "accuracy": 0.24468085106382978,
+   "macro_f1": 0.12801171470409656,
+   "columns_only": 0.7039078636636001,
+   "rows_only": 0.3333333333333333,
+   "error_cm": 15.064924463658155,
+   "error_cm_median": 15.315616607742117,
+   "error_degrees": 12.619576645105228,
+   "log_loss": 2.2426877760889172,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.8306538899847167
+  },
+  "Gradient boosting on measures|both": {
+   "macro_accuracy": 0.5719467752433971,
+   "macro_accuracy_low": 0.49254378305645696,
+   "macro_accuracy_high": 0.6562829333999866,
+   "accuracy": 0.5691489361702128,
+   "macro_f1": 0.5653009287150762,
+   "columns_only": 0.9511226252158895,
+   "rows_only": 0.5958317322376913,
+   "error_cm": 7.551867152574335,
+   "error_cm_median": 6.893285447629653,
+   "error_degrees": 6.478753665490194,
+   "log_loss": 1.101654416682729,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.930116251884365
+  },
+  "Small CNN on the eyes|webcam": {
+   "macro_accuracy": 0.7393864807407978,
+   "macro_accuracy_low": 0.6527590002748388,
+   "macro_accuracy_high": 0.8191842248164518,
+   "accuracy": 0.7375886524822695,
+   "macro_f1": 0.7371130345964594,
+   "columns_only": 0.9223890592506433,
+   "rows_only": 0.802040886704361,
+   "error_cm": 5.951695943229701,
+   "error_cm_median": 4.7760874650251,
+   "error_degrees": 5.116130435543292,
+   "log_loss": 0.8047732282890255,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.9654145688752719
+  },
+  "Small CNN on the eyes|gc": {
+   "macro_accuracy": 0.30656539796324744,
+   "macro_accuracy_low": 0.28994286224356675,
+   "macro_accuracy_high": 0.3222831142549055,
+   "accuracy": 0.30851063829787234,
+   "macro_f1": 0.16309796801770832,
+   "columns_only": 0.8993084487681083,
+   "rows_only": 0.3333333333333333,
+   "error_cm": 13.302126507219281,
+   "error_cm_median": 12.457717326160607,
+   "error_degrees": 11.088204948233551,
+   "log_loss": 2.0734062918416503,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.87978357066927
+  },
+  "Small CNN on the eyes|plain": {
+   "macro_accuracy": 0.7614400642310488,
+   "macro_accuracy_low": 0.6800368367478898,
+   "macro_accuracy_high": 0.835613580321129,
+   "accuracy": 0.7588652482269503,
+   "macro_f1": 0.7553671602833296,
+   "columns_only": 0.968537591202284,
+   "rows_only": 0.7833608510650277,
+   "error_cm": 5.27236542996332,
+   "error_cm_median": 4.178982306996943,
+   "error_degrees": 4.542426673549774,
+   "log_loss": 0.7019841849282134,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.9738378680409441
+  },
+  "Small CNN on the eyes|mixed": {
+   "macro_accuracy": 0.7478955658680021,
+   "macro_accuracy_low": 0.6612424310685985,
+   "macro_accuracy_high": 0.8234831396878501,
+   "accuracy": 0.74822695035461,
+   "macro_f1": 0.7422945844196533,
+   "columns_only": 0.9716365302597723,
+   "rows_only": 0.7668530271616198,
+   "error_cm": 5.369412780272062,
+   "error_cm_median": 4.427435392047551,
+   "error_degrees": 4.631016142976587,
+   "log_loss": 0.7097813581899657,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.9736667825508456
+  },
+  "Wider CNN on the eyes|gc": {
+   "macro_accuracy": 0.27609944814245885,
+   "macro_accuracy_low": 0.2531908042114695,
+   "macro_accuracy_high": 0.29633460541474654,
+   "accuracy": 0.2783687943262411,
+   "macro_f1": 0.1588080625117662,
+   "columns_only": 0.8140023263191286,
+   "rows_only": 0.33667170571932475,
+   "error_cm": 12.757655971267804,
+   "error_cm_median": 11.845557698513527,
+   "error_degrees": 10.610877190978313,
+   "log_loss": 1.9710794318777967,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.8734111695610234
+  },
+  "Wider CNN on the eyes|plain": {
+   "macro_accuracy": 0.7625274365094418,
+   "macro_accuracy_low": 0.6872560206192112,
+   "macro_accuracy_high": 0.830896098220527,
+   "accuracy": 0.7606382978723404,
+   "macro_f1": 0.7538640633244592,
+   "columns_only": 0.968537591202284,
+   "rows_only": 0.7855379892490827,
+   "error_cm": 5.187119664261698,
+   "error_cm_median": 4.344649601938592,
+   "error_degrees": 4.4420540971935125,
+   "log_loss": 0.6891637224493581,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.9747468523414581
+  },
+  "Three-stream CNN (eyes and face)|webcam": {
+   "macro_accuracy": 0.6722689494099581,
+   "macro_accuracy_low": 0.581557124446814,
+   "macro_accuracy_high": 0.757573096991594,
+   "accuracy": 0.6719858156028369,
+   "macro_f1": 0.669115588325198,
+   "columns_only": 0.8666257798456171,
+   "rows_only": 0.7469244888106288,
+   "error_cm": 6.815578317793085,
+   "error_cm_median": 5.9016727152123245,
+   "error_degrees": 5.91254112562124,
+   "log_loss": 0.922595529726791,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.954107790624673
+  },
+  "Three-stream CNN (eyes and face)|gc": {
+   "macro_accuracy": 0.2976048244865449,
+   "macro_accuracy_low": 0.2774249975380316,
+   "macro_accuracy_high": 0.3161674031986532,
+   "accuracy": 0.299645390070922,
+   "macro_f1": 0.16112139567880246,
+   "columns_only": 0.8726417821014416,
+   "rows_only": 0.3333333333333333,
+   "error_cm": 13.131813372886024,
+   "error_cm_median": 12.69341690175574,
+   "error_degrees": 10.93060222165523,
+   "log_loss": 2.0440415755256103,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.8829347460170409
+  },
+  "Three-stream CNN (eyes and face)|plain": {
+   "macro_accuracy": 0.7695634479659916,
+   "macro_accuracy_low": 0.7073509282429236,
+   "macro_accuracy_high": 0.8291073282879425,
+   "accuracy": 0.7641843971631206,
+   "macro_f1": 0.755916782011667,
+   "columns_only": 0.9527894681188537,
+   "rows_only": 0.8117072817126022,
+   "error_cm": 5.265149378422277,
+   "error_cm_median": 4.32849424671376,
+   "error_degrees": 4.486761238109268,
+   "log_loss": 0.6450916138640411,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.9803613678615447
+  },
+  "iTracker (published model)|published": {
+   "macro_accuracy": 0.401246236659493,
+   "macro_accuracy_low": 0.3619543692795066,
+   "macro_accuracy_high": 0.44441283513438967,
+   "accuracy": 0.40602836879432624,
+   "macro_f1": 0.3222337328461402,
+   "columns_only": 0.8729138909449791,
+   "rows_only": 0.44575276831195954,
+   "error_cm": 11.018914739920415,
+   "error_cm_median": 10.197906256560618,
+   "error_degrees": 9.145249859552214,
+   "log_loss": 1.5905775742313173,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.8973877507072964
+  },
+  "iTracker (published model)|last": {
+   "macro_accuracy": 0.6721321836179002,
+   "macro_accuracy_low": 0.5856733966212151,
+   "macro_accuracy_high": 0.7489440453573665,
+   "accuracy": 0.6719858156028369,
+   "macro_f1": 0.6670578610560856,
+   "columns_only": 0.8650689083923725,
+   "rows_only": 0.7903120693756501,
+   "error_cm": 7.442409082802919,
+   "error_cm_median": 6.171595233779814,
+   "error_degrees": 6.376814382886306,
+   "log_loss": 1.0005547361579745,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.9438148291248396
+  },
+  "Blend of two|both": {
+   "macro_accuracy": 0.763385285978369,
+   "macro_accuracy_low": 0.679650325264222,
+   "macro_accuracy_high": 0.8374356998065633,
+   "accuracy": 0.7624113475177305,
+   "macro_f1": 0.765848645392134,
+   "columns_only": 0.972195904268443,
+   "rows_only": 0.7823157402832849,
+   "error_cm": 5.745658237015077,
+   "error_cm_median": 4.83870692866156,
+   "error_degrees": 4.924011108966877,
+   "log_loss": 0.7408174882175869,
+   "looks": 564,
+   "people": 33,
+   "auroc": 0.9740350402601139
+  }
+ },
+ "phones_tablets_choose": {
+  "Head and face position only|webcam": {},
+  "Head and face position only|gc": {
+   "Phone": {
+    "macro_accuracy": 0.1326727886251519,
+    "macro_accuracy_low": 0.12166080478822819,
+    "macro_accuracy_high": 0.14449845786396712,
+    "accuracy": 0.13500325309043593,
+    "macro_f1": 0.12653062338185092,
+    "columns_only": 0.3712698423110834,
+    "rows_only": 0.35980796809988114,
+    "error_cm": 3.597538517231931,
+    "error_cm_median": 3.148504322586014,
+    "error_degrees": 7.679281169105015,
+    "log_loss": 2.551547620462818,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.5379803180669088
+   },
+   "Tablet": {
+    "macro_accuracy": 0.1333687587847854,
+    "macro_accuracy_low": 0.119420865112681,
+    "macro_accuracy_high": 0.15697659312025725,
+    "accuracy": 0.13124470787468248,
+    "macro_f1": 0.11683501991481113,
+    "columns_only": 0.37912265071486145,
+    "rows_only": 0.3425111919482519,
+    "error_cm": 7.860892249758868,
+    "error_cm_median": 7.441385907703883,
+    "error_degrees": 13.37260889881498,
+    "log_loss": 2.4210928208942235,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.5539341205781254
+   },
+   "All": {
+    "macro_accuracy": 0.13252354970506208,
+    "macro_accuracy_low": 0.12247679779583678,
+    "macro_accuracy_high": 0.14394736766938063,
+    "accuracy": 0.13439759858097966,
+    "macro_f1": 0.1260877543336572,
+    "columns_only": 0.3724420506139528,
+    "rows_only": 0.35732013426270576,
+    "error_cm": 4.284538211339492,
+    "error_cm_median": 3.511367696215899,
+    "error_degrees": 8.596707836970682,
+    "log_loss": 2.566470635289401,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.5351172253101277
+   }
+  },
+  "Head and face position only|both": {
+   "Phone": {
+    "macro_accuracy": 0.1452282420639338,
+    "macro_accuracy_low": 0.13144615460857761,
+    "macro_accuracy_high": 0.16074334564225098,
+    "accuracy": 0.14655172413793102,
+    "macro_f1": 0.14254736887413436,
+    "columns_only": 0.379099258495913,
+    "rows_only": 0.3745370935359013,
+    "error_cm": 3.704781348330494,
+    "error_cm_median": 3.2492019607263645,
+    "error_degrees": 7.8840326691094855,
+    "log_loss": 2.562695292129573,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.5501171645585123
+   },
+   "Tablet": {
+    "macro_accuracy": 0.15849857281308893,
+    "macro_accuracy_low": 0.12164644071419092,
+    "macro_accuracy_high": 0.21690859727881417,
+    "accuracy": 0.15664690939881457,
+    "macro_f1": 0.14712798805761018,
+    "columns_only": 0.415661193839888,
+    "rows_only": 0.37731536825576856,
+    "error_cm": 7.31246207165578,
+    "error_cm_median": 6.882613023593439,
+    "error_degrees": 12.442629458670158,
+    "log_loss": 2.339488012914461,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.5835354257747303
+   },
+   "All": {
+    "macro_accuracy": 0.14708385632391344,
+    "macro_accuracy_low": 0.13425516498613838,
+    "macro_accuracy_high": 0.162476758564959,
+    "accuracy": 0.14817846909537455,
+    "macro_f1": 0.14403952885187132,
+    "columns_only": 0.38502458650380333,
+    "rows_only": 0.3745457033440796,
+    "error_cm": 4.286125451788969,
+    "error_cm_median": 3.5806845298244814,
+    "error_degrees": 8.618608028431513,
+    "log_loss": 2.5420486487661167,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.5508407904061015
+   }
+  },
+  "Ridge on eye and head measures|webcam": {},
+  "Ridge on eye and head measures|gc": {
+   "Phone": {
+    "macro_accuracy": 0.24437769208849358,
+    "macro_accuracy_low": 0.22624154804132054,
+    "macro_accuracy_high": 0.2631710486959637,
+    "accuracy": 0.24609629147690307,
+    "macro_f1": 0.2457208641963581,
+    "columns_only": 0.5477689788914278,
+    "rows_only": 0.43515414932212165,
+    "error_cm": 2.614270254494501,
+    "error_cm_median": 2.2626326686247893,
+    "error_degrees": 5.523619854378245,
+    "log_loss": 2.1445974767435154,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.6910561063391952
+   },
+   "Tablet": {
+    "macro_accuracy": 0.33243465562333974,
+    "macro_accuracy_low": 0.28709548497009657,
+    "macro_accuracy_high": 0.4238261044854967,
+    "accuracy": 0.331922099915326,
+    "macro_f1": 0.31955302880224123,
+    "columns_only": 0.6726952611259599,
+    "rows_only": 0.4778176694358107,
+    "error_cm": 5.065406760066088,
+    "error_cm_median": 4.465292035922776,
+    "error_degrees": 8.510931631670452,
+    "log_loss": 1.7861661940945948,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.793290512236304
+   },
+   "All": {
+    "macro_accuracy": 0.25822692881396375,
+    "macro_accuracy_low": 0.237337789441573,
+    "macro_accuracy_high": 0.279436404706114,
+    "accuracy": 0.25992632009823985,
+    "macro_f1": 0.25837992056035974,
+    "columns_only": 0.5676329330892115,
+    "rows_only": 0.44193654112134917,
+    "error_cm": 3.00924804315326,
+    "error_cm_median": 2.457346412296463,
+    "error_degrees": 6.004997287722779,
+    "log_loss": 2.101505179383223,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.7016419738518178
+   }
+  },
+  "Ridge on eye and head measures|both": {
+   "Phone": {
+    "macro_accuracy": 0.2430251555549738,
+    "macro_accuracy_low": 0.2247918902996105,
+    "macro_accuracy_high": 0.2619659287007579,
+    "accuracy": 0.24349381912817175,
+    "macro_f1": 0.2447270464854069,
+    "columns_only": 0.5458716806535419,
+    "rows_only": 0.43248086034584343,
+    "error_cm": 2.8011791448666297,
+    "error_cm_median": 2.3943922708832526,
+    "error_degrees": 5.9189455701398375,
+    "log_loss": 2.1954376133270435,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.6871265414700316
+   },
+   "Tablet": {
+    "macro_accuracy": 0.37505078032471784,
+    "macro_accuracy_low": 0.3418415627411446,
+    "macro_accuracy_high": 0.42752195003974797,
+    "accuracy": 0.37679932260795934,
+    "macro_f1": 0.3742196683032102,
+    "columns_only": 0.6806372237070977,
+    "rows_only": 0.5347989730477731,
+    "error_cm": 4.607369150897788,
+    "error_cm_median": 4.12433272715395,
+    "error_degrees": 7.775967838417191,
+    "log_loss": 1.6508757315609937,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.828014343304724
+   },
+   "All": {
+    "macro_accuracy": 0.2638961234771376,
+    "macro_accuracy_low": 0.23968470748810866,
+    "macro_accuracy_high": 0.2874222223731013,
+    "accuracy": 0.26497475781143404,
+    "macro_f1": 0.26603762264482056,
+    "columns_only": 0.5673787767736326,
+    "rows_only": 0.44845130845109654,
+    "error_cm": 3.0922298198731517,
+    "error_cm_median": 2.575967060679012,
+    "error_degrees": 6.218187390147418,
+    "log_loss": 2.0938403263216205,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.7085240933296932
+   }
+  },
+  "Gradient boosting on measures|webcam": {},
+  "Gradient boosting on measures|gc": {
+   "Phone": {
+    "macro_accuracy": 0.23769082498021543,
+    "macro_accuracy_low": 0.2188669704272324,
+    "macro_accuracy_high": 0.2571437870007494,
+    "accuracy": 0.24007807417046195,
+    "macro_f1": 0.23178259880170138,
+    "columns_only": 0.554127442099975,
+    "rows_only": 0.4194185820526306,
+    "error_cm": 2.4858425726017446,
+    "error_cm_median": 2.170406533516503,
+    "error_degrees": 5.259903779660082,
+    "log_loss": 2.1065839257881995,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.6992327150439335
+   },
+   "Tablet": {
+    "macro_accuracy": 0.3343315627088455,
+    "macro_accuracy_low": 0.2691329917838232,
+    "macro_accuracy_high": 0.416788778254788,
+    "accuracy": 0.3327688399661304,
+    "macro_f1": 0.32675994014004883,
+    "columns_only": 0.6903398243604428,
+    "rows_only": 0.4603887691260961,
+    "error_cm": 4.918708797815458,
+    "error_cm_median": 4.4562653443903315,
+    "error_degrees": 8.402524359617978,
+    "log_loss": 1.7353598601388736,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.8021099205910022
+   },
+   "All": {
+    "macro_accuracy": 0.25318053553972786,
+    "macro_accuracy_low": 0.2312306627380504,
+    "macro_accuracy_high": 0.2755637355514687,
+    "accuracy": 0.25501432664756446,
+    "macro_f1": 0.24734069002664041,
+    "columns_only": 0.5758819506573012,
+    "rows_only": 0.42619169215681135,
+    "error_cm": 2.877876275968834,
+    "error_cm_median": 2.3882347801362895,
+    "error_degrees": 5.766307778149681,
+    "log_loss": 2.0588062536016905,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.7104497380707303
+   }
+  },
+  "Gradient boosting on measures|both": {
+   "Phone": {
+    "macro_accuracy": 0.2362395762096462,
+    "macro_accuracy_low": 0.2168589658147555,
+    "macro_accuracy_high": 0.2571569462939569,
+    "accuracy": 0.23828887443070917,
+    "macro_f1": 0.2342963219351049,
+    "columns_only": 0.5449858070456359,
+    "rows_only": 0.42437611906760836,
+    "error_cm": 2.576358073833193,
+    "error_cm_median": 2.264950138733596,
+    "error_degrees": 5.470799508781928,
+    "log_loss": 2.1345505260190665,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.6900512766185094
+   },
+   "Tablet": {
+    "macro_accuracy": 0.32226235501111755,
+    "macro_accuracy_low": 0.2558051768615389,
+    "macro_accuracy_high": 0.40082668250369596,
+    "accuracy": 0.32514817950889074,
+    "macro_f1": 0.31819713208066713,
+    "columns_only": 0.6510669890967714,
+    "rows_only": 0.4682833655737846,
+    "error_cm": 4.962515692057975,
+    "error_cm_median": 4.498624556574164,
+    "error_degrees": 8.50492439279476,
+    "log_loss": 1.7795600457319205,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.7910159153008869
+   },
+   "All": {
+    "macro_accuracy": 0.2500271084006786,
+    "macro_accuracy_low": 0.22921665027017094,
+    "macro_accuracy_high": 0.2726184915070308,
+    "accuracy": 0.2522854413971892,
+    "macro_f1": 0.2478054831369142,
+    "columns_only": 0.5620280078857075,
+    "rows_only": 0.4311585538022468,
+    "error_cm": 2.9608651207868655,
+    "error_cm_median": 2.454641843290084,
+    "error_degrees": 5.95972043769708,
+    "log_loss": 2.0829832521313065,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.7010028407265595
+   }
+  },
+  "Small CNN on the eyes|webcam": {
+   "Phone": {
+    "macro_accuracy": 0.3261059712409057,
+    "macro_accuracy_low": 0.29080638684904103,
+    "macro_accuracy_high": 0.3595119399344634,
+    "accuracy": 0.32547169811320753,
+    "macro_f1": 0.3280760883957737,
+    "columns_only": 0.5943031845496399,
+    "rows_only": 0.5282359718187913,
+    "error_cm": 2.6564128945779055,
+    "error_cm_median": 2.19049255437075,
+    "error_degrees": 5.608857418999739,
+    "log_loss": 2.0344914250102843,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.7484290583991788
+   },
+   "Tablet": {
+    "macro_accuracy": 0.39701932909498194,
+    "macro_accuracy_low": 0.28347614219447903,
+    "macro_accuracy_high": 0.5233400175248415,
+    "accuracy": 0.4005080440304826,
+    "macro_f1": 0.40162048432478764,
+    "columns_only": 0.6588583428789614,
+    "rows_only": 0.5778813819243148,
+    "error_cm": 5.426050713152526,
+    "error_cm_median": 4.5174691881544575,
+    "error_degrees": 8.968699431338644,
+    "log_loss": 1.782856586614169,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.8091241256492983
+   },
+   "All": {
+    "macro_accuracy": 0.337858691575366,
+    "macro_accuracy_low": 0.3038806477359904,
+    "macro_accuracy_high": 0.37438867948912297,
+    "accuracy": 0.33756310547141494,
+    "macro_f1": 0.3399549580768861,
+    "columns_only": 0.6048266979138797,
+    "rows_only": 0.5362379860218677,
+    "error_cm": 3.1027141994948964,
+    "error_cm_median": 2.4144598445312866,
+    "error_degrees": 6.1502646255179885,
+    "log_loss": 2.0128496882771363,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.7538755877130227
+   }
+  },
+  "Small CNN on the eyes|gc": {
+   "Phone": {
+    "macro_accuracy": 0.3871397373659944,
+    "macro_accuracy_low": 0.34937442011011854,
+    "macro_accuracy_high": 0.4248409395599855,
+    "accuracy": 0.3885816525699414,
+    "macro_f1": 0.39160582136256133,
+    "columns_only": 0.6725821984943968,
+    "rows_only": 0.5514383113639316,
+    "error_cm": 1.775242527842947,
+    "error_cm_median": 1.4751011331089732,
+    "error_degrees": 3.7688257211831218,
+    "log_loss": 1.710552784193057,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.821997654907821
+   },
+   "Tablet": {
+    "macro_accuracy": 0.538294835620531,
+    "macro_accuracy_low": 0.3909724987101895,
+    "macro_accuracy_high": 0.725015190024219,
+    "accuracy": 0.5325994919559696,
+    "macro_f1": 0.5397106519546653,
+    "columns_only": 0.7682830596919944,
+    "rows_only": 0.6435401530285277,
+    "error_cm": 3.4096175692785344,
+    "error_cm_median": 2.656308298812412,
+    "error_degrees": 5.644123507244755,
+    "log_loss": 1.3543010395535526,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.8978683666493055
+   },
+   "All": {
+    "macro_accuracy": 0.41144438408731143,
+    "macro_accuracy_low": 0.3696724315119071,
+    "macro_accuracy_high": 0.45406774298151864,
+    "accuracy": 0.41178878428162097,
+    "macro_f1": 0.41592085612937874,
+    "columns_only": 0.6880965818142558,
+    "rows_only": 0.5664132880037854,
+    "error_cm": 2.0386068236452974,
+    "error_cm_median": 1.5898818210292696,
+    "error_degrees": 4.071012470444793,
+    "log_loss": 1.66170457879291,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.8316667569819457
+   }
+  },
+  "Small CNN on the eyes|plain": {
+   "Phone": {
+    "macro_accuracy": 0.33863938222919165,
+    "macro_accuracy_low": 0.30781675040794565,
+    "macro_accuracy_high": 0.3684796524798534,
+    "accuracy": 0.33913467794404684,
+    "macro_f1": 0.33960401205092317,
+    "columns_only": 0.62893653946879,
+    "rows_only": 0.537135595982643,
+    "error_cm": 2.3278303250915746,
+    "error_cm_median": 1.979392184317796,
+    "error_degrees": 5.007510261637883,
+    "log_loss": 1.8515835339284583,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.7891977761468358
+   },
+   "Tablet": {
+    "macro_accuracy": 0.4944149378779861,
+    "macro_accuracy_low": 0.43936571361076066,
+    "macro_accuracy_high": 0.5897257964013406,
+    "accuracy": 0.49195596951735815,
+    "macro_f1": 0.49524438685456573,
+    "columns_only": 0.7787959781086928,
+    "rows_only": 0.6272133668010512,
+    "error_cm": 3.7880960299467485,
+    "error_cm_median": 3.366032501051216,
+    "error_degrees": 6.442748989790003,
+    "log_loss": 1.3176622784733172,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.8948473101574742
+   },
+   "All": {
+    "macro_accuracy": 0.3638660060806442,
+    "macro_accuracy_low": 0.33195356527617603,
+    "macro_accuracy_high": 0.3996821814484628,
+    "accuracy": 0.36376040387501707,
+    "macro_f1": 0.3654525077394899,
+    "columns_only": 0.6532087563726497,
+    "rows_only": 0.5516523880742511,
+    "error_cm": 2.5631385250416305,
+    "error_cm_median": 2.1502018968347003,
+    "error_degrees": 5.238785597692959,
+    "log_loss": 1.7629932990942323,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.8070406754897465
+   }
+  },
+  "Small CNN on the eyes|mixed": {
+   "Phone": {
+    "macro_accuracy": 0.36031774464862504,
+    "macro_accuracy_low": 0.32584932719519827,
+    "macro_accuracy_high": 0.3939349617197147,
+    "accuracy": 0.3615810019518543,
+    "macro_f1": 0.36300892003748503,
+    "columns_only": 0.6518538109778174,
+    "rows_only": 0.5307233305505935,
+    "error_cm": 1.9086759598274,
+    "error_cm_median": 1.628494598393897,
+    "error_degrees": 4.068044279877929,
+    "log_loss": 1.769950641134579,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.8055126211094888
+   },
+   "Tablet": {
+    "macro_accuracy": 0.49257211153439173,
+    "macro_accuracy_low": 0.3437662192480342,
+    "macro_accuracy_high": 0.7005436044706156,
+    "accuracy": 0.49026248941574935,
+    "macro_f1": 0.4969582164920692,
+    "columns_only": 0.773077086250053,
+    "rows_only": 0.6018753140891759,
+    "error_cm": 3.8630477378569266,
+    "error_cm_median": 3.1266585723844718,
+    "error_degrees": 6.396806581882231,
+    "log_loss": 1.5002932698146618,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.8715567424340761
+   },
+   "All": {
+    "macro_accuracy": 0.3818138965103311,
+    "macro_accuracy_low": 0.3435924370265175,
+    "macro_accuracy_high": 0.4243192667429024,
+    "accuracy": 0.3823168235775686,
+    "macro_f1": 0.3848686181774427,
+    "columns_only": 0.6715046534298524,
+    "rows_only": 0.542118851185704,
+    "error_cm": 2.2236047454533887,
+    "error_cm_median": 1.7447627442798623,
+    "error_degrees": 4.443302606889402,
+    "log_loss": 1.7458138838906554,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.8115191735636049
+   }
+  },
+  "Wider CNN on the eyes|gc": {
+   "Phone": {
+    "macro_accuracy": 0.4019414681008194,
+    "macro_accuracy_low": 0.36343401643753487,
+    "macro_accuracy_high": 0.44186010314433016,
+    "accuracy": 0.4035458685751464,
+    "macro_f1": 0.4061208980366729,
+    "columns_only": 0.6790593177498782,
+    "rows_only": 0.5680672099491341,
+    "error_cm": 1.7268018201130995,
+    "error_cm_median": 1.417040031642768,
+    "error_degrees": 3.668491694913647,
+    "log_loss": 1.670144610566424,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.8310125430672936
+   },
+   "Tablet": {
+    "macro_accuracy": 0.5942880672676714,
+    "macro_accuracy_low": 0.43649801208342287,
+    "macro_accuracy_high": 0.7735312205330854,
+    "accuracy": 0.5901778154106689,
+    "macro_f1": 0.5981038420769369,
+    "columns_only": 0.8119893088965254,
+    "rows_only": 0.6762363285447975,
+    "error_cm": 3.131365810083052,
+    "error_cm_median": 2.2663776277697547,
+    "error_degrees": 5.164114600991734,
+    "log_loss": 1.2765994605604858,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.9106893905261249
+   },
+   "All": {
+    "macro_accuracy": 0.4330049336855945,
+    "macro_accuracy_low": 0.3910492874959839,
+    "macro_accuracy_high": 0.48081338503435694,
+    "accuracy": 0.43361986628462273,
+    "macro_f1": 0.43790263778033417,
+    "columns_only": 0.700409902837238,
+    "rows_only": 0.5856909524496426,
+    "error_cm": 1.9531342081816645,
+    "error_cm_median": 1.5062381183596316,
+    "error_degrees": 3.9094973781007427,
+    "log_loss": 1.6158950043950835,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.8414958174330904
+   }
+  },
+  "Wider CNN on the eyes|plain": {
+   "Phone": {
+    "macro_accuracy": 0.3540992107453666,
+    "macro_accuracy_low": 0.3240264629137236,
+    "macro_accuracy_high": 0.38458661950174233,
+    "accuracy": 0.35377358490566035,
+    "macro_f1": 0.3546789736277763,
+    "columns_only": 0.6555600537214987,
+    "rows_only": 0.5370155421727515,
+    "error_cm": 2.223133720796968,
+    "error_cm_median": 1.878519575367373,
+    "error_degrees": 4.746690498747636,
+    "log_loss": 1.8065780701654415,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.7981202579951073
+   },
+   "Tablet": {
+    "macro_accuracy": 0.4310195355222237,
+    "macro_accuracy_low": 0.33180026898329656,
+    "macro_accuracy_high": 0.5525697694034628,
+    "accuracy": 0.43014394580863674,
+    "macro_f1": 0.43679629207493453,
+    "columns_only": 0.753491578634763,
+    "rows_only": 0.5505054406996343,
+    "error_cm": 4.537680053761864,
+    "error_cm_median": 3.8030291982321525,
+    "error_degrees": 7.720551284835238,
+    "log_loss": 1.4864478744223866,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.8592502165496034
+   },
+   "All": {
+    "macro_accuracy": 0.3668498332089642,
+    "macro_accuracy_low": 0.3381257803279234,
+    "macro_accuracy_high": 0.3995555168429646,
+    "accuracy": 0.366079956337836,
+    "macro_f1": 0.36813554729987963,
+    "columns_only": 0.6713876890073935,
+    "rows_only": 0.5392996482347497,
+    "error_cm": 2.5961012769753746,
+    "error_cm_median": 2.0706590560256504,
+    "error_degrees": 5.225900430303026,
+    "log_loss": 1.7742351124063913,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.8042742191787872
+   }
+  },
+  "Three-stream CNN (eyes and face)|webcam": {},
+  "Three-stream CNN (eyes and face)|gc": {
+   "Phone": {
+    "macro_accuracy": 0.3803797811962154,
+    "macro_accuracy_low": 0.34217799398995535,
+    "macro_accuracy_high": 0.41776506633167554,
+    "accuracy": 0.38158750813272607,
+    "macro_f1": 0.38388148026853885,
+    "columns_only": 0.6659695377156594,
+    "rows_only": 0.5520268779434319,
+    "error_cm": 1.7794532004359926,
+    "error_cm_median": 1.4804337080331138,
+    "error_degrees": 3.770278767033906,
+    "log_loss": 1.7131423524188465,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.8220009672231373
+   },
+   "Tablet": {
+    "macro_accuracy": 0.5873441096762055,
+    "macro_accuracy_low": 0.4438041130091623,
+    "macro_accuracy_high": 0.7460341139397542,
+    "accuracy": 0.584250635055038,
+    "macro_f1": 0.5858783778886467,
+    "columns_only": 0.7946268720037334,
+    "rows_only": 0.6809823051845764,
+    "error_cm": 3.0489623502277685,
+    "error_cm_median": 2.3645037967212783,
+    "error_degrees": 5.095419223484151,
+    "log_loss": 1.231367290475039,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.9206827777586069
+   },
+   "All": {
+    "macro_accuracy": 0.41361988429698326,
+    "macro_accuracy_low": 0.3718420566020182,
+    "macro_accuracy_high": 0.4561120658483037,
+    "accuracy": 0.41424478100695866,
+    "macro_f1": 0.4171952031176212,
+    "columns_only": 0.6867653649737245,
+    "rows_only": 0.5729297715190826,
+    "error_cm": 1.9840227605266039,
+    "error_cm_median": 1.5797434405920499,
+    "error_degrees": 3.9838127933768916,
+    "log_loss": 1.628508448500041,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.8374612086490989
+   }
+  },
+  "Three-stream CNN (eyes and face)|plain": {
+   "Phone": {
+    "macro_accuracy": 0.34433997198790744,
+    "macro_accuracy_low": 0.31261205956826577,
+    "macro_accuracy_high": 0.37595972028589986,
+    "accuracy": 0.3445022771633051,
+    "macro_f1": 0.34463134560192016,
+    "columns_only": 0.6484975730945675,
+    "rows_only": 0.5336802218453717,
+    "error_cm": 2.24870613868117,
+    "error_cm_median": 1.9259506107250193,
+    "error_degrees": 4.80032544379236,
+    "log_loss": 1.8289278709733263,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.7959192580351232
+   },
+   "Tablet": {
+    "macro_accuracy": 0.4762295132345482,
+    "macro_accuracy_low": 0.38973610640012024,
+    "macro_accuracy_high": 0.5777697069014053,
+    "accuracy": 0.47671464860287893,
+    "macro_f1": 0.4789776292370517,
+    "columns_only": 0.7712443256544058,
+    "rows_only": 0.6146825671258928,
+    "error_cm": 4.0589079502444285,
+    "error_cm_median": 3.536323992898535,
+    "error_degrees": 6.988440781717959,
+    "log_loss": 1.3315714912469614,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.8880142210514792
+   },
+   "All": {
+    "macro_accuracy": 0.3661145465781463,
+    "macro_accuracy_low": 0.3337055883733504,
+    "macro_accuracy_high": 0.3991804864802092,
+    "accuracy": 0.3658070678127985,
+    "macro_f1": 0.36740306867146344,
+    "columns_only": 0.6684402274282091,
+    "rows_only": 0.5468697197321247,
+    "error_cm": 2.54040327873523,
+    "error_cm_median": 2.0838910874573284,
+    "error_degrees": 5.152919824211262,
+    "log_loss": 1.7470485284386728,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.810524573381087
+   }
+  },
+  "iTracker (published model)|published": {
+   "Phone": {
+    "macro_accuracy": 0.3563582196738002,
+    "macro_accuracy_low": 0.31127986234725824,
+    "macro_accuracy_high": 0.3981039475015864,
+    "accuracy": 0.35556278464541313,
+    "macro_f1": 0.360349211297043,
+    "columns_only": 0.629021576410889,
+    "rows_only": 0.5321705085744654,
+    "error_cm": 2.1277632922382637,
+    "error_cm_median": 1.7285456975138571,
+    "error_degrees": 4.492045005432542,
+    "log_loss": 1.8844652818845564,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.7837760813974872
+   },
+   "Tablet": {
+    "macro_accuracy": 0.6055490040971778,
+    "macro_accuracy_low": 0.5042146986667929,
+    "macro_accuracy_high": 0.7394630089213057,
+    "accuracy": 0.6011854360711262,
+    "macro_f1": 0.6059235410408131,
+    "columns_only": 0.8367167281829366,
+    "rows_only": 0.6959549265978123,
+    "error_cm": 3.0206520647239916,
+    "error_cm_median": 2.401944749548905,
+    "error_degrees": 5.192866814122658,
+    "log_loss": 1.1405039232595435,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.927258029973106
+   },
+   "All": {
+    "macro_accuracy": 0.3958435677392709,
+    "macro_accuracy_low": 0.34917488740502073,
+    "macro_accuracy_high": 0.4440501530922405,
+    "accuracy": 0.39514258425433213,
+    "macro_f1": 0.4000092613231565,
+    "columns_only": 0.6625295293283926,
+    "rows_only": 0.5582326301835973,
+    "error_cm": 2.2716439908745913,
+    "error_cm_median": 1.8286021964163173,
+    "error_degrees": 4.604975904063054,
+    "log_loss": 1.7519504358971523,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.8101325234297152
+   }
+  },
+  "iTracker (published model)|last": {},
+  "Blend of two|both": {
+   "Phone": {
+    "macro_accuracy": 0.36568956869066355,
+    "macro_accuracy_low": 0.3357985022877029,
+    "macro_accuracy_high": 0.3960864056705307,
+    "accuracy": 0.36581001951854264,
+    "macro_f1": 0.3677356594584855,
+    "columns_only": 0.6613545086143738,
+    "rows_only": 0.5433520517088034,
+    "error_cm": 2.0001358298425496,
+    "error_cm_median": 1.632086154838873,
+    "error_degrees": 4.244414983789231,
+    "log_loss": 1.8099350019581268,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.8016473344540566
+   },
+   "Tablet": {
+    "macro_accuracy": 0.5396584883165357,
+    "macro_accuracy_low": 0.48302230677915586,
+    "macro_accuracy_high": 0.637000275093498,
+    "accuracy": 0.5359864521591872,
+    "macro_f1": 0.5386910126302428,
+    "columns_only": 0.8243349879088712,
+    "rows_only": 0.6312359915404216,
+    "error_cm": 3.2717457952939326,
+    "error_cm_median": 2.6945661983930096,
+    "error_degrees": 5.495942496731115,
+    "log_loss": 1.2389646786655595,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.9133099367332606
+   },
+   "All": {
+    "macro_accuracy": 0.3935671950405075,
+    "macro_accuracy_low": 0.361040256832975,
+    "macro_accuracy_high": 0.42687757619916034,
+    "accuracy": 0.39323236457906946,
+    "macro_f1": 0.3958164252494259,
+    "columns_only": 0.6876084010405711,
+    "rows_only": 0.5577124818715723,
+    "error_cm": 2.205043916784572,
+    "error_cm_median": 1.7640721947110816,
+    "error_degrees": 4.446086970797603,
+    "log_loss": 1.7103926909336318,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.820324013246491
+   }
+  }
+ },
+ "phones_tablets_choose_no_calibration": {
+  "Head and face position only|gc": {
+   "Phone": {
+    "macro_accuracy": 0.13378044292610936,
+    "macro_accuracy_low": 0.12101845762203826,
+    "macro_accuracy_high": 0.1505599437380309,
+    "accuracy": 0.13825634352635002,
+    "macro_f1": 0.12185238053138853,
+    "columns_only": 0.37393205002324964,
+    "rows_only": 0.35432926167700324,
+    "error_cm": 3.261179084529482,
+    "error_cm_median": 2.9795396960172553,
+    "error_degrees": 6.934527673227215,
+    "log_loss": 2.4448216810114918,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.5455623830096203
+   },
+   "Tablet": {
+    "macro_accuracy": 0.12162940552490815,
+    "macro_accuracy_low": 0.10415489546984437,
+    "macro_accuracy_high": 0.15047084398145805,
+    "accuracy": 0.12616426756985605,
+    "macro_f1": 0.08552756511766718,
+    "columns_only": 0.3536146111747487,
+    "rows_only": 0.32515924280056563,
+    "error_cm": 7.109723605465036,
+    "error_cm_median": 6.613869500170615,
+    "error_degrees": 11.99170112492064,
+    "log_loss": 2.319806922491002,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.5557050599320109
+   },
+   "All": {
+    "macro_accuracy": 0.13236242809285206,
+    "macro_accuracy_low": 0.120395220156247,
+    "macro_accuracy_high": 0.14632740180478496,
+    "accuracy": 0.13630781825624233,
+    "macro_f1": 0.11857619503512432,
+    "columns_only": 0.3703199820677763,
+    "rows_only": 0.3500560602315752,
+    "error_cm": 3.8813361426854223,
+    "error_cm_median": 3.303251478236041,
+    "error_degrees": 7.749444011943265,
+    "log_loss": 2.4591508547596614,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.5425126735783492
+   }
+  },
+  "Head and face position only|both": {
+   "Phone": {
+    "macro_accuracy": 0.14217584869312638,
+    "macro_accuracy_low": 0.12988668853791235,
+    "macro_accuracy_high": 0.15669317739890065,
+    "accuracy": 0.14313597918022122,
+    "macro_f1": 0.13761042954802796,
+    "columns_only": 0.3856846409004537,
+    "rows_only": 0.35622748467205373,
+    "error_cm": 3.6244031773539596,
+    "error_cm_median": 3.2994843004081353,
+    "error_degrees": 7.667541241889324,
+    "log_loss": 2.541816275622794,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.5533857398316121
+   },
+   "Tablet": {
+    "macro_accuracy": 0.13957417343234035,
+    "macro_accuracy_low": 0.11039390283085074,
+    "macro_accuracy_high": 0.17971804958279283,
+    "accuracy": 0.13378492802709568,
+    "macro_f1": 0.11248085828550083,
+    "columns_only": 0.38526367146069324,
+    "rows_only": 0.36339939277739247,
+    "error_cm": 7.015126345314755,
+    "error_cm_median": 6.524192840557777,
+    "error_degrees": 11.824539192792823,
+    "log_loss": 2.293138133579737,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.5797074137669581
+   },
+   "All": {
+    "macro_accuracy": 0.1415382876253639,
+    "macro_accuracy_low": 0.12966738593227845,
+    "macro_accuracy_high": 0.1549694501956381,
+    "accuracy": 0.141629144494474,
+    "macro_f1": 0.1351980837958908,
+    "columns_only": 0.38497460696168756,
+    "rows_only": 0.35778373636961547,
+    "error_cm": 4.170786594104088,
+    "error_cm_median": 3.6212955058625855,
+    "error_degrees": 8.337402693658598,
+    "log_loss": 2.510057910329052,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.5545032616570986
+   }
+  },
+  "Ridge on eye and head measures|gc": {
+   "Phone": {
+    "macro_accuracy": 0.2470744578375316,
+    "macro_accuracy_low": 0.22827565411797648,
+    "macro_accuracy_high": 0.267509183856737,
+    "accuracy": 0.2496746909564086,
+    "macro_f1": 0.24896601551793957,
+    "columns_only": 0.5613098228412441,
+    "rows_only": 0.43039815451370894,
+    "error_cm": 2.542116501719189,
+    "error_cm_median": 2.274683857599685,
+    "error_degrees": 5.371094373524863,
+    "log_loss": 2.0798697854548807,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.7047590069722305
+   },
+   "Tablet": {
+    "macro_accuracy": 0.3139811557576961,
+    "macro_accuracy_low": 0.2487532876791913,
+    "macro_accuracy_high": 0.4184217133343249,
+    "accuracy": 0.3099068585944115,
+    "macro_f1": 0.3069413038285203,
+    "columns_only": 0.6668978829918121,
+    "rows_only": 0.4289494223393724,
+    "error_cm": 5.240345262564756,
+    "error_cm_median": 4.442411914500077,
+    "error_degrees": 8.683914133814524,
+    "log_loss": 1.8315900338350335,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.784475660871245
+   },
+   "All": {
+    "macro_accuracy": 0.25772680821709953,
+    "macro_accuracy_low": 0.23730227884701513,
+    "macro_accuracy_high": 0.28112970489745065,
+    "accuracy": 0.2593805430481648,
+    "macro_f1": 0.2591172165409297,
+    "columns_only": 0.5778532544444328,
+    "rows_only": 0.430590648983868,
+    "error_cm": 2.976910902941541,
+    "error_cm_median": 2.4843920844476015,
+    "error_degrees": 5.9049243826532685,
+    "log_loss": 2.06717407764469,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.7104049962091671
+   }
+  },
+  "Ridge on eye and head measures|both": {
+   "Phone": {
+    "macro_accuracy": 0.24844064553710388,
+    "macro_accuracy_low": 0.22671630201883675,
+    "macro_accuracy_high": 0.27011364566552265,
+    "accuracy": 0.24821080026024722,
+    "macro_f1": 0.25054576511916893,
+    "columns_only": 0.5557002849558623,
+    "rows_only": 0.43356676207396383,
+    "error_cm": 2.9516790887434015,
+    "error_cm_median": 2.5647577094115332,
+    "error_degrees": 6.217847119213575,
+    "log_loss": 2.1849260282302416,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.6919318005956558
+   },
+   "Tablet": {
+    "macro_accuracy": 0.3553227234369494,
+    "macro_accuracy_low": 0.2762172154237653,
+    "macro_accuracy_high": 0.43849410745211465,
+    "accuracy": 0.35139712108382726,
+    "macro_f1": 0.3491528717621724,
+    "columns_only": 0.6794302320648254,
+    "rows_only": 0.4918375564262783,
+    "error_cm": 4.873826885525371,
+    "error_cm_median": 4.213953408770233,
+    "error_degrees": 8.171019155981472,
+    "log_loss": 1.7187784746198276,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.8144961826681318
+   },
+   "All": {
+    "macro_accuracy": 0.2651419733036088,
+    "macro_accuracy_low": 0.24054611599804787,
+    "macro_accuracy_high": 0.29236326199748985,
+    "accuracy": 0.2648383135489153,
+    "macro_f1": 0.268189106619172,
+    "columns_only": 0.5749549998198805,
+    "rows_only": 0.4428181571380914,
+    "error_cm": 3.2614152803110783,
+    "error_cm_median": 2.7536028340025345,
+    "error_degrees": 6.532582577723997,
+    "log_loss": 2.0993903356148085,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.7073104113638321
+   }
+  },
+  "Gradient boosting on measures|gc": {
+   "Phone": {
+    "macro_accuracy": 0.24949544471185053,
+    "macro_accuracy_low": 0.23148004838410297,
+    "macro_accuracy_high": 0.2668116552284917,
+    "accuracy": 0.25406636304489266,
+    "macro_f1": 0.23335049846907496,
+    "columns_only": 0.5779979273815362,
+    "rows_only": 0.42470124556436356,
+    "error_cm": 2.3201373597220747,
+    "error_cm_median": 2.0508809971507027,
+    "error_degrees": 4.88859102759566,
+    "log_loss": 2.013909700344224,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.724091266698005
+   },
+   "Tablet": {
+    "macro_accuracy": 0.32947881429917614,
+    "macro_accuracy_low": 0.281098679071522,
+    "macro_accuracy_high": 0.3843843206851327,
+    "accuracy": 0.3302286198137172,
+    "macro_f1": 0.2951932368668946,
+    "columns_only": 0.6755547070552798,
+    "rows_only": 0.45722059867345416,
+    "error_cm": 4.689188601166614,
+    "error_cm_median": 4.110904235771693,
+    "error_degrees": 7.97029144609505,
+    "log_loss": 1.729280320818943,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.8201392603136273
+   },
+   "All": {
+    "macro_accuracy": 0.26326932345672827,
+    "macro_accuracy_low": 0.24476506659604827,
+    "macro_accuracy_high": 0.28399648093174135,
+    "accuracy": 0.2663392004366216,
+    "macro_f1": 0.24765972196886907,
+    "columns_only": 0.5934751854800054,
+    "rows_only": 0.4309875586327488,
+    "error_cm": 2.701887873591088,
+    "error_cm_median": 2.2431874508290046,
+    "error_degrees": 5.385178310205536,
+    "log_loss": 1.9831500167980765,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.7322265275551765
+   }
+  },
+  "Gradient boosting on measures|both": {
+   "Phone": {
+    "macro_accuracy": 0.24914369054893237,
+    "macro_accuracy_low": 0.22972265858024168,
+    "macro_accuracy_high": 0.2676405282608127,
+    "accuracy": 0.2522771633051399,
+    "macro_f1": 0.24446677969450084,
+    "columns_only": 0.5638082268990826,
+    "rows_only": 0.43109962185413914,
+    "error_cm": 2.448627840789602,
+    "error_cm_median": 2.1832882179261226,
+    "error_degrees": 5.155565032731713,
+    "log_loss": 2.0608568656727932,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.7108706944057824
+   },
+   "Tablet": {
+    "macro_accuracy": 0.32893499636437856,
+    "macro_accuracy_low": 0.2731465367694866,
+    "macro_accuracy_high": 0.38756079369295365,
+    "accuracy": 0.3268416596104996,
+    "macro_f1": 0.29102116588293386,
+    "columns_only": 0.6747019642781383,
+    "rows_only": 0.4415842433000347,
+    "error_cm": 4.680148849406633,
+    "error_cm_median": 4.142493812753134,
+    "error_degrees": 7.976840040514654,
+    "log_loss": 1.7241453057346032,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.8242632891744756
+   },
+   "All": {
+    "macro_accuracy": 0.26175057393451256,
+    "macro_accuracy_low": 0.24191999275471443,
+    "macro_accuracy_high": 0.283049751419691,
+    "accuracy": 0.2642925364988402,
+    "macro_f1": 0.25487336139784855,
+    "columns_only": 0.5812154077966812,
+    "rows_only": 0.4327065931475795,
+    "error_cm": 2.8082166402406483,
+    "error_cm_median": 2.3811595072345995,
+    "error_degrees": 5.610187189122988,
+    "log_loss": 2.009431826073856,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.7237459286044556
+   }
+  },
+  "Small CNN on the eyes|webcam": {
+   "Phone": {
+    "macro_accuracy": 0.2628792650800279,
+    "macro_accuracy_low": 0.23896010091395495,
+    "macro_accuracy_high": 0.2891909841963391,
+    "accuracy": 0.261060507482108,
+    "macro_f1": 0.24316035411578596,
+    "columns_only": 0.5518896848056857,
+    "rows_only": 0.4684098220651231,
+    "error_cm": 4.6487622027949556,
+    "error_cm_median": 4.218587365302357,
+    "error_degrees": 9.691038626984392,
+    "log_loss": 2.4114007310967875,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.7058051176451988
+   },
+   "Tablet": {
+    "macro_accuracy": 0.357975971524572,
+    "macro_accuracy_low": 0.2932332999794268,
+    "macro_accuracy_high": 0.44863875034232426,
+    "accuracy": 0.3590177815410669,
+    "macro_f1": 0.34976667012718093,
+    "columns_only": 0.6635250943956557,
+    "rows_only": 0.49539354536726554,
+    "error_cm": 7.08947248447257,
+    "error_cm_median": 5.58659126992552,
+    "error_degrees": 11.270112795347226,
+    "log_loss": 2.1827424257999315,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.7831846933745341
+   },
+   "All": {
+    "macro_accuracy": 0.27724430412879203,
+    "macro_accuracy_low": 0.2529538382206689,
+    "macro_accuracy_high": 0.3048554720856728,
+    "accuracy": 0.2768454086505662,
+    "macro_f1": 0.2604837826879977,
+    "columns_only": 0.5698705156272733,
+    "rows_only": 0.47174050762896763,
+    "error_cm": 5.042059902707804,
+    "error_cm_median": 4.425220818285461,
+    "error_degrees": 9.945491702825093,
+    "log_loss": 2.3666149493410624,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.718429070914645
+   }
+  },
+  "Small CNN on the eyes|gc": {
+   "Phone": {
+    "macro_accuracy": 0.38048195493233955,
+    "macro_accuracy_low": 0.3465572885920563,
+    "macro_accuracy_high": 0.4151720208787106,
+    "accuracy": 0.38256343526350034,
+    "macro_f1": 0.3827751019414044,
+    "columns_only": 0.6894978339604257,
+    "rows_only": 0.5346964109763996,
+    "error_cm": 1.7211836810783303,
+    "error_cm_median": 1.4898938450313026,
+    "error_degrees": 3.6523255239228853,
+    "log_loss": 1.6519309092796293,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.8327880703594078
+   },
+   "Tablet": {
+    "macro_accuracy": 0.5926900948182311,
+    "macro_accuracy_low": 0.4948908718386494,
+    "macro_accuracy_high": 0.7299407633800536,
+    "accuracy": 0.5867908552074513,
+    "macro_f1": 0.5881157942283484,
+    "columns_only": 0.7756544058376819,
+    "rows_only": 0.7204516978324361,
+    "error_cm": 3.038935802044186,
+    "error_cm_median": 2.4224824060426675,
+    "error_degrees": 5.045565732199178,
+    "log_loss": 1.24063861836132,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.9272571441675314
+   },
+   "All": {
+    "macro_accuracy": 0.41446189117566656,
+    "macro_accuracy_low": 0.374522902004381,
+    "macro_accuracy_high": 0.45431650848325483,
+    "accuracy": 0.4154727793696275,
+    "macro_f1": 0.4168217456587259,
+    "columns_only": 0.7034530038970921,
+    "rows_only": 0.5647737837175089,
+    "error_cm": 1.9335271460613668,
+    "error_cm_median": 1.5750937895366774,
+    "error_degrees": 3.8768331901767126,
+    "log_loss": 1.5784220981223012,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.8463674274851081
+   }
+  },
+  "Small CNN on the eyes|plain": {
+   "Phone": {
+    "macro_accuracy": 0.2401440531077349,
+    "macro_accuracy_low": 0.22110083123631416,
+    "macro_accuracy_high": 0.2600919906734996,
+    "accuracy": 0.23568640208197789,
+    "macro_f1": 0.17961554167887384,
+    "columns_only": 0.6159062002592676,
+    "rows_only": 0.3823785494910035,
+    "error_cm": 5.322587911122752,
+    "error_cm_median": 4.582636776150695,
+    "error_degrees": 10.751532509350211,
+    "log_loss": 2.5744887707688737,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.7450622451841453
+   },
+   "Tablet": {
+    "macro_accuracy": 0.29592100882530137,
+    "macro_accuracy_low": 0.2585852850335354,
+    "macro_accuracy_high": 0.35915066053830996,
+    "accuracy": 0.3005927180355631,
+    "macro_f1": 0.2565595931012089,
+    "columns_only": 0.7028636884306988,
+    "rows_only": 0.426882092597386,
+    "error_cm": 6.68272777990502,
+    "error_cm_median": 6.2957949307240115,
+    "error_degrees": 11.326038506140993,
+    "log_loss": 2.136902813336453,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.826293759109181
+   },
+   "All": {
+    "macro_accuracy": 0.24885929355995648,
+    "macro_accuracy_low": 0.23151475082237494,
+    "macro_accuracy_high": 0.2675121002917813,
+    "accuracy": 0.246145449583845,
+    "macro_f1": 0.19203413838066416,
+    "columns_only": 0.6299280867376432,
+    "rows_only": 0.3893551775731672,
+    "error_cm": 5.541761766359737,
+    "error_cm_median": 4.854502005560472,
+    "error_degrees": 10.84410879291003,
+    "log_loss": 2.497783947600986,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.7572219282249152
+   }
+  },
+  "Small CNN on the eyes|mixed": {
+   "Phone": {
+    "macro_accuracy": 0.3618366655994577,
+    "macro_accuracy_low": 0.334881050845417,
+    "macro_accuracy_high": 0.38811988600962294,
+    "accuracy": 0.3628822381262199,
+    "macro_f1": 0.3648071799703816,
+    "columns_only": 0.6702450372860559,
+    "rows_only": 0.5280224982003632,
+    "error_cm": 1.8562148999337749,
+    "error_cm_median": 1.615757841884422,
+    "error_degrees": 3.940931329114694,
+    "log_loss": 1.7193255499478486,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.8144919644339069
+   },
+   "Tablet": {
+    "macro_accuracy": 0.512045630159856,
+    "macro_accuracy_low": 0.40675400580848103,
+    "macro_accuracy_high": 0.677386491635101,
+    "accuracy": 0.5046570702794242,
+    "macro_f1": 0.5113176004442108,
+    "columns_only": 0.7647384497899962,
+    "rows_only": 0.6190327886596161,
+    "error_cm": 3.4091464554334507,
+    "error_cm_median": 2.805094741373172,
+    "error_degrees": 5.666417641902714,
+    "log_loss": 1.365675667596994,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.9077583490602288
+   },
+   "All": {
+    "macro_accuracy": 0.3852004596237305,
+    "macro_accuracy_low": 0.3523997528958916,
+    "macro_accuracy_high": 0.419542313154866,
+    "accuracy": 0.3857279301405376,
+    "macro_f1": 0.38794266676114275,
+    "columns_only": 0.6855502542775355,
+    "rows_only": 0.5419336109168086,
+    "error_cm": 2.1064553375166812,
+    "error_cm_median": 1.729029710919967,
+    "error_degrees": 4.21897735659493,
+    "log_loss": 1.6599416534735787,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.8262851331470425
+   }
+  },
+  "Wider CNN on the eyes|gc": {
+   "Phone": {
+    "macro_accuracy": 0.40010831525011875,
+    "macro_accuracy_low": 0.3602556340406672,
+    "macro_accuracy_high": 0.43449783200830505,
+    "accuracy": 0.40191932335718933,
+    "macro_f1": 0.40271250742373654,
+    "columns_only": 0.7054759155015016,
+    "rows_only": 0.5533332716170759,
+    "error_cm": 1.6666670610057281,
+    "error_cm_median": 1.4161277373190992,
+    "error_degrees": 3.5455872990498962,
+    "log_loss": 1.6037288368449358,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.8428355099339219
+   },
+   "Tablet": {
+    "macro_accuracy": 0.5979962365597713,
+    "macro_accuracy_low": 0.4541059596034278,
+    "macro_accuracy_high": 0.7656880204975562,
+    "accuracy": 0.5901778154106689,
+    "macro_f1": 0.5946063474539809,
+    "columns_only": 0.7802193373212846,
+    "rows_only": 0.7133976583574779,
+    "error_cm": 3.0728252010526615,
+    "error_cm_median": 2.256932314087299,
+    "error_degrees": 5.01466980932746,
+    "log_loss": 1.312095037432183,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.919676430651855
+   },
+   "All": {
+    "macro_accuracy": 0.4319340141430869,
+    "macro_accuracy_low": 0.3878151834638697,
+    "macro_accuracy_high": 0.4800214197545981,
+    "accuracy": 0.43225542365943515,
+    "macro_f1": 0.435028278071682,
+    "columns_only": 0.7180662514636306,
+    "rows_only": 0.5789399437027832,
+    "error_cm": 1.8932563314922102,
+    "error_cm_median": 1.4991342335871478,
+    "error_degrees": 3.7823162449685492,
+    "log_loss": 1.5714133893871547,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.8507077680273072
+   }
+  },
+  "Wider CNN on the eyes|plain": {
+   "Phone": {
+    "macro_accuracy": 0.252493200034005,
+    "macro_accuracy_low": 0.22827436743883345,
+    "macro_accuracy_high": 0.27876002872113403,
+    "accuracy": 0.24902407286922576,
+    "macro_f1": 0.19583217060135144,
+    "columns_only": 0.6428408029483048,
+    "rows_only": 0.39128336897340615,
+    "error_cm": 4.754343044880709,
+    "error_cm_median": 4.056547831191866,
+    "error_degrees": 9.581302138363439,
+    "log_loss": 2.4471086914464086,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.757527330759087
+   },
+   "Tablet": {
+    "macro_accuracy": 0.28251164920178407,
+    "macro_accuracy_low": 0.21075662789779437,
+    "macro_accuracy_high": 0.3662204295102895,
+    "accuracy": 0.2904318374259102,
+    "macro_f1": 0.23215314557488714,
+    "columns_only": 0.6762610835348521,
+    "rows_only": 0.4037343048719417,
+    "error_cm": 7.203767062645811,
+    "error_cm_median": 6.862028052537543,
+    "error_degrees": 11.946080710349477,
+    "log_loss": 2.345914490861176,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.8124077590602777
+   },
+   "All": {
+    "macro_accuracy": 0.2573302669423761,
+    "macro_accuracy_low": 0.23343760889624066,
+    "macro_accuracy_high": 0.2818512274072391,
+    "accuracy": 0.2556965479601583,
+    "macro_f1": 0.2017304044802255,
+    "columns_only": 0.6484703525968648,
+    "rows_only": 0.39322826766536273,
+    "error_cm": 5.149044882100054,
+    "error_cm_median": 4.3896289698650826,
+    "error_degrees": 9.962364151395981,
+    "log_loss": 2.4394564450322545,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.7587032602317939
+   }
+  },
+  "Three-stream CNN (eyes and face)|gc": {
+   "Phone": {
+    "macro_accuracy": 0.3729096413488378,
+    "macro_accuracy_low": 0.3401630717418242,
+    "macro_accuracy_high": 0.4077957606643719,
+    "accuracy": 0.3741054001301236,
+    "macro_f1": 0.3732575307471835,
+    "columns_only": 0.6866601736977538,
+    "rows_only": 0.5301057463306428,
+    "error_cm": 1.7490002877942588,
+    "error_cm_median": 1.5041268735085565,
+    "error_degrees": 3.7152135234023986,
+    "log_loss": 1.6605797185124842,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.8306454512246773
+   },
+   "Tablet": {
+    "macro_accuracy": 0.5994359154828092,
+    "macro_accuracy_low": 0.48228667088627386,
+    "macro_accuracy_high": 0.7509369930102447,
+    "accuracy": 0.5952582557154953,
+    "macro_f1": 0.5964170232278541,
+    "columns_only": 0.7793368970344915,
+    "rows_only": 0.7099936726605146,
+    "error_cm": 3.000604597819702,
+    "error_cm_median": 2.305557630592801,
+    "error_degrees": 4.971104019821184,
+    "log_loss": 1.245572408820427,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.9249450076066709
+   },
+   "All": {
+    "macro_accuracy": 0.40946411779890607,
+    "macro_accuracy_low": 0.3681570917279214,
+    "macro_accuracy_high": 0.4500656269898787,
+    "accuracy": 0.40974212034383956,
+    "macro_f1": 0.4103410412993067,
+    "columns_only": 0.7016938513251102,
+    "rows_only": 0.559263601458457,
+    "error_cm": 1.9506846499364403,
+    "error_cm_median": 1.5987052061157008,
+    "error_degrees": 3.9175885645090416,
+    "log_loss": 1.5887579520896082,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.844930578086279
+   }
+  },
+  "Three-stream CNN (eyes and face)|plain": {
+   "Phone": {
+    "macro_accuracy": 0.2302198198311857,
+    "macro_accuracy_low": 0.21006401728117338,
+    "macro_accuracy_high": 0.24989404861087744,
+    "accuracy": 0.22641509433962265,
+    "macro_f1": 0.17753979039276588,
+    "columns_only": 0.5995448136333231,
+    "rows_only": 0.39281432310766745,
+    "error_cm": 4.859003065533192,
+    "error_cm_median": 4.33702020463937,
+    "error_degrees": 9.988845753806373,
+    "log_loss": 2.5506151844012415,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.7461845662493662
+   },
+   "Tablet": {
+    "macro_accuracy": 0.3076502048756272,
+    "macro_accuracy_low": 0.27527684701153216,
+    "macro_accuracy_high": 0.3543369731638341,
+    "accuracy": 0.3124470787468247,
+    "macro_f1": 0.2661306686179507,
+    "columns_only": 0.6957384073649823,
+    "rows_only": 0.4390827267803436,
+    "error_cm": 6.421376299592389,
+    "error_cm_median": 6.152851765089246,
+    "error_degrees": 10.994518095768804,
+    "log_loss": 1.9430452026673626,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.8463659884240983
+   },
+   "All": {
+    "macro_accuracy": 0.24199065207067053,
+    "macro_accuracy_low": 0.22161360967022226,
+    "macro_accuracy_high": 0.26223024878442464,
+    "accuracy": 0.24027834629553826,
+    "macro_f1": 0.19185243105753755,
+    "columns_only": 0.6149730767574325,
+    "rows_only": 0.39981340976394364,
+    "error_cm": 5.110764941563198,
+    "error_cm_median": 4.575989324969076,
+    "error_degrees": 10.15090047284821,
+    "log_loss": 2.4345786659319675,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.7629632338851977
+   }
+  },
+  "iTracker (published model)|published": {
+   "Phone": {
+    "macro_accuracy": 0.37374822637863764,
+    "macro_accuracy_low": 0.33250887216089176,
+    "macro_accuracy_high": 0.41309208175955187,
+    "accuracy": 0.3736174365647365,
+    "macro_f1": 0.3768281412763094,
+    "columns_only": 0.6601487697667994,
+    "rows_only": 0.5442508571661686,
+    "error_cm": 1.9899140904682575,
+    "error_cm_median": 1.6648459382402292,
+    "error_degrees": 4.2188277348115815,
+    "log_loss": 1.7767878879406107,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.8074790210515432
+   },
+   "Tablet": {
+    "macro_accuracy": 0.5657655919112652,
+    "macro_accuracy_low": 0.42379235870831455,
+    "macro_accuracy_high": 0.7471626343066486,
+    "accuracy": 0.563082133784928,
+    "macro_f1": 0.5722476015717782,
+    "columns_only": 0.761229901149718,
+    "rows_only": 0.7014316867980129,
+    "error_cm": 3.178854822345756,
+    "error_cm_median": 2.615645589777303,
+    "error_degrees": 5.326992032807543,
+    "log_loss": 1.2629490965795838,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.9091376924234889
+   },
+   "All": {
+    "macro_accuracy": 0.4042581901303922,
+    "macro_accuracy_low": 0.3598673811550045,
+    "macro_accuracy_high": 0.44867129584475324,
+    "accuracy": 0.40414790558057034,
+    "macro_f1": 0.4088847063398404,
+    "columns_only": 0.6766051051620648,
+    "rows_only": 0.568615883207516,
+    "error_cm": 2.1815008013902557,
+    "error_cm_median": 1.7746626354884398,
+    "error_degrees": 4.397398076731793,
+    "log_loss": 1.6847240367317415,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.8234834446482402
+   }
+  },
+  "Blend of two|both": {
+   "Phone": {
+    "macro_accuracy": 0.27956470798061805,
+    "macro_accuracy_low": 0.2525764935767497,
+    "macro_accuracy_high": 0.30767055493073076,
+    "accuracy": 0.27569941444372154,
+    "macro_f1": 0.24839883868828996,
+    "columns_only": 0.6268410939407683,
+    "rows_only": 0.4396369222170959,
+    "error_cm": 3.11398614589538,
+    "error_cm_median": 2.761009784507406,
+    "error_degrees": 6.509635709442072,
+    "log_loss": 2.243847941554872,
+    "looks": 6148,
+    "people": 45,
+    "auroc": 0.7671995277641452
+   },
+   "Tablet": {
+    "macro_accuracy": 0.44397587874503736,
+    "macro_accuracy_low": 0.39119106723015756,
+    "macro_accuracy_high": 0.5296848953759126,
+    "accuracy": 0.43691786621507195,
+    "macro_f1": 0.42049022625768284,
+    "columns_only": 0.7767892749565144,
+    "rows_only": 0.5395337418221552,
+    "error_cm": 4.068626398453806,
+    "error_cm_median": 3.5290169314721567,
+    "error_degrees": 6.864349944876131,
+    "log_loss": 1.4776408427663321,
+    "looks": 1181,
+    "people": 5,
+    "auroc": 0.8914790025552409
+   },
+   "All": {
+    "macro_accuracy": 0.30452038500040807,
+    "macro_accuracy_low": 0.2724467325540034,
+    "macro_accuracy_high": 0.33791494832619673,
+    "accuracy": 0.30167826442898077,
+    "macro_f1": 0.2773391767022971,
+    "columns_only": 0.6507359613220318,
+    "rows_only": 0.45461417558871364,
+    "error_cm": 3.2678175196532595,
+    "error_cm_median": 2.857406643950344,
+    "error_degrees": 6.566794600429603,
+    "log_loss": 2.070811424670314,
+    "looks": 7329,
+    "people": 50,
+    "auroc": 0.7893221190840553
+   }
+  }
+ },
+ "locked_test": {
+  "Head and face position only|webcam": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.218362797726664,
+    "macro_accuracy_low": 0.11378351571658912,
+    "macro_accuracy_high": 0.30268529359917895,
+    "accuracy": 0.21901639344262294,
+    "macro_f1": 0.1693443585185336,
+    "columns_only": 0.5915135051625354,
+    "rows_only": 0.3591824661907363,
+    "error_cm": 7.379219317809562,
+    "error_cm_median": 6.816721591412107,
+    "error_degrees": 7.946407190649051,
+    "log_loss": 1.989326526450342,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.7046050538198128
+   },
+   "webgazer": {
+    "macro_accuracy": 0.29124579124579125,
+    "macro_accuracy_low": 0.18686868686868688,
+    "macro_accuracy_high": 0.3960501843835177,
+    "accuracy": 0.29411764705882354,
+    "macro_f1": 0.2869742492391283,
+    "columns_only": 0.609283625730994,
+    "rows_only": 0.45937998405103664,
+    "error_cm": 16.517323478491097,
+    "error_cm_median": 13.476276025010852,
+    "error_degrees": 14.289540572892648,
+    "log_loss": 2.006251389938187,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.7398253442929419
+   }
+  },
+  "Head and face position only|gc": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.16400629720639615,
+    "macro_accuracy_low": 0.1143498315252832,
+    "macro_accuracy_high": 0.2031674948172194,
+    "accuracy": 0.16469945355191257,
+    "macro_f1": 0.12409292319085302,
+    "columns_only": 0.46468882497848374,
+    "rows_only": 0.34779565178502864,
+    "error_cm": 8.319338504738026,
+    "error_cm_median": 7.97863863496355,
+    "error_degrees": 8.989731715353587,
+    "log_loss": 2.1502001968472517,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.6285344330963288
+   },
+   "webgazer": {
+    "macro_accuracy": 0.16127946127946127,
+    "macro_accuracy_low": 0.1073730359147026,
+    "macro_accuracy_high": 0.2186571598336304,
+    "accuracy": 0.16042780748663102,
+    "macro_f1": 0.14963188794579418,
+    "columns_only": 0.5540104997341839,
+    "rows_only": 0.27503654970760233,
+    "error_cm": 35.709022567307876,
+    "error_cm_median": 18.78841600611306,
+    "error_degrees": 22.477447180091673,
+    "log_loss": 3.3403592647298264,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.5976658488178788
+   }
+  },
+  "Head and face position only|both": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.21815626532028579,
+    "macro_accuracy_low": 0.11474357636756644,
+    "macro_accuracy_high": 0.30228540498471557,
+    "accuracy": 0.21846994535519126,
+    "macro_f1": 0.1723875875876761,
+    "columns_only": 0.5948860394089924,
+    "rows_only": 0.35632426947887846,
+    "error_cm": 7.1514858846699765,
+    "error_cm_median": 6.715682745150478,
+    "error_degrees": 7.713341050897512,
+    "log_loss": 1.9680240601458867,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.7112092877232663
+   },
+   "webgazer": {
+    "macro_accuracy": 0.26666666666666666,
+    "macro_accuracy_low": 0.1728219696969697,
+    "macro_accuracy_high": 0.3659113455988456,
+    "accuracy": 0.2620320855614973,
+    "macro_f1": 0.26922848979961994,
+    "columns_only": 0.5727089978734715,
+    "rows_only": 0.47607655502392343,
+    "error_cm": 26.76933696142637,
+    "error_cm_median": 14.947368731747886,
+    "error_degrees": 19.93093460799423,
+    "log_loss": 2.623123577568684,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.6564763185099679
+   }
+  },
+  "Ridge on eye and head measures|webcam": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.4784176096429101,
+    "macro_accuracy_low": 0.33822768376335016,
+    "macro_accuracy_high": 0.5908662697336519,
+    "accuracy": 0.47770491803278686,
+    "macro_f1": 0.48396038856947765,
+    "columns_only": 0.8173070072725349,
+    "rows_only": 0.5741454149387908,
+    "error_cm": 4.372602932328098,
+    "error_cm_median": 3.8190348171325335,
+    "error_degrees": 4.683683677805081,
+    "log_loss": 1.3159066926235168,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.8973373073681858
+   },
+   "webgazer": {
+    "macro_accuracy": 0.6521885521885522,
+    "macro_accuracy_low": 0.5254641654641654,
+    "macro_accuracy_high": 0.7847126715876714,
+    "accuracy": 0.6524064171122995,
+    "macro_f1": 0.6541163581608476,
+    "columns_only": 0.9456738437001594,
+    "rows_only": 0.6876329080276449,
+    "error_cm": 6.059523625672916,
+    "error_cm_median": 5.47407413543435,
+    "error_degrees": 5.672801784779504,
+    "log_loss": 0.8828775640827782,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.9567743450464268
+   }
+  },
+  "Ridge on eye and head measures|gc": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.2758550489138256,
+    "macro_accuracy_low": 0.24254782417683643,
+    "macro_accuracy_high": 0.30091522951142413,
+    "accuracy": 0.2755191256830601,
+    "macro_f1": 0.22614556473208636,
+    "columns_only": 0.7405530636364576,
+    "rows_only": 0.3667948165336466,
+    "error_cm": 6.054058931590933,
+    "error_cm_median": 5.706363776296241,
+    "error_degrees": 6.5429442584283315,
+    "log_loss": 1.7515764804415574,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.8061282502012049
+   },
+   "webgazer": {
+    "macro_accuracy": 0.46447811447811443,
+    "macro_accuracy_low": 0.3632996632996633,
+    "macro_accuracy_high": 0.5715520590520591,
+    "accuracy": 0.48128342245989303,
+    "macro_f1": 0.4448955359653259,
+    "columns_only": 0.9434393274853802,
+    "rows_only": 0.4864932216905901,
+    "error_cm": 7.942683217887788,
+    "error_cm_median": 7.194509166102774,
+    "error_degrees": 7.163223258305103,
+    "log_loss": 1.2502487885381075,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.9220445882958068
+   }
+  },
+  "Ridge on eye and head measures|both": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.4610760385727444,
+    "macro_accuracy_low": 0.3091368683496627,
+    "macro_accuracy_high": 0.5837741847712864,
+    "accuracy": 0.45967213114754096,
+    "macro_f1": 0.46599176684963783,
+    "columns_only": 0.8125863454599669,
+    "rows_only": 0.5563171998540223,
+    "error_cm": 4.504697167497816,
+    "error_cm_median": 3.96448490917986,
+    "error_degrees": 4.833001466993336,
+    "log_loss": 1.358494076911715,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.8902846123055514
+   },
+   "webgazer": {
+    "macro_accuracy": 0.728114478114478,
+    "macro_accuracy_low": 0.5999074074074074,
+    "macro_accuracy_high": 0.8460487225193107,
+    "accuracy": 0.732620320855615,
+    "macro_f1": 0.7378862615475889,
+    "columns_only": 0.9287696039340777,
+    "rows_only": 0.7697119218500799,
+    "error_cm": 6.011626782086315,
+    "error_cm_median": 5.462284463133392,
+    "error_degrees": 5.632849280649396,
+    "log_loss": 0.8729492420449899,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.9632683231567913
+   }
+  },
+  "Gradient boosting on measures|webcam": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.46180939736564763,
+    "macro_accuracy_low": 0.3606062278706326,
+    "macro_accuracy_high": 0.5436345903534061,
+    "accuracy": 0.4614207650273224,
+    "macro_f1": 0.46375261865898043,
+    "columns_only": 0.8090439623038246,
+    "rows_only": 0.5627498794069065,
+    "error_cm": 4.443484351730074,
+    "error_cm_median": 3.9464483458383697,
+    "error_degrees": 4.772530312223242,
+    "log_loss": 1.34671734142119,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.8914937076362547
+   },
+   "webgazer": {
+    "macro_accuracy": 0.708922558922559,
+    "macro_accuracy_low": 0.5751767676767676,
+    "macro_accuracy_high": 0.8439311979443559,
+    "accuracy": 0.7112299465240641,
+    "macro_f1": 0.7071690834287733,
+    "columns_only": 0.9410968234981393,
+    "rows_only": 0.7544441121743753,
+    "error_cm": 5.942143404364672,
+    "error_cm_median": 5.0349395458586175,
+    "error_degrees": 5.564915148924479,
+    "log_loss": 0.8883903996450193,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.9575601077512688
+   }
+  },
+  "Gradient boosting on measures|gc": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.3130350272506679,
+    "macro_accuracy_low": 0.23920263640750417,
+    "macro_accuracy_high": 0.37980008087019346,
+    "accuracy": 0.3121311475409836,
+    "macro_f1": 0.2873845272493566,
+    "columns_only": 0.7128349279637538,
+    "rows_only": 0.426634646999904,
+    "error_cm": 5.826039013065361,
+    "error_cm_median": 5.431666469955036,
+    "error_degrees": 6.269741149471359,
+    "log_loss": 1.7105887309062373,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.818906073578606
+   },
+   "webgazer": {
+    "macro_accuracy": 0.6075757575757575,
+    "macro_accuracy_low": 0.48181186868686865,
+    "macro_accuracy_high": 0.7301412938912939,
+    "accuracy": 0.6096256684491979,
+    "macro_f1": 0.6232064527874178,
+    "columns_only": 0.9181868022328549,
+    "rows_only": 0.6372607655502392,
+    "error_cm": 6.700754120855202,
+    "error_cm_median": 6.642683166338863,
+    "error_degrees": 6.18212421913367,
+    "log_loss": 1.0003750892016718,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.9535398803264764
+   }
+  },
+  "Gradient boosting on measures|both": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.4529125949051285,
+    "macro_accuracy_low": 0.37046886351530806,
+    "macro_accuracy_high": 0.5202255295257818,
+    "accuracy": 0.4509289617486339,
+    "macro_f1": 0.4529744426857316,
+    "columns_only": 0.8017286647945495,
+    "rows_only": 0.5621122105560604,
+    "error_cm": 4.486607893108747,
+    "error_cm_median": 4.084055284187696,
+    "error_degrees": 4.836992020753722,
+    "log_loss": 1.3418342328862818,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.8931059118212841
+   },
+   "webgazer": {
+    "macro_accuracy": 0.6638047138047138,
+    "macro_accuracy_low": 0.5110421522921522,
+    "macro_accuracy_high": 0.8218939393939394,
+    "accuracy": 0.6631016042780749,
+    "macro_f1": 0.6688833594879197,
+    "columns_only": 0.9113835725677831,
+    "rows_only": 0.7095793460925041,
+    "error_cm": 6.132081493603595,
+    "error_cm_median": 5.191981221123843,
+    "error_degrees": 5.749033830510401,
+    "log_loss": 0.8985994172034721,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.954871202349396
+   }
+  },
+  "Small CNN on the eyes|webcam": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.5751650307581243,
+    "macro_accuracy_low": 0.4794459391549613,
+    "macro_accuracy_high": 0.6528216051125346,
+    "accuracy": 0.5742076502732241,
+    "macro_f1": 0.5791632178148279,
+    "columns_only": 0.8440401446719145,
+    "rows_only": 0.6728541336890913,
+    "error_cm": 3.6383040357972183,
+    "error_cm_median": 3.1178059263981734,
+    "error_degrees": 3.9172098580244894,
+    "log_loss": 1.1465955998662016,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.9255558848113962
+   },
+   "webgazer": {
+    "macro_accuracy": 0.758922558922559,
+    "macro_accuracy_low": 0.5956060606060606,
+    "macro_accuracy_high": 0.891117878127682,
+    "accuracy": 0.7647058823529411,
+    "macro_f1": 0.7647225828385248,
+    "columns_only": 0.8842121876661352,
+    "rows_only": 0.8490247873471558,
+    "error_cm": 5.765158394787415,
+    "error_cm_median": 4.414178597743985,
+    "error_degrees": 5.517761382932253,
+    "log_loss": 0.8831755544673381,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.956327740018287
+   }
+  },
+  "Small CNN on the eyes|gc": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.42514581713022703,
+    "macro_accuracy_low": 0.3618365159960143,
+    "macro_accuracy_high": 0.49134072233312687,
+    "accuracy": 0.4226229508196721,
+    "macro_f1": 0.4124216083812398,
+    "columns_only": 0.8157764826907908,
+    "rows_only": 0.5109783351859553,
+    "error_cm": 4.621398129421429,
+    "error_cm_median": 4.19717725105437,
+    "error_degrees": 5.029139183298944,
+    "log_loss": 1.4407533926893643,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.8837424691497979
+   },
+   "webgazer": {
+    "macro_accuracy": 0.6648148148148147,
+    "macro_accuracy_low": 0.5319896973941092,
+    "macro_accuracy_high": 0.7903851379289977,
+    "accuracy": 0.6737967914438503,
+    "macro_f1": 0.6692591597708718,
+    "columns_only": 0.8939975412014887,
+    "rows_only": 0.7206937799043063,
+    "error_cm": 6.310113770772156,
+    "error_cm_median": 5.258123857663945,
+    "error_degrees": 5.836219921974085,
+    "log_loss": 0.8961198737516023,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.9649301137192161
+   }
+  },
+  "Small CNN on the eyes|plain": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.5749852670649669,
+    "macro_accuracy_low": 0.49211453876805994,
+    "macro_accuracy_high": 0.6575742073241759,
+    "accuracy": 0.5740983606557377,
+    "macro_f1": 0.5792686524082077,
+    "columns_only": 0.858796043550263,
+    "rows_only": 0.6615156794129334,
+    "error_cm": 3.686683205608931,
+    "error_cm_median": 3.137669730786962,
+    "error_degrees": 3.969226207578298,
+    "log_loss": 1.1801940088497445,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.9245125649095284
+   },
+   "webgazer": {
+    "macro_accuracy": 0.7516835016835016,
+    "macro_accuracy_low": 0.6053653599486932,
+    "macro_accuracy_high": 0.8829977405635301,
+    "accuracy": 0.7540106951871658,
+    "macro_f1": 0.7609691929953368,
+    "columns_only": 0.8646497873471558,
+    "rows_only": 0.864176302498671,
+    "error_cm": 5.3007475144000775,
+    "error_cm_median": 3.9877147617964783,
+    "error_degrees": 5.0847864105050675,
+    "log_loss": 0.703820795814189,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.9732027989209188
+   }
+  },
+  "Small CNN on the eyes|mixed": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.6098446531252821,
+    "macro_accuracy_low": 0.5184463835081479,
+    "macro_accuracy_high": 0.6940276387186954,
+    "accuracy": 0.6086338797814208,
+    "macro_f1": 0.6127151560329461,
+    "columns_only": 0.8619817123548623,
+    "rows_only": 0.6977689479370426,
+    "error_cm": 3.43557668559673,
+    "error_cm_median": 2.903871322770329,
+    "error_degrees": 3.701725080074064,
+    "log_loss": 1.086041890628663,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.9336465457185616
+   },
+   "webgazer": {
+    "macro_accuracy": 0.7607744107744108,
+    "macro_accuracy_low": 0.6090474186307518,
+    "macro_accuracy_high": 0.8938035324000235,
+    "accuracy": 0.7647058823529411,
+    "macro_f1": 0.765371405322606,
+    "columns_only": 0.8782064061669326,
+    "rows_only": 0.8537513290802764,
+    "error_cm": 5.256912215439926,
+    "error_cm_median": 4.137331529514366,
+    "error_degrees": 5.015751759759316,
+    "log_loss": 0.6827890676564714,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.975425022848147
+   }
+  },
+  "Wider CNN on the eyes|gc": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.44906734487027095,
+    "macro_accuracy_low": 0.4040899340687516,
+    "macro_accuracy_high": 0.5051293885837108,
+    "accuracy": 0.446775956284153,
+    "macro_f1": 0.4417206973859596,
+    "columns_only": 0.8301846393759084,
+    "rows_only": 0.530038288642244,
+    "error_cm": 4.324691758074786,
+    "error_cm_median": 3.946164871103732,
+    "error_degrees": 4.69625786643237,
+    "log_loss": 1.3435257835694485,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.9001351861190565
+   },
+   "webgazer": {
+    "macro_accuracy": 0.8033670033670034,
+    "macro_accuracy_low": 0.7026767676767677,
+    "macro_accuracy_high": 0.8949628639334521,
+    "accuracy": 0.8021390374331551,
+    "macro_f1": 0.8043340474122663,
+    "columns_only": 0.8823016347687401,
+    "rows_only": 0.8886230728335992,
+    "error_cm": 5.794039649264194,
+    "error_cm_median": 4.890190519798084,
+    "error_degrees": 5.391423196543056,
+    "log_loss": 0.7692704127006786,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.9777569596536314
+   }
+  },
+  "Wider CNN on the eyes|plain": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.6005860280570839,
+    "macro_accuracy_low": 0.5177307384730331,
+    "macro_accuracy_high": 0.695571170295641,
+    "accuracy": 0.5987978142076503,
+    "macro_f1": 0.6050863875794411,
+    "columns_only": 0.8678842998301278,
+    "rows_only": 0.6872790118038722,
+    "error_cm": 3.336327997930671,
+    "error_cm_median": 2.84925402633909,
+    "error_degrees": 3.5916998272992817,
+    "log_loss": 1.0610227006484931,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.9361442775563484
+   },
+   "webgazer": {
+    "macro_accuracy": 0.8148148148148149,
+    "macro_accuracy_low": 0.6844525613275613,
+    "macro_accuracy_high": 0.9161806109339004,
+    "accuracy": 0.8128342245989305,
+    "macro_f1": 0.8135477447542391,
+    "columns_only": 0.9066487240829346,
+    "rows_only": 0.8943713450292398,
+    "error_cm": 4.88491104059293,
+    "error_cm_median": 3.8054413506892315,
+    "error_degrees": 4.659265954295771,
+    "log_loss": 0.618485657509449,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.9823880097664452
+   }
+  },
+  "Three-stream CNN (eyes and face)|webcam": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.6030142946501527,
+    "macro_accuracy_low": 0.48680188958197157,
+    "macro_accuracy_high": 0.6981120162177243,
+    "accuracy": 0.6022950819672132,
+    "macro_f1": 0.6065425897405325,
+    "columns_only": 0.8443043169934787,
+    "rows_only": 0.703825844546917,
+    "error_cm": 3.455030386353599,
+    "error_cm_median": 2.8718617494119907,
+    "error_degrees": 3.707561849670581,
+    "log_loss": 1.0783729279800744,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.9332665216241034
+   },
+   "webgazer": {
+    "macro_accuracy": 0.6675084175084175,
+    "macro_accuracy_low": 0.45436658249158246,
+    "macro_accuracy_high": 0.8559828548644338,
+    "accuracy": 0.6684491978609626,
+    "macro_f1": 0.6720518792538486,
+    "columns_only": 0.8404605263157895,
+    "rows_only": 0.7544524189261032,
+    "error_cm": 6.081599169017355,
+    "error_cm_median": 4.917255834238811,
+    "error_degrees": 5.795379106685657,
+    "log_loss": 0.9764452578101975,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.942704882161276
+   }
+  },
+  "Three-stream CNN (eyes and face)|gc": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.46190068330867007,
+    "macro_accuracy_low": 0.3927159201480412,
+    "macro_accuracy_high": 0.5333520833180214,
+    "accuracy": 0.4597814207650273,
+    "macro_f1": 0.4558431904883705,
+    "columns_only": 0.8161412449914711,
+    "rows_only": 0.5494320549627133,
+    "error_cm": 4.3833101713099465,
+    "error_cm_median": 3.9657387865418885,
+    "error_degrees": 4.751870219152291,
+    "log_loss": 1.3450174661398806,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.8979853173804793
+   },
+   "webgazer": {
+    "macro_accuracy": 0.805050505050505,
+    "macro_accuracy_low": 0.679793771043771,
+    "macro_accuracy_high": 0.911897015022015,
+    "accuracy": 0.8074866310160428,
+    "macro_f1": 0.8126050940628945,
+    "columns_only": 0.8886313795853269,
+    "rows_only": 0.8900601408825093,
+    "error_cm": 5.1986513887499015,
+    "error_cm_median": 4.525901159070904,
+    "error_degrees": 4.899155744250097,
+    "log_loss": 0.6936172716437657,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.9828365158763559
+   }
+  },
+  "Three-stream CNN (eyes and face)|plain": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.5981192117209609,
+    "macro_accuracy_low": 0.5115654483522136,
+    "macro_accuracy_high": 0.687270755067856,
+    "accuracy": 0.5973770491803279,
+    "macro_f1": 0.6027240193605077,
+    "columns_only": 0.8671740625089162,
+    "rows_only": 0.6830676989530952,
+    "error_cm": 3.431973086642265,
+    "error_cm_median": 2.8583276882427384,
+    "error_degrees": 3.6662601319076877,
+    "log_loss": 1.0944592760528113,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.9327291972598961
+   },
+   "webgazer": {
+    "macro_accuracy": 0.7574074074074074,
+    "macro_accuracy_low": 0.589011994949495,
+    "macro_accuracy_high": 0.907429193899782,
+    "accuracy": 0.7540106951871658,
+    "macro_f1": 0.7560942044637697,
+    "columns_only": 0.8906997607655502,
+    "rows_only": 0.820316653375864,
+    "error_cm": 4.960284354774368,
+    "error_cm_median": 4.15304835432,
+    "error_degrees": 4.761675624773868,
+    "log_loss": 0.6673791917029785,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.9775580579077181
+   }
+  },
+  "iTracker (published model)|published": {
+   "webgazer": {
+    "macro_accuracy": 0.6728956228956229,
+    "macro_accuracy_low": 0.5553827807994475,
+    "macro_accuracy_high": 0.7898535188486168,
+    "accuracy": 0.679144385026738,
+    "macro_f1": 0.6726904809976619,
+    "columns_only": 0.8756562333864966,
+    "rows_only": 0.7768806485911748,
+    "error_cm": 6.522894543804523,
+    "error_cm_median": 5.842665228252076,
+    "error_degrees": 6.003853480803039,
+    "log_loss": 0.9117310975276118,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.9583137992918854
+   }
+  },
+  "iTracker (published model)|last": {
+   "webgazer": {
+    "macro_accuracy": 0.5838383838383838,
+    "macro_accuracy_low": 0.4262542087542088,
+    "macro_accuracy_high": 0.7389478114478115,
+    "accuracy": 0.5935828877005348,
+    "macro_f1": 0.5809436135523092,
+    "columns_only": 0.807233519404572,
+    "rows_only": 0.6768756645401383,
+    "error_cm": 7.336142410867507,
+    "error_cm_median": 5.832010577188738,
+    "error_degrees": 6.863052625962383,
+    "log_loss": 1.207480540982298,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.9214653657640832
+   }
+  },
+  "Blend of two|both": {
+   "mpiifacegaze": {
+    "macro_accuracy": 0.6089137691426924,
+    "macro_accuracy_low": 0.48616652659204296,
+    "macro_accuracy_high": 0.7084543191854259,
+    "accuracy": 0.6079781420765027,
+    "macro_f1": 0.6143824666525338,
+    "columns_only": 0.8682373821468728,
+    "rows_only": 0.6907284974474459,
+    "error_cm": 3.3299288162523455,
+    "error_cm_median": 2.7254085206379455,
+    "error_degrees": 3.54566108634316,
+    "log_loss": 1.0604000847617332,
+    "looks": 9150,
+    "people": 4,
+    "auroc": 0.9357481378334938
+   },
+   "webgazer": {
+    "macro_accuracy": 0.8006734006734006,
+    "macro_accuracy_low": 0.64635101010101,
+    "macro_accuracy_high": 0.9242424242424243,
+    "accuracy": 0.7967914438502673,
+    "macro_f1": 0.7995045769770771,
+    "columns_only": 0.9342935938330675,
+    "rows_only": 0.8406765018607123,
+    "error_cm": 4.877040832365733,
+    "error_cm_median": 3.896949657133424,
+    "error_degrees": 4.648886950280547,
+    "log_loss": 0.6008464645721672,
+    "looks": 187,
+    "people": 11,
+    "auroc": 0.9830308929624043
+   }
+  }
+ },
+ "phones_tablets_locked": {
+  "Head and face position only|webcam": {},
+  "Head and face position only|gc": {
+   "Phone": {
+    "macro_accuracy": 0.13230412296276428,
+    "macro_accuracy_low": 0.12509390225129421,
+    "macro_accuracy_high": 0.14002562171098992,
+    "accuracy": 0.13381892607753432,
+    "macro_f1": 0.12672751827931716,
+    "columns_only": 0.36557980534053175,
+    "rows_only": 0.3559814087561762,
+    "error_cm": 3.647743213148697,
+    "error_cm_median": 3.2033721870508662,
+    "error_degrees": 7.856012541953113,
+    "log_loss": 2.565802125467136,
+    "looks": 16612,
+    "people": 121,
+    "auroc": 0.5348492868444169
+   },
+   "Tablet": {
+    "macro_accuracy": 0.15018666903101596,
+    "macro_accuracy_low": 0.13387056835587757,
+    "macro_accuracy_high": 0.16846832513448168,
+    "accuracy": 0.14528227398341886,
+    "macro_f1": 0.13924604840766266,
+    "columns_only": 0.3825233445800116,
+    "rows_only": 0.38333805652847147,
+    "error_cm": 7.391732523741196,
+    "error_cm_median": 6.887918038663676,
+    "error_degrees": 13.557879070911426,
+    "log_loss": 2.3607777192304797,
+    "looks": 5066,
+    "people": 29,
+    "auroc": 0.5663498701779025
+   },
+   "All": {
+    "macro_accuracy": 0.13635351613807264,
+    "macro_accuracy_low": 0.1299302024974922,
+    "macro_accuracy_high": 0.1437569075371676,
+    "accuracy": 0.1364978319033121,
+    "macro_f1": 0.1301689412233456,
+    "columns_only": 0.36898038379108256,
+    "rows_only": 0.3627921287879205,
+    "error_cm": 4.522687850452028,
+    "error_cm_median": 3.7072876476531564,
+    "error_degrees": 9.188499664183153,
+    "log_loss": 2.580969394084139,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.5378517256922609
+   },
+   "All, no calibration": {
+    "macro_accuracy": 0.1327387950535056,
+    "macro_accuracy_low": 0.12638443161735918,
+    "macro_accuracy_high": 0.1404854349066883,
+    "accuracy": 0.1323461573945936,
+    "macro_f1": 0.12134932327232903,
+    "columns_only": 0.3719540525600218,
+    "rows_only": 0.35193300008993694,
+    "error_cm": 4.317504281227937,
+    "error_cm_median": 3.6047512956133665,
+    "error_degrees": 8.68773171191121,
+    "log_loss": 2.4958127077078958,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.5388644933893463
+   }
+  },
+  "Head and face position only|both": {
+   "Phone": {
+    "macro_accuracy": 0.13311079172980925,
+    "macro_accuracy_low": 0.12513700941580128,
+    "macro_accuracy_high": 0.14097125539009064,
+    "accuracy": 0.13418011076330363,
+    "macro_f1": 0.13027346364015532,
+    "columns_only": 0.36932830635409636,
+    "rows_only": 0.36707573186126935,
+    "error_cm": 3.8715010893772983,
+    "error_cm_median": 3.3825444159146336,
+    "error_degrees": 8.2827339406443,
+    "log_loss": 2.6393605191688128,
+    "looks": 16612,
+    "people": 121,
+    "auroc": 0.5435835405158598
+   },
+   "Tablet": {
+    "macro_accuracy": 0.15625409852501249,
+    "macro_accuracy_low": 0.13762010549055897,
+    "macro_accuracy_high": 0.17588907630504377,
+    "accuracy": 0.15080931701539677,
+    "macro_f1": 0.14552137610853044,
+    "columns_only": 0.3951553963118462,
+    "rows_only": 0.3874262126583478,
+    "error_cm": 7.1296942488084145,
+    "error_cm_median": 6.685416276574514,
+    "error_degrees": 13.111409542310367,
+    "log_loss": 2.3224449078084692,
+    "looks": 5066,
+    "people": 29,
+    "auroc": 0.5857255668371649
+   },
+   "All": {
+    "macro_accuracy": 0.1381016442348073,
+    "macro_accuracy_low": 0.1304847991859538,
+    "macro_accuracy_high": 0.14644678433266406,
+    "accuracy": 0.13806624227327244,
+    "macro_f1": 0.13406996696360998,
+    "columns_only": 0.3748144449117062,
+    "rows_only": 0.3715881806727521,
+    "error_cm": 4.632918496226548,
+    "error_cm_median": 3.881797661232815,
+    "error_degrees": 9.411162328781597,
+    "log_loss": 2.596847162930676,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.5490745618658293
+   },
+   "All, no calibration": {
+    "macro_accuracy": 0.13489877427249755,
+    "macro_accuracy_low": 0.12845883130166352,
+    "macro_accuracy_high": 0.1421399991142377,
+    "accuracy": 0.13349940031368207,
+    "macro_f1": 0.1278084904455447,
+    "columns_only": 0.37677940087823436,
+    "rows_only": 0.35688334453692927,
+    "error_cm": 4.650665315774543,
+    "error_cm_median": 3.9851331623823087,
+    "error_degrees": 9.36436472370222,
+    "log_loss": 2.5389628246214966,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.5462583989639084
+   }
+  },
+  "Ridge on eye and head measures|webcam": {},
+  "Ridge on eye and head measures|gc": {
+   "Phone": {
+    "macro_accuracy": 0.2541144594065384,
+    "macro_accuracy_low": 0.24033114979500397,
+    "macro_accuracy_high": 0.26927503161791233,
+    "accuracy": 0.2549361907055141,
+    "macro_f1": 0.25396347204891934,
+    "columns_only": 0.56674351863548,
+    "rows_only": 0.43410659183854666,
+    "error_cm": 2.5875163979076232,
+    "error_cm_median": 2.202187631663785,
+    "error_degrees": 5.487089843924296,
+    "log_loss": 2.1155252324046145,
+    "looks": 16612,
+    "people": 121,
+    "auroc": 0.7069332291291093
+   },
+   "Tablet": {
+    "macro_accuracy": 0.33880300563343935,
+    "macro_accuracy_low": 0.30629663912017446,
+    "macro_accuracy_high": 0.37317521694282985,
+    "accuracy": 0.3316225819186735,
+    "macro_f1": 0.3334626911043568,
+    "columns_only": 0.6383900824023114,
+    "rows_only": 0.511387835285914,
+    "error_cm": 4.898642241479844,
+    "error_cm_median": 4.261829527285986,
+    "error_degrees": 8.993969826489339,
+    "log_loss": 1.8287626405559139,
+    "looks": 5066,
+    "people": 29,
+    "auroc": 0.7902035193622767
+   },
+   "All": {
+    "macro_accuracy": 0.2734725835781814,
+    "macro_accuracy_low": 0.25958426791887046,
+    "macro_accuracy_high": 0.2885108080671581,
+    "accuracy": 0.27285727465633364,
+    "macro_f1": 0.2727307023669525,
+    "columns_only": 0.5829299945938091,
+    "rows_only": 0.45232217071516784,
+    "error_cm": 3.127610665069579,
+    "error_cm_median": 2.5214324446952396,
+    "error_degrees": 6.306623656622631,
+    "log_loss": 2.068700487816153,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.7215231403656922
+   },
+   "All, no calibration": {
+    "macro_accuracy": 0.25792983255699925,
+    "macro_accuracy_low": 0.24586813297477103,
+    "macro_accuracy_high": 0.27064171506600954,
+    "accuracy": 0.256804133222622,
+    "macro_f1": 0.2577239869755054,
+    "columns_only": 0.5770527945821359,
+    "rows_only": 0.4302454995486318,
+    "error_cm": 3.2268521051022767,
+    "error_cm_median": 2.6331776631360526,
+    "error_degrees": 6.476345614053473,
+    "log_loss": 2.0731117110986133,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.7113040759082064
+   }
+  },
+  "Ridge on eye and head measures|both": {
+   "Phone": {
+    "macro_accuracy": 0.24767181836486463,
+    "macro_accuracy_low": 0.23428130478161807,
+    "macro_accuracy_high": 0.2610257866238687,
+    "accuracy": 0.2481940765711534,
+    "macro_f1": 0.25018057818668704,
+    "columns_only": 0.5662106208391715,
+    "rows_only": 0.42429161201925775,
+    "error_cm": 2.897233234612008,
+    "error_cm_median": 2.4023890878022667,
+    "error_degrees": 6.117592873729944,
+    "log_loss": 2.2196470028504933,
+    "looks": 16612,
+    "people": 121,
+    "auroc": 0.6927385283185646
+   },
+   "Tablet": {
+    "macro_accuracy": 0.3583351860747051,
+    "macro_accuracy_low": 0.32546471988837156,
+    "macro_accuracy_high": 0.3942483296858464,
+    "accuracy": 0.3523489932885906,
+    "macro_f1": 0.3565881864009188,
+    "columns_only": 0.6443971029047358,
+    "rows_only": 0.5336901855192218,
+    "error_cm": 4.790401767133637,
+    "error_cm_median": 4.161917051054935,
+    "error_degrees": 8.896342321320667,
+    "log_loss": 1.7753803140128865,
+    "looks": 5066,
+    "people": 29,
+    "auroc": 0.8040816383009687
+   },
+   "All": {
+    "macro_accuracy": 0.27277746731239083,
+    "macro_accuracy_low": 0.2580395671812957,
+    "macro_accuracy_high": 0.2885619456796814,
+    "accuracy": 0.27253436663898883,
+    "macro_f1": 0.27498399118964023,
+    "columns_only": 0.5840215455594963,
+    "rows_only": 0.44929516966359656,
+    "error_cm": 3.3396537432269433,
+    "error_cm_median": 2.7018786983997405,
+    "error_degrees": 6.7669675716492454,
+    "log_loss": 2.122720688424849,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.7166889235253301
+   },
+   "All, no calibration": {
+    "macro_accuracy": 0.2564692661913694,
+    "macro_accuracy_low": 0.24501647645955107,
+    "macro_accuracy_high": 0.26807254706227024,
+    "accuracy": 0.25523572285266166,
+    "macro_f1": 0.25829831898674255,
+    "columns_only": 0.573259970374438,
+    "rows_only": 0.4361923748834875,
+    "error_cm": 3.4972964229156482,
+    "error_cm_median": 2.9296467969582443,
+    "error_degrees": 7.069967305516249,
+    "log_loss": 2.1038367255421275,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.7078807468362819
+   }
+  },
+  "Gradient boosting on measures|webcam": {},
+  "Gradient boosting on measures|gc": {
+   "Phone": {
+    "macro_accuracy": 0.2495383806334435,
+    "macro_accuracy_low": 0.23871680225164177,
+    "macro_accuracy_high": 0.260574691744421,
+    "accuracy": 0.2508427642667951,
+    "macro_f1": 0.24245816352660624,
+    "columns_only": 0.581004957780242,
+    "rows_only": 0.42020348082518383,
+    "error_cm": 2.4132806844604495,
+    "error_cm_median": 2.091146660818456,
+    "error_degrees": 5.120377063772253,
+    "log_loss": 2.038448970838596,
+    "looks": 16612,
+    "people": 121,
+    "auroc": 0.7204708614250512
+   },
+   "Tablet": {
+    "macro_accuracy": 0.3188352732809554,
+    "macro_accuracy_low": 0.2890924531716035,
+    "macro_accuracy_high": 0.35238581773675515,
+    "accuracy": 0.31168574812475325,
+    "macro_f1": 0.313245877346417,
+    "columns_only": 0.648002658153577,
+    "rows_only": 0.47447616441181695,
+    "error_cm": 5.001031161169114,
+    "error_cm_median": 4.419404400675807,
+    "error_degrees": 9.310838694516622,
+    "log_loss": 1.849878689476648,
+    "looks": 5066,
+    "people": 29,
+    "auroc": 0.7841492878427938
+   },
+   "All": {
+    "macro_accuracy": 0.26598828087052945,
+    "macro_accuracy_low": 0.25399812274005157,
+    "macro_accuracy_high": 0.2787109718463858,
+    "accuracy": 0.2650613525232955,
+    "macro_f1": 0.26053071677158235,
+    "columns_only": 0.596336349710095,
+    "rows_only": 0.4338055621180264,
+    "error_cm": 3.0180202321588574,
+    "error_cm_median": 2.4049690624347604,
+    "error_degrees": 6.099659221782724,
+    "log_loss": 2.0545587132775913,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.7281475147697819
+   },
+   "All, no calibration": {
+    "macro_accuracy": 0.26094083829073145,
+    "macro_accuracy_low": 0.24972502753306816,
+    "macro_accuracy_high": 0.27276285031823,
+    "accuracy": 0.25989482424577914,
+    "macro_f1": 0.24626012349384505,
+    "columns_only": 0.5886667367487822,
+    "rows_only": 0.4291071453717981,
+    "error_cm": 2.932241975395585,
+    "error_cm_median": 2.3633601945555345,
+    "error_degrees": 5.8888039519663,
+    "log_loss": 1.9904456319206716,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.7334767309992107
+   }
+  },
+  "Gradient boosting on measures|both": {
+   "Phone": {
+    "macro_accuracy": 0.24661148700448013,
+    "macro_accuracy_low": 0.23577959509628926,
+    "macro_accuracy_high": 0.2577268943881348,
+    "accuracy": 0.24753190464724295,
+    "macro_f1": 0.24429574357318026,
+    "columns_only": 0.568454218677187,
+    "rows_only": 0.423638454483414,
+    "error_cm": 2.5455594921355087,
+    "error_cm_median": 2.2089397313323778,
+    "error_degrees": 5.38797994828773,
+    "log_loss": 2.098841095800297,
+    "looks": 16612,
+    "people": 121,
+    "auroc": 0.7075245261933306
+   },
+   "Tablet": {
+    "macro_accuracy": 0.32620156566113123,
+    "macro_accuracy_low": 0.29365200367855,
+    "macro_accuracy_high": 0.3630860498120999,
+    "accuracy": 0.31898934070272406,
+    "macro_f1": 0.3220651160642943,
+    "columns_only": 0.6448694057782048,
+    "rows_only": 0.48804249386231585,
+    "error_cm": 4.9780198946489485,
+    "error_cm_median": 4.309529378537362,
+    "error_degrees": 9.232859459783421,
+    "log_loss": 1.840048539862367,
+    "looks": 5066,
+    "people": 29,
+    "auroc": 0.7826986953231991
+   },
+   "All": {
+    "macro_accuracy": 0.2651212573335984,
+    "macro_accuracy_low": 0.25181272191208987,
+    "macro_accuracy_high": 0.27986491620576964,
+    "accuracy": 0.2642310176215518,
+    "macro_f1": 0.2629585261512265,
+    "columns_only": 0.5858733704896453,
+    "rows_only": 0.43917306707985726,
+    "error_cm": 3.1140088139886823,
+    "error_cm_median": 2.5085324120948598,
+    "error_degrees": 6.286501933952329,
+    "log_loss": 2.0801303061847207,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.7197095375397077
+   },
+   "All, no calibration": {
+    "macro_accuracy": 0.25547255813601977,
+    "macro_accuracy_low": 0.2447579507744709,
+    "macro_accuracy_high": 0.26731961733435056,
+    "accuracy": 0.25482055540178983,
+    "macro_f1": 0.24951399885800818,
+    "columns_only": 0.5818368533400634,
+    "rows_only": 0.429423040151087,
+    "error_cm": 3.0541231177958754,
+    "error_cm_median": 2.4808498921740014,
+    "error_degrees": 6.143267334715937,
+    "log_loss": 2.0166167924641325,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.7254204322406044
+   }
+  },
+  "Small CNN on the eyes|webcam": {
+   "Phone": {
+    "macro_accuracy": 0.34753729453558546,
+    "macro_accuracy_low": 0.3269482350232809,
+    "macro_accuracy_high": 0.36937436065966217,
+    "accuracy": 0.3473994702624609,
+    "macro_f1": 0.34969206218407267,
+    "columns_only": 0.6261597059262752,
+    "rows_only": 0.5387136961907169,
+    "error_cm": 2.5033903367471573,
+    "error_cm_median": 2.0495197750498515,
+    "error_degrees": 5.323882853825076,
+    "log_loss": 1.9271895097171334,
+    "looks": 16612,
+    "people": 121,
+    "auroc": 0.769710794395429
+   },
+   "Tablet": {
+    "macro_accuracy": 0.46062924886539797,
+    "macro_accuracy_low": 0.41559402080947755,
+    "macro_accuracy_high": 0.5003501856253715,
+    "accuracy": 0.4632846427161469,
+    "macro_f1": 0.46226428650076873,
+    "columns_only": 0.7270285103999313,
+    "rows_only": 0.6042308980323572,
+    "error_cm": 4.8910131138917405,
+    "error_cm_median": 3.9745441026502806,
+    "error_degrees": 8.940551009884846,
+    "log_loss": 1.6092037228895393,
+    "looks": 5066,
+    "people": 29,
+    "auroc": 0.8364660994691361
+   },
+   "All": {
+    "macro_accuracy": 0.3740720212109256,
+    "macro_accuracy_low": 0.35086250918026063,
+    "macro_accuracy_high": 0.39449166892173354,
+    "accuracy": 0.3744810406864102,
+    "macro_f1": 0.37644260149292835,
+    "columns_only": 0.6495169748271564,
+    "rows_only": 0.5543801257079842,
+    "error_cm": 3.0613614129079867,
+    "error_cm_median": 2.3408022406787508,
+    "error_degrees": 6.169073410084823,
+    "log_loss": 1.8931306919612616,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.7809193636740263
+   },
+   "All, no calibration": {
+    "macro_accuracy": 0.2831507965366682,
+    "macro_accuracy_low": 0.2667639260721409,
+    "macro_accuracy_high": 0.300044727179564,
+    "accuracy": 0.286327151951287,
+    "macro_f1": 0.26320483840155134,
+    "columns_only": 0.5734410864697089,
+    "rows_only": 0.48447802562151043,
+    "error_cm": 5.218672728310218,
+    "error_cm_median": 4.621564122072036,
+    "error_degrees": 10.47815799429239,
+    "log_loss": 2.2740041538026645,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.7400179066509962
+   }
+  },
+  "Small CNN on the eyes|gc": {
+   "Phone": {
+    "macro_accuracy": 0.40297671607123037,
+    "macro_accuracy_low": 0.3858650354464878,
+    "macro_accuracy_high": 0.42063369884909607,
+    "accuracy": 0.4029015169756802,
+    "macro_f1": 0.4053007631998293,
+    "columns_only": 0.6966342969486332,
+    "rows_only": 0.5564220036487797,
+    "error_cm": 1.73244098869067,
+    "error_cm_median": 1.436062307133175,
+    "error_degrees": 3.7214727815745925,
+    "log_loss": 1.6499000896108935,
+    "looks": 16612,
+    "people": 121,
+    "auroc": 0.8362747952706758
+   },
+   "Tablet": {
+    "macro_accuracy": 0.5816005442220455,
+    "macro_accuracy_low": 0.5250658523390638,
+    "macro_accuracy_high": 0.6360862283929148,
+    "accuracy": 0.5771812080536913,
+    "macro_f1": 0.5815572695426799,
+    "columns_only": 0.7939733542630799,
+    "rows_only": 0.7122747006707818,
+    "error_cm": 3.0154165500784083,
+    "error_cm_median": 2.4158345904838936,
+    "error_degrees": 5.6533110993359035,
+    "log_loss": 1.2332660900342975,
+    "looks": 5066,
+    "people": 29,
+    "auroc": 0.9146094445156638
+   },
+   "All": {
+    "macro_accuracy": 0.44501624509789917,
+    "macro_accuracy_low": 0.42181323218917316,
+    "macro_accuracy_high": 0.46602998048495886,
+    "accuracy": 0.44362948611495523,
+    "macro_f1": 0.4483016155378178,
+    "columns_only": 0.7195313484568793,
+    "rows_only": 0.5933445843811015,
+    "error_cm": 2.032263582748714,
+    "error_cm_median": 1.5998215302245882,
+    "error_degrees": 4.1729301539234624,
+    "log_loss": 1.5579270108642884,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.8534841080824064
+   },
+   "All, no calibration": {
+    "macro_accuracy": 0.4364040412323654,
+    "macro_accuracy_low": 0.4137822829694642,
+    "macro_accuracy_high": 0.4586773647002478,
+    "accuracy": 0.43523387766399113,
+    "macro_f1": 0.44195148466058126,
+    "columns_only": 0.7192690060847836,
+    "rows_only": 0.580607347489676,
+    "error_cm": 2.05527148614943,
+    "error_cm_median": 1.6496438400644973,
+    "error_degrees": 4.165678783672265,
+    "log_loss": 1.5512811975616254,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.8540220673436497
+   }
+  },
+  "Small CNN on the eyes|plain": {
+   "Phone": {
+    "macro_accuracy": 0.36500601817371653,
+    "macro_accuracy_low": 0.3498546254495228,
+    "macro_accuracy_high": 0.3824627764149727,
+    "accuracy": 0.36575969178906814,
+    "macro_f1": 0.3660733750042914,
+    "columns_only": 0.6689163665584412,
+    "rows_only": 0.5376440641975312,
+    "error_cm": 2.2628371634206617,
+    "error_cm_median": 1.869067747708749,
+    "error_degrees": 4.8789870433893245,
+    "log_loss": 1.820840929022339,
+    "looks": 16612,
+    "people": 121,
+    "auroc": 0.7996150719588548
+   },
+   "Tablet": {
+    "macro_accuracy": 0.5132816736233496,
+    "macro_accuracy_low": 0.4743795927155273,
+    "macro_accuracy_high": 0.5503496520266403,
+    "accuracy": 0.5144097907619424,
+    "macro_f1": 0.5157486566881998,
+    "columns_only": 0.7774651368452039,
+    "rows_only": 0.6413225657738667,
+    "error_cm": 3.848622862508452,
+    "error_cm_median": 3.1963354411160254,
+    "error_degrees": 7.206096441560326,
+    "log_loss": 1.3454243531968544,
+    "looks": 5066,
+    "people": 29,
+    "auroc": 0.8894405871848681
+   },
+   "All": {
+    "macro_accuracy": 0.39994984671174294,
+    "macro_accuracy_low": 0.3808218459826517,
+    "macro_accuracy_high": 0.4181365252075721,
+    "accuracy": 0.4004982009410462,
+    "macro_f1": 0.40246589957218715,
+    "columns_only": 0.6940036668804711,
+    "rows_only": 0.5625589996824418,
+    "error_cm": 2.6334244109332894,
+    "error_cm_median": 2.1015504600042574,
+    "error_degrees": 5.4228165576957315,
+    "log_loss": 1.7325281745436887,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.820538968124225
+   },
+   "All, no calibration": {
+    "macro_accuracy": 0.24323609868192855,
+    "macro_accuracy_low": 0.230927179006373,
+    "macro_accuracy_high": 0.2551294189434906,
+    "accuracy": 0.24457975828028417,
+    "macro_f1": 0.17707991843331422,
+    "columns_only": 0.6460992673554311,
+    "rows_only": 0.37821626498922317,
+    "error_cm": 6.197681461267163,
+    "error_cm_median": 5.4020711847378635,
+    "error_degrees": 12.200803007058049,
+    "log_loss": 2.5069130130679933,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.7675591313952282
+   }
+  },
+  "Small CNN on the eyes|mixed": {
+   "Phone": {
+    "macro_accuracy": 0.38698023592251163,
+    "macro_accuracy_low": 0.36913633666774587,
+    "macro_accuracy_high": 0.40513212564161877,
+    "accuracy": 0.38688899590657355,
+    "macro_f1": 0.38780664567833295,
+    "columns_only": 0.6803049653045736,
+    "rows_only": 0.5502258536621082,
+    "error_cm": 1.841043304906702,
+    "error_cm_median": 1.5226755209076566,
+    "error_degrees": 3.9438338878854617,
+    "log_loss": 1.715312186752486,
+    "looks": 16612,
+    "people": 121,
+    "auroc": 0.8238238229911506
+   },
+   "Tablet": {
+    "macro_accuracy": 0.5365662070702255,
+    "macro_accuracy_low": 0.48866382912283124,
+    "macro_accuracy_high": 0.5846997478802732,
+    "accuracy": 0.5292143703118831,
+    "macro_f1": 0.5339596779574227,
+    "columns_only": 0.7630766387137028,
+    "rows_only": 0.68084323611065,
+    "error_cm": 3.2149745557683636,
+    "error_cm_median": 2.6722224762023643,
+    "error_degrees": 6.078730745734121,
+    "log_loss": 1.3086981136280549,
+    "looks": 5066,
+    "people": 29,
+    "auroc": 0.9040200099062267
+   },
+   "All": {
+    "macro_accuracy": 0.42172798590304644,
+    "macro_accuracy_low": 0.4005007341497318,
+    "macro_accuracy_high": 0.440899035775541,
+    "accuracy": 0.42014946028231387,
+    "macro_f1": 0.4227802567209393,
+    "columns_only": 0.6996251006556471,
+    "rows_only": 0.5807948946636045,
+    "error_cm": 2.162121620104837,
+    "error_cm_median": 1.7073041987074609,
+    "error_degrees": 4.442744649111649,
+    "log_loss": 1.6152379451190295,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.8399557977362502
+   },
+   "All, no calibration": {
+    "macro_accuracy": 0.4035981261660035,
+    "macro_accuracy_low": 0.38428298713488995,
+    "macro_accuracy_high": 0.4232537948907541,
+    "accuracy": 0.40229725989482423,
+    "macro_f1": 0.4062471613515,
+    "columns_only": 0.6966046952876402,
+    "rows_only": 0.5565948315327557,
+    "error_cm": 2.2415846751240993,
+    "error_cm_median": 1.8080980075306035,
+    "error_degrees": 4.554073244678842,
+    "log_loss": 1.6308069694466287,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.8368903614466193
+   }
+  },
+  "Wider CNN on the eyes|gc": {
+   "Phone": {
+    "macro_accuracy": 0.43132928301611306,
+    "macro_accuracy_low": 0.4099561901685996,
+    "macro_accuracy_high": 0.45248459674532315,
+    "accuracy": 0.43095352757043104,
+    "macro_f1": 0.434484747867016,
+    "columns_only": 0.7217861351027418,
+    "rows_only": 0.5793203185156445,
+    "error_cm": 1.629739733215218,
+    "error_cm_median": 1.3405684885338678,
+    "error_degrees": 3.4937288818888663,
+    "log_loss": 1.5683148479009499,
+    "looks": 16612,
+    "people": 121,
+    "auroc": 0.8523582894728219
+   },
+   "Tablet": {
+    "macro_accuracy": 0.6351636386835846,
+    "macro_accuracy_low": 0.5814544287073373,
+    "macro_accuracy_high": 0.686775212837278,
+    "accuracy": 0.6316620607974733,
+    "macro_f1": 0.6353241068143678,
+    "columns_only": 0.8214633184305322,
+    "rows_only": 0.7482578415782511,
+    "error_cm": 2.7648005759627847,
+    "error_cm_median": 2.1420550356609267,
+    "error_degrees": 5.16967721860351,
+    "log_loss": 1.1421932737170306,
+    "looks": 5066,
+    "people": 29,
+    "auroc": 0.9285376227912313
+   },
+   "All": {
+    "macro_accuracy": 0.47945580306629637,
+    "macro_accuracy_low": 0.45202365040351916,
+    "macro_accuracy_high": 0.5034312026440105,
+    "accuracy": 0.47785773595350123,
+    "macro_f1": 0.4836256222831662,
+    "columns_only": 0.7451605305881109,
+    "rows_only": 0.6193605319440032,
+    "error_cm": 1.8949956714640954,
+    "error_cm_median": 1.4782717037107331,
+    "error_degrees": 3.8853865197611976,
+    "log_loss": 1.4758895261473053,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.8701916358540369
+   },
+   "All, no calibration": {
+    "macro_accuracy": 0.4727055434156835,
+    "macro_accuracy_low": 0.44782361975779206,
+    "macro_accuracy_high": 0.4957627325418988,
+    "accuracy": 0.4715379647568964,
+    "macro_f1": 0.47855330814191,
+    "columns_only": 0.7460515990145753,
+    "rows_only": 0.6049558638479117,
+    "error_cm": 1.9308158774567241,
+    "error_cm_median": 1.54380100829962,
+    "error_degrees": 3.9251199408409088,
+    "log_loss": 1.475823680700451,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.8698421092988571
+   }
+  },
+  "Wider CNN on the eyes|plain": {
+   "Phone": {
+    "macro_accuracy": 0.37827588423112596,
+    "macro_accuracy_low": 0.361266365093956,
+    "macro_accuracy_high": 0.39796823325100594,
+    "accuracy": 0.3788827353720202,
+    "macro_f1": 0.379735966041503,
+    "columns_only": 0.6800576533554473,
+    "rows_only": 0.5466400260625647,
+    "error_cm": 2.1813983734666196,
+    "error_cm_median": 1.828141722122018,
+    "error_degrees": 4.681540607747988,
+    "log_loss": 1.74574755347163,
+    "looks": 16612,
+    "people": 121,
+    "auroc": 0.8112595159628467
+   },
+   "Tablet": {
+    "macro_accuracy": 0.5016371384684601,
+    "macro_accuracy_low": 0.4699730580666592,
+    "macro_accuracy_high": 0.5308333805243035,
+    "accuracy": 0.5049348598499802,
+    "macro_f1": 0.5056609480008482,
+    "columns_only": 0.7850703802470619,
+    "rows_only": 0.6245557230636145,
+    "error_cm": 4.033460125777393,
+    "error_cm_median": 3.4001643518300027,
+    "error_degrees": 7.509276767986408,
+    "log_loss": 1.3374672471701992,
+    "looks": 5066,
+    "people": 29,
+    "auroc": 0.8885239415193983
+   },
+   "All": {
+    "macro_accuracy": 0.4077570336782883,
+    "macro_accuracy_low": 0.3880956454697644,
+    "macro_accuracy_high": 0.4263501734244545,
+    "accuracy": 0.40834025279084785,
+    "macro_f1": 0.4111768025889412,
+    "columns_only": 0.7045367679401145,
+    "rows_only": 0.565932046405028,
+    "error_cm": 2.6142125093281554,
+    "error_cm_median": 2.067740887517977,
+    "error_degrees": 5.342363164615218,
+    "log_loss": 1.6693315203030474,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.8278600615285935
+   },
+   "All, no calibration": {
+    "macro_accuracy": 0.2626700962040084,
+    "macro_accuracy_low": 0.24991011365389193,
+    "macro_accuracy_high": 0.27444558476607744,
+    "accuracy": 0.2642310176215518,
+    "macro_f1": 0.19793693019268935,
+    "columns_only": 0.6753320455624404,
+    "rows_only": 0.3838798427219796,
+    "error_cm": 5.579137622535275,
+    "error_cm_median": 4.7995704630536355,
+    "error_degrees": 10.948555964547523,
+    "log_loss": 2.3663785523198695,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.7777175823381977
+   }
+  },
+  "Three-stream CNN (eyes and face)|webcam": {},
+  "Three-stream CNN (eyes and face)|gc": {
+   "Phone": {
+    "macro_accuracy": 0.4158088365500765,
+    "macro_accuracy_low": 0.3954824213984295,
+    "macro_accuracy_high": 0.43745582397307403,
+    "accuracy": 0.41530219118709366,
+    "macro_f1": 0.41719192762553736,
+    "columns_only": 0.7010150022167879,
+    "rows_only": 0.5702100527288775,
+    "error_cm": 1.724031580707283,
+    "error_cm_median": 1.4337107778534441,
+    "error_degrees": 3.70470346404643,
+    "log_loss": 1.6234503108023903,
+    "looks": 16612,
+    "people": 121,
+    "auroc": 0.8407324583008244
+   },
+   "Tablet": {
+    "macro_accuracy": 0.596269436690885,
+    "macro_accuracy_low": 0.5419861304489401,
+    "macro_accuracy_high": 0.6525280696240527,
+    "accuracy": 0.5915909988156336,
+    "macro_f1": 0.5959995933519822,
+    "columns_only": 0.7983384427097002,
+    "rows_only": 0.7178739835198273,
+    "error_cm": 2.9096343107554286,
+    "error_cm_median": 2.3311744879558867,
+    "error_degrees": 5.442062987148,
+    "log_loss": 1.1912734705558288,
+    "looks": 5066,
+    "people": 29,
+    "auroc": 0.9218810368370526
+   },
+   "All": {
+    "macro_accuracy": 0.4582127865110936,
+    "macro_accuracy_low": 0.4347078559881709,
+    "macro_accuracy_high": 0.4806312866878205,
+    "accuracy": 0.45649967709198264,
+    "macro_f1": 0.460607749686746,
+    "columns_only": 0.7239056780881631,
+    "rows_only": 0.6049841448339189,
+    "error_cm": 2.0010988115599404,
+    "error_cm_median": 1.5820007404544068,
+    "error_degrees": 4.110712475211324,
+    "log_loss": 1.52936617238611,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.8595776738410413
+   },
+   "All, no calibration": {
+    "macro_accuracy": 0.44127241630647085,
+    "macro_accuracy_low": 0.41792836909966274,
+    "macro_accuracy_high": 0.46404158508452675,
+    "accuracy": 0.43952394132300027,
+    "macro_f1": 0.4470298234548593,
+    "columns_only": 0.7231376692538755,
+    "rows_only": 0.5851034022192926,
+    "error_cm": 2.0617657555034827,
+    "error_cm_median": 1.6478852292887485,
+    "error_degrees": 4.185990168515211,
+    "log_loss": 1.545441239987716,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.8546690113517692
+   }
+  },
+  "Three-stream CNN (eyes and face)|plain": {
+   "Phone": {
+    "macro_accuracy": 0.3597464802881702,
+    "macro_accuracy_low": 0.34458569998765065,
+    "macro_accuracy_high": 0.3759609876387828,
+    "accuracy": 0.3593787623404768,
+    "macro_f1": 0.36038651198885885,
+    "columns_only": 0.6760396481853524,
+    "rows_only": 0.5301514955221572,
+    "error_cm": 2.2450255521397713,
+    "error_cm_median": 1.8539673738120634,
+    "error_degrees": 4.810535173421114,
+    "log_loss": 1.7907780671956965,
+    "looks": 16612,
+    "people": 121,
+    "auroc": 0.8039668376802216
+   },
+   "Tablet": {
+    "macro_accuracy": 0.5092463431532778,
+    "macro_accuracy_low": 0.473230225498814,
+    "macro_accuracy_high": 0.5391148392072155,
+    "accuracy": 0.511251480457955,
+    "macro_f1": 0.511498736826837,
+    "columns_only": 0.7586704852771361,
+    "rows_only": 0.6582308267443507,
+    "error_cm": 3.935958635723649,
+    "error_cm_median": 3.2898275148541005,
+    "error_degrees": 7.346175914689988,
+    "log_loss": 1.3197086037478383,
+    "looks": 5066,
+    "people": 29,
+    "auroc": 0.8920751599700488
+   },
+   "All": {
+    "macro_accuracy": 0.3950582941437483,
+    "macro_accuracy_low": 0.3748643158279979,
+    "macro_accuracy_high": 0.4128962200970903,
+    "accuracy": 0.39487037549589443,
+    "macro_f1": 0.3973952915512462,
+    "columns_only": 0.6953233571619809,
+    "rows_only": 0.5606900301276244,
+    "error_cm": 2.640185022636862,
+    "error_cm_median": 2.093940839439392,
+    "error_degrees": 5.403097033153013,
+    "log_loss": 1.6954157428883743,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.82589409869431
+   },
+   "All, no calibration": {
+    "macro_accuracy": 0.24184375534227712,
+    "macro_accuracy_low": 0.22933342917594426,
+    "macro_accuracy_high": 0.25353591867831415,
+    "accuracy": 0.24361103422824984,
+    "macro_f1": 0.1785457432543522,
+    "columns_only": 0.6383435361503084,
+    "rows_only": 0.3842883760310172,
+    "error_cm": 5.670543574390847,
+    "error_cm_median": 4.921222960976801,
+    "error_degrees": 11.333437175872922,
+    "log_loss": 2.429176945657279,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.7760485511857252
+   }
+  },
+  "iTracker (published model)|published": {
+   "Phone": {
+    "macro_accuracy": 0.3803271941678572,
+    "macro_accuracy_low": 0.3569174712374525,
+    "macro_accuracy_high": 0.40407794523918344,
+    "accuracy": 0.37978569708644355,
+    "macro_f1": 0.38424431469959863,
+    "columns_only": 0.664373165693689,
+    "rows_only": 0.5468226654530504,
+    "error_cm": 2.0426481547022153,
+    "error_cm_median": 1.6388015223573096,
+    "error_degrees": 4.357234722130989,
+    "log_loss": 1.8023092962129936,
+    "looks": 16612,
+    "people": 121,
+    "auroc": 0.8004053353349375
+   },
+   "Tablet": {
+    "macro_accuracy": 0.5877213898071773,
+    "macro_accuracy_low": 0.5368205045842009,
+    "macro_accuracy_high": 0.6379692460598907,
+    "accuracy": 0.5856691669956573,
+    "macro_f1": 0.5886783734494938,
+    "columns_only": 0.7839622352710504,
+    "rows_only": 0.7181458143724916,
+    "error_cm": 3.2752145194110165,
+    "error_cm_median": 2.5739318660343766,
+    "error_degrees": 6.103946660816247,
+    "log_loss": 1.2910971924868464,
+    "looks": 5066,
+    "people": 29,
+    "auroc": 0.9066703330024816
+   },
+   "All": {
+    "macro_accuracy": 0.428972180563933,
+    "macro_accuracy_low": 0.4012074078112281,
+    "macro_accuracy_high": 0.4549405586451293,
+    "accuracy": 0.4278992526985884,
+    "macro_f1": 0.4331224887240823,
+    "columns_only": 0.6922303535230739,
+    "rows_only": 0.587129783051472,
+    "error_cm": 2.3306904650451803,
+    "error_cm_median": 1.8027587988318627,
+    "error_degrees": 4.765429328708143,
+    "log_loss": 1.6918608463040463,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.8284554094520755
+   },
+   "All, no calibration": {
+    "macro_accuracy": 0.41826270406102517,
+    "macro_accuracy_low": 0.39799200681921176,
+    "macro_accuracy_high": 0.4386801383228298,
+    "accuracy": 0.41788910416090047,
+    "macro_f1": 0.4236091698322682,
+    "columns_only": 0.6928853274556822,
+    "rows_only": 0.5788043706957637,
+    "error_cm": 2.3374686676712138,
+    "error_cm_median": 1.8518109332337138,
+    "error_degrees": 4.742107561759639,
+    "log_loss": 1.6595016036022492,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.8311406320434475
+   }
+  },
+  "iTracker (published model)|last": {},
+  "Blend of two|both": {
+   "Phone": {
+    "macro_accuracy": 0.37100940777616287,
+    "macro_accuracy_low": 0.35208057681252136,
+    "macro_accuracy_high": 0.39125144314090166,
+    "accuracy": 0.3700939080183,
+    "macro_f1": 0.3724159202863017,
+    "columns_only": 0.6765225103855341,
+    "rows_only": 0.5395218110417302,
+    "error_cm": 2.001258573235865,
+    "error_cm_median": 1.6481968789982062,
+    "error_degrees": 4.281655979433199,
+    "log_loss": 1.7794009258917138,
+    "looks": 16612,
+    "people": 121,
+    "auroc": 0.8092702974128246
+   },
+   "Tablet": {
+    "macro_accuracy": 0.5367191317887529,
+    "macro_accuracy_low": 0.48964663598786173,
+    "macro_accuracy_high": 0.582646556343275,
+    "accuracy": 0.5335570469798657,
+    "macro_f1": 0.5380504278867271,
+    "columns_only": 0.7873181545384651,
+    "rows_only": 0.6587720706872755,
+    "error_cm": 3.3948755246027984,
+    "error_cm_median": 2.835582924629631,
+    "error_degrees": 6.3719651342107575,
+    "log_loss": 1.3051626166456713,
+    "looks": 5066,
+    "people": 29,
+    "auroc": 0.900274165146586
+   },
+   "All": {
+    "macro_accuracy": 0.4098513218754668,
+    "macro_accuracy_low": 0.3883432659300821,
+    "macro_accuracy_high": 0.43104628826902175,
+    "accuracy": 0.4082941230740843,
+    "macro_f1": 0.4121163296593042,
+    "columns_only": 0.7023584379079822,
+    "rows_only": 0.5676980472514891,
+    "error_cm": 2.326937301699048,
+    "error_cm_median": 1.8484746194669621,
+    "error_degrees": 4.770146900094843,
+    "log_loss": 1.6788717763472079,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.8307884934586593
+   },
+   "All, no calibration": {
+    "macro_accuracy": 0.2977320761755347,
+    "macro_accuracy_low": 0.28023502454136356,
+    "macro_accuracy_high": 0.3156298772928521,
+    "accuracy": 0.29638343020573854,
+    "macro_f1": 0.2619252997102202,
+    "columns_only": 0.6738250910501632,
+    "rows_only": 0.43793596312759336,
+    "error_cm": 3.5406704063663006,
+    "error_cm_median": 3.0842176501786542,
+    "error_degrees": 7.188079444616745,
+    "log_loss": 2.0665401148884532,
+    "looks": 21678,
+    "people": 150,
+    "auroc": 0.795263291680523
+   }
+  }
+ },
+ "blend_of": [
+  "Ridge on eye and head measures|both",
+  "Three-stream CNN (eyes and face)|plain"
+ ],
+ "stands_for": {
+  "Head and face position only": "webcam",
+  "Ridge on eye and head measures": "both",
+  "Gradient boosting on measures": "both",
+  "Small CNN on the eyes": "webcam",
+  "Wider CNN on the eyes": "plain",
+  "Three-stream CNN (eyes and face)": "plain",
+  "iTracker (published model)": "published",
+  "Blend of two": "both"
+ },
+ "gap_to_best": {
+  "Ridge on eye and head measures": [
+   0.0761195599355095,
+   0.18556617083766286
+  ],
+  "Gradient boosting on measures": [
+   0.09563405005427429,
+   0.2059796271716633
+  ],
+  "Small CNN on the eyes": [
+   -0.02464213220313296,
+   0.08345506231234204
+  ],
+  "Wider CNN on the eyes": [
+   0.004713865737754988,
+   0.07694947156385885
+  ],
+  "Three-stream CNN (eyes and face)": [
+   -0.028175020717572014,
+   0.03832042643892764
+  ],
+  "iTracker (published model)": [
+   0.048490082859095236,
+   0.1387931526410669
+  ],
+  "Blend of two": [
+   0.0,
+   0.0
+  ]
+ },
+ "highest_score": "Blend of two",
+ "winner": "Small CNN on the eyes",
+ "winner_variant": "webcam",
+ "spread_cm": {
+  "Head and face position only|webcam": {
+   "mpiifacegaze": [
+    7.713376317796626,
+    5.269892878191302
+   ],
+   "webgazer": [
+    21.495534753401117,
+    9.106943832977448
+   ]
+  },
+  "Head and face position only|gc": {
+   "mpiifacegaze": [
+    8.475358449046944,
+    5.421163968757331
+   ],
+   "webgazer": [
+    34.87550255416312,
+    16.52495615379583
+   ]
+  },
+  "Head and face position only|both": {
+   "mpiifacegaze": [
+    8.067782887463133,
+    5.376983920195948
+   ],
+   "webgazer": [
+    50.537610540591544,
+    19.34838627278268
+   ]
+  },
+  "Ridge on eye and head measures|webcam": {
+   "mpiifacegaze": [
+    3.260145676602883,
+    3.6035215618210468
+   ],
+   "webgazer": [
+    5.580282300523726,
+    4.163896862083565
+   ]
+  },
+  "Ridge on eye and head measures|gc": {
+   "mpiifacegaze": [
+    3.941574260144326,
+    5.092105758745106
+   ],
+   "webgazer": [
+    5.872878263152899,
+    7.996162409069607
+   ]
+  },
+  "Ridge on eye and head measures|both": {
+   "mpiifacegaze": [
+    3.226551791866692,
+    3.6492435620065784
+   ],
+   "webgazer": [
+    5.642096839117984,
+    4.3215012641626105
+   ]
+  },
+  "Gradient boosting on measures|webcam": {
+   "mpiifacegaze": [
+    3.2548912236576992,
+    3.5012133744394696
+   ],
+   "webgazer": [
+    5.54063570229885,
+    4.529356753815417
+   ]
+  },
+  "Gradient boosting on measures|gc": {
+   "mpiifacegaze": [
+    4.262826129765366,
+    4.393528440039549
+   ],
+   "webgazer": [
+    6.0682125795989155,
+    5.101927741804732
+   ]
+  },
+  "Gradient boosting on measures|both": {
+   "mpiifacegaze": [
+    3.1349813836581055,
+    3.5837185518106836
+   ],
+   "webgazer": [
+    5.412400277914602,
+    4.42287729135575
+   ]
+  },
+  "Small CNN on the eyes|webcam": {
+   "mpiifacegaze": [
+    2.3839179527898455,
+    2.7595156565202132
+   ],
+   "webgazer": [
+    5.116126092602289,
+    2.7983369553450834
+   ]
+  },
+  "Small CNN on the eyes|gc": {
+   "mpiifacegaze": [
+    2.9173261259718704,
+    3.3387536304759022
+   ],
+   "webgazer": [
+    5.6937984190396245,
+    4.397389991810447
+   ]
+  },
+  "Small CNN on the eyes|plain": {
+   "mpiifacegaze": [
+    2.065649702006148,
+    2.627979639638381
+   ],
+   "webgazer": [
+    5.1266652422365615,
+    3.1703395765087414
+   ]
+  },
+  "Small CNN on the eyes|mixed": {
+   "mpiifacegaze": [
+    2.0610341068643456,
+    2.615775667261541
+   ],
+   "webgazer": [
+    5.014843182072812,
+    3.1072049950754117
+   ]
+  },
+  "Wider CNN on the eyes|gc": {
+   "mpiifacegaze": [
+    2.7181512091456272,
+    3.165784982674669
+   ],
+   "webgazer": [
+    5.909898589676848,
+    4.01045733344976
+   ]
+  },
+  "Wider CNN on the eyes|plain": {
+   "mpiifacegaze": [
+    2.043658051101908,
+    2.4500889831652417
+   ],
+   "webgazer": [
+    4.918198083789882,
+    3.2129320911189265
+   ]
+  },
+  "Three-stream CNN (eyes and face)|webcam": {
+   "mpiifacegaze": [
+    2.2798181983687353,
+    2.8269981827828343
+   ],
+   "webgazer": [
+    5.423997405748056,
+    3.3672121143553473
+   ]
+  },
+  "Three-stream CNN (eyes and face)|gc": {
+   "mpiifacegaze": [
+    2.8705333420052126,
+    3.2958291215455304
+   ],
+   "webgazer": [
+    5.577856420155061,
+    3.7541849129632756
+   ]
+  },
+  "Three-stream CNN (eyes and face)|plain": {
+   "mpiifacegaze": [
+    2.087571340541088,
+    2.637718479266454
+   ],
+   "webgazer": [
+    4.88490418113931,
+    2.9870347824788452
+   ]
+  },
+  "iTracker (published model)|published": {
+   "webgazer": [
+    5.845808225690028,
+    4.294623743318891
+   ]
+  },
+  "iTracker (published model)|last": {
+   "webgazer": [
+    6.612091859450448,
+    4.063658031933219
+   ]
+  },
+  "Blend of two|both": {
+   "mpiifacegaze": [
+    2.2920934205406702,
+    2.7080186777099224
+   ],
+   "webgazer": [
+    4.960919122605302,
+    2.716978291703293
+   ]
+  }
+ },
+ "spread_cm_phones_tablets": {
+  "Head and face position only|gc": {
+   "Phone": [
+    3.2536930226341307,
+    2.7333417056119824
+   ],
+   "Tablet": [
+    5.679746415682718,
+    6.684710170122669
+   ],
+   "All": [
+    3.7546426836119355,
+    3.697940318784623
+   ]
+  },
+  "Head and face position only|both": {
+   "Phone": [
+    3.304291025759831,
+    2.844468814758517
+   ],
+   "Tablet": [
+    5.461104656136419,
+    6.194578228687887
+   ],
+   "All": [
+    3.7372592564136338,
+    3.614546346849832
+   ]
+  },
+  "Ridge on eye and head measures|gc": {
+   "Phone": [
+    2.2651004775656016,
+    2.136596294598132
+   ],
+   "Tablet": [
+    3.245387128999531,
+    4.96131473799642
+   ],
+   "All": [
+    2.4522623128389878,
+    2.8036753613174743
+   ]
+  },
+  "Ridge on eye and head measures|both": {
+   "Phone": [
+    2.2818593815202717,
+    2.4652996736617365
+   ],
+   "Tablet": [
+    3.311873220285231,
+    4.312789629502197
+   ],
+   "All": [
+    2.481206330499691,
+    2.849942031507218
+   ]
+  },
+  "Gradient boosting on measures|gc": {
+   "Phone": [
+    2.101215998804677,
+    2.070783678848345
+   ],
+   "Tablet": [
+    3.1686250769117885,
+    4.755205643265816
+   ],
+   "All": [
+    2.31084459032221,
+    2.6966683826907154
+   ]
+  },
+  "Gradient boosting on measures|both": {
+   "Phone": [
+    2.15449393051667,
+    2.148493999061758
+   ],
+   "Tablet": [
+    3.3860001801435335,
+    4.694176391148212
+   ],
+   "All": [
+    2.3980923306830735,
+    2.726488453358928
+   ]
+  },
+  "Small CNN on the eyes|webcam": {
+   "Phone": [
+    2.3344649543740137,
+    2.2911371902348465
+   ],
+   "Tablet": [
+    4.393651983191518,
+    4.8879236762568015
+   ],
+   "All": [
+    2.7751673060048865,
+    2.8933358930538833
+   ]
+  },
+  "Small CNN on the eyes|gc": {
+   "Phone": [
+    1.5321080839114698,
+    1.5671304028432085
+   ],
+   "Tablet": [
+    2.763442076634484,
+    3.3328297242318454
+   ],
+   "All": [
+    1.7894082305285905,
+    1.9700229402251608
+   ]
+  },
+  "Small CNN on the eyes|plain": {
+   "Phone": [
+    2.1440003129474388,
+    1.8411737381069158
+   ],
+   "Tablet": [
+    2.831129878942474,
+    3.555302275756878
+   ],
+   "All": [
+    2.2713684353767225,
+    2.213679437100417
+   ]
+  },
+  "Small CNN on the eyes|mixed": {
+   "Phone": [
+    1.6280624769086274,
+    1.6597412255954491
+   ],
+   "Tablet": [
+    3.0451801469015436,
+    3.791904832668527
+   ],
+   "All": [
+    1.9326004521023818,
+    2.1542725968233425
+   ]
+  },
+  "Wider CNN on the eyes|gc": {
+   "Phone": [
+    1.4923667848720779,
+    1.5350114616915065
+   ],
+   "Tablet": [
+    2.4843617781891143,
+    3.245515070110876
+   ],
+   "All": [
+    1.6928975705574325,
+    1.9200714742109453
+   ]
+  },
+  "Wider CNN on the eyes|plain": {
+   "Phone": [
+    1.984601752014435,
+    1.8383434091755204
+   ],
+   "Tablet": [
+    3.4247441111028967,
+    4.150315696891437
+   ],
+   "All": [
+    2.285044666578779,
+    2.369552084436814
+   ]
+  },
+  "Three-stream CNN (eyes and face)|gc": {
+   "Phone": [
+    1.5487686143447157,
+    1.5672478372694463
+   ],
+   "Tablet": [
+    2.5435462900728476,
+    2.91604892139093
+   ],
+   "All": [
+    1.7486063352023704,
+    1.8622424951799506
+   ]
+  },
+  "Three-stream CNN (eyes and face)|plain": {
+   "Phone": [
+    1.9588549644628375,
+    1.9155650863583982
+   ],
+   "Tablet": [
+    2.9206817172595625,
+    3.8086790998945976
+   ],
+   "All": [
+    2.1476824052331334,
+    2.3308811784164973
+   ]
+  },
+  "iTracker (published model)|published": {
+   "Phone": [
+    1.827676385765481,
+    1.9097214988137177
+   ],
+   "Tablet": [
+    2.219073041380226,
+    3.0628238035109425
+   ],
+   "All": [
+    1.897322532917208,
+    2.139946470704599
+   ]
+  },
+  "Blend of two|both": {
+   "Phone": [
+    1.7673585692585154,
+    1.7652132904066844
+   ],
+   "Tablet": [
+    2.423612540559712,
+    3.307377339246266
+   ],
+   "All": [
+    1.889698528176228,
+    2.0920324052922914
+   ]
+  }
+ }
+}

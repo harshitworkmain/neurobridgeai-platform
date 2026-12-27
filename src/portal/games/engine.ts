@@ -9,6 +9,15 @@ export type GameEvent = { t: number; type: string; data: EventData };
 export type Mode = 'play' | 'measure';
 export type EndReason = 'finished' | 'stopped' | 'idle' | 'closed';
 
+/** The server takes no longer round than this, in events and in milliseconds. The game closes the round when it gets there. */
+export const MOST_EVENTS = 3000;
+export const LONGEST = 3_600_000;
+/** A round that still came out longer, such as one kept by an earlier version, without its tail. It then counts as stopped. */
+export function fitting<R extends { events: GameEvent[]; endReason: EndReason }>(round: R): R {
+    const events = round.events.filter(e => e.t <= LONGEST).slice(0, MOST_EVENTS);
+    return events.length === round.events.length ? round : { ...round, events, endReason: 'stopped' };
+}
+
 type Touch = PointerEvent | MouseEvent;
 export type Act = (type: string, data: EventData, event?: Touch) => void;
 /** Answers at first touch, and also to keyboards and screen readers, which send only a click. */

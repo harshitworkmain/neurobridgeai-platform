@@ -99,3 +99,11 @@ The winner's inputs, scaling and settings are in [model/winner.json](model/winne
 - `figures/`: each figure as png (300 dpi) and pdf
 - `code/`: scripts and package versions
 - [DATA_LICENSE.txt](DATA_LICENSE.txt): the dataset's licence notice, which must stay with these files
+
+## Added on 27 December 2026: macro accuracy and what came after
+
+This report was written before macro accuracy (the average of the accuracy on each class) became the project's main score.
+
+- Macro accuracy, with the cut-off chosen on the development people: **51.8% over the age groups on 23 new children for the winner, the random forest (54.9% in development)**.
+- Round two (`../round-2/touch-child-or-adult/`) changed the question to child or adult on the same data and is the model in the app: 31 of 31 new people.
+- All models side by side, with the latest numbers: `../README.md`.

@@ -8,8 +8,8 @@ import { NineDots, useLooks, type Eyes } from '../Eyes.tsx';
 import { canFollowEyes } from '../gaze.ts';
 import { GAZE_GAMES } from '../gaze.logic.ts';
 import { StoryBox } from '../StoryBox.tsx';
-import { chances, checkerInputs, centile, pauseInputs, proposeLevel, realChange, suggestsBreak, tableRow, withModel, type OwnModels, type Past } from '../games/own.ts';
-import { nextLevel, stateAt, withChance, type Act, type Chosen, type EndReason, type Game, type GameEvent, type Mode } from '../games/engine.ts';
+import { chances, checkerInputs, centile, pauseInputs, proposeByAbility, proposeLevel, realChange, suggestsBreak, tableRow, withModel, ABILITY_ROUNDS, type OwnModels, type Past } from '../games/own.ts';
+import { LONGEST, MOST_EVENTS, nextLevel, stateAt, withChance, type Act, type Chosen, type EndReason, type Game, type GameEvent, type Mode } from '../games/engine.ts';
 import { games, type GameKey } from '../games/index.ts';
 import { isWaiting, keep, sendWaiting, type Round } from '../games/queue.ts';
 import { formatDate } from '../i18n.ts';
@@ -164,17 +164,24 @@ export function PlayPage() {
         if (mode === 'measure') return { level: game!.measureLevel, levelReason: 'measure', ruleLevel: null, levelByChance: null, levelProbability: null };
         try {
             await sendWaiting(accountId); // so the round just played counts
-            const list = (await rounds.refetch({ throwOnError: true })).data!;
-            const last = list.find(r => r.gameKey === key && r.mode === 'play' && r.gameVersion === game!.version);
+            const list = (await rounds.refetch({ throwOnError: true })).data!.filter(r => r.gameKey === key && r.mode === 'play' && r.gameVersion === game!.version);
+            const [last] = list;
             if (!last) return withChance(nextLevel());
-            const full = await get<FullRound>(`/children/${childId}/games/${last.id}`);
-            const success = game!.success(stateAt(game!, full.seed, full.level, full.events));
+            // A saved round never changes, so each is fetched once
+            const scored = async (id: string) => {
+                const r = await cache.fetchQuery({ queryKey: ['child', childId, 'games', id], queryFn: () => get<FullRound>(`/children/${childId}/games/${id}`), staleTime: Infinity });
+                return { ...r, success: game!.success(stateAt(game!, r.seed, r.level, r.events)) };
+            };
+            const full = await scored(last.id), { success } = full;
             const rule = nextLevel({ unscored: game!.unscored, level: full.level, finished: full.endReason === 'finished', success });
             // A trained model for this game proposes the level instead, where it was judged better than the rule on families it had not seen
             const model = own.data?.level.find(m => m.variant === key);
             if (model && ageMonths !== null && full.endReason === 'finished' && !game!.unscored) {
-                const played = list.filter(r => r.gameKey === key && r.mode === 'play' && r.gameVersion === game!.version).length;
-                return withModel(model.id, rule, proposeLevel(model, rule.level, { level: full.level, success }, played, ageMonths));
+                if (model.kind !== 'ability') return withModel(model.id, rule, proposeLevel(model, rule.level, { level: full.level, success }, list.length, ageMonths));
+                // This kind goes by the child's newest rounds together. The last one counts always, the others when the child finished them without help.
+                const others = list.slice(1).filter(r => r.endReason === 'finished' && r.helped !== true).slice(0, ABILITY_ROUNDS - 1);
+                const history = [...(await Promise.all(others.map(r => scored(r.id)))).reverse(), full];
+                return withModel(model.id, rule, proposeByAbility(model, rule.level, history, ageMonths));
             }
             return withChance(rule);
         } catch {
@@ -280,6 +287,8 @@ function Running({ eyes, game, mode, childId, accountId, choice, onAgain, onSave
         setState(l.state);
         keep(accountId, childId, { ...round, events: l.events }, true);
         if (game.done(l.state)) finish('finished');
+        // The server takes no longer round, so one that never comes to its end is closed while it can still be saved
+        else if (l.events.length >= MOST_EVENTS || event.t >= LONGEST) finish('stopped');
     };
     /** Things that were due before this moment happen first. */
     const catchUp = (time: number) => {
@@ -434,11 +443,13 @@ export function ReplayPage() {
         if (!compare || value === null || age === null) return [];
         const among = tableRow(compare.age, game, name), steady = tableRow(compare.progress, game, name);
         const n = among ? centile(among, age, value) : null;
-        const change = steady && typeof before?.[name] === 'number' ? realChange(steady, before[name], value) : null;
+        const change = steady && typeof before?.[name] === 'number' ? realChange(steady, before[name], value, monthsOld(child.data!.birthMonth, first.data!.startedAt)) : null;
         return [...(n === null ? [] : [t('own.age', { n })]), ...(change ? [t(`own.change.${change}`)] : [])];
     };
+    // What a grown-up said about the rounds before this one, oldest first
+    const saidBefore = (list.data ?? []).filter(x => x.createdAt < r.createdAt).map(x => x.helped).reverse();
     const maybeHelped = !!child.data && !child.data.mine && r.helped === null && !!own.data?.checker && age !== null
-        && suggestsBreak(own.data.checker, checkerInputs(events, { level: r.level, success: game.unscored ? null : game.success(state), touch: r.device.touch }, age));
+        && suggestsBreak(own.data.checker, checkerInputs(events, { level: r.level, success: game.unscored ? null : game.success(state), touch: r.device.touch }, age, saidBefore));
     return (
         <div className="space-y-6">
             <Back to={`/app/children/${childId}/games`}>{t('games.toGames')}</Back>

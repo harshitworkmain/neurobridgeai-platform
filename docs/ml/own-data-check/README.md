@@ -4,7 +4,26 @@
 
 How the models work and where they come from in the research: [own-data.md](../own-data.md). The code: [`ml/own_data`](../../../ml/own_data/README.md).
 
-## What was run
+## The newest run: several kinds of model compete
+
+27 December 2026, after the methods were [compared and improved](../own-data-research/report.md). All 13 tests of the fitting code and all 11 of the table code pass. The whole run was done twice, and the server's own code accepted every file it made, so the training code and the app agree on the new formats.
+
+| | 500 made-up children | 4,500 made-up children |
+|---|---|---|
+| Rounds | 15,345 | 134,481 |
+| Pieces made | 26 | 28 |
+| Held back | 6: three level choosers, three numbers that are the same for every child | 4: one level chooser, the same three numbers |
+| Break predictor, AUROC on test children (0.65 needed) | 0.71 | 0.70. Logistic regression won. The additive model and the trees were no better |
+| Level chooser, about-right rounds with the rule and with the model | Too few rounds to tell: 2 to 7, and 30 are needed | Bubble Pop 55% and 59%, Memory Match 56% and 61%. Star Catcher 55% and 58%, held back because the gain could be luck |
+| Full list | [report](v5/out-500-children/report.md) | [report](v5/out-4500-children/report.md) |
+
+- **The new level model won in all three games** at 4,500 children. It puts the child's ability and the level's difficulty on one scale. The made-up children also behave by such a scale, so this does not show that it suits real children.
+- **The comparison of models for the round checker says nothing here.** The made-up "someone helped" is so easy to spot that every kind scores 1.00.
+- **The straight version of the comparison by age won everywhere,** because these made-up numbers are not very lopsided. The other versions were tested on a lopsided number in the unit tests.
+
+The earlier runs, with the first version of the models, are below.
+
+## What was run first
 
 On the cloud machine, with Python 3.13, numpy 2.5 and scikit-learn 1.10. Nothing was trained on the laptop.
 

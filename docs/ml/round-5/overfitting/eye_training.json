@@ -1,0 +1,32 @@
+{
+ "training": {
+  "mpiifacegaze": {
+   "macro_accuracy": 0.7989,
+   "error_cm": 1.7977,
+   "looks": 27818.0,
+   "people": 11.0
+  },
+  "webgazer": {
+   "macro_accuracy": 0.9862,
+   "error_cm": 2.2429,
+   "looks": 564.0,
+   "people": 33.0
+  }
+ },
+ "cross_validation": {
+  "mpiifacegaze": {
+   "macro_accuracy": 0.6514,
+   "error_cm": 3.0162,
+   "looks": 27818.0,
+   "people": 11.0
+  },
+  "webgazer": {
+   "macro_accuracy": 0.8745,
+   "error_cm": 4.5863,
+   "looks": 564.0,
+   "people": 33.0
+  }
+ },
+ "frames": 40307,
+ "people": 49
+}

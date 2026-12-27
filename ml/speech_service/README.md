@@ -2,7 +2,7 @@
 
 Scores the sounds of a known word or sentence: for each expected sound, the chance that an expert would mark it as said wrongly. A therapist uses it to choose what to listen to first. It is never a mark for the child.
 
-The model is round two's winner (a GRU that reads all the sounds of the sentence). On 125 new speakers it reached 90.9% macro accuracy; on the children among them 88%, and 91% with the cut-off chosen on children, which is the one this service reports.
+The model is round two's winner (a GRU that reads all the sounds of the sentence). On 27 December 2026 it was trained again with 12 adults of a second study, because the first version was right for only 53% there. At the cut-off this service reports, its macro accuracy is 87% on 125 new speakers of the first study (82% on the children among them) and 79% on 12 new speakers of the second. In cross-validation it was 89% and 76%. [All tests](../../docs/ml/external-validation/report.md).
 
 The platform's server is Node and this model needs Python and a speech recogniser of more than a gigabyte, so it runs here, on its own, and the platform sends it one recording at a time.
 
@@ -17,7 +17,7 @@ Then, in the platform's `.env`: `SPEECH_MODEL_URL=http://127.0.0.1:8000`.
 
 On another machine, give both sides the same secret and listen on every address: `HOST=0.0.0.0 SPEECH_MODEL_KEY=... python server.py`, with `SPEECH_MODEL_KEY` set in the platform's `.env` too. The service refuses to listen on an open address without a key. Put HTTPS in front of it: recordings of children travel on this line.
 
-`gru.safetensors`, the trained numbers (0.7 MB), is not in the repository. Copy it from the project library, `ml-results/portable/speech-service/gru.safetensors`, into this folder.
+`gru.safetensors`, the trained numbers (0.7 MB), is not in the repository. Copy it from the project library, `ml-results/portable/speech-service/retrained/gru.safetensors`, into this folder.
 
 ## What it needs
 
@@ -51,10 +51,12 @@ The CMU dictionary, first pronunciation, stress marks removed, 39 sounds. A word
 
 With ffmpeg 6.1 and the real model, on the three test recordings turned into what browsers record (webm, ogg and mp4): every request answered in about a second. The chances moved by at most 0.02 from the tournament's, with the middle difference under 0.001, and one flag of 45 changed. Start times moved by up to 0.08 seconds. An unknown word and half a second of silence were both refused.
 
-`cut` is always the cut-off chosen on children (0.0024). For adults the general one in `gru.json` (0.0108) fits better.
+That check used the first version of the model. `cut` is now the general cut-off (0.0673) for everybody. The one chosen on children (0.0121) finds more of their wrong sounds (88% instead of 68%), but only 1 flag in 7 is right instead of 1 in 4, and on the 12 new speakers of the second study it is right for only 67% (66 to 68), because it flags two of every three sounds. That was worked out after the other results were known.
 
 ## Limits
 
-- Trained on Mandarin speakers of English reading sentences aloud (speechocean762, CC BY 4.0), half of them children. It has not been tested on children with a speech sound disorder, on Indian English, or on any other language.
-- About 1 in 4 flags is right.
+- Trained on Mandarin speakers of English reading sentences aloud (speechocean762, CC BY 4.0), half of them children, and on 12 adults with first languages Arabic, Hindi, Korean, Mandarin, Spanish and Vietnamese (L2-ARCTIC, CC BY-NC 4.0). **So the trained numbers are for non-commercial use only.**
+- No study is left to test this version from outside. It has not been tested on children with a speech sound disorder, on Indian English, or on any other language.
+- About 1 in 4 flags is right on children, and 1 in 3 on adults.
+- **It misses real errors, so no flag does not mean the speech is fine.** It finds 68% of the wrong sounds of children. In the three test recordings it flags none of the 5 sounds the experts marked.
 - For a therapist's attention only. Never show a child that a sound was "wrong".

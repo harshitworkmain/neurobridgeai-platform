@@ -118,8 +118,6 @@ export async function analyzeToxicity(text) {
 export function quickToxicityCheck(text) {
     if (!text) return { toxic: false, reason: null };
 
-    const lower = text.toLowerCase();
-
     // Slurs and severe content (always block)
     const severePatterns = [
         /\b(n[i1]gg[ae3]r|f[a@]gg?[o0]t|r[e3]t[a@]rd)\b/i,
@@ -139,11 +137,8 @@ export function quickToxicityCheck(text) {
         'shut up', 'hate you', 'ugly', 'disgusting'
     ];
 
-    for (const word of moderateWords) {
-        if (lower.includes(word)) {
-            return { toxic: true, reason: 'mild_toxicity', severity: 'medium' };
-        }
-    }
+    // Whole words only: "closer" is not "loser"
+    if (new RegExp(`\\b(${moderateWords.join('|')})\\b`, 'i').test(text)) return { toxic: true, reason: 'mild_toxicity', severity: 'medium' };
 
     return { toxic: false, reason: null };
 }

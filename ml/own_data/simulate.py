@@ -14,6 +14,8 @@ from pathlib import Path
 
 GAMES = ['bubbles', 'memory', 'stars']
 SITTING_GAP = 30
+ROUNDS_KNOWN = 200
+ABILITY_ROUNDS = 10
 
 
 def sitting_of(before, now):
@@ -25,8 +27,14 @@ def sitting_of(before, now):
     return before[start:]
 
 
+def helped_before(answers):
+    """As `helpedBefore` in own.ts."""
+    said = [a for a in answers[-ROUNDS_KNOWN:] if a is not None]
+    return (sum(said) + 0.5) / (len(said) + 5)
+
+
 def pause_inputs(before, now, game, mode, level, age):
-    sitting = sitting_of(before, now)
+    sitting, known = sitting_of(before, now), before[-ROUNDS_KNOWN:]
     run = 0
     while run < len(sitting) and sitting[-1 - run]['game'] == game:
         run += 1
@@ -34,6 +42,7 @@ def pause_inputs(before, now, game, mode, level, age):
         'sitting_rounds': len(sitting), 'sitting_unfinished': sum(not r['finished'] for r in sitting),
         'last_unfinished': int(not sitting[-1]['finished']) if sitting else None, 'sitting_minutes': now - sitting[0]['at'] if sitting else 0,
         'same_game_run': run, 'measure': int(mode == 'measure'), 'level': level, 'age_months': age,
+        'own_unfinished': (sum(not r['finished'] for r in known) + 1) / (len(known) + 5),
     }
 
 
@@ -46,7 +55,7 @@ def rows(children=300, seed=1):
         age0 = chance.randint(36, 96)
         skill = chance.gauss(0, 1) + (age0 - 66) / 24
         patience = chance.gauss(0, 1)
-        before, now, last = [], 0.0, {}
+        before, now, last, alone, answers = [], 0.0, {}, {}, []
         for day in sorted(chance.sample(range(0, 60), chance.randint(3, 10))):
             now += 24 * 60
             age = age0 + day // 30
@@ -89,16 +98,21 @@ def rows(children=300, seed=1):
                     },
                     'checker': {
                         'duration_s': events * gap / 1000, 'events': events, 'gap_mean_ms': gap, 'gap_spread_ms': gap * (0.25 if helped else 0.5) + chance.gauss(0, 20),
-                        'gap_max_ms': gap * chance.uniform(2, 4), 'success': success, 'level': level, 'age_months': age, 'touch': 1,
+                        'gap_max_ms': gap * chance.uniform(2, 4), 'success': success, 'level': level, 'age_months': age, 'touch': 1, 'own_helped': helped_before(answers),
                     },
                     'pause': pause,
                     'chooser': {
                         'level': level, 'last_level': earlier['level'], 'last_success': earlier['success'], 'step': level - earlier['level'],
                         'rounds_before': min(earlier['n'], 20), 'age_months': age,
                     } if mode == 'play' and earlier and earlier['finished'] else None,
+                    'history': [[x['level'], x['success']] for x in [y for y in alone[game][:-1] if not y['helped']][-(ABILITY_ROUNDS - 1):] + alone[game][-1:]]
+                    if mode == 'play' and earlier and earlier['finished'] else None,
                 })
                 if mode == 'play':
                     last[game] = {'level': level, 'success': success, 'finished': finished, 'n': (earlier['n'] if earlier else 0) + 1}
+                if mode == 'play' and finished:
+                    alone.setdefault(game, []).append({'level': level, 'success': success, 'helped': helped and answered})
+                answers.append(helped if answered else None)
                 before.append({'game': game, 'finished': finished, 'at': now})
                 now += events * gap / 60000 + chance.uniform(0.5, 3)
                 if not finished and chance.random() < 0.7:
@@ -114,7 +128,7 @@ def write(folder, children=300, seed=1):
         for row in made:
             lines.write(json.dumps(row) + '\n')
     (folder / 'features.json').write_text(json.dumps({
-        'format': 1, 'export': f'simulated-{seed}', 'simulated': True, 'rounds': len(made), 'children': children, 'games': {game: 1 for game in GAMES},
+        'format': 2, 'export': f'simulated-{seed}', 'simulated': True, 'rounds': len(made), 'children': children, 'games': {game: 1 for game in GAMES},
     }, indent=1) + '\n', encoding='utf8')
     return made
 

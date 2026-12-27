@@ -1,0 +1,777 @@
+{
+ "export": "simulated-1",
+ "simulated": true,
+ "rounds": 15345,
+ "children": 500,
+ "models": {
+  "round checker": {
+   "state": "made",
+   "have": {
+    "rounds": 9935,
+    "each": 1165,
+    "children": 404
+   },
+   "scores": {
+    "train_rounds": 9935,
+    "train_children": 404,
+    "auroc_folds": 1.0,
+    "winner": "logistic regression",
+    "used": "logistic regression",
+    "candidates": [
+     {
+      "name": "logistic regression",
+      "score": 1.0,
+      "gap_low": 0.0,
+      "gap_high": 0.0,
+      "level_with_best": true
+     },
+     {
+      "name": "additive model",
+      "score": 0.9999950083438958,
+      "gap_low": 6.092769416377042e-07,
+      "gap_high": 1.1998728484330377e-05,
+      "level_with_best": false
+     },
+     {
+      "name": "boosted trees",
+      "score": 0.9999966722292638,
+      "gap_low": 0.0,
+      "gap_high": 9.205366514555836e-06,
+      "level_with_best": true
+     }
+    ],
+    "test_rounds": 2365,
+    "test_children": 96,
+    "auroc_test": 1.0,
+    "brier_test": 0.00041942131903991814,
+    "found_test": 0.9963768115942029,
+    "false_alarms_test": 0.0,
+    "needed_auroc_test": 0.7
+   }
+  },
+  "break predictor": {
+   "state": "made",
+   "have": {
+    "rounds": 12399,
+    "each": 1493,
+    "children": 404
+   },
+   "scores": {
+    "train_rounds": 12399,
+    "train_children": 404,
+    "auroc_folds": 0.7101832207002077,
+    "winner": "logistic regression",
+    "used": "logistic regression",
+    "candidates": [
+     {
+      "name": "logistic regression",
+      "score": 0.7101832207002077,
+      "gap_low": 0.0,
+      "gap_high": 0.0,
+      "level_with_best": true
+     }
+    ],
+    "test_rounds": 2946,
+    "test_children": 96,
+    "auroc_test": 0.713134002397825,
+    "brier_test": 0.09341269913931563,
+    "found_test": 0.2873900293255132,
+    "false_alarms_test": 0.08061420345489444,
+    "needed_auroc_test": 0.65
+   }
+  },
+  "level chooser: bubbles": {
+   "state": "held back",
+   "have": {
+    "rounds": 2212,
+    "by_chance": 190,
+    "each": 448,
+    "children": 381
+   },
+   "scores": {
+    "winner": "ability and difficulty on one scale",
+    "used": "ability and difficulty on one scale",
+    "candidates": [
+     {
+      "name": "ability and difficulty on one scale",
+      "score": 0.5873671834557308,
+      "gap_low": 0.0,
+      "gap_high": 0.0,
+      "level_with_best": true
+     },
+     {
+      "name": "three bands, logistic regression",
+      "score": 0.5724401403758161,
+      "gap_low": -0.03148367129418648,
+      "gap_high": 0.05947792382369501,
+      "level_with_best": true
+     }
+    ],
+    "train_rounds": 2212,
+    "train_children": 381,
+    "test_rounds": 567,
+    "test_children": 93,
+    "right_with_rule": 0.5688449240607514,
+    "right_with_model": 0.7234940687105222,
+    "rounds_that_tell_them_apart": 7,
+    "needed_rounds_that_tell_them_apart": 30,
+    "gain_low": 0.07576473820026619,
+    "gain_high": 0.22071712417835332
+   }
+  },
+  "level chooser: memory": {
+   "state": "held back",
+   "have": {
+    "rounds": 2169,
+    "by_chance": 227,
+    "each": 433,
+    "children": 386
+   },
+   "scores": {
+    "winner": "ability and difficulty on one scale",
+    "used": "ability and difficulty on one scale",
+    "candidates": [
+     {
+      "name": "ability and difficulty on one scale",
+      "score": 0.5991189809314869,
+      "gap_low": 0.0,
+      "gap_high": 0.0,
+      "level_with_best": true
+     },
+     {
+      "name": "three bands, logistic regression",
+      "score": 0.5450716845878136,
+      "gap_low": 0.0021254201149487175,
+      "gap_high": 0.10685226625030021,
+      "level_with_best": false
+     }
+    ],
+    "train_rounds": 2169,
+    "train_children": 386,
+    "test_rounds": 526,
+    "test_children": 87,
+    "right_with_rule": 0.5811172586114582,
+    "right_with_model": 0.6414418914418916,
+    "rounds_that_tell_them_apart": 2,
+    "needed_rounds_that_tell_them_apart": 30,
+    "gain_low": 0.01344194008861892,
+    "gain_high": 0.11033197092881664
+   }
+  },
+  "level chooser: stars": {
+   "state": "held back",
+   "have": {
+    "rounds": 2241,
+    "by_chance": 226,
+    "each": 443,
+    "children": 383
+   },
+   "scores": {
+    "winner": "ability and difficulty on one scale",
+    "used": "ability and difficulty on one scale",
+    "candidates": [
+     {
+      "name": "ability and difficulty on one scale",
+      "score": 0.5457113749796676,
+      "gap_low": -0.04706090805720108,
+      "gap_high": 0.06896945873509065,
+      "level_with_best": true
+     },
+     {
+      "name": "three bands, logistic regression",
+      "score": 0.5494179567625024,
+      "gap_low": 0.0,
+      "gap_high": 0.0,
+      "level_with_best": true
+     }
+    ],
+    "train_rounds": 2241,
+    "train_children": 383,
+    "test_rounds": 499,
+    "test_children": 90,
+    "right_with_rule": 0.5262544663663197,
+    "right_with_model": 0.5699961729812476,
+    "rounds_that_tell_them_apart": 5,
+    "needed_rounds_that_tell_them_apart": 30,
+    "gain_low": -0.0733135352424987,
+    "gain_high": 0.13848431160509578
+   }
+  },
+  "personal progress: bubbles, always_five": {
+   "state": "made",
+   "have": {
+    "pairs": 120
+   },
+   "scores": {
+    "way": "reliable change index",
+    "icc": 0.0,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "personal progress: bubbles, answer_ms": {
+   "state": "made",
+   "have": {
+    "pairs": 120
+   },
+   "scores": {
+    "way": "regression-based change on a bell scale",
+    "icc": 0.49885184097609525,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "personal progress: bubbles, right_share": {
+   "state": "made",
+   "have": {
+    "pairs": 120
+   },
+   "scores": {
+    "way": "regression-based change on a bell scale",
+    "icc": 0.7688268870506937,
+    "steady_enough_to_follow_one_child": true
+   }
+  },
+  "personal progress: bubbles, sometimes": {
+   "state": "made",
+   "have": {
+    "pairs": 47
+   },
+   "scores": {
+    "way": "reliable change index",
+    "icc": -0.06502165579990234,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "personal progress: memory, always_five": {
+   "state": "made",
+   "have": {
+    "pairs": 138
+   },
+   "scores": {
+    "way": "reliable change index",
+    "icc": 0.0,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "personal progress: memory, answer_ms": {
+   "state": "made",
+   "have": {
+    "pairs": 138
+   },
+   "scores": {
+    "way": "regression-based change on a bell scale",
+    "icc": 0.641254712159315,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "personal progress: memory, right_share": {
+   "state": "made",
+   "have": {
+    "pairs": 138
+   },
+   "scores": {
+    "way": "regression-based change on a bell scale",
+    "icc": 0.7474912157892577,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "personal progress: memory, sometimes": {
+   "state": "made",
+   "have": {
+    "pairs": 70
+   },
+   "scores": {
+    "way": "regression-based change on a bell scale",
+    "icc": -0.14611243419802272,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "personal progress: stars, always_five": {
+   "state": "made",
+   "have": {
+    "pairs": 115
+   },
+   "scores": {
+    "way": "reliable change index",
+    "icc": 0.0,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "personal progress: stars, answer_ms": {
+   "state": "made",
+   "have": {
+    "pairs": 115
+   },
+   "scores": {
+    "way": "regression-based change on a bell scale",
+    "icc": 0.6181619629430346,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "personal progress: stars, right_share": {
+   "state": "made",
+   "have": {
+    "pairs": 115
+   },
+   "scores": {
+    "way": "regression-based change on a bell scale",
+    "icc": 0.7406217941547899,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "personal progress: stars, sometimes": {
+   "state": "made",
+   "have": {
+    "pairs": 53
+   },
+   "scores": {
+    "way": "reliable change index",
+    "icc": 0.030964794153511083,
+    "steady_enough_to_follow_one_child": false
+   }
+  },
+  "play by age: bubbles, always_five": {
+   "state": "held back",
+   "have": {
+    "children": 286,
+    "months": 60,
+    "test_children": 62
+   },
+   "why": "every child has the same value"
+  },
+  "play by age: bubbles, answer_ms": {
+   "state": "made",
+   "have": {
+    "children": 286,
+    "months": 60,
+    "test_children": 62
+   },
+   "scores": {
+    "used": "two curves, bell shape",
+    "candidates": [
+     {
+      "name": "two curves, bell shape",
+      "gap_low": -0.009999999999999992,
+      "gap_high": 0.015609390609390605,
+      "level_with_best": true,
+      "centile_error": 0.01758241758241758
+     },
+     {
+      "name": "two curves after reshaping",
+      "gap_low": -0.005117382617382612,
+      "gap_high": 0.00672577422577421,
+      "level_with_best": true,
+      "centile_error": 0.012987012987012988
+     },
+     {
+      "name": "growth-chart method (LMS)",
+      "gap_low": 0.0,
+      "gap_high": 0.0,
+      "level_with_best": true,
+      "centile_error": 0.011988011988012
+     }
+    ],
+    "inside_10_to_90_test": 0.8032786885245902,
+    "under_10_test": 0.09836065573770492,
+    "over_90_test": 0.09836065573770492,
+    "needed": [
+     0.7,
+     0.9
+    ],
+    "most_on_one_side": 0.2,
+    "least_on_one_side": 0.03
+   }
+  },
+  "play by age: bubbles, right_share": {
+   "state": "made",
+   "have": {
+    "children": 286,
+    "months": 60,
+    "test_children": 62
+   },
+   "scores": {
+    "used": "two curves, bell shape",
+    "candidates": [
+     {
+      "name": "two curves, bell shape",
+      "gap_low": 0.0,
+      "gap_high": 0.0,
+      "level_with_best": true,
+      "centile_error": 0.021878121878121874
+     },
+     {
+      "name": "two curves after reshaping",
+      "gap_low": -0.0015109890109890152,
+      "gap_high": 0.005494505494505475,
+      "level_with_best": true,
+      "centile_error": 0.025374625374625374
+     },
+     {
+      "name": "growth-chart method (LMS)",
+      "gap_low": -0.010694305694305684,
+      "gap_high": 0.01759490509490508,
+      "level_with_best": true,
+      "centile_error": 0.02947052947052948
+     }
+    ],
+    "inside_10_to_90_test": 0.8524590163934426,
+    "under_10_test": 0.09836065573770492,
+    "over_90_test": 0.04918032786885246,
+    "needed": [
+     0.7,
+     0.9
+    ],
+    "most_on_one_side": 0.2,
+    "least_on_one_side": 0.03
+   }
+  },
+  "play by age: bubbles, sometimes": {
+   "state": "made",
+   "have": {
+    "children": 188,
+    "months": 60,
+    "test_children": 43
+   },
+   "scores": {
+    "used": "two curves, bell shape",
+    "candidates": [
+     {
+      "name": "two curves, bell shape",
+      "gap_low": -0.005357142857142854,
+      "gap_high": 0.01172112462006077,
+      "level_with_best": true,
+      "centile_error": 0.013373860182370812
+     },
+     {
+      "name": "two curves after reshaping",
+      "gap_low": -0.006686930091185411,
+      "gap_high": 0.010638297872340413,
+      "level_with_best": true,
+      "centile_error": 0.011094224924012144
+     },
+     {
+      "name": "growth-chart method (LMS)",
+      "gap_low": 0.0,
+      "gap_high": 0.0,
+      "level_with_best": true,
+      "centile_error": 0.007294832826747728
+     }
+    ],
+    "inside_10_to_90_test": 0.7857142857142857,
+    "under_10_test": 0.07142857142857142,
+    "over_90_test": 0.14285714285714285,
+    "needed": [
+     0.7,
+     0.9
+    ],
+    "most_on_one_side": 0.2,
+    "least_on_one_side": 0.0
+   }
+  },
+  "play by age: memory, always_five": {
+   "state": "held back",
+   "have": {
+    "children": 272,
+    "months": 61,
+    "test_children": 68
+   },
+   "why": "every child has the same value"
+  },
+  "play by age: memory, answer_ms": {
+   "state": "made",
+   "have": {
+    "children": 272,
+    "months": 61,
+    "test_children": 68
+   },
+   "scores": {
+    "used": "two curves, bell shape",
+    "candidates": [
+     {
+      "name": "two curves, bell shape",
+      "gap_low": 0.0,
+      "gap_high": 0.0,
+      "level_with_best": true,
+      "centile_error": 0.008088235294117632
+     },
+     {
+      "name": "two curves after reshaping",
+      "gap_low": -0.007996323529411785,
+      "gap_high": 0.009466911764705887,
+      "level_with_best": true,
+      "centile_error": 0.008403361344537813
+     },
+     {
+      "name": "growth-chart method (LMS)",
+      "gap_low": -0.013792016806722682,
+      "gap_high": 0.019960609243697476,
+      "level_with_best": true,
+      "centile_error": 0.014495798319327735
+     }
+    ],
+    "inside_10_to_90_test": 0.7205882352941176,
+    "under_10_test": 0.19117647058823528,
+    "over_90_test": 0.08823529411764706,
+    "needed": [
+     0.7,
+     0.9
+    ],
+    "most_on_one_side": 0.2,
+    "least_on_one_side": 0.03
+   }
+  },
+  "play by age: memory, right_share": {
+   "state": "made",
+   "have": {
+    "children": 272,
+    "months": 61,
+    "test_children": 68
+   },
+   "scores": {
+    "used": "two curves, bell shape",
+    "candidates": [
+     {
+      "name": "two curves, bell shape",
+      "gap_low": -0.007037815126050416,
+      "gap_high": 0.01828518907563026,
+      "level_with_best": true,
+      "centile_error": 0.03077731092436975
+     },
+     {
+      "name": "two curves after reshaping",
+      "gap_low": -0.006628151260504219,
+      "gap_high": 0.018595063025210096,
+      "level_with_best": true,
+      "centile_error": 0.03130252100840336
+     },
+     {
+      "name": "growth-chart method (LMS)",
+      "gap_low": 0.0,
+      "gap_high": 0.0,
+      "level_with_best": true,
+      "centile_error": 0.02836134453781512
+     }
+    ],
+    "inside_10_to_90_test": 0.8529411764705882,
+    "under_10_test": 0.08823529411764706,
+    "over_90_test": 0.058823529411764705,
+    "needed": [
+     0.7,
+     0.9
+    ],
+    "most_on_one_side": 0.2,
+    "least_on_one_side": 0.03
+   }
+  },
+  "play by age: memory, sometimes": {
+   "state": "made",
+   "have": {
+    "children": 193,
+    "months": 61,
+    "test_children": 45
+   },
+   "scores": {
+    "used": "two curves, bell shape",
+    "candidates": [
+     {
+      "name": "two curves, bell shape",
+      "gap_low": 0.0,
+      "gap_high": 0.0,
+      "level_with_best": true,
+      "centile_error": 0.01369356032568468
+     },
+     {
+      "name": "two curves after reshaping",
+      "gap_low": -0.005199851961510003,
+      "gap_high": 0.007420429311621036,
+      "level_with_best": true,
+      "centile_error": 0.01813471502590674
+     },
+     {
+      "name": "growth-chart method (LMS)",
+      "gap_low": -0.006300888230940043,
+      "gap_high": 0.009622501850481118,
+      "level_with_best": true,
+      "centile_error": 0.017394522575869723
+     }
+    ],
+    "inside_10_to_90_test": 0.8888888888888888,
+    "under_10_test": 0.044444444444444446,
+    "over_90_test": 0.06666666666666667,
+    "needed": [
+     0.7,
+     0.9
+    ],
+    "most_on_one_side": 0.2,
+    "least_on_one_side": 0.0
+   }
+  },
+  "play by age: stars, always_five": {
+   "state": "held back",
+   "have": {
+    "children": 281,
+    "months": 60,
+    "test_children": 63
+   },
+   "why": "every child has the same value"
+  },
+  "play by age: stars, answer_ms": {
+   "state": "made",
+   "have": {
+    "children": 281,
+    "months": 60,
+    "test_children": 63
+   },
+   "scores": {
+    "used": "two curves, bell shape",
+    "candidates": [
+     {
+      "name": "two curves, bell shape",
+      "gap_low": -0.004834773767158086,
+      "gap_high": 0.01288383324860194,
+      "level_with_best": true,
+      "centile_error": 0.023487544483985774
+     },
+     {
+      "name": "two curves after reshaping",
+      "gap_low": -0.0035091509913574175,
+      "gap_high": 0.0046873411286222745,
+      "level_with_best": true,
+      "centile_error": 0.015912557193695994
+     },
+     {
+      "name": "growth-chart method (LMS)",
+      "gap_low": 0.0,
+      "gap_high": 0.0,
+      "level_with_best": true,
+      "centile_error": 0.014336553126588714
+     }
+    ],
+    "inside_10_to_90_test": 0.8688524590163934,
+    "under_10_test": 0.04918032786885246,
+    "over_90_test": 0.08196721311475409,
+    "needed": [
+     0.7,
+     0.9
+    ],
+    "most_on_one_side": 0.2,
+    "least_on_one_side": 0.03
+   }
+  },
+  "play by age: stars, right_share": {
+   "state": "made",
+   "have": {
+    "children": 281,
+    "months": 60,
+    "test_children": 63
+   },
+   "scores": {
+    "used": "two curves, bell shape",
+    "candidates": [
+     {
+      "name": "two curves, bell shape",
+      "gap_low": 0.0,
+      "gap_high": 0.0,
+      "level_with_best": true,
+      "centile_error": 0.01921708185053381
+     },
+     {
+      "name": "two curves after reshaping",
+      "gap_low": -0.0009672089476359906,
+      "gap_high": 0.00457549567869853,
+      "level_with_best": true,
+      "centile_error": 0.02175902389425523
+     },
+     {
+      "name": "growth-chart method (LMS)",
+      "gap_low": -0.007625826131164203,
+      "gap_high": 0.010021606507371631,
+      "level_with_best": true,
+      "centile_error": 0.02389425521098119
+     }
+    ],
+    "inside_10_to_90_test": 0.8688524590163934,
+    "under_10_test": 0.09836065573770492,
+    "over_90_test": 0.03278688524590164,
+    "needed": [
+     0.7,
+     0.9
+    ],
+    "most_on_one_side": 0.2,
+    "least_on_one_side": 0.03
+   }
+  },
+  "play by age: stars, sometimes": {
+   "state": "made",
+   "have": {
+    "children": 194,
+    "months": 60,
+    "test_children": 41
+   },
+   "scores": {
+    "used": "two curves, bell shape",
+    "candidates": [
+     {
+      "name": "two curves, bell shape",
+      "gap_low": -0.005894698085419735,
+      "gap_high": 0.00662739322533136,
+      "level_with_best": true,
+      "centile_error": 0.01546391752577321
+     },
+     {
+      "name": "two curves after reshaping",
+      "gap_low": -0.003980117820324013,
+      "gap_high": 0.004436671575846843,
+      "level_with_best": true,
+      "centile_error": 0.015463917525773214
+     },
+     {
+      "name": "growth-chart method (LMS)",
+      "gap_low": 0.0,
+      "gap_high": 0.0,
+      "level_with_best": true,
+      "centile_error": 0.015463917525773198
+     }
+    ],
+    "inside_10_to_90_test": 0.875,
+    "under_10_test": 0.025,
+    "over_90_test": 0.1,
+    "needed": [
+     0.7,
+     0.9
+    ],
+    "most_on_one_side": 0.2,
+    "least_on_one_side": 0.0
+   }
+  },
+  "play-style map: bubbles": {
+   "state": "made",
+   "have": {
+    "rounds": 4138,
+    "children": 496
+   },
+   "scores": {
+    "share_of_the_spread_kept": 1.0
+   }
+  },
+  "play-style map: memory": {
+   "state": "made",
+   "have": {
+    "rounds": 4011,
+    "children": 496
+   },
+   "scores": {
+    "share_of_the_spread_kept": 1.0
+   }
+  },
+  "play-style map: stars": {
+   "state": "made",
+   "have": {
+    "rounds": 4088,
+    "children": 495
+   },
+   "scores": {
+    "share_of_the_spread_kept": 0.9999999999999998
+   }
+  }
+ }
+}
