@@ -284,6 +284,7 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 | Date | What changed |
 |---|---|
+| 28 December 2026 | Three old interview guides about the first demo removed from the archive |
 | 28 December 2026 | A recording that is too short now gets a plain message instead of a general error |
 | 28 December 2026 | The speech service installs and starts with one command and needs about 0.9 GB of memory instead of 1.65 GB, with the same accuracy on new speakers (87.35% before and now; 79.11% and 78.98% on the second study, [report](ml/speech-memory/report.md)). On processors without 16-bit sums of their own it is about 20 times faster than before. A page and a command try every model without an account ([model check](../tests/model-check/README.md)). The documents brought up to date |
 | 28 December 2026 | Screening check in three parts: 25 statements for each of three ages with five answers from Agree to Disagree, games with the camera after a check that the child is in the picture, and 8 pictures named aloud in English or Hindi. It takes the place of the ten yes or no questions; old results can still be read ([screening.md](screening.md)). **Migration 0014 is new, so run `npm run db:migrate`.** |
