@@ -1,6 +1,6 @@
 # Master context
 
-Everything about Neurobridge in one file, for a new teammate or a reviewer. **As of 28 December 2026.** After each large piece of work, update this page, the date above and the [change log](#change-log).
+Everything about Neurobridge in one file, for a new teammate or a reviewer. **As of 29 December 2026.** After each large piece of work, update this page, the date above and the [change log](#change-log).
 
 Contents: [Goal](#goal) · [Status](#status) · [What it can do](#what-it-can-do) · [Games](#games) · [Questions and results](#questions-and-results) · [Architecture](#architecture) · [Data](#data) · [Security and privacy](#security-and-privacy) · [Machine learning](#machine-learning) · [Numbers](#numbers) · [Decisions](#decisions) · [What is left](#what-is-left) · [Words to use](#words-to-use) · [Change log](#change-log)
 
@@ -21,7 +21,7 @@ One place where families in India, their therapists and their clinics can plan t
 | Attention, learning, movement | Locked drafts until a specialist approves them |
 | Questions, consent texts, stories, rhymes, Hindi | Drafts. No clinician, lawyer or language expert has reviewed them |
 | Machine learning | Four rounds of tournaments done, and a fifth that trained models again. Seven heads run in the app as hints for professionals: speech, movement and touch count for the summary, and story, attention, looking (camera eye tracking) and dyslexia are advice only. Not tested on children in therapy. Models that learn from the platform's own play are written, not trained |
-| Research paper | Two journal papers, one in the Springer format and one in the IEEE format, are in their second draft. They are kept outside this repository |
+| Research paper | Two journal papers, one in the Springer format and one in the IEEE format, are at the final-draft stage. They are kept outside this repository and point to it for plans, code and results. The checks made for them are in [ml/paper-checks](ml/paper-checks/README.md) |
 | Real users | None |
 | Clinic or hospital partner | None |
 
@@ -217,7 +217,7 @@ Every model, figure and table is in [ml/results.md](ml/results.md).
 |---|---|
 | Server tests (94 unit, 50 database, 56 API) | 200 of 200 passed |
 | Scenarios: 52 made-up children, nine kinds of person, and worst cases through every feature | 1,850 of 1,850 as expected. The longer run of 27 December, with rows from public studies, real voices and the old demo: 2,161 of 2,161. See the [platform test](testing/README.md) |
-| Browser tests, on desktop and phone, with automatic accessibility checks (WCAG 2.2 AA) | 72 of 72 passed, on a Windows laptop with Edge |
+| Browser tests, on desktop and phone, with automatic accessibility checks (WCAG 2.2 AA) | 72 of 72 passed, on a Windows laptop with Edge. All tests also pass on GitHub (commit `ebc215e`) |
 | API routes, each called as every kind of person | 69 |
 | Tables, each with access rules | 35 |
 | Test restore of the development database | 169 rows came back the same. There were no recordings to restore |
@@ -285,6 +285,7 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 | Date | What changed |
 |---|---|
+| 29 December 2026 | The checks made for the two papers added with their plans, code and results ([paper-checks](ml/paper-checks/README.md)): the dyslexia games moved between computers and tablets, and the EEG models with labels swapped between children. With swapped labels and the same children in training and test, a random forest still reaches 98% macro accuracy, and 49% when the children are kept apart, where 50% is guessing. Nothing changed in the app |
 | 28 December 2026 | The browser tests failed on GitHub because "Start" also matched another button whose name contains that word. They now ask for the exact name. Only three test files changed, nothing in the app |
 | 28 December 2026 | Pranay went through the whole screening check with a real webcam. That shows the steps work with a real camera. It does not show how often the models are right |
 | 28 December 2026 | A label corrected in the tables of round five: the second attention study had 61 children, not 45. No result changed |

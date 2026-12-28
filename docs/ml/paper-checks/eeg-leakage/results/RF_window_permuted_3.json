@@ -1,0 +1,1 @@
+{"model": "RF", "split": "window", "labels": "permuted", "perm": 3, "windows": 6235, "children": 91, "macro_accuracy": 0.9753336937761407, "low": 0.9666720097762356, "high": 0.9827220879463368, "seconds": 63}

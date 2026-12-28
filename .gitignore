@@ -22,6 +22,10 @@ yarn-error.log*
 # Test logs that the documents point to
 !docs/ml/**/*.log
 
+# Public study data and model files that the paper checks read
+docs/ml/paper-checks/*/data/
+docs/ml/paper-checks/*/models/
+
 # Database (Local SQLite)
 *.db
 *.db-shm

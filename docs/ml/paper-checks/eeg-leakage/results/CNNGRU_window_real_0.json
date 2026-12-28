@@ -1,0 +1,1 @@
+{"model": "CNNGRU", "split": "window", "labels": "real", "perm": 0, "windows": 6235, "children": 91, "macro_accuracy": 0.9989283631960761, "low": 0.9980098055225619, "high": 0.99967072822938, "seconds": 258}

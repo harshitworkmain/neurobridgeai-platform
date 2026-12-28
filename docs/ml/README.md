@@ -1,6 +1,6 @@
 # NeuroBridge models: where each one stands
 
-Last updated 28 December 2026. This page is the index of the model reports in this folder. Each model's own folder holds the report, the plan written before training (`protocol.md`), figures (png and pdf), tables (csv) and code. Trained models are not in the repository: paths that start with `portable/` are in the project library, and [models/README.md](../../models/README.md) says where the app looks for them.
+Last updated 29 December 2026. This page is the index of the model reports in this folder. Each model's own folder holds the report, the plan written before training (`protocol.md`), figures (png and pdf), tables (csv) and code. Trained models are not in the repository: paths that start with `portable/` are in the project library, and [models/README.md](../../models/README.md) says where the app looks for them.
 
 All numbers are **macro accuracy** (the share named right in each class, averaged over the classes) unless another score is named. All models come from public datasets. None is a diagnosis.
 
@@ -53,6 +53,7 @@ The last column uses the tournaments' 80% minimum, which was set before training
 | `external-validation/` | Tests on outside datasets for every model, and the attempts to reduce the limits |
 | `round-5/` | Retraining round, with notes on each new model file in `model-files/`: plan, report, the four-levels table (training, cross-validation, new people, outside), figures, code |
 | `speech-memory/` | The speech service in less memory: what was tried, what it saved, and the check that the accuracy holds |
+| `paper-checks/` | [Checks made for the two papers](paper-checks/README.md): the dyslexia games across computers and tablets, and the EEG test with swapped labels |
 | `own-data-research/` | Which model type suits each of the six play-data models. Stand-in evidence only: no real play data exists yet |
 | `own-data-check/` | Checks of the play-data training code on made-up children (`v5/` is the newest) |
 | `real-run-check/` | The app run in the cloud with the real models |

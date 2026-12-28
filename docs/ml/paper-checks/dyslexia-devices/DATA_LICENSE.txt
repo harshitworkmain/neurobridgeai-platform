@@ -1,0 +1,9 @@
+The tables in results/ are made from:
+
+Rello, L., Baeza-Yates, R., Ali, A., Bigham, J. P., & Serra, M. (2020). Predicting risk of dyslexia with an
+online gamified test. PLOS ONE, 15(12), e0241687. https://doi.org/10.1371/journal.pone.0241687
+Data: https://doi.org/10.34740/kaggle/dsv/1617514
+
+The paper is under CC BY 4.0. The data page does not state a licence. The original data is not in this repository.
+results/speech_by_group.txt holds summary scores made from speechocean762 (CC BY 4.0) and L2-ARCTIC (CC BY-NC 4.0).
+The authors did not take part in this work and do not endorse it.

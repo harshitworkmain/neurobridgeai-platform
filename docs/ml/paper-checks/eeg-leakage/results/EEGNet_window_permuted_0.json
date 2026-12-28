@@ -1,0 +1,1 @@
+{"model": "EEGNet", "split": "window", "labels": "permuted", "perm": 0, "windows": 6235, "children": 91, "macro_accuracy": 0.8477600804153411, "low": 0.8097664974050944, "high": 0.8826112319867409, "seconds": 1058}

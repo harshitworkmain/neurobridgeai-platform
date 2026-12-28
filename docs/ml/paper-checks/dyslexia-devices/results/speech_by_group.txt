@@ -1,0 +1,16 @@
+<StringArray>
+['train', 'test']
+Length: 2, dtype: str
+cut 0.010789979249238968
+24 44449
+new all 125 speakers | found 89.4 cleared 92.3 macro 90.9 (88.2-92.5) auroc 0.970
+new female 58 speakers | found 90.9 cleared 92.6 macro 91.7 (89.4-93.4) auroc 0.973
+new male 67 speakers | found 87.4 cleared 92.1 macro 89.8 (83.4-92.7) auroc 0.966
+new 6-9 38 speakers | found 90.6 cleared 91.5 macro 91.0 (81.2-93.0) auroc 0.967
+new 10-15 26 speakers | found 65.6 cleared 96.4 macro 81.0 (73.4-88.8) auroc 0.957
+new 16+ 61 speakers | found 92.1 cleared 91.0 macro 91.6 (89.5-93.0) auroc 0.971
+  diff F-M macro 2.0 (-1.8 to 8.4)
+L2 all 24 speakers | found 8.0 cleared 98.7 macro 53.4 (52.0-54.7) auroc 0.592
+L2 female 12 speakers | found 5.8 cleared 99.0 macro 52.4 (51.3-53.6) auroc 0.576
+L2 male 12 speakers | found 10.1 cleared 98.5 macro 54.3 (52.1-56.3) auroc 0.606
+  diff F-M macro -1.9 (-4.2 to 0.6)

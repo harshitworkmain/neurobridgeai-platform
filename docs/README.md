@@ -33,6 +33,7 @@
 | [ml/speech-memory/report.md](ml/speech-memory/report.md) | The speech service in less memory, and the check that its accuracy holds |
 | [ml/external-validation/report.md](ml/external-validation/report.md) | The models on data from other studies |
 | [ml/own-data-research/report.md](ml/own-data-research/report.md) | Which kind of model suits each play-data model |
+| [ml/paper-checks/README.md](ml/paper-checks/README.md) | Checks made for the two papers: dyslexia games across devices, and swapped labels on EEG |
 | [Speech service](../ml/speech_service/README.md) | Installing and starting the speech model |
 | [openapi.json](openapi.json) | The API, made from the code |
 | [safety/running.md](safety/running.md) | Backups, monitoring, exports, and the list to finish before real families |
