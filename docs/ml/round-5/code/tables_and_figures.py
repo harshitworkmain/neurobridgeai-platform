@@ -35,7 +35,7 @@ rows = [  # label, file state, training, cross-validation (value, low, high), ne
     ('Story parts (in the app)', 'in the app', tr['the seven part files, averaged'], (stcv.macro_accuracy.iloc[0], stcv.low.iloc[0], stcv.high.iloc[0]), (st['app_model']['macro_accuracy'], st['app_model']['low'], st['app_model']['high']), (nan,) * 3, ''),
     ('Story parts, measures and word counts', 'new', nan, (stcv.macro_accuracy.iloc[2], stcv.low.iloc[2], stcv.high.iloc[2]), (st['combination']['macro_accuracy'], st['combination']['low'], st['combination']['high']), (nan,) * 3, ''),
     ('Eye tracking (webcam)', 'in the app', eye['training']['webgazer']['macro_accuracy'], (.874, .816, .928), (.759, .596, .891), (.374, nan, nan), 'phones and tablets of GazeCapture, 150 people'),
-    ('Attention (game)', 'in the app', tr['one-load'], (.6435, .5486, .7383), (nan,) * 3, (.465, .343, .579), 'a second study with another game, 45 children'),
+    ('Attention (game)', 'in the app', tr['one-load'], (.6435, .5486, .7383), (nan,) * 3, (.465, .343, .579), 'a second study with another game, 61 children'),
 ]
 t = pd.DataFrame([dict(label=a, file=b, training=c, cross_validation=d[0], cross_validation_low=d[1], cross_validation_high=d[2], new_people=e[0], new_people_low=e[1], new_people_high=e[2], outside=f[0], outside_low=f[1], outside_high=f[2], outside_is=g) for a, b, c, d, e, f, g in rows])
 t['training_minus_cross_validation'] = t.training - t.cross_validation; t['cross_validation_minus_outside'] = t.cross_validation - t.outside

@@ -21,6 +21,7 @@ One place where families in India, their therapists and their clinics can plan t
 | Attention, learning, movement | Locked drafts until a specialist approves them |
 | Questions, consent texts, stories, rhymes, Hindi | Drafts. No clinician, lawyer or language expert has reviewed them |
 | Machine learning | Four rounds of tournaments done, and a fifth that trained models again. Seven heads run in the app as hints for professionals: speech, movement and touch count for the summary, and story, attention, looking (camera eye tracking) and dyslexia are advice only. Not tested on children in therapy. Models that learn from the platform's own play are written, not trained |
+| Research paper | Two journal papers, one in the Springer format and one in the IEEE format, are in their second draft. They are kept outside this repository |
 | Real users | None |
 | Clinic or hospital partner | None |
 
@@ -268,7 +269,7 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 **For research:** an ethics committee's approval, and a study of how steady the game numbers are.
 
-**For machine learning:** try Move Along with a real camera and the speech service with real children's recordings, real play data before any play-data model can be trained, a review of the results of all rounds, then a free PhonBank login through a faculty adviser for PERCEPT-R, which has children in speech therapy. The first check there is that no person sits on two sides of the split.
+**For machine learning:** check with a real camera whether Move Along names the moves a person really makes (so far only the steps of the screening check were gone through with one), and try the speech service with real children's recordings, real play data before any play-data model can be trained, a review of the results of all rounds, then a free PhonBank login through a faculty adviser for PERCEPT-R, which has children in speech therapy. The first check there is that no person sits on two sides of the split.
 
 ## Words to use
 
@@ -284,6 +285,9 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 | Date | What changed |
 |---|---|
+| 28 December 2026 | The browser tests failed on GitHub because "Start" also matched another button whose name contains that word. They now ask for the exact name. Only three test files changed, nothing in the app |
+| 28 December 2026 | Pranay went through the whole screening check with a real webcam. That shows the steps work with a real camera. It does not show how often the models are right |
+| 28 December 2026 | A label corrected in the tables of round five: the second attention study had 61 children, not 45. No result changed |
 | 28 December 2026 | Three old interview guides about the first demo removed from the archive |
 | 28 December 2026 | A recording that is too short now gets a plain message instead of a general error |
 | 28 December 2026 | The speech service installs and starts with one command and needs about 0.9 GB of memory instead of 1.65 GB, with the same accuracy on new speakers (87.35% before and now; 79.11% and 78.98% on the second study, [report](ml/speech-memory/report.md)). On processors without 16-bit sums of their own it is about 20 times faster than before. A page and a command try every model without an account ([model check](../tests/model-check/README.md)). The documents brought up to date |
