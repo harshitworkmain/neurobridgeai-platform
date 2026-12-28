@@ -9,10 +9,10 @@ npm install
 cp .env.example .env
 ```
 
-Fill in `.env`. The signed-in app needs a Supabase project for sign-in (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`). For the data, choose one:
+To look around with made-up people nothing more is needed. For accounts, fill in `.env`: a Supabase project for sign-in (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`). For the data, choose one:
 
 - **On your computer:** set `LOCAL_DATABASE=.local-db`. Nothing reaches the internet database.
-- **Supabase:** set `DATABASE_URL` and `SUPABASE_SECRET_KEY`, then run `npm run db:migrate`. Run it again after every update: the server expects the newest migration, today 0012.
+- **Supabase:** set `DATABASE_URL` and `SUPABASE_SECRET_KEY`, then run `npm run db:migrate`. Run it again after every update: the server expects the newest migration, today 0013.
 
 Start the server and the website in two terminals:
 
@@ -27,7 +27,7 @@ The models are optional. Without their files the app works and the Model notes p
 - Run `npm run pose:files` once, so Move Along can follow the body and three other games can follow the eyes. It downloads Google's body and face models and copies our eye model into `public/`. Run it again after a new eye model.
 - For speech, start the service in [ml/speech_service](../ml/speech_service/README.md) and set `SPEECH_MODEL_URL`.
 
-Open <http://localhost:5173/app> for the signed-in app or <http://localhost:5173> for the old demo. Without the Supabase settings only the demo works.
+Open <http://localhost:5173>. Without the Supabase settings only **Look around** works: a made-up parent and therapist, kept in the server's memory. It uses the same models, so it is also the quickest way to see them in the app.
 
 ## Commands
 
@@ -35,9 +35,8 @@ Open <http://localhost:5173/app> for the signed-in app or <http://localhost:5173
 |---|---|
 | `npm run typecheck` | Checks the TypeScript |
 | `npm test` | Unit, database and API tests. Needs no database: Postgres runs in memory |
-| `npm run test:browser` | The signed-in app in a real browser, on desktop and phone, with a pretend sign-in service |
+| `npm run test:browser` | The app in a real browser, on desktop and phone, with a pretend sign-in service |
 | `npm run test:scenarios` | Tables of made-up children, roles, visits and worst cases through the whole platform, in memory. See [the platform test](testing/README.md) |
-| `npm run test:demo` | The old demo. Start the server and `npm run dev` first |
 | `npm run build` | Builds the website into `dist/` |
 | `npm run docs:api` | Rewrites `docs/openapi.json` |
 | `npm run docs:pictures` | Takes the pictures in `docs/assets/` again, with invented people |
@@ -71,9 +70,9 @@ Every visible word lives in `en.ts` and `hi.ts`; the types make sure both have t
 
 ## Hosting on Render
 
-1. **Server:** start command `node server/index.js`. Set the variables from `.env.example`. Run one process only.
+1. **Server:** start command `node server/index.js`. Set the variables from `.env.example`. Run one process only. Set `GUESTS=off` if strangers should not look around.
 2. **Website:** build with `npm run build` and publish `dist`. Set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and `VITE_API_URL` when building, because the page may talk only to those addresses.
-3. **Rewrites, in this order:** `/app` and `/app/*` to `/app.html`, then `/*` to `/index.html` ([Render docs](https://render.com/docs/redirects-rewrites)).
+3. **Rewrite:** `/*` to `/index.html` ([Render docs](https://render.com/docs/redirects-rewrites)).
 4. **Headers for `/*`:** `X-Frame-Options: DENY` and `X-Content-Type-Options: nosniff`.
 
 Free hosting is only for trying things with made-up details. Read [Running Neurobridge](safety/running.md) before anything else.

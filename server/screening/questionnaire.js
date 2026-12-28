@@ -217,7 +217,7 @@ export function measureCamera(metrics) {
 // ============================================
 
 /**
- * 10 yes/no questions written for this demo.
+ * 10 yes/no questions written for this project.
  * This is NOT a validated screening test. Phase 2 of the plan replaces it with one.
  */
 export const BEHAVIORAL_QUESTIONNAIRE = [
@@ -471,48 +471,6 @@ export function classifyTriage(riskLevel) {
                 recommendation: 'There is not enough information for a result. The camera alone cannot give one. Please complete the questionnaire, or see your child\'s doctor if something worries you.'
             };
     }
-}
-
-// ============================================
-// REGRESSION DETECTION (Multi-Session)
-// ============================================
-
-/**
- * Detect regression across multiple screening sessions.
- * @param {Object[]} sessions - Array of past screening rows (newest first)
- * @returns {Object|null} Regression alert or null
- */
-export function detectRegression(sessions) {
-    sessions = (sessions || []).filter(s => s.overall_score != null);
-    if (sessions.length < 3) return null;
-
-    // Check last 3 sessions for declining trend
-    const recent3 = sessions.slice(0, 3); // Newest first
-    const scores = recent3.map(s => s.overall_score);
-
-    // Check if each session is worse than the previous
-    const isConsistentDecline = scores[0] > scores[1] && scores[1] > scores[2];
-    // Alternative: check if latest is significantly worse than average of previous
-    const avgPrevious = (scores[1] + scores[2]) / 2;
-    const delta = scores[0] - avgPrevious;
-
-    if (isConsistentDecline || delta > 15) {
-        return {
-            type: 'regression',
-            severity: delta > 25 ? 'high' : 'moderate',
-            message: `More answers raised a concern over the last ${recent3.length} questionnaires (${scores.reverse().join('% → ')}%).`,
-            recommendation: 'Please talk to your child\'s doctor, especially if your child has lost skills they had before.',
-            delta: Math.round(delta),
-            sessions: recent3.map(s => ({
-                id: s.id,
-                date: s.timestamp,
-                score: s.overall_score,
-                risk: s.risk_level
-            }))
-        };
-    }
-
-    return null;
 }
 
 // ============================================

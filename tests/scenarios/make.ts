@@ -93,7 +93,7 @@ const RIGHTS: [method: string, path: string, who: string][] = [
     ['get', '/care-links', 'GL'], ['post', '/care-links', 'G'], ['get', '/access-log', 'GL'], ['get', '/assessments', 'GL'], ['post', '/assessments', 'GL'], ['post', '/results/:result/reviews', 'L'], ['get', '/timeline', 'GL'],
     ['get', '/games', 'GL'], ['get', '/games/:round', 'GL'], ['post', '/games', 'GL'], ['post', '/game-menus', 'GL'], ['get', '/speech', 'GL'], ['post', '/speech/history', 'GL'], ['post', '/speech/targets', 'L'],
     ['post', '/speech/recordings', 'GL'], ['get', '/speech/recordings/:recording', 'GL'], ['post', '/speech/recordings/:recording/marks', 'L'], ['delete', '/speech/recordings/:recording', 'G'], ['delete', '/speech/targets/:target', 'L'],
-    ['get', '/stories', 'GL'], ['post', '/stories', 'GL'], ['get', '/model-notes', 'L'], ['get', '/plan', 'GL'], ['post', '/goals', 'L'], ['post', '/activities', 'L'], ['post', '/activity-logs', 'GL'],
+    ['get', '/stories', 'GL'], ['post', '/stories', 'GL'], ['get', '/model-notes', 'L'], ['get', '/plan', 'GL'], ['get', '/week', 'GL'], ['post', '/goals', 'GL'], ['post', '/activities', 'L'], ['post', '/activity-logs', 'GL'],
     ['delete', '/activities/:activity', 'L'], ['post', '/goals/:goal/end', 'L'], ['get', '/appointments', 'GL'], ['post', '/appointments', 'GL'], ['post', '/appointments/:visit/call', 'GL'], ['post', '/appointments/:visit/notes', 'L'],
     ['delete', '/appointments/:visit', 'GL'], ['post', '/deletion', 'G'], ['delete', '/deletion', 'G'], ['delete', '/care-links/:link', 'GL']
 ];

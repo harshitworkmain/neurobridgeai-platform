@@ -6,6 +6,9 @@ import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useParams } from 'react-router-dom';
 import { get, post, remove, type CheckIn, type Child, type Consent } from '../api.ts';
 import { formatDate } from '../i18n.ts';
+import { useCheckIns, useInstrument } from '../Ideas.tsx';
+import { countConcerns } from '../ideas.ts';
+import { WeekSummary } from '../Week.tsx';
 import { Avatar, Back, Button, ButtonLink, Chip, Empty, Field, Notice, Problem, Section, Select, Title, useProblem, Waiting } from '../ui.tsx';
 
 export const useChild = (id: string) => useQuery({ queryKey: ['child', id], queryFn: () => get<Child>(`/children/${id}`) });
@@ -29,7 +32,7 @@ export function ChildTop({ child }: { child: Child }) {
         if (here) row.current!.scrollLeft = here.offsetLeft - 40;
     }, []);
     const parts: [string, string, boolean][] = [
-        ['games', t('games.title'), true], ['speech', t('speech.title'), child.packs.some(p => p.key === 'speech')], ['plan', t('plan.title'), true],
+        ['games', t('games.title'), true], ['speech', t('speech.title'), child.packs.some(p => p.key === 'speech')], ['plan', t('plan.title'), true], ['day', t('day.title'), true],
         ['visits', t('visits.title'), true], ['timeline', t('timeline.title'), true], ['report', t('report.tab'), true], ['models', t('models.tab'), !child.mine], ['sharing', t('sharing.permissions'), child.mine]
     ];
     return (
@@ -110,7 +113,8 @@ export function ChildPage() {
     const cache = useQueryClient();
     const child = useChild(id);
     const consents = useConsents(id);
-    const checkIns = useQuery({ queryKey: ['child', id, 'check-ins'], queryFn: () => get<CheckIn[]>(`/children/${id}/assessments`) });
+    const checkIns = useCheckIns(id);
+    const instrument = useInstrument();
     const packs = useQuery({ queryKey: ['packs'], queryFn: () => get<{ key: string; status: string }[]>('/packs') });
     const refresh = () => cache.invalidateQueries({ queryKey: ['child', id] });
     const addPack = useMutation({ mutationFn: (packKey: string) => post(`/children/${id}/packs`, { packKey }), onSuccess: refresh });
@@ -138,6 +142,11 @@ export function ChildPage() {
     }
     const allowed = consents.data.find(c => c.purpose === 'care')?.granted ?? false;
     const recent = checkIns.data.some(c => c.advice !== 'incomplete' && new Date(c.createdAt).getTime() > monthAgo);
+    // Only complete sets of answers can be compared with one another
+    const concerns = (c: CheckIn) => instrument.data ? countConcerns(instrument.data.questions, c.answers) : null;
+    const [newest, earlier] = checkIns.data.filter(c => c.advice !== 'incomplete');
+    const more = newest && earlier && newest === checkIns.data[0] && (concerns(newest) ?? 0) > (concerns(earlier) ?? 0);
+    const count = (c: CheckIn) => instrument.data && t('results.count', { n: concerns(c), total: instrument.data.questions.filter(q => c.answers[q.id]).length });
     const languages = t('addChild.languageNames', { returnObjects: true }) as Record<string, string>;
     const [text, action] = !allowed ? (mine
         ? [t('child.needsConsent', { name }), <ButtonLink look="sun" to="sharing">{t('child.toConsent')}<ArrowRight aria-hidden className="size-5" /></ButtonLink>]
@@ -172,6 +181,7 @@ export function ChildPage() {
                     <li><Tile to="report" icon={FileText} tint="bg-lilac-soft" title={t('report.tab')} text={t('tiles.report')} action={t('report.open')} /></li>
                 </ul>
             )}
+            {allowed && <WeekSummary childId={id} />}
             {allowed && !child.data.mine && (
                 <Section title={t('models.tab')} icon={Bot}>
                     <p className="text-slate-600">{t('tiles.models')}</p>
@@ -180,12 +190,12 @@ export function ChildPage() {
             )}
             <Section title={t('child.results')} icon={HeartPulse}>
                 {checkIns.data.length === 0 && <Empty icon={MessageCircleQuestion}>{t('child.noResults')}</Empty>}
-                {checkIns.data[0] && <><p className="text-slate-600">{formatDate(checkIns.data[0].createdAt)}</p><Advice level={checkIns.data[0].advice} /><p>{checkIns.data[0].reviews[0] ? t(`results.verdicts.${checkIns.data[0].reviews[0].verdict}`) : t('results.none')}</p><ButtonLink look="secondary" to={`results/${checkIns.data[0].id}`}>{t('results.open')}</ButtonLink></>}
+                {checkIns.data[0] && <><p className="text-slate-600">{formatDate(checkIns.data[0].createdAt)}</p><Advice level={checkIns.data[0].advice} /><p>{count(checkIns.data[0])}</p>{more && <Notice tone="warning">{t('results.more', { before: concerns(earlier), now: concerns(newest) })}</Notice>}<p>{checkIns.data[0].reviews[0] ? t(`results.verdicts.${checkIns.data[0].reviews[0].verdict}`) : t('results.none')}</p><ButtonLink look="secondary" to={`results/${checkIns.data[0].id}`}>{t('results.open')}</ButtonLink></>}
                 {checkIns.data.length > 1 && (
                     <ul className="divide-y divide-slate-200">
                         {checkIns.data.slice(1).map(c => {
                             const Icon = advice[c.advice][0];
-                            return <li key={c.id} className="flex items-center gap-3 py-3"><Icon aria-hidden className="size-5 shrink-0 text-slate-600" /><Link className="flex min-h-11 flex-1 items-center font-semibold underline" to={`results/${c.id}`}>{t(`advice.${c.advice}`)}</Link><span className="text-slate-600">{formatDate(c.createdAt)}</span></li>;
+                            return <li key={c.id} className="flex items-center gap-3 py-3"><Icon aria-hidden className="size-5 shrink-0 text-slate-600" /><Link className="flex min-h-11 flex-1 items-center font-semibold underline" to={`results/${c.id}`}>{t(`advice.${c.advice}`)}</Link><span className="text-right text-slate-600">{formatDate(c.createdAt)}<span className="block text-sm">{count(c)}</span></span></li>;
                         })}
                     </ul>
                 )}

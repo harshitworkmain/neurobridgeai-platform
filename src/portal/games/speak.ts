@@ -10,10 +10,10 @@ export function voiceFor(language: string, typed: boolean) {
     return voices.find(v => v.localService) ?? (typed ? undefined : voices[0]);
 }
 
-/** Reads the fixed words of a game aloud. False when there is no voice, so an adult must read instead. */
-export function speak(words: string, language: Language, onEnd?: () => void) {
+/** Reads aloud: the fixed words of a game, or with `typed` also words that somebody wrote. False when there is no voice, so an adult must read instead. */
+export function speak(words: string, language: Language, onEnd?: () => void, typed = false) {
     const speech = window.speechSynthesis;
-    const voice = voiceFor(language, false);
+    const voice = voiceFor(language, typed);
     if (!voice) return false;
     speech.cancel();
     const line = new SpeechSynthesisUtterance(words);

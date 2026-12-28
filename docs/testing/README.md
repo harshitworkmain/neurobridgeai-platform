@@ -6,6 +6,8 @@ Every feature of Neurobridge was fed with tables of cases, and what came out was
 
 Contents: [Result](#result) · [The data](#the-data) · [The 52 children](#the-52-children) · [Each condition](#each-condition) · [Each feature](#each-feature) · [Each kind of person](#each-kind-of-person) · [Each model](#each-model) · [Bugs found and fixed](#bugs-found-and-fixed) · [Not tested](#not-tested) · [Run it again](#run-it-again)
 
+> This report is about the run of 27 December 2026. On 28 December the older demo was removed and its missing parts moved into the app. The shorter run after that, without public rows, real voices and the demo, gave 1,840 of 1,840, with 197 server tests and 66 browser tests passed. The files in `results/` are from 27 December.
+
 ## Result
 
 | Suite | As expected |
@@ -153,7 +155,7 @@ One mistake was our own: the first version of the double-booking rule told a str
 - **The older demo's camera page and word filter.** They load files from the internet that the test machine may not reach. Without the filter the demo uses its word list.
 - **Security by outsiders,** and the Hindi by a clinician.
 
-Lint still lists 31 style faults, all in the older demo.
+Lint listed 31 style faults that day, all in the older demo. None are left.
 
 ## Run it again
 

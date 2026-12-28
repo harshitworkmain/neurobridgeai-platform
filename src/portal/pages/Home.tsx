@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, Baby, Building2, CalendarDays, Ear, MessagesSquare, Plus, UsersRound, NotebookPen } from 'lucide-react';
+import { ArrowRight, Baby, Building2, CalendarDays, ClipboardList, Ear, Hourglass, Stethoscope, TrendingUp, MessagesSquare, Plus, UsersRound, NotebookPen } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { get, type ChildSummary, type Role } from '../api.ts';
@@ -8,7 +8,7 @@ import { useMe } from '../session.tsx';
 import { Scene } from '../Scene.tsx';
 import { Avatar, ButtonLink, Chip, Empty, Section, Waiting, Words } from '../ui.tsx';
 
-type Work = { childId: string; toReview: number; lastAnswers: string | null; lastPractice: string | null };
+type Work = { childId: string; toReview: number; lastAnswers: string | null; lastPractice: string | null; /** The newest answers wait for a sign-off */ toSign: boolean; attention: 'urgent' | 'more' | null; /** Has home practice, and none was saved for two weeks */ quiet: boolean };
 type ComingVisit = { id: string; childId: string; childName: string; startsAt: string; place: 'clinic' | 'home' | 'phone' | 'video' };
 export const when = (date: string) => formatDate(date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 /** A small calendar page. The full date is always written beside it. */
@@ -40,9 +40,11 @@ function ComingVisits() {
 
 function ChildList({ items, work = [] }: { items: ChildSummary[]; work?: Work[] }) {
     const { t } = useTranslation();
+    // The server puts whoever needs something first
+    const place = (w?: Work) => w ? work.indexOf(w) : 0;
     return (
         <ul className="grid gap-4 md:grid-cols-2">
-            {items.map(c => ({ c, w: work.find(x => x.childId === c.id) })).sort((a, b) => (b.w?.toReview ?? 0) - (a.w?.toReview ?? 0)).map(({ c, w }) => (
+            {items.map(c => ({ c, w: work.find(x => x.childId === c.id) })).sort((a, b) => place(a.w) - place(b.w)).map(({ c, w }) => (
                 <li key={c.id}>
                     <Link to={`/app/children/${c.id}`} className="lift flex h-full items-center gap-4 rounded-3xl bg-white p-5 ring-1 ring-inset ring-slate-200">
                         <Avatar id={c.id} name={c.name} />
@@ -50,6 +52,9 @@ function ChildList({ items, work = [] }: { items: ChildSummary[]; work?: Work[] 
                             <span className="block font-display text-2xl font-bold leading-tight [overflow-wrap:anywhere]">{c.name}</span>
                             <span className="block text-slate-600">{t('home.born', { month: formatDate(c.birthMonth, { month: 'long', year: 'numeric' }) })}</span>
                             {c.deleteOn && <Chip tone="sun">{t('erase.on', { date: formatDate(c.deleteOn) })}</Chip>}
+                            {w?.attention && <Chip tone="sun" icon={w.attention === 'urgent' ? Stethoscope : TrendingUp}>{t(`home.attention.${w.attention}`)}</Chip>}
+                            {w?.toSign && <Chip icon={ClipboardList}>{t('home.toSign')}</Chip>}
+                            {w?.quiet && <Chip icon={Hourglass}>{t('home.quiet')}</Chip>}
                             {!!w?.toReview && <Chip tone="sun" icon={Ear}>{t('home.toReview', { n: w.toReview })}</Chip>}
                             {w?.lastAnswers && <span className="block text-sm text-slate-600">{t('home.lastAnswers', { date: formatDate(w.lastAnswers) })}</span>}
                             {w?.lastPractice && <span className="block text-sm text-slate-600">{t('home.lastPractice', { date: formatDate(w.lastPractice) })}</span>}
@@ -68,7 +73,7 @@ export function Home() {
     const children = useQuery({ queryKey: ['children'], queryFn: () => get<ChildSummary[]>('/children') });
     const sees = (role: Role) => role !== 'clinic_admin';
     const professional = me.data?.roles.some(r => sees(r.role)) ?? false;
-    const work = useQuery({ queryKey: ['worklist'], queryFn: () => get<Work[]>('/worklist'), enabled: professional });
+    const work = useQuery({ queryKey: ['worklist'], queryFn: () => get<Work[]>('/worklist'), enabled: professional, staleTime: 5 * 60_000 }); // each look is written into the family's log
     if (!children.data || !me.data?.account) return <Waiting error={children.error} retry={children.refetch} />;
     const { account, roles } = me.data;
     const own = children.data.filter(c => c.mine);

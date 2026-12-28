@@ -1,6 +1,6 @@
 # Master context
 
-Everything about Neurobridge in one file, for a new teammate or a reviewer. **As of 27 December 2026.** After each large piece of work, update this page, the date above and the [change log](#change-log).
+Everything about Neurobridge in one file, for a new teammate or a reviewer. **As of 28 December 2026.** After each large piece of work, update this page, the date above and the [change log](#change-log).
 
 Contents: [Goal](#goal) · [Status](#status) · [What it can do](#what-it-can-do) · [Games](#games) · [Questions and results](#questions-and-results) · [Architecture](#architecture) · [Data](#data) · [Security and privacy](#security-and-privacy) · [Machine learning](#machine-learning) · [Numbers](#numbers) · [Decisions](#decisions) · [What is left](#what-is-left) · [Words to use](#words-to-use) · [Change log](#change-log)
 
@@ -14,8 +14,8 @@ One place where families in India, their therapists and their clinics can plan t
 
 | Part | Status |
 |---|---|
-| Signed-in app at `/app` | Built and tested automatically. Made-up details only |
-| Old demo at `/` | Kept for showing. To be switched off or moved before real families join |
+| The app | Built and tested automatically. Made-up details only |
+| Looking around without an account | A made-up family and therapist in the server's memory. `GUESTS=off` switches it off |
 | Attention, learning, movement | Locked drafts until a specialist approves them |
 | Questions, consent texts, stories, rhymes, Hindi | Drafts. No clinician, lawyer or language expert has reviewed them |
 | Machine learning | Four rounds of tournaments done, and a fifth that trained models again. Seven heads run in the app as hints for professionals: speech, movement and touch count for the summary, and story, attention, looking (camera eye tracking) and dyslexia are advice only. Not tested on children in therapy. Models that learn from the platform's own play are written, not trained |
@@ -26,8 +26,8 @@ One place where families in India, their therapists and their clinics can plan t
 
 | For | Features |
 |---|---|
-| Families | Add a child, decide each consent, answer ten questions, play 16 games, type what the child said in Story Time, practise speech, follow a therapy plan, plan visits, video visits, email reminders, timeline, summary to print or send to a hospital (FHIR R4), share with professionals, see who opened the record, delete the record |
-| Clinicians and therapists | Patient list with recordings to review, diagnoses with ICD-11 codes, sign-off on results, replay of every game round, model notes (what seven models noticed, as hints to check), practice lists and marks, goals and activities, visit notes, record of ID checks |
+| Families | Add a child, decide each consent, answer ten questions, play 16 games, type what the child said in Story Time, practise speech, follow a therapy plan, add their own goals and ideas for home, show the child the day in pictures, see the last 7 days, plan visits, video visits, email reminders, timeline, summary to print or send to a hospital (FHIR R4), share with professionals, see who opened the record, delete the record |
+| Clinicians and therapists | Patient list with the most pressing first (several concerns, more than last time, answers to sign off, no practice for two weeks, recordings to review), diagnoses with ICD-11 codes, sign-off on results, replay of every game round, model notes (what seven models noticed, as hints to check), practice lists and marks, goals and activities, visit notes, record of ID checks |
 | Clinic admins | Add and remove staff |
 | Moderators | Approve or hide community posts |
 | Platform owner | Make clinics, choose moderators, encrypted backups, research export, repeat-test numbers |
@@ -74,7 +74,7 @@ Ten yes or no questions written for this project (`demo-10`, version 2; scorer `
 | None, and all ten answered | No concerns in these answers |
 | None, but some skipped | No result |
 
-The limit of three is a careful guess, not a result of a study. Camera measurements in the old demo never change a result. There is no combined score.
+The limit of three is a careful guess, not a result of a study. A new set of answers with more concerns than the one before says so. There is no combined score.
 
 ## Architecture
 
@@ -100,7 +100,7 @@ React 19, Vite 7, Tailwind 4, Express 5, Drizzle, Zod, Node 22.18 or newer. Deta
 - Backups are encrypted and checked by restoring them.
 - Automatic tests call every route as every kind of person and try the same against the database directly.
 
-**Weak spots known today:** the old demo has none of these protections; no outsider has tested the security; the old VAPID and TURN keys were once public and must be replaced; registration numbers of professionals are not checked. See the [risk file](safety/risks.md) and the [breach plan](safety/breach-plan.md).
+**Weak spots known today:** no outsider has tested the security; the old VAPID and TURN keys were once public and must be replaced; registration numbers of professionals are not checked. See the [risk file](safety/risks.md) and the [breach plan](safety/breach-plan.md).
 
 ## Machine learning
 
@@ -206,15 +206,14 @@ Round two, 26 December 2026, by macro accuracy, where guessing between two class
 
 Every model, figure and table is in [ml/results.md](ml/results.md).
 
-### Software, measured on 27 December 2026
+### Software, measured on 28 December 2026
 
 | What | Result |
 |---|---|
-| Server tests (93 unit, 50 database, 48 API, 17 for the old demo) | 208 of 208 passed |
-| Scenarios: 52 made-up children, nine kinds of person, worst cases and rows from public studies through every feature | 2,161 of 2,161 as expected. See the [platform test](testing/README.md) |
-| Browser tests of the signed-in app, on desktop and phone, with automatic accessibility checks (WCAG 2.2 AA) | 62 of 62 passed, on the cloud machine with Chromium 159 |
-| Browser tests of the old demo | 25 of 25 passed, on the cloud machine, with the fixes of 27 December |
-| API routes, each called as every kind of person | 67 |
+| Server tests (92 unit, 50 database, 55 API) | 197 of 197 passed |
+| Scenarios: 52 made-up children, nine kinds of person, and worst cases through every feature | 1,840 of 1,840 as expected. The longer run of 27 December, with rows from public studies, real voices and the old demo: 2,161 of 2,161. See the [platform test](testing/README.md) |
+| Browser tests, on desktop and phone, with automatic accessibility checks (WCAG 2.2 AA) | 66 of 66 passed, on a Windows laptop with Edge |
+| API routes, each called as every kind of person | 68 |
 | Tables, each with access rules | 35 |
 | Test restore of the development database | 169 rows came back the same. There were no recordings to restore |
 
@@ -226,7 +225,9 @@ These numbers say the software does what it was built to do. They say nothing ab
 |---|---|
 | Postgres on Supabase instead of SQLite | Row rules in the database, sign-in and private files in one free service with a region in India |
 | Access rules in the database, not only in the code | A forgotten check in a route cannot open a record |
-| Old demo kept beside the new app | It can still be shown while the new app grows |
+| One app, old demo removed | Two apps confused people, and the older one had weaker protection |
+| Visitors get the real app on a database in memory | They see what families see, under the same access rules, and no real record can be touched |
+| Families may add and end their own goals, not a professional's | Families without a therapist can use the plan, and a therapist's plan stays theirs |
 | The 40/30/30 score of the old demo removed | It mixed camera and answers with weights nobody had tested |
 | Areas added as packs on one child profile | A child can have several difficulties at once |
 | New areas locked until a specialist approves | Wrong advice could harm |
@@ -256,7 +257,7 @@ These numbers say the software does what it was built to do. They say nothing ab
 - Replace the practice questions with a tested tool, which needs a licence, or have a clinician approve another use.
 - Reviews by a clinician, a speech therapist, an occupational therapist, a lawyer and a Hindi expert.
 - Paid hosting in India with backups, email sending, and a relay server for video.
-- New VAPID and TURN keys, and the old demo switched off or moved.
+- The old VAPID and TURN keys, which were once public, switched off where they were made, and the website of the old demo taken down.
 - A penetration test by outsiders, then a small pilot.
 
 **For research:** an ethics committee's approval, and a study of how steady the game numbers are.
@@ -277,6 +278,7 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 | Date | What changed |
 |---|---|
+| 28 December 2026 | One app: the old demo is gone and `/` opens the app. New in the app: looking around without an account, ideas for home ordered by the newest answers, the child's day in pictures, a look at the last 7 days, the number of answers that raise a concern over time, a patient list that puts the most pressing first, and goals that a family adds for itself. **Migration 0013 is new, so run `npm run db:migrate`.** Left out on purpose: the camera attention score, comparing children with one another, the shared clinician code, uploading families from a file, push messages and likes |
 | 27 December 2026 | Platform test: every feature, condition, role and model tried with tables of cases ([report](testing/README.md), `npm run test:scenarios`). Eleven bugs fixed. The most serious: a professional could be booked twice for the same time. **Migration 0012 is new, so run `npm run db:migrate`.** Broken requests get a plain answer, a phone held sideways is read as a phone, very long rounds are saved as stopped early, typed practice words are read only by a voice on the device, long names wrap, and the old demo sends no email without its own mail server |
 | 27 December 2026 | Faults fixed in the old demo: a family could write into another family's record, posts waiting for a check could be read by anyone, the reminders page and three timed jobs failed, and visits could be booked in the past. 15 new tests cover them and run with `npm test` |
 | 27 December 2026 | Only models at 75% or more on new people count for the summary, from one table in the code: story moved to advice only, and so did touch from taps alone. Speech fell to 53% on another study, was trained again with 12 of its speakers, and counts with 76%. Tests on other studies are in `docs/ml/external-validation/`. Movement was trained again with varied copies of its clips, and Move Along (now version 2) adds a turn to a round with a clap, because the model cannot tell clapping, and story got word counts beside its measures (`docs/ml/round-5/`). All models side by side: `docs/ml/README.md`. The play-data models were compared with other methods and improved: a child's own habits as inputs, a small tournament between kinds of model, an ability model for the level, better rules for lopsided numbers. Eye tracking round four added: no change in the app. Development computers now use Node 24, like the checks on GitHub |

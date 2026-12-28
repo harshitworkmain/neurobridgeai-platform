@@ -4,12 +4,13 @@ import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { get, post, remove } from '../api.ts';
 import { formatDate } from '../i18n.ts';
-import { Check, Flag, Goal as GoalIcon, Plus, Sprout } from 'lucide-react';
-import { Button, Chip, Empty, Field, Problem, Section, Select, TextArea, Title, useProblem, Waiting } from '../ui.tsx';
-import { ChildTop, useChild } from './Child.tsx';
+import { Check, Flag, Goal as GoalIcon, Plus, Sprout, Sun } from 'lucide-react';
+import { Ideas } from '../Ideas.tsx';
+import { Button, ButtonLink, Chip, Empty, Field, Notice, Problem, Section, Select, TextArea, Title, useProblem, Waiting } from '../ui.tsx';
+import { ChildTop, useChild, useConsents } from './Child.tsx';
 
 const FEELINGS = ['easy', 'right', 'hard'] as const;
-export type Goal = { id: string; title: string; detail: string; createdAt: string; endedAt: string | null; endReason: 'reached' | 'changed' | 'stopped' | null };
+export type Goal = { id: string; title: string; detail: string; createdAt: string; endedAt: string | null; endReason: 'reached' | 'changed' | 'stopped' | null; /** Added by a parent or guardian, who may also change it */ byFamily: boolean };
 export type Activity = { id: string; goalId: string; title: string; timesAWeek: number; endedAt: string | null };
 export type Log = { id: string; activityId: string; doneOn: string; feeling: typeof FEELINGS[number]; note: string };
 export type Plan = { goals: Goal[]; activities: Activity[]; logs: Log[] };
@@ -31,21 +32,26 @@ export function PlanPage() {
     const cache = useQueryClient();
     const child = useChild(id);
     const plan = usePlan(id);
+    const consents = useConsents(id);
     const refresh = () => cache.invalidateQueries({ queryKey: ['child', id, 'plan'] });
     const addGoal = useMutation({ mutationFn: (body: unknown) => post(`/children/${id}/goals`, body), onSuccess: refresh });
-    if (!child.data || !plan.data) return <Waiting error={child.error ?? plan.error} retry={refresh} />;
+    if (!child.data || !plan.data || !consents.data) return <Waiting error={child.error ?? plan.error ?? consents.error} retry={refresh} />;
     const { mine } = child.data;
     const { goals, activities, logs } = plan.data;
+    const allowed = consents.data.find(c => c.purpose === 'care')?.granted;
     const open = goals.filter(g => !g.endedAt);
     const past = goals.filter(g => g.endedAt);
     return (
         <div className="space-y-6">
             <ChildTop child={child.data} />
             <Title>{t('plan.title')}</Title>
+            {!allowed && <Notice>{t('games.needsConsent')}</Notice>}
+            {open.length > 0 && <ButtonLink look="secondary" to={`/app/children/${id}/day`}><Sun aria-hidden className="size-5" />{t('day.open')}</ButtonLink>}
             {open.length === 0 && <Empty icon={Sprout}>{t(mine ? 'plan.none' : 'plan.noneYet')}</Empty>}
-            {open.map(goal => <GoalCard key={goal.id} childId={id} goal={goal} mine={mine} logs={logs} activities={activities.filter(a => a.goalId === goal.id && !a.endedAt)} onChange={refresh} />)}
-            {!mine && (
-                <Section title={t('plan.addGoal')} icon={Plus}>
+            {open.map(goal => <GoalCard key={goal.id} childId={id} goal={goal} mayChange={!!allowed && (!mine || goal.byFamily)} logs={logs} activities={activities.filter(a => a.goalId === goal.id && !a.endedAt)} onChange={refresh} />)}
+            {allowed && <Ideas childId={id} mine={mine} goals={goals} activities={activities} onChange={refresh} />}
+            {allowed && (
+                <Section title={t(mine ? 'plan.addOwnGoal' : 'plan.addGoal')} icon={Plus}>
                     <form className="space-y-4" onSubmit={e => {
                         e.preventDefault();
                         const form = e.currentTarget;
@@ -69,7 +75,7 @@ export function PlanPage() {
     );
 }
 
-function GoalCard({ childId, goal, activities, logs, mine, onChange }: { childId: string; goal: Goal; activities: Activity[]; logs: Log[]; mine: boolean; onChange: () => void }) {
+function GoalCard({ childId, goal, activities, logs, mayChange, onChange }: { childId: string; goal: Goal; activities: Activity[]; logs: Log[]; mayChange: boolean; onChange: () => void }) {
     const { t } = useTranslation();
     const problem = useProblem();
     const add = useMutation({ mutationFn: (body: unknown) => post(`/children/${childId}/activities`, body), onSuccess: onChange });
@@ -78,6 +84,7 @@ function GoalCard({ childId, goal, activities, logs, mine, onChange }: { childId
     const failed = add.error ?? end.error ?? stop.error;
     return (
         <Section title={goal.title} icon={GoalIcon}>
+            {goal.byFamily && <Chip>{t('plan.byFamily')}</Chip>}
             {goal.detail && <p className="whitespace-pre-line">{goal.detail}</p>}
             <Problem>{failed && problem(failed)}</Problem>
             {activities.length === 0 && <p>{t('plan.noActivities')}</p>}
@@ -86,7 +93,7 @@ function GoalCard({ childId, goal, activities, logs, mine, onChange }: { childId
                     <li key={a.id} className="space-y-3 rounded-2xl bg-slate-50 p-5">
                         <div className="flex flex-wrap items-start justify-between gap-3">
                             <h3 className="text-xl font-bold">{a.title}</h3>
-                            {!mine && <Button look="quiet" disabled={stop.isPending} aria-label={`${t('plan.stopActivity')}: ${a.title}`} onClick={() => stop.mutate(a.id)}>{t('plan.stopActivity')}</Button>}
+                            {mayChange && <Button look="quiet" disabled={stop.isPending} aria-label={`${t('plan.stopActivity')}: ${a.title}`} onClick={() => stop.mutate(a.id)}>{t('plan.stopActivity')}</Button>}
                         </div>
                         <Week logs={logs.filter(l => l.activityId === a.id)} />
                         <p>{t('plan.week', { done: doneThisWeek(logs, a.id), wanted: a.timesAWeek })}</p>
@@ -95,7 +102,7 @@ function GoalCard({ childId, goal, activities, logs, mine, onChange }: { childId
                     </li>
                 ))}
             </ul>
-            {!mine && (
+            {mayChange && (
                 <>
                     <form className="space-y-4 border-t border-slate-200 pt-5" onSubmit={e => {
                         e.preventDefault();
@@ -133,7 +140,7 @@ const Week = ({ logs }: { logs: Log[] }) => (
     </div>
 );
 
-function LogForm({ childId, activity, onChange }: { childId: string; activity: Activity; onChange: () => void }) {
+export function LogForm({ childId, activity, onChange }: { childId: string; activity: Activity; onChange: () => void }) {
     const { t } = useTranslation();
     const problem = useProblem();
     // Kept until it is saved, so pressing again after a lost connection adds nothing twice

@@ -45,8 +45,10 @@ node server/index.js
 npm run dev
 ```
 
-- <http://localhost:5173> opens the old public demo. It works without any settings.
-- <http://localhost:5173/app> opens the signed-in app. It needs a Supabase project for sign-in; the [developer guide](docs/developer-guide.md) explains the settings.
+Open <http://localhost:5173>.
+
+- **Look around** works without any settings or account: a made-up family and therapist, deleted after a few hours.
+- **Accounts** need a Supabase project for sign-in; the [developer guide](docs/developer-guide.md) explains the settings.
 
 ## Documents
 
@@ -67,21 +69,18 @@ npm run dev
 React 19, Vite, Tailwind CSS, Express 5, Postgres with row rules, Supabase, WebRTC and TypeScript. Tested with Node's test runner, Playwright and axe.
 
 ```text
-src/portal/   signed-in app          server/api/, server/database/   its server and database
-src/demo/     old public demo        server/demo/                    its server
+src/portal/   the app                server/api/, server/database/   its server and database
 tests/        all tests              tests/scenarios/                tables of cases for the whole platform
 ml/           speech service and training code                       docs/   all documents
 ```
 
-The [old demo](https://neurobridge-app.onrender.com) is hosted on a free plan, so its first page can take about a minute.
-
 ## Tested
 
-On 27 December 2026 all 208 server tests, 62 browser tests of the app, 25 of the older demo and 2,161 scenario checks passed. The scenarios send 52 made-up children, nine kinds of person, worst-case input and rows from public studies through every feature. **This shows that the software works, not that a model is right about real children.** Read the [full report](docs/testing/README.md).
+On 28 December 2026 all 197 server tests, 66 browser tests and 1,840 scenario checks passed. A longer run the day before, with rows from public studies and the old demo, passed all 2,161. The scenarios send 52 made-up children, nine kinds of person, worst-case input and rows from public studies through every feature. **This shows that the software works, not that a model is right about real children.** Read the [full report](docs/testing/README.md).
 
 ```bash
 npm test                  # server tests
-npm run test:browser      # the signed-in app in a browser
+npm run test:browser      # the app in a browser
 npm run test:scenarios    # the tables of cases
 ```
 

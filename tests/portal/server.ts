@@ -10,6 +10,7 @@ import { createLocalJWKSet, decodeJwt, exportJWK, generateKeyPair, SignJWT } fro
 import { createApi } from '../../server/api/index.ts';
 import { supabaseTokens } from '../../server/api/auth.ts';
 import { openLocalDatabase } from '../../server/database/local.ts';
+import { guestApi } from '../../server/guest.ts';
 import { memoryFiles } from '../../server/files.ts';
 import * as s from '../../server/database/schema.ts';
 import { scoreNew, scoreSoon } from '../../server/models/score.ts';
@@ -82,6 +83,7 @@ const speech = async () => ({ model: 'Made up', modelId: 'made-up', cut: 0.6, wo
 const files = memoryFiles(), scorer = { shelf: shelfOf(fixtures()), speech };
 app.use('/api/v2', createApi(db, supabaseTokens(URL, createLocalJWKSet({ keys: [{ ...await exportJWK(publicKey), kid: 'test', alg: 'ES256' }] })), files,
     { shelf: scorer.shelf, speech: false }, scoreSoon(db, files, scorer)));
+app.use('/api/guest', guestApi(scorer));
 // What the background job does every ten minutes
 app.post('/test/score', async (_req, res) => void res.json({ written: await scoreNew(db, files, scorer) }));
 // What the platform owner does with `npm run clinic:create`

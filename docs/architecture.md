@@ -7,13 +7,12 @@ How the parts of Neurobridge fit together. For every table see [data-model.md](d
 ```mermaid
 flowchart LR
   subgraph Browser
-    P[Signed-in app<br/>src/portal, at /app]
-    D[Old demo<br/>src/demo, at /]
+    P[The app<br/>src/portal, at /app]
   end
   subgraph Server[One Node process: server/index.js]
     A[Signed-in API<br/>/api/v2]
     J[Jobs<br/>deletions, reminders]
-    O[Demo API<br/>/api/v1 and older paths]
+    O[Looking around<br/>/api/guest, made-up people in memory]
   end
   subgraph Supabase
     U[Sign-in service]
@@ -28,31 +27,22 @@ flowchart LR
   J --> F
   J --> M[Email server]
   P <-. video and sound, encrypted, device to device .-> P2[The other person's browser]
-  D --> O --> S[(SQLite)]
+  P -- without an account --> O
 ```
 
 The browser never talks to the database. It signs in with Supabase, then sends the signed token to our server, which checks it with Supabase's public keys.
 
-## Two apps in one repository
+## One app
 
-| | Signed-in app | Old demo |
-|---|---|---|
-| Address | `/app` | `/` |
-| Page file | `app.html` | `index.html` |
-| Website code | `src/portal/` (TypeScript) | `src/demo/` (JavaScript) |
-| Server code | `server/api/`, `server/database/` | `server/demo/` |
-| API | `/api/v2`, 67 routes, [openapi.json](openapi.json) | `/api/v1` and older paths |
-| Data | Supabase Postgres | SQLite file `server/neurobridge.db` |
-| Protection | Personal accounts, second step, database rules, strict page policy | Shared demo user. Made-up details only |
+There is one website, one server and one API: `/api/v2`, 68 routes, [openapi.json](openapi.json). The website's only page file is `index.html`. The app lives under `/app`, and every other address opens its first page. Until 28 December 2026 an older demo stood beside it at `/`. What it had and the app lacked was moved into the app, and the demo was removed.
 
-They share three things: the ten practice questions (`server/screening/`), the base stylesheet (`src/index.css`) and the server address (`src/config/api.js`). The demo must be switched off or moved before real families join.
+**Looking around without an account** (`server/guest.ts`, `/api/guest`): a visitor gets a made-up family and a made-up therapist, with a random key for each. The same routes and row rules answer, but on a separate database in the server's memory. It never touches the real database, files or sign-in service. After 4 hours the keys stop working, and within 8 hours that database is thrown away. Each internet address gets 20 starts an hour and each guest 20 MB. Video calls are refused, because the relay costs money. `GUESTS=off` switches it off.
 
 ## Folders
 
 ```text
-app.html, index.html        The two web pages
-src/portal/                 Signed-in app: pages/, games/, texts in en.ts and hi.ts
-src/demo/                   Old demo
+index.html                  The web page
+src/portal/                 The app: pages/, games/, texts in en.ts and hi.ts
 server/index.js             Starts everything
 server/api/                 Routes, sign-in check, video introductions, API description
 server/database/            Tables, migrations, backups, deletion, owner's commands
@@ -63,9 +53,9 @@ ml/speech_service/          Small Python service that scores speech recordings
 ml/own_data/                Training code for the models that learn from play here
 server/screening/           The ten practice questions and their scoring
 server/jobs.ts, email.ts, files.ts   Background work, email, private file storage
-server/demo/                Old demo's server
+server/guest.ts             Looking around without an account
 tests/unit, database, api   Tests without a browser
-tests/portal, tests/demo    Browser tests for each app
+tests/portal                Browser tests
 tests/scenarios/            Tables of cases sent through the whole platform. Results in docs/testing/
 docs/                       These documents; docs/archive/ holds the old ones
 ```
@@ -96,7 +86,7 @@ The server role can never delete rows in the tables, and can change only named c
 - `/app` has a Content Security Policy written at build time: only its own files, and connections only to our server and the sign-in service. It allows WebAssembly, which the body tracker of Move Along needs, and nothing else that runs code from text.
 - Half-filled forms and unsent game rounds are encrypted on the device (AES-GCM, with a key the page cannot read out). Forms disappear when the tab closes or the person signs out.
 - Nothing about health goes in the address bar; addresses hold only random ids. Referrers are switched off.
-- Requests are limited: 600 a minute for each internet address on `/api/v2`, 300 on the demo.
+- Requests are limited: 600 a minute for each internet address on `/api/v2` and on `/api/guest`.
 
 ## Games
 
@@ -144,7 +134,6 @@ The devices connect directly with WebRTC. The server passes only the introductio
 | Server | Node 22.18 or newer, Express 5, Zod 4, Drizzle |
 | Data and sign-in | Supabase: Postgres 17 in Mumbai, Auth with authenticator-app second step, private storage |
 | Tests | Node's test runner, PGlite (Postgres in memory), Playwright, axe |
-| Old demo only | SQLite, Socket.IO, Phaser 3, MediaPipe, TensorFlow.js toxicity filter |
 
 ## Known limits
 
@@ -152,7 +141,7 @@ The devices connect directly with WebRTC. The server passes only the introductio
 - Video calls ask Google's address lookup server (STUN) for each device's internet address, unless `STUN_URLS` names another one or a relay is set. Google then sees that address, but nothing of the call.
 - On a device without a voice of its own, the browser may send a game's fixed words to its maker's server to be spoken. Words a professional typed are never sent.
 - The reading model depends on how fast a child plays, and the usual speed in our game is not known yet. Nothing noted does not mean no difficulty.
-- The old demo says at registration when an email already has an account, so a stranger can find out who has one.
+- What guests enter while looking around stays in the server's memory, so many of them at once need more memory. `GUESTS=off` frees it.
 - Free hosting has no backups and can fall asleep.
 - Anyone holding the database owner's address gets past the row rules, so it must stay on the server.
 - See the [risk file](safety/risks.md) for the rest.

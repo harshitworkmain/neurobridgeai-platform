@@ -2,7 +2,7 @@ export const en = {
     app: {
         name: 'Neurobridge', loading: 'Loading…', slow: 'This is taking longer than usual. It is still loading, and nothing has been decided or lost.', offline: 'You are offline. What you enter stays on this device until the internet is back.', menu: 'Main menu', parts: 'Parts of this record', next: 'Next', leave: 'Save and leave', skip: 'Skip to content', signOut: 'Sign out', account: 'Account', home: 'Home', back: 'Back',
         save: 'Save', cancel: 'Cancel', testNotice: 'Test version. Use made-up details only, never a real child’s.',
-        notConfigured: 'Signing in is not set up on this server yet.', demo: 'See the public demo', notFound: 'We could not find that page.', retry: 'Try again',
+        notConfigured: 'Signing in is not set up on this server yet.', notFound: 'We could not find that page.', retry: 'Try again',
         language: 'Language', choose: 'Choose…'
     },
     error: {
@@ -24,6 +24,12 @@ export const en = {
         forgot: 'I forgot my password', forgotTitle: 'Reset your password', forgotSubmit: 'Send me a link',
         forgotSent: 'If there is an account for {{email}}, a link is on its way.', newTitle: 'Choose a new password', newSubmit: 'Save password'
     },
+    guest: {
+        title: 'Look around without an account', text: 'See the whole app with a made-up family. Change between the parent and the therapist at any time.', start: 'Look around', starting: 'Making a made-up family…',
+        as: { parent: 'You are looking around as a made-up parent. Everything is deleted after a few hours.', therapist: 'You are looking around as a made-up therapist. Everything is deleted after a few hours.' },
+        to: { parent: 'See as the parent', therapist: 'See as the therapist' }, leave: 'Leave', over: 'Your time to look around is over, and what you entered is deleted. You can start again.',
+        off: 'Looking around without an account is switched off on this server.', full: 'Too many people are looking around right now. Please try again later.', noCalls: 'Video calls need two real accounts, so they do not work while you look around.', noEmail: 'Guests get no emails.'
+    },
     setUp: { title: 'Welcome', text: 'What should we call you? Professionals you choose will see this name.', name: 'Your name', submit: 'Continue' },
     mfa: {
         title: 'Two-step sign-in', enterText: 'Open your authenticator app and type the 6-digit code.', code: '6-digit code', submit: 'Confirm',
@@ -37,7 +43,8 @@ export const en = {
         lead: 'Pick a child to see what comes next.', leadNew: 'Add your child to begin. It takes about a minute.', leadClinic: 'The children whose families gave you access are below.', how: 'How it works',
         steps: [['Add your child', 'A first name, a birth month and your languages.'], ['Decide what is stored', 'You say yes or no to each thing, and can change your mind.'], ['Play, practise, share', 'Games and practice at home, and only the professionals you choose can see them.']],
         community: 'Ask other families and professionals. Nobody sees your name.', drafts: 'Attention, learning and movement, waiting for specialists to correct.',
-        noPatients: 'No family has given you access yet. Tell them your code: {{code}}.', born: 'Born {{month}}', toReview: '{{n}} recordings to review', lastAnswers: 'Last answers: {{date}}', lastPractice: 'Last practice: {{date}}'
+        noPatients: 'No family has given you access yet. Tell them your code: {{code}}.', born: 'Born {{month}}', toReview: '{{n}} recordings to review', lastAnswers: 'Last answers: {{date}}', lastPractice: 'Last practice: {{date}}',
+        attention: { urgent: 'Look first: several answers raise a concern', more: 'More answers raise a concern than last time' }, toSign: 'Answers to sign off', quiet: 'No home practice for two weeks'
     },
     addChild: {
         title: 'Add a child', name: 'Child’s first name', birthDate: 'Date of birth', birthHint: 'We keep only the month and year.', relationship: 'I am the child’s',
@@ -103,7 +110,7 @@ export const en = {
             'speech therapy': 'speech therapy', 'a voice recording': 'a voice recording', speech_histories: 'the speech background', speech_targets: 'a practice list', speech_recordings: 'a voice recording', speech_marks: 'a mark',
             'therapy plan': 'the therapy plan', appointments: 'visits', goals: 'a goal', activities: 'an activity', activity_logs: 'home practice', visit_notes: 'a visit note',
             games: 'game rounds', game_sessions: 'a game round', guardians: 'the family', care_links: 'access', child_packs: 'an area', diagnoses: 'a diagnosis',
-            timeline: 'the timeline', result_reviews: 'a sign-off', guardian_checks: 'an ID check', research: 'results for research', story_texts: 'a typed story', stories: 'typed stories', 'model notes': 'the model notes'
+            timeline: 'the timeline', result_reviews: 'a sign-off', guardian_checks: 'an ID check', research: 'results for research', story_texts: 'a typed story', stories: 'typed stories', 'model notes': 'the model notes', worklist: 'the list of patients', 'the week': 'the week at a glance'
         }
     },
     clinic: {
@@ -191,10 +198,30 @@ export const en = {
         noMicrophone: 'We cannot use the microphone. Allow it in your browser, then try again.', noVoice: 'This device has no voice for this language. Say it to your child yourself.'
     },
     plan: {
-        title: 'Therapy plan', open: 'Open the plan', none: 'No goals yet. A linked professional can add them.', noneYet: 'No goals yet.', addGoal: 'Add a goal', goal: 'Goal', goalHint: 'Something you can see happen, such as “Asks for help with words”.',
+        title: 'Therapy plan', open: 'Open the plan', none: 'No goals yet. Pick an idea below, add your own goal, or let a professional you linked add one.', noneYet: 'No goals yet.', addGoal: 'Add a goal', addOwnGoal: 'Add your own goal', byFamily: 'Added by the family', goal: 'Goal', goalHint: 'Something you can see happen, such as “Asks for help with words”.',
         detail: 'How you will know it is reached (optional)', activity: 'Something to do at home', times: 'Times a week', addActivity: 'Add this activity', noActivities: 'No activities yet.', stopActivity: 'End activity',
         week: '{{done}} of {{wanted}} times in the last 7 days', log: 'We did this', when: 'Day', note: 'Note (optional)', how: 'How was it?', feelings: { easy: 'Easy', right: 'Just right', hard: 'Hard' }, logs: 'Past practice ({{n}})',
         endGoal: 'End this goal:', ends: { reached: 'Reached', changed: 'Changed', stopped: 'Stopped' }, past: 'Past goals'
+    },
+    ideas: {
+        title: 'Ideas for home', byAnswers: 'Areas where the newest answers raised a concern come first.', noConcern: 'The newest answers did not raise a concern, so these are in no special order.', noAnswers: 'Answer the 10 questions to put these ideas in a useful order.',
+        limits: 'These are general play ideas, not a treatment plan, and no clinician has checked the list. For a child in therapy, the therapist should choose.', raised: 'From the answers', add: 'Add to the plan', there: 'In the plan', more: 'More ideas', minutes: 'About {{n}} minutes', goal: 'Ideas for home: {{area}}',
+        areas: {
+            together: { name: 'Being together', list: [['Play face to face', 'Sit at your child’s eye level. Copy what they do and show it on your face.', '5'], ['The name game', 'Call your child’s name with a happy voice. Celebrate every look and every answer.', '3'], ['My turn, your turn', 'Roll a ball or stack blocks, one after the other.', '5']] },
+            sharing: { name: 'Sharing interest', list: [['Point and wait', 'Point to something interesting. Wait until your child looks, then talk about it.', '5'], ['Pictures in a book', 'Point to one picture at a time. Give your child time to look and to point too.', '5'], ['Look where I look', 'Turn your head slowly towards a toy. Be glad together when your child follows.', '3']] },
+            telling: { name: 'Making wishes known', list: [['Which one?', 'Hold up two things. Wait for a look, a hand, a sound or a word, then give the one your child chose.', '5'], ['Show how to ask', 'Point, reach or wave yourself, and say the word with it.', '3'], ['Copy the sounds', 'Repeat the sounds your child makes, then change them a little.', '5']] },
+            pretend: { name: 'Pretend play', list: [['Feed the doll', 'Feed a doll, or let a car drive and hum. Then hand the toy over.', '5'], ['Side by side', 'Play next to your child with the same kind of toy, without telling them what to do.', '5'], ['One step more', 'Add one small step to what your child already plays.', '5']] },
+            everyday: { name: 'Every day', list: [['Follow your child', 'Once a day, let your child choose the play. Join in and say what you see.', '15']] }
+        }
+    },
+    day: {
+        title: 'The day', open: 'See the day in pictures', text: 'The same steps every day, with the practice from the plan in between. Show your child what is happening now and what comes next.', now: 'Now', next: 'Next', whole: 'The whole day', aloud: 'Read it aloud', done: 'Done today', start: 'The day starts at',
+        noVoice: 'This device has no voice of its own for this language. Please read it to your child.', sayNow: 'Now: {{step}}.', sayNext: 'Next: {{step}}.',
+        steps: { wake: 'Wake up', breakfast: 'Breakfast', school: 'School or play', lunch: 'Lunch', rest: 'Quiet time', outside: 'Play outside', dinner: 'Dinner', story: 'Story', sleep: 'Sleep' }
+    },
+    week: {
+        title: 'The last 7 days', days: 'Something was saved on {{n}} of 7 days.', none: 'Nothing was saved in the last two weeks. That is fine: start again whenever it suits you.', before: 'the 7 days before: {{n}}',
+        kinds: { practice: 'times practised at home', rounds: 'finished game rounds', recordings: 'voice recordings', answers: 'sets of answers', visits: 'visits' }
     },
     visits: {
         busyThen: 'This professional already has a visit at that time. Please pick another time.',
@@ -231,7 +258,7 @@ export const en = {
     results: {
         title: 'Answers from {{date}}', open: 'See the answers behind this', reviews: 'What a professional says', none: 'No professional has looked at this yet.', verdict: 'Do you agree with this advice?',
         verdicts: { agree: 'A professional agrees with this advice', disagree: 'A professional does not agree with this advice', cannot_tell: 'A professional cannot tell from these answers' },
-        choices: { agree: 'Yes', disagree: 'No', cannot_tell: 'I cannot tell from these answers' }, note: 'Why (optional)', noteHint: 'The family can read this.', sign: 'Sign off', why: 'How this advice came about', count: '{{n}} of {{total}} answers raise a concern.',
+        choices: { agree: 'Yes', disagree: 'No', cannot_tell: 'I cannot tell from these answers' }, note: 'Why (optional)', noteHint: 'The family can read this.', sign: 'Sign off', why: 'How this advice came about', count: '{{n}} of {{total}} answers raise a concern.', more: 'More answers raise a concern than last time: {{now}} now, {{before}} before. Talk to a doctor, above all if your child lost words or skills.',
         rule: 'One gives “Talk to a clinician”. Three or more give “Please see a clinician”. These limits have not been tested.', concern: 'Concern', versions: 'Answered by {{by}}. Questions: {{questions}}. Rules: {{rules}}.'
     },
     identity: {

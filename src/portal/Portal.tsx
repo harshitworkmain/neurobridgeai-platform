@@ -5,10 +5,12 @@ import { useTranslation } from 'react-i18next';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import './portal.css';
 import './i18n.ts';
-import { ApiFailure, isConfigured, patch } from './api.ts';
+import { ApiFailure, patch } from './api.ts';
+import { useGuest } from './guest.ts';
+import { GuestBar } from './LookAround.tsx';
 import { SessionProvider, useMe, useSession } from './session.tsx';
 import { Button, Notice, Offline, Waiting, Words } from './ui.tsx';
-import { NewPassword, SecondStep, SetUpAccount, SignIn } from './pages/Access.tsx';
+import { NewPassword, SecondStep, SetUpAccount, Welcome } from './pages/Access.tsx';
 import { Home } from './pages/Home.tsx';
 import { ChildPage } from './pages/Child.tsx';
 import { sendWaiting } from './games/queue.ts';
@@ -22,7 +24,7 @@ showCalm();
 /** The first screens come at once. The others are fetched when needed, or quietly beforehand on a good connection. */
 const parts = {
     add: () => import('./pages/AddChild.tsx'), checkIn: () => import('./pages/CheckIn.tsx'), sharing: () => import('./pages/Sharing.tsx'), games: () => import('./pages/Games.tsx'),
-    speech: () => import('./pages/Speech.tsx'), plan: () => import('./pages/Plan.tsx'), visits: () => import('./pages/Visits.tsx'), report: () => import('./pages/Report.tsx'),
+    speech: () => import('./pages/Speech.tsx'), plan: () => import('./pages/Plan.tsx'), day: () => import('./pages/Day.tsx'), visits: () => import('./pages/Visits.tsx'), report: () => import('./pages/Report.tsx'),
     call: () => import('./pages/Call.tsx'), timeline: () => import('./pages/Timeline.tsx'), result: () => import('./pages/Result.tsx'),
     community: () => import('./pages/Community.tsx'), areas: () => import('./pages/Areas.tsx'), settings: () => import('./pages/Settings.tsx'), models: () => import('./pages/Models.tsx')
 };
@@ -35,6 +37,7 @@ const ReplayPage = lazy(() => parts.games().then(m => ({ default: m.ReplayPage }
 const SpeechPage = lazy(() => parts.speech().then(m => ({ default: m.SpeechPage })));
 const PractisePage = lazy(() => parts.speech().then(m => ({ default: m.PractisePage })));
 const PlanPage = lazy(() => parts.plan().then(m => ({ default: m.PlanPage })));
+const DayPage = lazy(() => parts.day().then(m => ({ default: m.DayPage })));
 const VisitsPage = lazy(() => parts.visits().then(m => ({ default: m.VisitsPage })));
 const ReportPage = lazy(() => parts.report().then(m => ({ default: m.ReportPage })));
 const CallPage = lazy(() => parts.call().then(m => ({ default: m.CallPage })));
@@ -62,9 +65,10 @@ class Catch extends Component<{ children: ReactNode }, { failed: boolean }> {
     }
 }
 
-const TestNotice = () => {
+const TopNotice = () => {
     const { t } = useTranslation();
-    return <p className="flex items-center justify-center gap-2 bg-sun-100 px-4 py-2 text-center text-sm font-semibold text-sun-900 print:hidden"><FlaskConical aria-hidden className="size-4 shrink-0" />{t('app.testNotice')}</p>;
+    const guest = useGuest();
+    return guest ? <GuestBar guest={guest} /> : <p className="flex items-center justify-center gap-2 bg-sun-100 px-4 py-2 text-center text-sm font-semibold text-sun-900 print:hidden"><FlaskConical aria-hidden className="size-4 shrink-0" />{t('app.testNotice')}</p>;
 };
 function Logo({ light = false }: { light?: boolean }) {
     const { t } = useTranslation();
@@ -126,7 +130,7 @@ function Frame({ children }: { children: ReactNode }) {
                     <p className="relative mt-5 hidden max-w-xl font-display text-4xl font-bold leading-[1.1] lg:block xl:text-5xl"><Words text={t('welcome.line')} /></p>
                 </div>
                 <div className="flex min-h-[calc(100dvh-20rem)] flex-col lg:min-h-dvh">
-                    <TestNotice /><Offline />
+                    <TopNotice /><Offline />
                     <div className="flex justify-end gap-2 p-3"><LanguageButton />{session && <SignOut />}</div>
                     <main id="main" className="mx-auto w-full max-w-md flex-1 px-5 pb-16 pt-4 lg:pt-[8vh]">{children}</main>
                 </div>
@@ -142,7 +146,7 @@ function Frame({ children }: { children: ReactNode }) {
                 <div className="mt-auto"><LanguageButton /></div>
             </header>
             <div className="flex min-h-dvh min-w-0 flex-col pb-20 lg:pb-0 print:block print:pb-0">
-                <TestNotice /><Offline />
+                <TopNotice /><Offline />
                 <header className="flex items-center justify-between bg-white px-4 py-2 lg:hidden print:hidden"><Logo /><LanguageButton /></header>
                 <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 sm:px-8 lg:py-10">{children}</main>
             </div>
@@ -168,9 +172,8 @@ function Gate() {
         const timer = setTimeout(() => { if (!saving) Object.values(parts).forEach(part => part().catch(() => {})); }, 3000);
         return () => { window.removeEventListener('online', send); clearInterval(again); clearTimeout(timer); };
     }, [accountId]);
-    if (!isConfigured) return <Notice>{t('app.notConfigured')} <a className="underline" href="/">{t('app.demo')}</a></Notice>;
     if (!ready) return <Waiting />;
-    if (!session) return <SignIn />;
+    if (!session) return <Welcome />;
     if (recovering) return <NewPassword />;
     if (!me.data) return <Waiting error={me.error} retry={me.refetch} />;
     if (!me.data.account) return <SetUpAccount />;
@@ -178,7 +181,7 @@ function Gate() {
         return <div className="space-y-6">{(me.data.roles.length > 0 || me.data.moderator) && <Notice>{t('mfa.required')}</Notice>}<SecondStep onDone={() => queries.invalidateQueries()} /></div>;
     }
     return (
-        <Catch key={pathname}>
+        <Catch key={accountId + pathname}>
             <Suspense fallback={<Waiting />}>
                 <Routes>
                     <Route path="/app" element={<Home />} />
@@ -192,6 +195,7 @@ function Gate() {
                     <Route path="/app/children/:childId/speech" element={<SpeechPage />} />
                     <Route path="/app/children/:childId/speech/practise/:targetId" element={<PractisePage />} />
                     <Route path="/app/children/:childId/plan" element={<PlanPage />} />
+                    <Route path="/app/children/:childId/day" element={<DayPage />} />
                     <Route path="/app/children/:childId/visits" element={<VisitsPage />} />
                     <Route path="/app/children/:childId/visits/:visitId/call" element={<CallPage />} />
                     <Route path="/app/children/:childId/timeline" element={<TimelinePage />} />

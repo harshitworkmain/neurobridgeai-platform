@@ -3,6 +3,7 @@ import { Camera, CameraOff, Mic, MicOff, PhoneOff, Video } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { startCall, type CallState } from '../call.ts';
+import { useGuest } from '../guest.ts';
 import { Back, Button, ButtonLink, Emergency, Notice, Problem, Title, Waiting } from '../ui.tsx';
 import { useVisits } from './Visits.tsx';
 
@@ -17,6 +18,7 @@ export function CallPage() {
     const { childId, visitId } = useParams() as { childId: string; visitId: string };
     const { t } = useTranslation();
     const visits = useVisits(childId);
+    const guest = useGuest();
     const [mine, setMine] = useState<MediaStream | null>(null);
     const [theirs, setTheirs] = useState<MediaStream | null>(null);
     const [state, setState] = useState<CallState | 'left' | null>(null);
@@ -33,6 +35,7 @@ export function CallPage() {
     const back = `/app/children/${childId}/visits`;
     const visit = visits.data.find(v => v.id === visitId && v.place === 'video' && !v.cancelledAt);
     if (!visit) return <div className="space-y-4 p-6"><Problem>{t('error.missing')}</Problem><Back to={back}>{t('call.back')}</Back></div>;
+    if (guest) return <div className="space-y-4 p-6"><Notice>{t('guest.noCalls')}</Notice><Back to={back}>{t('call.back')}</Back></div>;
 
     async function join() {
         setProblem('');

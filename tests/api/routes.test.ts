@@ -398,10 +398,41 @@ async function sharedChild() {
     return id as string;
 }
 
-test('a therapy plan: only a professional sets it, and the family logs practice', async () => {
+test('a family may plan for itself, but not change what a professional planned', async () => {
+    const { parentA, parentB, clinician } = people, at = `/children/${await sharedChild()}`, activity = { title: 'Play face to face', timesAWeek: 3 };
+    const { id: theirs } = await ok(clinician, 'post', `${at}/goals`, { title: 'Two words', detail: '' }), { id: own } = await ok(parentA, 'post', `${at}/goals`, { title: 'Play more', detail: '' });
+    const { id: given } = await ok(clinician, 'post', `${at}/activities`, { ...activity, goalId: theirs }), { id: mine } = await ok(parentA, 'post', `${at}/activities`, { ...activity, goalId: own });
+    const { goals } = await ok(clinician, 'get', `${at}/plan`);
+    assert.deepEqual(Object.fromEntries(goals.map((g: { title: string; byFamily: boolean }) => [g.title, g.byFamily])), { 'Two words': false, 'Play more': true });
+    assert.equal((await call(parentA, 'post', `${at}/activities`, { ...activity, goalId: theirs })).status, 403);
+    assert.equal((await call(parentA, 'delete', `${at}/activities/${given}`)).status, 403);
+    assert.equal((await call(parentA, 'post', `${at}/goals/${theirs}/end`, { reason: 'stopped' })).status, 403);
+    assert.equal((await call(parentB, 'post', `${at}/goals`, { title: 'x', detail: '' })).status, 404);
+    await ok(parentA, 'delete', `${at}/activities/${mine}`);
+    await ok(parentA, 'post', `${at}/activities`, { ...activity, goalId: own });
+    await ok(parentA, 'post', `${at}/goals/${own}/end`, { reason: 'reached' });
+    // A professional looks after the whole plan
+    const { id: another } = await ok(parentA, 'post', `${at}/goals`, { title: 'Read together', detail: '' });
+    await ok(clinician, 'post', `${at}/goals/${another}/end`, { reason: 'changed' });
+    await ok(parentA, 'post', `${at}/consents`, { purpose: 'care', documentId: docs.care, granted: false });
+    assert.equal((await call(parentA, 'post', `${at}/goals`, { title: 'x', detail: '' })).status, 403, 'nothing is stored without consent');
+});
+
+test('the week counts what was done, and only for the people of the child', async () => {
+    const { parentA, parentB, clinician } = people, at = `/children/${await sharedChild()}`;
+    const none = { days: 0, practice: 0, rounds: 0, recordings: 0, answers: 0, visits: 0 };
+    assert.deepEqual(await ok(parentA, 'get', `${at}/week`), { now: none, before: none });
+    const { id: goalId } = await ok(parentA, 'post', `${at}/goals`, { title: 'Play more', detail: '' }), { id: activityId } = await ok(parentA, 'post', `${at}/activities`, { goalId, title: 'x', timesAWeek: 3 });
+    await ok(parentA, 'post', `${at}/activity-logs`, { id: randomUUID(), activityId, doneOn: day(-2), feeling: 'right', note: '' });
+    await ok(parentA, 'post', `${at}/games`, round());
+    await ok(parentA, 'post', `${at}/assessments`, visit(1));
+    assert.deepEqual(await ok(clinician, 'get', `${at}/week`), { now: { ...none, days: 2, practice: 1, rounds: 1, answers: 1 }, before: none });
+    assert.equal((await call(parentB, 'get', `${at}/week`)).status, 404);
+});
+
+test('a therapy plan: a professional sets it, and the family logs practice', async () => {
     const { parentA, clinician } = people;
     const at = `/children/${await sharedChild()}`;
-    assert.equal((await call(parentA, 'post', `${at}/goals`, bodies['post /children/:childId/goals']())).status, 403);
     const { id: goalId } = await ok(clinician, 'post', `${at}/goals`, bodies['post /children/:childId/goals']());
     const activity = { goalId, title: 'Name things at dinner', timesAWeek: 3 };
     assert.equal((await call(parentA, 'post', `${at}/activities`, activity)).status, 403);
@@ -475,6 +506,24 @@ test('the worklist lists only linked children', async () => {
     const listed = (await ok(people.clinician, 'get', '/worklist')).map((r: { childId: string }) => r.childId);
     assert.deepEqual([listed.includes(child), listed.includes(childB)], [true, false]);
     for (const who of [people.parentA, people.parentB, people.clinicianNoMfa]) assert.deepEqual(await ok(who, 'get', '/worklist'), []);
+});
+
+test('the worklist puts whoever needs something first, and says so in the log of the family', async () => {
+    const { parentA, clinician } = people, calm = await sharedChild(), worse = await sharedChild(), pressing = await sharedChild();
+    await ok(parentA, 'post', `/children/${calm}/assessments`, visit(0));
+    for (const n of [0, 1]) await ok(parentA, 'post', `/children/${worse}/assessments`, visit(n));
+    const { id } = await ok(parentA, 'post', `/children/${pressing}/assessments`, visit(4));
+    const listed = async () => (await ok(clinician, 'get', '/worklist') as { childId: string; attention: string | null; toSign: boolean; quiet: boolean }[]).filter(r => [calm, worse, pressing].includes(r.childId));
+    const rows = await listed();
+    assert.deepEqual(rows.slice(0, 2).map(r => [r.childId, r.attention]), [[pressing, 'urgent'], [worse, 'more']]);
+    const last = rows.find(r => r.childId === calm)!;
+    assert.deepEqual([last.attention, last.toSign, last.quiet], [null, true, false]);
+    const log = async (child: string) => (await ok(parentA, 'get', `/children/${child}/access-log`)).some((l: { entity: string }) => l.entity === 'worklist');
+    assert.deepEqual([await log(pressing), await log(calm)], [true, false]);
+    const [checkIn] = await ok(clinician, 'get', `/children/${pressing}/assessments`);
+    await ok(clinician, 'post', `/children/${pressing}/results/${checkIn.resultId ?? id}/reviews`, { verdict: 'agree', note: '' });
+    const signed = (await listed()).find(r => r.childId === pressing)!;
+    assert.deepEqual([signed.attention, signed.toSign], [null, false]);
 });
 
 test('community: nothing shows before a moderator approves it, and nobody learns who wrote it', async () => {

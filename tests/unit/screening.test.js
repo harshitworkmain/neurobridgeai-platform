@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { runFullAnalysis, detectRegression, BEHAVIORAL_QUESTIONNAIRE } from '../../server/screening/questionnaire.js';
-import { createSteadyTracker } from '../../src/demo/utils/steadyGaze.js';
+import { runFullAnalysis, BEHAVIORAL_QUESTIONNAIRE } from '../../server/screening/questionnaire.js';
 
 const ids = BEHAVIORAL_QUESTIONNAIRE.map(q => q.id);
 /** Answers with the first `concerns` questions raising a concern, and `answered` answered in total. */
@@ -62,32 +61,6 @@ test('every advice text mentions a doctor or specialist', () => {
 test('missing camera measurements stay missing', () => {
     assert.equal(run(NO_CAMERA).camera, null);
     assert.equal(run(camera(80, { fixation_avg: null })).camera.steady_seconds, null);
-});
-
-test('visits without a result are left out of the trend', () => {
-    const row = (id, overall_score) => ({ id, overall_score });
-    assert.equal(detectRegression([row(3, 90), row(2, null), row(1, 10)]), null);
-    assert.equal(detectRegression([row(3, 60), row(2, 40), row(1, 10)]).type, 'regression');
-});
-
-test('one long steady look is counted, at any frame rate', () => {
-    for (const fps of [10, 30, 60]) {
-        const tracker = createSteadyTracker();
-        for (let i = 0; i <= 15 * fps; i++) tracker.add(90, (i * 1000) / fps);
-        assert.ok(Math.abs(tracker.finish() - 15) < 0.01);
-    }
-});
-
-test('losing the face ends a steady stretch', () => {
-    const tracker = createSteadyTracker();
-    for (let t = 0; t <= 1000; t += 50) tracker.add(90, t);
-    tracker.lost();
-    for (let t = 9000; t <= 10000; t += 50) tracker.add(90, t);
-    assert.equal(tracker.finish(), 1);
-});
-
-test('nothing measured gives null, not zero', () => {
-    assert.equal(createSteadyTracker().finish(), null);
 });
 
 test('only one question asks about answering to a name', () => {

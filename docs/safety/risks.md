@@ -36,4 +36,4 @@ Done by the developers, so it does not replace one by outsiders. Each line is ch
 - Video: only the family and the professional of that visit can join, only around its time, and cancelling it ends the introductions.
 - A changed or foreign backup file does not open.
 
-Known weak spots: the public demo at `/` is older code without these protections (it also tells a stranger whether an email has an account) and must be switched off or moved before real families join; limits against too many requests are counted for each server alone; the sign-in service is a single point that everything depends on.
+Known weak spots: anybody can look around with made-up people, which uses the server's memory but no real data (`GUESTS=off` switches it off); limits against too many requests are counted for each server alone; the sign-in service is a single point that everything depends on.

@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import { API_BASE } from '../config/api.js';
+import { guest, setGuest, type Guest } from './guest.ts';
 
 const { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } = import.meta.env;
 export const isConfigured = Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY);
@@ -16,14 +17,23 @@ export class ApiFailure extends Error {
 }
 
 async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
-    const { data } = await supabase.auth.getSession();
-    const res = await fetch(`${API_BASE}/api/v2${path}`, {
+    const visitor = guest();
+    const token = visitor ? visitor[visitor.as].key : (await supabase.auth.getSession()).data.session?.access_token;
+    const res = await fetch(`${API_BASE}/api/${visitor ? 'guest/v2' : 'v2'}${path}`, {
         method,
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${data.session?.access_token ?? ''}` },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token ?? ''}` },
         body: body === undefined ? undefined : JSON.stringify(body)
     });
+    if (visitor && res.status === 401 && guest()) setGuest(null, true);
     if (!res.ok) throw new ApiFailure(res.status);
     return res.json() as Promise<T>;
+}
+
+/** Asks the server for a made-up family and therapist to look around with. */
+export async function startGuest(locale: string) {
+    const res = await fetch(`${API_BASE}/api/guest/start`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ locale }) });
+    if (!res.ok) throw new ApiFailure(res.status);
+    setGuest({ ...await res.json() as Omit<Guest, 'as'>, as: 'parent' });
 }
 
 export const get = <T>(path: string) => request<T>('GET', path);

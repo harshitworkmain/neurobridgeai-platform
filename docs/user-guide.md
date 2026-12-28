@@ -11,6 +11,10 @@ How to use the signed-in app at `/app`. It works on a phone or a computer, in En
 - [Platform owner](#platform-owner)
 - [Problems and answers](#problems-and-answers)
 
+## Look around without an account
+
+Press **Look around** on the first page. You see the whole app with a made-up family, and can change between the parent and the therapist at any time. Only video calls and emails do not work. Everything is deleted after a few hours.
+
 ## Families
 
 ### Start
@@ -67,6 +71,10 @@ If there is no normal hearing test on record, the app asks you to see about one 
 ### Follow the plan and visits
 
 - **Therapy plan** shows goals and things to do at home. Press **We did this** and say whether it was easy, just right or hard.
+- **Ideas for home**, on the same page, are short play ideas. Areas where the newest answers raised a concern come first. **Add to the plan** puts one into the plan. They are general ideas, not a treatment plan, and no clinician has checked the list.
+- **Add your own goal** if you like. You can change and end what your family added. A professional's goals can only be changed by a professional.
+- **The day** shows the child what is happening now and what comes next, in pictures, with the practice from the plan in between. The device can read it aloud.
+- **The last 7 days**, on the child's page, shows what was done, beside the 7 days before.
 - **Visits** lists coming and past visits. You can join a video visit from 15 minutes before. Nothing is recorded. If the professional already has a visit at the time you pick, the page asks for another time.
 - **Account** can send an email the day before a visit, if the server has email set up.
 
@@ -103,6 +111,7 @@ Your home page then lists your patients, with recordings waiting for review and 
 | Watch any game round again and read its numbers | Games, then Past rounds |
 | Read what the models noticed | The child's page, then Model notes |
 | Add practice lists, listen and mark | Speech and language |
+| See who needs you first | Home, under Patients. Several concerns come first, then more concerns than last time, answers to sign off and no practice for two weeks. The family's log shows that you saw a concern there |
 | Add goals and home activities | Therapy plan |
 | Plan visits, hold video visits, write notes for yourself or the family | Visits |
 | Record that you saw a guardian's ID | The child's page |

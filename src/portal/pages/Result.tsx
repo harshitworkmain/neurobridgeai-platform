@@ -1,9 +1,11 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { ClipboardList, Flag, UserCheck } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
-import { get, post, type CheckIn, type Instrument } from '../api.ts';
+import { post } from '../api.ts';
 import { formatDate } from '../i18n.ts';
+import { useCheckIns, useInstrument } from '../Ideas.tsx';
+import { countConcerns } from '../ideas.ts';
 import { Button, Chip, Notice, Problem, Section, Select, TextArea, Title, useProblem, Waiting } from '../ui.tsx';
 import { Advice, ChildTop, useChild } from './Child.tsx';
 
@@ -14,14 +16,14 @@ export function ResultPage() {
     const problem = useProblem();
     const cache = useQueryClient();
     const child = useChild(id);
-    const checkIns = useQuery({ queryKey: ['child', id, 'check-ins'], queryFn: () => get<CheckIn[]>(`/children/${id}/assessments`) });
-    const instrument = useQuery({ queryKey: ['demo-10'], queryFn: () => get<Instrument>('/instruments/demo-10') });
+    const checkIns = useCheckIns(id);
+    const instrument = useInstrument();
     const result = checkIns.data?.find(c => c.id === visitId);
     const sign = useMutation({ mutationFn: (body: unknown) => post(`/children/${id}/results/${result!.resultId}/reviews`, body), onSuccess: () => cache.invalidateQueries({ queryKey: ['child', id] }) });
     if (!child.data || !checkIns.data || !instrument.data) return <Waiting error={child.error ?? checkIns.error ?? instrument.error} retry={() => { void checkIns.refetch(); void instrument.refetch(); }} />;
     if (!result) return <div className="space-y-6"><ChildTop child={child.data} /><Problem>{t('error.missing')}</Problem></div>;
     const { questions } = instrument.data;
-    const concerns = questions.filter(q => result.answers[q.id] === q.concernIf).length;
+    const concerns = countConcerns(questions, result.answers);
     const given = questions.filter(q => result.answers[q.id]).length;
     return (
         <div className="space-y-6">

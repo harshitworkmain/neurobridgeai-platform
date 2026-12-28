@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
 import { get, patch, post, supabase, type StaffMember } from '../api.ts';
+import { useGuest } from '../guest.ts';
 import { useMe } from '../session.tsx';
 import { Button, CalmSwitch, Field, Problem, Section, Select, Switch, Title, useProblem, Waiting } from '../ui.tsx';
 import { Bell, KeyRound, ShieldCheck, UserPlus, UsersRound, Volume2 } from 'lucide-react';
@@ -15,8 +16,9 @@ export function AccountPage() {
     const problem = useProblem();
     const [settingUp, setSettingUp] = useState(false);
     const remind = useMutation({ mutationFn: (emailReminders: boolean) => patch('/me', { emailReminders }), onSuccess: () => me.refetch() });
+    const guest = useGuest();
     const factors = useQuery({
-        queryKey: ['factors'], queryFn: async () => {
+        enabled: !guest, queryKey: ['factors'], queryFn: async () => {
             const { data, error } = await supabase.auth.mfa.listFactors();
             if (error) throw error;
             return data.totp.length;
@@ -36,16 +38,16 @@ export function AccountPage() {
                 <p className="inline-block rounded-2xl bg-sun-100 px-6 py-3 font-mono text-3xl font-bold tracking-widest text-sun-900">{me.data.account.code}</p>
                 <p>{t('account.codeText')}</p>
             </Section>
-            <Section title={t('mfa.title')} icon={ShieldCheck}>
+            {!guest && <Section title={t('mfa.title')} icon={ShieldCheck}>
                 {factors.data === undefined ? <Waiting error={factors.error} retry={factors.refetch} />
                     : factors.data > 0 ? <p>{t('mfa.on')}</p>
                         : <><p>{t('mfa.off')}</p><Button onClick={() => setSettingUp(true)}>{t('mfa.setUp')}</Button></>}
-            </Section>
+            </Section>}
             <Section title={t('account.reminders')} icon={Bell}>
                 <Problem>{remind.error && problem(remind.error)}</Problem>
-                {me.data.canEmail
+                {me.data.canEmail && !guest
                     ? <Switch on={remind.isPending ? remind.variables : me.data.account.emailReminders} onChange={remind.mutate} title={t('account.remindMe')} text={t('account.remindText')} />
-                    : <p>{t('account.noEmail')}</p>}
+                    : <p>{t(guest ? 'guest.noEmail' : 'account.noEmail')}</p>}
             </Section>
             <Section title={t('calm.section')} icon={Volume2}><CalmSwitch /></Section>
             <SignOut />

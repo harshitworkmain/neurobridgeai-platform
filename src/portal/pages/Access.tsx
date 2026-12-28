@@ -3,9 +3,11 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { QRCodeSVG } from 'qrcode.react';
 import { useTranslation } from 'react-i18next';
-import { post, supabase } from '../api.ts';
+import { isConfigured, post, supabase } from '../api.ts';
+import { guestEnded } from '../guest.ts';
+import { LookAround } from '../LookAround.tsx';
 import { MailCheck } from 'lucide-react';
-import { Button, Field, Problem, Title, useProblem } from '../ui.tsx';
+import { Button, Field, Notice, Problem, Title, useProblem } from '../ui.tsx';
 import { useSession } from '../session.tsx';
 
 const read = (event: FormEvent<HTMLFormElement>) => {
@@ -14,7 +16,19 @@ const read = (event: FormEvent<HTMLFormElement>) => {
 };
 const back = () => `${window.location.origin}/app`;
 
-export function SignIn() {
+/** The first page: sign in, or look around with made-up people. */
+export function Welcome() {
+    const { t } = useTranslation();
+    return (
+        <>
+            {guestEnded() && <div role="status" className="mb-6"><Notice>{t('guest.over')}</Notice></div>}
+            {isConfigured ? <SignIn /> : <div className="space-y-4"><Title>{t('app.name')}</Title><Notice>{t('app.notConfigured')}</Notice></div>}
+            <LookAround />
+        </>
+    );
+}
+
+function SignIn() {
     const { t } = useTranslation();
     const [mode, setMode] = useState<'in' | 'up' | 'forgot'>('in');
     const [sentTo, setSentTo] = useState('');

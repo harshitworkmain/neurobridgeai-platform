@@ -90,8 +90,8 @@ erDiagram
 
 | Table | Holds |
 |---|---|
-| `goals` | Therapy goals and how they ended |
-| `activities` | Things to do at home, with times a week |
+| `goals` | Therapy goals and how they ended. A family may add and end its own, not a professional's (migration 0013) |
+| `activities` | Things to do at home, with times a week. A family adds them only under its own goals |
 | `activity_logs` | When the family did them and how it felt |
 | `appointments` | Visits at a clinic, at home, by phone or by video. A trigger (migration 0012) refuses a second visit for the same professional at the same time. Overlapping visits from before it stay as they are |
 | `visit_notes` | Notes, for professionals only or shared with the family |

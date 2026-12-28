@@ -1,13 +1,13 @@
 /** Rules that can be checked for every possible input, not only for examples. */
-import { getTherapyPlanFromScreening } from '../../server/demo/engines/therapyEngine.js';
-import { runFullAnalysis } from '../../server/screening/questionnaire.js';
+import { BEHAVIORAL_QUESTIONNAIRE, runFullAnalysis } from '../../server/screening/questionnaire.js';
+import { orderIdeas } from '../../src/portal/ideas.ts';
 import { CHANCE_SHARE, nextLevel, withChance } from '../../src/portal/games/engine.ts';
 import { summarise, type Note } from '../../server/models/heads.ts';
 import type { Head } from '../../server/models/portable.ts';
 import { check, table } from './tables.ts';
 
-/** The activity areas and the questions behind them, as the user guide lists them */
-const AREAS = [['q1', 'q5', 'q6', 'q7', 'q8'], ['q2', 'q4', 'q9'], ['q10'], ['q3']];
+/** The areas of the ideas for home and the questions behind them, as the user guide lists them */
+const AREAS = { together: ['q1', 'q5', 'q6', 'q7', 'q8'], sharing: ['q2', 'q4', 'q9'], telling: ['q10'], pretend: ['q3'] };
 /** Questions that share one area of the questionnaire. An area's concern is its share of "no". */
 const GROUPS = [['q1', 'q5'], ['q6'], ['q7', 'q8'], ['q2', 'q4', 'q9'], ['q10'], ['q3']];
 
@@ -25,22 +25,21 @@ export function rules() {
     }
     for (const level of Object.keys(seen)) check('Questionnaire', level, `advice for all ${seen[level].toLocaleString('en')} answer patterns that mean "${level}"`, 0, wrong[level] ?? 0, 'rule');
 
-    // The activity suggestions of the older demo for every complete set of answers
-    const faults = { priority: 0, tasks: 0, order: 0, minutes: 0 };
+    // The order of the ideas for home, for every complete set of answers
+    const faults = { shown: 0, raised: 0, order: 0 };
     for (let n = 0; n < 1024; n++) {
-        const answers = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`q${i + 1}`, n >> i & 1 ? 'no' : 'yes']));
-        const { behavioral } = runFullAnalysis({ attention_series: [], session_duration: 0, questionnaire_responses: answers } as any) as any;
-        const plan = getTherapyPlanFromScreening({ risk_level: '' }, behavioral.domain_severity) as any;
+        const answers = Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`q${i + 1}`, n >> i & 1 ? 'no' as const : 'yes' as const]));
+        const ideas = orderIdeas(BEHAVIORAL_QUESTIONNAIRE.map((q: any) => ({ id: q.id, domain: q.domain, concernIf: q.risk_if })), answers);
         const concern = (qs: string[]) => Math.max(0, ...GROUPS.filter(g => qs.includes(g[0])).map(g => g.filter(q => answers[q] === 'no').length / g.length));
-        // More than six in ten of an area's questions: high, any at all: medium
-        const wanted = [...AREAS.map(qs => concern(qs) > 0.6 ? 'High' : concern(qs) > 0 ? 'Medium' : 'Low'), 'Low'].sort();
-        if (JSON.stringify(plan.domains.map((d: any) => d.priority).sort()) !== JSON.stringify(wanted)) faults.priority++;
-        if (plan.domains.slice(0, -1).some((d: any) => d.tasks.length < ({ High: 3, Medium: 2, Low: 1 } as any)[d.priority])) faults.tasks++;
-        const rank = plan.domains.map((d: any) => ['High', 'Medium', 'Low'].indexOf(d.priority));
-        if (rank.some((r: number, i: number) => i && r < rank[i - 1])) faults.order++;
-        if (plan.total_daily_minutes !== plan.domains.flatMap((d: any) => d.tasks).reduce((sum: number, t: any) => sum + parseInt(t.duration), 0)) faults.minutes++;
+        for (const [area, qs] of Object.entries(AREAS)) {
+            const got = ideas.find(i => i.area === area)!, share = concern(qs);
+            // More than six in ten of an area's questions: three ideas, any at all: two
+            if (got.show !== (share > 0.6 ? 3 : share > 0 ? 2 : 1)) faults.shown++;
+            if (got.raised !== share > 0) faults.raised++;
+        }
+        if (ideas.at(-1)!.area !== 'everyday' || ideas.some((d, i) => i && d.show > ideas[i - 1].show)) faults.order++;
     }
-    for (const [what, n] of Object.entries(faults)) check('Therapy suggestions', what, `suggestions for all 1,024 complete answer sets: ${{ priority: 'the priority of every area', tasks: 'the number of activities', order: 'most pressing first', minutes: 'the minutes a day' }[what]}`, 0, n, 'rule');
+    for (const [what, n] of Object.entries(faults)) check('Ideas for home', what, `ideas for all 1,024 complete answer sets: ${{ shown: 'how many of every area', raised: 'which areas are named as a concern', order: 'most pressing first' }[what]}`, 0, n, 'rule');
 
     // The level rule on every level and every share of right answers
     let level = 0, chance = 0;

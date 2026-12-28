@@ -12,7 +12,7 @@ import type { FileStore } from '../files.ts';
 import { canEmail } from '../email.ts';
 import { LONGEST, MOST_EVENTS } from '../../src/portal/games/engine.ts';
 import { exchange, leave, relays, signal } from './calls.ts';
-import type { Caller, Transaction } from '../database/session.ts';
+import { logRead, type Caller, type Transaction } from '../database/session.ts';
 import { summarise, type Note } from '../models/heads.ts';
 import { ADVISORY } from '../models/accuracy.ts';
 import { HEADS, ownModels, pick, type Head, type Shelf } from '../models/portable.ts';
@@ -476,7 +476,7 @@ export const routes: Route[] = [
 
     // ---------- Therapy plan ----------
     get('/children/:childId/plan', 'therapy plan', async ({ tx, childId }) => ({
-        goals: await tx.select().from(s.goals).where(eq(s.goals.childId, childId)).orderBy(desc(s.goals.createdAt)),
+        goals: await tx.select({ ...getTableColumns(s.goals), byFamily: sql<boolean>`app.made_by_family(${s.goals.childId}, ${s.goals.createdBy})` }).from(s.goals).where(eq(s.goals.childId, childId)).orderBy(desc(s.goals.createdAt)),
         activities: await tx.select().from(s.activities).where(eq(s.activities.childId, childId)).orderBy(s.activities.createdAt),
         logs: await tx.select().from(s.activityLogs).where(eq(s.activityLogs.childId, childId)).orderBy(desc(s.activityLogs.doneOn), desc(s.activityLogs.createdAt)).limit(500)
     })),
@@ -489,7 +489,7 @@ export const routes: Route[] = [
         const endedAt = new Date();
         const rows = await tx.update(s.goals).set({ endedAt, endReason: body.reason })
             .where(and(eq(s.goals.id, id), eq(s.goals.childId, childId), isNull(s.goals.endedAt))).returning();
-        if (!rows.length) throw new ApiError(403, 'Only a linked professional can end this');
+        if (!rows.length) throw new ApiError(403, 'Only a linked professional can end this, or the family that added it');
         await tx.update(s.activities).set({ endedAt }).where(and(eq(s.activities.goalId, id), isNull(s.activities.endedAt)));
         return { ok: true };
     }),
@@ -502,7 +502,7 @@ export const routes: Route[] = [
         method: 'delete', path: '/children/:childId/activities/:id', run: async ({ tx, childId, id }) => {
             const rows = await tx.update(s.activities).set({ endedAt: new Date() })
                 .where(and(eq(s.activities.id, id), eq(s.activities.childId, childId), isNull(s.activities.endedAt))).returning();
-            if (!rows.length) throw new ApiError(403, 'Only a linked professional can end this');
+            if (!rows.length) throw new ApiError(403, 'Only a linked professional can end this, or the family that added it');
             return { ok: true };
         }
     },
@@ -567,16 +567,50 @@ export const routes: Route[] = [
             await tx.insert(s.visitNotes).values({ childId, appointmentId: id, writtenBy: caller.accountId, ...body });
             return { ok: true };
         }),
-    /** Only counts and dates, never what was answered, so it is not a visit to the record */
-    get('/worklist', undefined, async ({ tx }) => rowsOf<Record<string, unknown>>(await tx.execute(sql`
-        select c.id as "childId", i.name,
-            (select count(*)::int from app.speech_recordings r where r.child_id = c.id and r.deleted_at is null
-                and not exists (select 1 from app.speech_marks m where m.recording_id = r.id)) as "toReview",
-            (select max(a.created_at) from app.assessments a where a.child_id = c.id) as "lastAnswers",
-            (select max(l.done_on)::text from app.activity_logs l where l.child_id = c.id) as "lastPractice"
-        from app.children c join app.child_identities i on i.child_id = c.id
-        where c.archived_at is null and not app.is_guardian(c.id)
-        order by 3 desc, i.name`))),
+    /**
+     * The professional's patients, the ones who need something first. `attention` says something about the answers, so for a child who has it
+     * this counts as a visit to the record. The rest is counts and dates. A result that somebody signed off no longer asks for attention.
+     */
+    get('/worklist', undefined, async ({ tx, caller }) => {
+        const rows = rowsOf<{ childId: string; attention: 'urgent' | 'more' | null }>(await tx.execute(sql`
+            with last as (
+                select r.child_id, r.id, r.advice, r.concern_share as share, lead(r.concern_share) over w as before, row_number() over w as n
+                from app.assessment_results r where r.advice <> 'incomplete' window w as (partition by r.child_id order by r.created_at desc)
+            )
+            select c.id as "childId", i.name,
+                (select count(*)::int from app.speech_recordings r where r.child_id = c.id and r.deleted_at is null
+                    and not exists (select 1 from app.speech_marks m where m.recording_id = r.id)) as "toReview",
+                (select max(a.created_at) from app.assessments a where a.child_id = c.id) as "lastAnswers",
+                (select max(l.done_on)::text from app.activity_logs l where l.child_id = c.id) as "lastPractice",
+                open.id is not null as "toSign",
+                case when open.advice = 'urgent' then 'urgent' when open.share > open.before then 'more' end as attention,
+                exists (select 1 from app.activities a where a.child_id = c.id and a.ended_at is null and a.created_at < now() - interval '14 days')
+                    and not exists (select 1 from app.activity_logs l where l.child_id = c.id and l.done_on > current_date - 14) as quiet
+            from app.children c join app.child_identities i on i.child_id = c.id
+                left join last open on open.child_id = c.id and open.n = 1 and not exists (select 1 from app.result_reviews v where v.result_id = open.id)
+            where c.archived_at is null and not app.is_guardian(c.id)
+            order by case when open.advice = 'urgent' then 0 when open.share > open.before then 1 else 2 end, 3 desc, "toSign" desc, quiet desc, i.name`));
+        for (const { childId } of rows.filter(r => r.attention)) await logRead(tx, caller, childId, 'worklist');
+        return rows;
+    }),
+    /** What was done in the last seven days, today included, and in the seven before. Only counts. */
+    get('/children/:childId/week', 'the week', async ({ tx, childId }) => {
+        const zone = process.env.TIME_ZONE || 'Asia/Kolkata';
+        const rows = rowsOf<{ what: string; ago: number }>(await tx.execute(sql`
+            select what, (now() at time zone ${zone})::date - day as ago from (
+                select 'practice' as what, done_on as day from app.activity_logs where child_id = ${childId}
+                union all select 'rounds', (created_at at time zone ${zone})::date from app.game_sessions where child_id = ${childId} and end_reason = 'finished'
+                union all select 'recordings', (created_at at time zone ${zone})::date from app.speech_recordings where child_id = ${childId} and deleted_at is null
+                union all select 'answers', (created_at at time zone ${zone})::date from app.assessments where child_id = ${childId}
+                union all select 'visits', (starts_at at time zone ${zone})::date from app.appointments where child_id = ${childId} and cancelled_at is null and starts_at < now()
+            ) x where day > (now() at time zone ${zone})::date - 14`));
+        const count = (from: number) => {
+            const some = rows.filter(r => Math.max(0, r.ago) >= from && r.ago < from + 7), of = (what: string) => some.filter(r => r.what === what).length;
+            // A visit is not the family's own doing, so it does not make a day of practice
+            return { days: new Set(some.filter(r => r.what !== 'visits').map(r => r.ago)).size, practice: of('practice'), rounds: of('rounds'), recordings: of('recordings'), answers: of('answers'), visits: of('visits') };
+        };
+        return { now: count(0), before: count(7) };
+    }),
 
     // ---------- Community ----------
     get('/community', undefined, ({ tx, caller }) => tx.select({

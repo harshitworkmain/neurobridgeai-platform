@@ -6,11 +6,9 @@
  *   PUBLIC_DATA=folder npm run test:scenarios      also real people from public studies (see public.py)
  * It uses databases in memory only. The trained models are used if they are in models/, else small made-up ones, and the summary says which.
  */
-import './env.ts';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import * as signedIn from './signed-in.ts';
-import { demo } from './demo.ts';
 import { models } from './models.ts';
 import { publicRows } from './public.ts';
 import { rules } from './rules.ts';
@@ -40,7 +38,6 @@ await part('community', () => signedIn.community(w));
 await part('broken', async () => { console.log(`${await signedIn.broken(w)} broken requests sent`); });
 await part('models', async () => { await models(w); });
 await part('jobs', () => signedIn.jobs(w));
-await part('demo', () => demo(limit));
 if (process.env.PUBLIC_DATA) {
     // A database of its own, so real reaction times are compared only with one another
     const own = await world();

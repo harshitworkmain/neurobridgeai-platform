@@ -3226,6 +3226,39 @@
         }
       }
     },
+    "/children/{childId}/week": {
+      "get": {
+        "tags": [
+          "week"
+        ],
+        "description": "The family sees in its access log that someone opened: the week.",
+        "parameters": [
+          {
+            "name": "childId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Done"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Not allowed"
+          },
+          "404": {
+            "description": "Not there, or not for this person: the answer is the same"
+          }
+        }
+      }
+    },
     "/community": {
       "get": {
         "tags": [
