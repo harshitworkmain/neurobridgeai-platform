@@ -1,0 +1,7 @@
+version,answers,in_use_after_short_recordings_mb,of_which_own_mb,of_which_files_mb,highest_on_short_recordings_mb,highest_on_10_seconds_mb,highest_on_30_seconds_mb,at_rest_mb,seconds_for_a_4_second_recording,seconds_for_30_seconds
+Repository today: 16-bit sums through the transformers package,the reference,2319,988,1331,2319,2367,2603,,2.2,22.9
+Laptop today: 32-bit sums through the transformers package,changed a little,1772,442,1330,1820,1983,2449,,1.1,7.6
+"New, 16-bit sums","the same, to the last digit",921,202,719,959,989,1011,330,2.5,19.8
+"New, 32-bit sums from the 16-bit file",changed a little,995,277,719,1043,1110,1104,370,0.7,7.1
+"New code, 32-bit sums from the 32-bit numbers",changed a little,1583,278,1305,1630,1695,1730,357,0.8,6.3
+"New code, 8-bit tables (not offered)",changed too much,971,869,102,1564,1011,1012,1004,0.3,3.6

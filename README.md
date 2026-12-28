@@ -49,6 +49,7 @@ Open <http://localhost:5173>.
 
 - **Look around** works without any settings or account: a made-up family and therapist, deleted after a few hours.
 - **Accounts** need a Supabase project for sign-in; the [developer guide](docs/developer-guide.md) explains the settings.
+- **The models** need their trained files, which are [not in the repository](models/README.md). With them, `node tests/model-check/start.ts` tries each model with samples, your webcam and your own words, without an account ([how](tests/model-check/README.md)).
 
 ## Documents
 
@@ -72,7 +73,8 @@ React 19, Vite, Tailwind CSS, Express 5, Postgres with row rules, Supabase, WebR
 ```text
 src/portal/   the app                server/api/, server/database/   its server and database
 tests/        all tests              tests/scenarios/                tables of cases for the whole platform
-ml/           speech service and training code                       docs/   all documents
+ml/           speech service and     tests/model-check/              try the models without an account
+              training code          docs/                           all documents
 ```
 
 ## Tested

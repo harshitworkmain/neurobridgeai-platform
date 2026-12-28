@@ -16,6 +16,8 @@ One place where families in India, their therapists and their clinics can plan t
 |---|---|
 | The app | Built and tested automatically. Made-up details only |
 | Looking around without an account | A made-up family and therapist in the server's memory. `GUESTS=off` switches it off |
+| Trying the models without an account | `node tests/model-check/start.ts`: samples for each model, and a page for one's own webcam, hands, words and voice ([how](../tests/model-check/README.md)) |
+| Speech model on a computer | One command installs and starts it: `python ml/speech_service/start.py`. It uses about 0.9 GB of memory while it works ([more](../ml/speech_service/README.md)) |
 | Attention, learning, movement | Locked drafts until a specialist approves them |
 | Questions, consent texts, stories, rhymes, Hindi | Drafts. No clinician, lawyer or language expert has reviewed them |
 | Machine learning | Four rounds of tournaments done, and a fifth that trained models again. Seven heads run in the app as hints for professionals: speech, movement and touch count for the summary, and story, attention, looking (camera eye tracking) and dyslexia are advice only. Not tested on children in therapy. Models that learn from the platform's own play are written, not trained |
@@ -80,7 +82,7 @@ The limits are careful guesses, not a result of a study. **The advice comes from
 
 ## Architecture
 
-One Node process serves both apps. The signed-in app talks to `/api/v2`, which stores data in Supabase Postgres (Mumbai) and sounds in private storage. Sign-in is Supabase Auth, with an authenticator app as second step for professionals. The server acts as a restricted database role, and Postgres checks every query against row rules. Video goes directly between the two devices.
+One Node process serves the app's API, `/api/v2`, which stores data in Supabase Postgres (Mumbai) and sounds in private storage. Sign-in is Supabase Auth, with an authenticator app as second step for professionals. The server acts as a restricted database role, and Postgres checks every query against row rules. Video goes directly between the two devices.
 
 React 19, Vite 7, Tailwind 4, Express 5, Drizzle, Zod, Node 22.18 or newer. Details and diagrams: [architecture.md](architecture.md).
 
@@ -282,6 +284,8 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 | Date | What changed |
 |---|---|
+| 28 December 2026 | A recording that is too short now gets a plain message instead of a general error |
+| 28 December 2026 | The speech service installs and starts with one command and needs about 0.9 GB of memory instead of 1.65 GB, with the same accuracy on new speakers (87.35% before and now; 79.11% and 78.98% on the second study, [report](ml/speech-memory/report.md)). On processors without 16-bit sums of their own it is about 20 times faster than before. A page and a command try every model without an account ([model check](../tests/model-check/README.md)). The documents brought up to date |
 | 28 December 2026 | Screening check in three parts: 25 statements for each of three ages with five answers from Agree to Disagree, games with the camera after a check that the child is in the picture, and 8 pictures named aloud in English or Hindi. It takes the place of the ten yes or no questions; old results can still be read ([screening.md](screening.md)). **Migration 0014 is new, so run `npm run db:migrate`.** |
 | 28 December 2026 | Packages with known security faults updated, among them Vite, Express's parts, React Router and Nodemailer (8 to 11). `npm audit` finds none in what the server and website use. Four moderate ones stay in the migration tool `drizzle-kit`, which only runs on a developer's computer |
 | 28 December 2026 | One app: the old demo is gone and `/` opens the app. New in the app: looking around without an account, ideas for home ordered by the newest answers, the child's day in pictures, a look at the last 7 days, the number of answers that raise a concern over time, a patient list that puts the most pressing first, and goals that a family adds for itself. **Migration 0013 is new, so run `npm run db:migrate`.** Left out on purpose: the camera attention score, comparing children with one another, the shared clinician code, uploading families from a file, push messages and likes |

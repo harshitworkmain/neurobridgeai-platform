@@ -22,6 +22,7 @@
         "src/**/*.tsx",
         "server/**/*.ts",
         "tests/**/*.ts",
+        "tests/**/*.tsx",
         "drizzle.config.ts"
     ]
 }

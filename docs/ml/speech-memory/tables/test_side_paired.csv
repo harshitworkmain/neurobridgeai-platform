@@ -1,0 +1,10 @@
+study,version,speakers,recordings,sounds,marked_wrong,flags_changed,flags_changed_percent,flagged,chance_moved_middle,chance_moved_95_of_100,chance_moved_most,start_times_moved,macro_accuracy,macro_low,macro_high,difference_from_reference,difference_low,difference_high,finds_of_marked_wrong,clears_of_right,seconds_a_recording_one_thread
+L2-ARCTIC,sums32_small_file,12,360,11419,1483,61,0.53,4317,0.0004086418999999994,0.00668886300000001,0.553674102,,77.87,75.69,79.49,0.13,-0.03,0.31,86.3,69.4,2.51
+L2-ARCTIC,reported,12,360,11419,1483,104,0.91,4266,0.0007950290000000027,0.014322487990000007,0.116707742,,77.82,75.44,79.64,0.08,-0.24,0.36,85.8,69.9,
+L2-ARCTIC,as_trained_through_the_service,12,360,11419,1483,0,0.0,4320,0.0,0.0,0.0,0,77.74,75.55,79.39,0.0,0.0,0.0,86.1,69.4,5.61
+speechocean762,sums32_small_file,125,250,4822,149,6,0.12,374,1.2539938999999958e-05,0.002599222789999999,0.3231883276,,87.2,81.26,91.21,0.0,-0.05,0.05,79.9,94.5,2.98
+speechocean762,reported,125,250,4822,149,8,0.17,372,2.7451605000000027e-05,0.00361241297,0.30706652999999995,,87.23,81.31,91.22,0.02,-0.03,0.08,79.9,94.6,
+speechocean762,as_trained_through_the_service,125,250,4822,149,0,0.0,374,0.0,0.0,0.0,0,87.2,81.29,91.19,0.0,0.0,0.0,79.9,94.5,7.19
+"speechocean762, children under 16",sums32_small_file,64,128,2203,31,4,0.18,107,9.327200000000015e-06,0.0015074141080000088,0.09940673976,,86.8,58.27,94.13,0.0,-0.09,0.09,77.4,96.2,2.84
+"speechocean762, children under 16",reported,64,128,2203,31,5,0.23,106,2.743839000000003e-05,0.0024780746300000116,0.09931336024,,86.82,58.28,94.16,0.02,-0.09,0.12,77.4,96.2,
+"speechocean762, children under 16",as_trained_through_the_service,64,128,2203,31,0,0.0,107,0.0,0.0,0.0,0,86.8,58.27,94.13,0.0,0.0,0.0,77.4,96.2,6.77

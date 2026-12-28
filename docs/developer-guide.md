@@ -25,7 +25,9 @@ The models are optional. Without their files the app works and the Model notes p
 
 - Copy the trained files into `models/` as [models/README.md](../models/README.md) says. They are not in the repository.
 - Run `npm run pose:files` once, so Move Along can follow the body and three other games can follow the eyes. It downloads Google's body and face models and copies our eye model into `public/`. Run it again after a new eye model.
-- For speech, start the service in [ml/speech_service](../ml/speech_service/README.md) and set `SPEECH_MODEL_URL`.
+- For speech, run `python ml/speech_service/start.py` in a window of its own. The first time it installs what it needs in a folder beside the project, `Neurobridge speech`. Then set `SPEECH_MODEL_URL=http://127.0.0.1:8000` in `.env` and start the server again. [More about it](../ml/speech_service/README.md).
+
+To try the models without an account, run `node tests/model-check/start.ts`. It gives them samples, then opens a page at <http://127.0.0.1:5190> for your own webcam, hands, words and voice. See [its page](../tests/model-check/README.md).
 
 Open <http://localhost:5173>. Without the Supabase settings only **Look around** works: a made-up parent and therapist, kept in the server's memory. It uses the same models, so it is also the quickest way to see them in the app.
 
@@ -37,6 +39,8 @@ Open <http://localhost:5173>. Without the Supabase settings only **Look around**
 | `npm test` | Unit, database and API tests. Needs no database: Postgres runs in memory |
 | `npm run test:browser` | The app in a real browser, on desktop and phone, with a pretend sign-in service |
 | `npm run test:scenarios` | Tables of made-up children, roles, visits and worst cases through the whole platform, in memory. See [the platform test](testing/README.md) |
+| `node tests/model-check/start.ts` | Tries the trained models without an account. With `--once` it prints the samples and stops |
+| `python ml/speech_service/start.py` | Installs the speech service the first time, then starts it |
 | `npm run build` | Builds the website into `dist/` |
 | `npm run docs:api` | Rewrites `docs/openapi.json` |
 | `npm run docs:pictures` | Takes the pictures in `docs/assets/` again, with invented people |
@@ -44,7 +48,7 @@ Open <http://localhost:5173>. Without the Supabase settings only **Look around**
 | `npm run pose:files` | Fetches the body and eye trackers into `public/pose/` and `public/gaze/` |
 | `npm run research:features` | Turns a research export into rows for training. See [ml/own_data](../ml/own_data/README.md) |
 
-Set `PLAYWRIGHT_CHANNEL=msedge` to use an installed Edge. Set `PLAYWRIGHT_BROWSER_PATH` to the path of a Chromium program on a machine that brings its own. The browser has no window, gets a pretend camera and microphone, and makes no sound: `tests/support/quiet.ts` mutes it and puts a silent stand-in in place of the computer's read-aloud voice, which would otherwise speak every game's instructions out loud. Every browser test must take `test` from that file, not from `@playwright/test`. The browser tests run four at a time, because more can fill a laptop's memory. GitHub runs all but the demo tests on every push to `main`.
+Set `PLAYWRIGHT_CHANNEL=msedge` to use an installed Edge. Set `PLAYWRIGHT_BROWSER_PATH` to the path of a Chromium program on a machine that brings its own. The browser has no window, gets a pretend camera and microphone, and makes no sound: `tests/support/quiet.ts` mutes it and puts a silent stand-in in place of the computer's read-aloud voice, which would otherwise speak every game's instructions out loud. Every browser test must take `test` from that file, not from `@playwright/test`. The browser tests run four at a time, because more can fill a laptop's memory. GitHub runs the type check, `npm test`, the build and the browser tests on every push to `main`.
 
 ## Add a route
 

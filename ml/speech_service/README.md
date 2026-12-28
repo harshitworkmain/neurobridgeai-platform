@@ -4,7 +4,7 @@ Scores the sounds of a known word or sentence: for each expected sound, the chan
 
 The model is round two's winner (a GRU that reads all the sounds of the sentence). On 27 December 2026 it was trained again with 12 adults of a second study, because the first version was right for only 53% there. At the cut-off this service reports, its macro accuracy is 87% on 125 new speakers of the first study (82% on the children among them) and 79% on 12 new speakers of the second. In cross-validation it was 89% and 76%. [All tests](../../docs/ml/external-validation/report.md).
 
-The platform's server is Node and this model needs Python and a speech recogniser of more than a gigabyte, so it runs here, on its own, and the platform sends it one recording at a time.
+The platform's server is Node and this model needs Python and a large speech recogniser, so it runs here, on its own, and the platform sends it one recording at a time.
 
 ## Run it
 
@@ -14,7 +14,7 @@ From the main folder of the project:
 python ml/speech_service/start.py      # http://127.0.0.1:8000
 ```
 
-The first time, this installs the packages, ffmpeg and the recogniser (about 1.5 GB to download) in a folder beside the project, `Neurobridge speech`. After that it starts without the internet. Stop it with Ctrl+C. To remove everything, delete that folder.
+The first time, this installs the packages, ffmpeg and the recogniser (about 1.5 GB to download) in a folder beside the project, `Neurobridge speech`. From the download it makes one file of 0.65 GB and then deletes the download. After that it starts in seconds and without the internet. Stop it with Ctrl+C. To remove everything, delete that folder.
 
 To install the parts yourself instead: `pip install -r requirements.txt`, install ffmpeg, then `python server.py`.
 
@@ -27,8 +27,28 @@ On another machine, give both sides the same secret and listen on every address:
 ## What it needs
 
 - Python 3.10 or later, the packages in `requirements.txt`, and ffmpeg. No graphics card.
-- The public recogniser `facebook/wav2vec2-lv-60-espeak-cv-ft` from Hugging Face (about 1.2 GB, downloaded on first start; about 2.5 GB of memory).
-- About 2 seconds of computing for each second of sound on one processor core of the cloud machine. On a laptop (Intel i5-1240P, Windows, 28 December 2026) a recording of 2 to 4 seconds took 1 to 3 seconds. Recordings are scored one at a time, and only the first 30 seconds of each are listened to.
+- The public recogniser `facebook/wav2vec2-lv-60-espeak-cv-ft` from Hugging Face (Apache 2.0, a download of 1.26 GB on the first start). `prepare.py` turns it into `recogniser.safetensors`, 0.65 GB of 16-bit numbers.
+- About 2 seconds of computing for each second of sound on one processor core of the cloud machine. On a laptop (Intel i5-1240P, Windows, 28 December 2026) a recording of 2 to 4 seconds took about 1 second. Recordings are scored one at a time, and only the first 30 seconds of each are listened to.
+
+## Memory
+
+Measured on a Windows laptop (Intel i5-1240P) on 28 December 2026, with the three test recordings and longer ones made from them:
+
+| | Before | Now |
+|---|---|---|
+| In use after a recording | 1.65 GB | 0.90 to 0.95 GB |
+| Highest, with 29 seconds of speech | 2.28 GB | 1.03 GB |
+| After 10 minutes without a recording | 1.65 GB | 0.25 GB |
+
+The recogniser's numbers are read where they lie in the file, and let go after a rest. The next recording brings them back in about a second.
+
+The speech model was trained and tested with 16-bit sums in the recogniser. A processor without such sums of its own imitates them, many times slower, so there the service does 32-bit sums from the same file. On every recording behind the reported numbers (69,578 sounds) this changed almost nothing: 87.35% before and now on 125 new speakers of the first study (the children among them 82.24% and 82.26%), 79.11% and 78.98% on 12 new speakers of the second. 1.14% of the flags changed. The cross-validation result, 76%, was not run again. The answers also move a little with the number of processor threads: one last digit in one table changed 0.2% of the flags and no accuracy figure. How all this was measured: [the report](../../docs/ml/speech-memory/report.md).
+
+| Setting | Meaning | Default |
+|---|---|---|
+| `SPEECH_SUMS` | `16` or `32` | `16` on a processor with 16-bit sums of its own, otherwise `32` |
+| `SPEECH_REST_AFTER` | Seconds without a recording before the recogniser's numbers are let go. `0`: never | `600` |
+| `SPEECH_RECOGNISER_FOLDER` | Where the recogniser's file is made and read | Beside `infer.py`. `start.py` puts it in `Neurobridge speech` |
 
 ## The door
 
@@ -50,7 +70,8 @@ The CMU dictionary, first pronunciation, stress marks removed, 39 sounds. A word
 
 - `start.py`: sets everything up the first time, then starts `server.py`.
 - `server.py`: the door. `test_server.py` tries it without the model: `python -m unittest test_server.py`.
-- `infer.py`: alignment, measures and the network. `gru.json`: scaling numbers, cut-offs, scores, padding rule.
+- `prepare.py`: makes `recogniser.safetensors` from the download, once.
+- `infer.py`: the recogniser, alignment, measures and the network. `gru.json`: scaling numbers, cut-offs, scores, padding rule.
 - `test_infer.py`, `expected.json`: three recordings of the locked test with the tournament's chances. The recordings themselves are in the project library (`ml-results/portable/speech-service/test/`); put them in `test/` here and `python test_infer.py` must end with "passed".
 
 ## Checked on the cloud, 26 December 2026

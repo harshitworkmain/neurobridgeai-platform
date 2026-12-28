@@ -163,7 +163,7 @@ def main():
     host, port, key = os.environ.get('HOST', '127.0.0.1'), int(os.environ.get('PORT', '8000')), os.environ.get('SPEECH_MODEL_KEY', '')
     if host not in ('127.0.0.1', 'localhost', '::1') and not key:
         raise SystemExit('Set SPEECH_MODEL_KEY before listening on an address other machines can reach.')
-    print('Loading the speech model (the first start downloads the recogniser, about 1.2 GB)...', flush=True)
+    print('Loading the speech model...', flush=True)
     server = ThreadingHTTPServer((host, port), make_handler(real_score(), key, model_id()))
     print(f'Speech service ready on http://{host}:{port}', flush=True)
     server.serve_forever()

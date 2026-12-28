@@ -1,6 +1,6 @@
 # NeuroBridge models: where each one stands
 
-Last updated 27 December 2026. This page is the index of the model reports in this folder. Each model's own folder holds the report, the plan written before training (`protocol.md`), figures (png and pdf), tables (csv) and code. Trained models are not in the repository: paths that start with `portable/` are in the project library, and [models/README.md](../../models/README.md) says where the app looks for them.
+Last updated 28 December 2026. This page is the index of the model reports in this folder. Each model's own folder holds the report, the plan written before training (`protocol.md`), figures (png and pdf), tables (csv) and code. Trained models are not in the repository: paths that start with `portable/` are in the project library, and [models/README.md](../../models/README.md) says where the app looks for them.
 
 All numbers are **macro accuracy** (the share named right in each class, averaged over the classes) unless another score is named. All models come from public datasets. None is a diagnosis.
 
@@ -29,6 +29,8 @@ Models that are not in the app: attention from EEG (EEGNet, 78.4% in cross-valid
 
 **Round 5 (27 December, night): retraining after these results, and the overfitting check.** [`round-5/report.md`](round-5/report.md). New files, each in a `retrained/` folder beside the file it replaces: movement (cross-validation 84.9%, locked children 92.9%, outside squat clips 89%; clapping film clips fail), touch from taps alone with the lift-off (phone 86.9% and 89.4%, tablet 79.9% and 89.1%; not used in the app, whose bubbles move), story with word counts (76.5% and 75.8%). The table above shows the models as they were before round 5.
 
+**Speech service in less memory (28 December).** The service used 2.3 GB on the test machine and now uses 0.9 GB with the same answers. A processor without 16-bit sums of its own does the sums in 32 bits: scored on every recording behind the figures above, 87.4% stays 87.4% (children 82.2% and 82.3%) and 79.1% becomes 79.0%. The answers move a little with the number of processor threads (0.2% of flags). Report: [`speech-memory/report.md`](speech-memory/report.md).
+
 Details, intervals, figures and the tests behind column 3: [`external-validation/report.md`](external-validation/report.md).
 
 The app's speech service uses one cut-off (0.0673) for everybody, the one behind 76.0%, 79.1% and 87.4%. At that cut-off the children of speechocean762 are at 82.2% (70 to 88), and 1 in 4 flags on them is right.
@@ -50,6 +52,7 @@ The last column uses the tournaments' 80% minimum, which was set before training
 | `round-4/gaze-gazecapture/` | Eye tracking with GazeCapture and iTracker. The winner did not change. Models trained on GazeCapture are not here |
 | `external-validation/` | Tests on outside datasets for every model, and the attempts to reduce the limits |
 | `round-5/` | Retraining round, with notes on each new model file in `model-files/`: plan, report, the four-levels table (training, cross-validation, new people, outside), figures, code |
+| `speech-memory/` | The speech service in less memory: what was tried, what it saved, and the check that the accuracy holds |
 | `own-data-research/` | Which model type suits each of the six play-data models. Stand-in evidence only: no real play data exists yet |
 | `own-data-check/` | Checks of the play-data training code on made-up children (`v5/` is the newest) |
 | `real-run-check/` | The app run in the cloud with the real models |

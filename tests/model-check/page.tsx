@@ -342,7 +342,7 @@ function Speech({ ready }: { ready: boolean }) {
     const [note, setNote] = useState('');
     const [found, setFound] = useState<Named[] | null>(null);
     useEffect(() => () => recorder?.stream.getTracks().forEach(track => track.stop()), [recorder]);
-    if (!ready) return <Notice>The speech model is not running, so it cannot be tried here yet. It is the only one that needs a separate program and a download of about 1.2 GB. In a second PowerShell window, in the project folder, run: python ml/speech_service/start.py. When it says it is ready, open this page again.</Notice>;
+    if (!ready) return <Notice>The speech model is not running, so it cannot be tried here yet. It is the only one that needs a separate program and a download of about 1.5 GB. In a second PowerShell window, in the project folder, run: python ml/speech_service/start.py. When it says it is ready, open this page again.</Notice>;
     async function record() {
         setFound(null);
         try {

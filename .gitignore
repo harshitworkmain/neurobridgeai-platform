@@ -68,6 +68,7 @@ exports/
 models/*
 !models/README.md
 ml/speech_service/gru.safetensors
+ml/speech_service/recogniser.*
 ml/speech_service/test/
 public/pose/
 public/gaze/

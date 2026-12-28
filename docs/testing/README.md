@@ -168,6 +168,6 @@ node tests/scenarios/make.ts              # writes the tables again after a chan
 python tests/scenarios/figures.py         # draws the two figures again, needs matplotlib
 ```
 
-It uses databases in memory, never the real one. Without the trained files in `models/` it uses small made-up models, and `results/summary.json` says so. For the real voices start the [speech service](../../ml/speech_service/README.md) and set `SPEECH_MODEL_URL`; for the real rows set `PUBLIC_DATA` to the folder that `public.py` made.
+It uses databases in memory, never the real one. Without the trained files in `models/` it uses small made-up models, and `results/summary.json` says so. To try single models by hand, with a webcam or your own words, see the [model check](../../tests/model-check/README.md). For the real voices start the [speech service](../../ml/speech_service/README.md) and set `SPEECH_MODEL_URL`; for the real rows set `PUBLIC_DATA` to the folder that `public.py` made.
 
 To add a case, add a line in `tests/scenarios/make.ts` with the result you expect **before** you run it.

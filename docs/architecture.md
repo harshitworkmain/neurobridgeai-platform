@@ -28,6 +28,7 @@ flowchart LR
   J --> M[Email server]
   P <-. video and sound, encrypted, device to device .-> P2[The other person's browser]
   P -- without an account --> O
+  J -- one recording at a time --> S[Speech service<br/>ml/speech_service, Python, optional]
 ```
 
 The browser never talks to the database. It signs in with Supabase, then sends the signed token to our server, which checks it with Supabase's public keys.
@@ -49,7 +50,7 @@ server/database/            Tables, migrations, backups, deletion, owner's comma
 server/research/            Research export, repeat-test numbers, rows for training
 server/models/              Reads the trained model files and writes model notes
 models/                     Where the trained files go. Not in the repository
-ml/speech_service/          Small Python service that scores speech recordings
+ml/speech_service/          Small Python service that scores speech recordings. start.py installs and starts it
 ml/own_data/                Training code for the models that learn from play here
 server/screening/           The statements of the screening check and the rules for the advice ([screening.md](screening.md))
 server/jobs.ts, email.ts, files.ts   Background work, email, private file storage
@@ -57,6 +58,7 @@ server/guest.ts             Looking around without an account
 tests/unit, database, api   Tests without a browser
 tests/portal                Browser tests
 tests/scenarios/            Tables of cases sent through the whole platform. Results in docs/testing/
+tests/model-check/          A page and a command that try the models without an account
 docs/                       These documents; docs/archive/ holds the old ones
 ```
 

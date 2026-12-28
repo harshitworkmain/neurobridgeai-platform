@@ -1,0 +1,3 @@
+run,recordings,of_speechocean762,of_l2_arctic,speakers,sounds,shortest_seconds,longest_seconds,longer_than_5_seconds,chances_identical,largest_difference_in_a_chance,flags_changed,start_times_changed
+"first run: one table made with four threads, sums with one",144,84,60,96,3538,1.76,15.67,25,0,0.252428427,8,21
+second run: the table made when the service starts,144,84,60,96,3538,1.76,15.67,25,3538,0.0,0,0
