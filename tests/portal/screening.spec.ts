@@ -119,6 +119,8 @@ test('a family does all three parts, and only the professional sees what the mod
     const record = async (word: string) => {
         await expect(parent.getByText(word, { exact: true })).toBeVisible();
         await parent.getByRole('button', { name: 'Speak', exact: true }).click();
+        // Opening the microphone takes longer on some machines, and only what comes after it is recorded
+        await expect(parent.getByText('Recording…')).toBeVisible();
         await parent.waitForTimeout(700);
         await parent.getByRole('button', { name: 'Stop', exact: true }).click();
         await parent.getByRole('button', { name: 'Yes, said alone' }).click();
@@ -126,6 +128,17 @@ test('a family does all three parts, and only the professional sees what the mod
     await expect(parent.getByRole('heading', { name: 'What is this?' })).toBeVisible();
     await accessible(parent);
     await shot(parent, 'picture');
+    // Two quick presses by accident leave nothing to keep. The page's clock stands still meanwhile, so that a slow machine counts them as quick too
+    await parent.evaluate(async () => {
+        const press = (name: string) => { const button = [...document.querySelectorAll('button')].find(b => b.textContent === name); button?.click(); return button; };
+        const now = performance.now.bind(performance), still = now();
+        performance.now = () => still;
+        press('Speak');
+        while (!press('Stop')) await new Promise(done => setTimeout(done, 5));
+        while (![...document.querySelectorAll('button')].some(b => b.textContent === 'Speak')) await new Promise(done => setTimeout(done, 5));
+        performance.now = now;
+    });
+    await expect(parent.getByText('That was too short.')).toBeVisible();
     for (const word of ['sun', 'fish']) await record(word);
     await expect(parent.getByText('cat', { exact: true })).toBeVisible();
     await parent.getByRole('link', { name: 'Back to the screening check' }).click();

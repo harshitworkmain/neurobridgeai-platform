@@ -8,7 +8,8 @@ export default defineConfig({
     testDir: './tests/portal',
     fullyParallel: true,
     forbidOnly: Boolean(process.env.CI),
-    reporter: 'list',
+    // On GitHub each failure is also written on the page of the run, where it can be read without the log
+    reporter: process.env.CI ? [['list'], ['github']] : 'list',
     workers: 4, // more of them can fill the memory of a laptop
     timeout: 120_000,
     expect: { timeout: 10_000 },

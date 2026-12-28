@@ -209,7 +209,7 @@ export const en = {
         erase: 'Delete', sure: 'Delete this sound for good?', count: '{{n}} of {{total}}', model: 'Hear it', record: 'Speak', stop: 'Stop', recording: 'Recording…', retry: 'Try again', listenBack: 'Your recording',
         helped: 'Keep this one?', keepAlone: 'Yes, said alone', keepHelped: 'Yes, with help', sent: 'The therapist can listen to these now.',
         problems: { quiet: 'This is very quiet. Move closer and try again.', loud: 'This is too loud and may sound broken. Move back a little and try again.', noisy: 'There may be other noise. Try again in a quieter place.' },
-        noMicrophone: 'We cannot use the microphone. Allow it in your browser, then try again.', noVoice: 'This device has no voice for this language. Say it to your child yourself.'
+        tooShort: 'That was too short. Press Speak, say it, then press Stop.', noMicrophone: 'We cannot use the microphone. Allow it in your browser, then try again.', noVoice: 'This device has no voice for this language. Say it to your child yourself.'
     },
     plan: {
         title: 'Therapy plan', open: 'Open the plan', none: 'No goals yet. Pick an idea below, add your own goal, or let a professional you linked add one.', noneYet: 'No goals yet.', addGoal: 'Add a goal', addOwnGoal: 'Add your own goal', byFamily: 'Added by the family', goal: 'Goal', goalHint: 'Something you can see happen, such as “Asks for help with words”.',

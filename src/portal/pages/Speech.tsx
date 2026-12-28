@@ -24,6 +24,8 @@ type Recording = { id: string; targetId: string; item: string; durationMs: numbe
 export type Speech = { history: { hearing: 'normal' | 'problem' | 'not_done' | 'unsure'; concerns: string; createdAt: string } | null; targets: Target[]; recordings: Recording[] };
 /** The longest one recording may be, in seconds */
 const LIMIT: Record<Kind, number> = { word: 8, sentence: 15, story: 90 };
+/** Shorter than any word, in milliseconds: the button was pressed twice by accident */
+const TOO_SHORT = 300;
 
 /** The app itself names the list of the screening, so its name follows the reader's language. */
 export const listTitle = (t: TFunction<'texts'>, x: Pick<Target, 'title' | 'screening'>) => x.screening ? t('screening.list') : x.title;
@@ -250,8 +252,9 @@ export function PractisePage() {
             stream.getTracks().forEach(track => track.stop());
             const blob = new Blob(parts, { type: machine.mimeType });
             setRecording(false);
-            const id = crypto.randomUUID();
-            setTaken({ id, blob, url: URL.createObjectURL(blob), durationMs: Math.round(performance.now() - started), problem: null });
+            const id = crypto.randomUUID(), durationMs = Math.round(performance.now() - started);
+            if (durationMs < TOO_SHORT) return setMicProblem(t('speech.tooShort'));
+            setTaken({ id, blob, url: URL.createObjectURL(blob), durationMs, problem: null });
             void check(blob).then(found => setTaken(now => now?.id === id ? { ...now, problem: found } : now));
         };
         recorder.current = machine;
