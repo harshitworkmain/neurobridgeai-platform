@@ -26,7 +26,7 @@ One place where families in India, their therapists and their clinics can plan t
 
 | For | Features |
 |---|---|
-| Families | Add a child, decide each consent, answer ten questions, play 16 games, type what the child said in Story Time, practise speech, follow a therapy plan, add their own goals and ideas for home, show the child the day in pictures, see the last 7 days, plan visits, video visits, email reminders, timeline, summary to print or send to a hospital (FHIR R4), share with professionals, see who opened the record, delete the record |
+| Families | Add a child, decide each consent, do a screening check (statements, camera, speech), play 16 games, type what the child said in Story Time, practise speech, follow a therapy plan, add their own goals and ideas for home, show the child the day in pictures, see the last 7 days, plan visits, video visits, email reminders, timeline, summary to print or send to a hospital (FHIR R4), share with professionals, see who opened the record, delete the record |
 | Clinicians and therapists | Patient list with the most pressing first (several concerns, more than last time, answers to sign off, no practice for two weeks, recordings to review), diagnoses with ICD-11 codes, sign-off on results, replay of every game round, model notes (what seven models noticed, as hints to check), practice lists and marks, goals and activities, visit notes, record of ID checks |
 | Clinic admins | Add and remove staff |
 | Moderators | Approve or hide community posts |
@@ -65,16 +65,18 @@ Once a model has learned from play on this platform and passed its check, it pro
 
 ## Questions and results
 
-Ten yes or no questions written for this project (`demo-10`, version 2; scorer `questionnaire-rules`, version 3). They are **not** M-CHAT-R/F or any other tested tool.
+The screening check has three parts: 25 statements for the child's age, games with the camera, and naming 8 pictures aloud. The statements cover being with others, talking, attention, learning, moving and lost skills, with five answers from Agree to Disagree. They were written for this project from the signs that health organisations publish. They are **not** M-CHAT-R/F or any other tested tool. Sources, terms and rules: [screening.md](screening.md).
+
+A full answer that raises a concern counts 2, a slight one 1.
 
 | Answers | Advice |
 |---|---|
-| Three or more raise a concern | Please see a clinician |
-| One or two | Talk to a clinician |
-| None, and all ten answered | No concerns in these answers |
-| None, but some skipped | No result |
+| 5 or more in one area, 10 or more in all, or any sign of lost skills | Please see a clinician |
+| Anything less, but not nothing | Talk to a clinician |
+| Nothing, and all answered | No concerns in these answers |
+| Nothing, but some skipped | No result |
 
-The limit of three is a careful guess, not a result of a study. A new set of answers with more concerns than the one before says so. There is no combined score.
+The limits are careful guesses, not a result of a study. **The advice comes from the answers alone.** Camera rounds and recordings are kept beside it for the professional, who also sees what the models noticed. A new set of answers with more concerns than the one before says so. There is no combined score.
 
 ## Architecture
 
@@ -210,10 +212,10 @@ Every model, figure and table is in [ml/results.md](ml/results.md).
 
 | What | Result |
 |---|---|
-| Server tests (92 unit, 50 database, 55 API) | 197 of 197 passed |
-| Scenarios: 52 made-up children, nine kinds of person, and worst cases through every feature | 1,840 of 1,840 as expected. The longer run of 27 December, with rows from public studies, real voices and the old demo: 2,161 of 2,161. See the [platform test](testing/README.md) |
-| Browser tests, on desktop and phone, with automatic accessibility checks (WCAG 2.2 AA) | 66 of 66 passed, on a Windows laptop with Edge |
-| API routes, each called as every kind of person | 68 |
+| Server tests (94 unit, 50 database, 56 API) | 200 of 200 passed |
+| Scenarios: 52 made-up children, nine kinds of person, and worst cases through every feature | 1,850 of 1,850 as expected. The longer run of 27 December, with rows from public studies, real voices and the old demo: 2,161 of 2,161. See the [platform test](testing/README.md) |
+| Browser tests, on desktop and phone, with automatic accessibility checks (WCAG 2.2 AA) | 72 of 72 passed, on a Windows laptop with Edge |
+| API routes, each called as every kind of person | 69 |
 | Tables, each with access rules | 35 |
 | Test restore of the development database | 169 rows came back the same. There were no recordings to restore |
 
@@ -229,6 +231,8 @@ These numbers say the software does what it was built to do. They say nothing ab
 | Visitors get the real app on a database in memory | They see what families see, under the same access rules, and no real record can be touched |
 | Families may add and end their own goals, not a professional's | Families without a therapist can use the plan, and a therapist's plan stays theirs |
 | The 40/30/30 score of the old demo removed | It mixed camera and answers with weights nobody had tested |
+| The camera and the recordings never change the advice of the screening check | No model has been tested on children in this app, and mixing them in would be the old untested score again |
+| Own statements instead of a published questionnaire | The published ones may not be reworded, given other answers or put in an app without permission |
 | Areas added as packs on one child profile | A child can have several difficulties at once |
 | New areas locked until a specialist approves | Wrong advice could harm |
 | No scores and no comparison between children | The games are untested, and a number would be read as a diagnosis |
@@ -254,7 +258,7 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 **Before a real family joins** (full list in [running.md](safety/running.md#before-the-first-real-family)):
 
-- Replace the practice questions with a tested tool, which needs a licence, or have a clinician approve another use.
+- Have a clinician review the statements and limits of the screening check, or replace them with a tested tool, which needs a licence.
 - Reviews by a clinician, a speech therapist, an occupational therapist, a lawyer and a Hindi expert.
 - Paid hosting in India with backups, email sending, and a relay server for video.
 - The old VAPID and TURN keys, which were once public, switched off where they were made, and the website of the old demo taken down.
@@ -268,7 +272,7 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 | Say | Not |
 |---|---|
-| Practice questions | Screening test |
+| Screening check, untested | Tested screening tool, diagnosis |
 | Answers raise a concern | High risk, positive |
 | What happened in the round | Score |
 | Practice feedback | Diagnosis, detection |
@@ -278,6 +282,7 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 | Date | What changed |
 |---|---|
+| 28 December 2026 | Screening check in three parts: 25 statements for each of three ages with five answers from Agree to Disagree, games with the camera after a check that the child is in the picture, and 8 pictures named aloud in English or Hindi. It takes the place of the ten yes or no questions; old results can still be read ([screening.md](screening.md)). **Migration 0014 is new, so run `npm run db:migrate`.** |
 | 28 December 2026 | Packages with known security faults updated, among them Vite, Express's parts, React Router and Nodemailer (8 to 11). `npm audit` finds none in what the server and website use. Four moderate ones stay in the migration tool `drizzle-kit`, which only runs on a developer's computer |
 | 28 December 2026 | One app: the old demo is gone and `/` opens the app. New in the app: looking around without an account, ideas for home ordered by the newest answers, the child's day in pictures, a look at the last 7 days, the number of answers that raise a concern over time, a patient list that puts the most pressing first, and goals that a family adds for itself. **Migration 0013 is new, so run `npm run db:migrate`.** Left out on purpose: the camera attention score, comparing children with one another, the shared clinician code, uploading families from a file, push messages and likes |
 | 27 December 2026 | Platform test: every feature, condition, role and model tried with tables of cases ([report](testing/README.md), `npm run test:scenarios`). Eleven bugs fixed. The most serious: a professional could be booked twice for the same time. **Migration 0012 is new, so run `npm run db:migrate`.** Broken requests get a plain answer, a phone held sideways is read as a phone, very long rounds are saved as stopped early, typed practice words are read only by a voice on the device, long names wrap, and the old demo sends no email without its own mail server |

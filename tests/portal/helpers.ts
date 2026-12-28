@@ -53,6 +53,11 @@ export async function addChild(page: Page, name: string, born = '2022-05-17') {
     await page.getByRole('button', { name: 'Add child' }).click();
     await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
 }
+/** From the list of answers back to the three parts, and on to the advice */
+export async function seeResult(page: Page) {
+    await page.getByRole('button', { name: 'Keep these answers' }).first().click();
+    await page.getByRole('button', { name: 'See the result' }).click();
+}
 /** WCAG 2.2 AA rules that a program can check. People still have to check the rest. */
 export async function accessible(page: Page) {
     // Wait for movement that ends by itself

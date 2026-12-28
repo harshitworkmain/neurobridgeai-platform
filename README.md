@@ -56,6 +56,7 @@ Open <http://localhost:5173>.
 |---|---|
 | [Master context](docs/MASTER_CONTEXT.md) | Everything in one place: goal, status, numbers, decisions, what is left |
 | [User guide](docs/user-guide.md) | How to use the app |
+| [Screening check](docs/screening.md) | What it asks, its sources, the rules, and what is untested |
 | [Architecture](docs/architecture.md) | How the parts fit together |
 | [Data model](docs/data-model.md) | What is stored, and for how long |
 | [Developer guide](docs/developer-guide.md) | Setting up, testing, extending, hosting |
@@ -76,7 +77,7 @@ ml/           speech service and training code                       docs/   all
 
 ## Tested
 
-On 28 December 2026 all 197 server tests, 66 browser tests and 1,840 scenario checks passed. A longer run the day before, with rows from public studies and the old demo, passed all 2,161. The scenarios send 52 made-up children, nine kinds of person, worst-case input and rows from public studies through every feature. **This shows that the software works, not that a model is right about real children.** Read the [full report](docs/testing/README.md).
+On 28 December 2026 all 200 server tests, 72 browser tests and 1,850 scenario checks passed. A longer run the day before, with rows from public studies and the old demo, passed all 2,161. The scenarios send 52 made-up children, nine kinds of person, worst-case input and rows from public studies through every feature. **This shows that the software works, not that a model is right about real children.** Read the [full report](docs/testing/README.md).
 
 ```bash
 npm test                  # server tests

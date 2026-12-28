@@ -1,13 +1,14 @@
 /** One child's record in the format hospitals exchange (HL7 FHIR R4). It repeats what is saved and adds no opinion. */
 import type * as fhir from 'fhir/r4.js';
-import type { CheckIn, Child, Consent, Instrument } from './api.ts';
+import type { CheckIn, Child, Consent } from './api.ts';
+import type { Instrument } from './screening.ts';
 
 type Measured = { id: string; key: string; at: string; numbers: [string, number | null][] };
 type Marked = { id: string; item: string; createdAt: string; mark: string };
 const OBSERVATION = 'http://terminology.hl7.org/CodeSystem/observation-category';
 
-export function healthRecord({ child, results, questions, measured, marks, consents, now = new Date() }: {
-    child: Child; results: CheckIn[]; questions: Instrument['questions']; measured: Measured[]; marks: Marked[]; consents: Consent[]; now?: Date;
+export function healthRecord({ child, results, instruments, measured, marks, consents, now = new Date() }: {
+    child: Child; results: CheckIn[]; instruments: Record<string, Pick<Instrument, 'questions'>>; measured: Measured[]; marks: Marked[]; consents: Consent[]; now?: Date;
 }): fhir.Bundle {
     const entry: fhir.BundleEntry[] = [];
     const add = (resource: fhir.FhirResource & { id?: string }) => { const fullUrl = `urn:uuid:${resource.id}`; entry.push({ fullUrl, resource }); return { reference: fullUrl }; };
@@ -25,7 +26,10 @@ export function healthRecord({ child, results, questions, measured, marks, conse
     for (const r of results) {
         const basis = add({
             resourceType: 'QuestionnaireResponse', id: r.id, status: 'completed', subject, authored: r.createdAt,
-            item: questions.map(q => ({ linkId: q.id, text: q.text.en, ...(r.answers[q.id] && { answer: [{ valueBoolean: r.answers[q.id] === 'yes' }] }) }))
+            item: (instruments[r.instrument]?.questions ?? []).map(q => {
+                const said = r.answers[q.id];
+                return { linkId: q.id, text: q.text.en, ...(said && { answer: [said === 'yes' || said === 'no' ? { valueBoolean: said === 'yes' } : { valueString: said.replace('_', ' ') }] }) };
+            })
         });
         const [review] = r.reviews;
         add({
@@ -33,7 +37,7 @@ export function healthRecord({ child, results, questions, measured, marks, conse
             // Final only once a professional has agreed with it
             status: review?.verdict === 'agree' ? 'final' : 'preliminary', method: { text: `${r.scorer} ${r.scorerVersion}, for the questions ${r.instrument} ${r.instrumentVersion}` },
             prediction: [{ outcome: { text: 'Advice to see a professional about development' }, qualitativeRisk: { text: r.advice } }],
-            note: [{ text: 'Practice questions with untested rules. Not a screening result and not a diagnosis.' },
+            note: [{ text: 'Untested questions with untested rules, from the answers alone. Not a diagnosis.' },
                 ...r.reviews.map(v => ({ authorString: v.by ?? 'A professional', time: v.at, text: [`Reviewed: ${v.verdict.replace('_', ' ')}.`, v.note].filter(Boolean).join(' ') }))]
         });
     }

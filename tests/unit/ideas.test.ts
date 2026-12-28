@@ -5,12 +5,13 @@ import { dayOf, stepNow } from '../../src/portal/day.ts';
 import { en } from '../../src/portal/en.ts';
 import { hi } from '../../src/portal/hi.ts';
 import { orderIdeas } from '../../src/portal/ideas.ts';
+import type { Question } from '../../src/portal/screening.ts';
 
-const questions = [['a', 'social_attention'], ['b', 'joint_attention'], ['c', 'joint_attention'], ['d', 'communication'], ['e', 'imaginative_play']].map(([id, domain]) => ({ id, domain, concernIf: 'no' as const }));
+const questions = ([['a', 'together'], ['b', 'sharing'], ['c', 'sharing'], ['d', 'telling'], ['e', 'pretend'], ['f', 'moving'], ['g', null]] as const).map(([id, idea]) => ({ id, idea, concernIf: 'disagree' as const } satisfies Partial<Question>));
 
 test('areas that raised a concern come first, with more ideas', () => {
-    const order = orderIdeas(questions, { a: 'yes', b: 'no', c: 'yes', d: 'no', e: 'yes' });
-    assert.deepEqual(order.map(o => [o.area, o.raised, o.show]), [['telling', true, 3], ['sharing', true, 2], ['together', false, 1], ['pretend', false, 1], ['everyday', false, 1]]);
+    const order = orderIdeas(questions, { a: 'agree', b: 'disagree', c: 'agree', d: 'disagree', e: 'neutral', f: 'slightly_disagree', g: 'disagree' });
+    assert.deepEqual(order.map(o => [o.area, o.raised, o.show]), [['telling', true, 3], ['sharing', true, 2], ['moving', true, 2], ['together', false, 1], ['pretend', false, 1], ['focus', false, 1], ['learning', false, 1], ['everyday', false, 1]]);
     assert.ok(orderIdeas(questions, null).every(o => !o.raised && o.show === 1));
 });
 

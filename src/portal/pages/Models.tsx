@@ -12,42 +12,31 @@ type Head = 'speech' | 'movement' | 'touch' | 'story' | 'attention' | 'looking' 
 type Signal = 'clear' | 'some' | 'none' | 'unknown';
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- every head writes its own kind of note
 type Output = Record<string, any>;
-type Note = { id: string; head: Head; sourceId: string; model: string; state: 'done' | 'waiting' | 'no_answer'; output: Output; happenedAt: string };
+export type Note = { id: string; head: Head; sourceId: string; model: string; state: 'done' | 'waiting' | 'no_answer'; output: Output; happenedAt: string };
 type HeadNotes = {
     head: Head; advisory: boolean; signal: Signal; facts: Output; remarks: Head[]; ready: boolean;
     models: { variant: string; trainedOn: string; scores: unknown }[]; notes: Note[];
 };
-type Notes = { overall: { level: 'look' | 'watch' | 'nothing' | 'unknown'; first: Head[]; advisory: Head[] }; heads: HeadNotes[] };
+export type Notes = { overall: { level: 'look' | 'watch' | 'nothing' | 'unknown'; first: Head[]; advisory: Head[] }; heads: HeadNotes[] };
 
 const icons: Record<Head, LucideIcon> = { speech: Ear, movement: PersonStanding, touch: Hand, story: BookOpen, attention: Brain, looking: Eye, dyslexia: SpellCheck };
 const percent = (share: number) => Math.round(share * 100);
 const PARTS = ['Char', 'Sett', 'IE', 'Plan', 'Act', 'Con', 'ENP'];
 
-/** What the models noticed, for the child's professionals only. Words, never one combined number. */
-export function ModelsPage() {
-    const id = useParams().childId!;
-    const { t } = useTranslation();
-    const child = useChild(id);
-    const notes = useQuery({ queryKey: ['child', id, 'model-notes'], queryFn: () => get<Notes>(`/children/${id}/model-notes`) });
-    if (!child.data || !notes.data) return <Waiting error={child.error ?? notes.error} retry={notes.refetch} />;
-    const { overall, heads } = notes.data;
-    const names = (list: string[], of: (name: string) => string) => list.map(of).join(t('models.and')) || t('models.lines.nothing');
-    const headName = (head: string) => t(`models.heads.${head as Head}`);
-    const partName = (part: string) => t(`models.parts.${part as 'Char'}`);
+export const useModelNotes = (id: string, wanted = true) => useQuery({ queryKey: ['child', id, 'model-notes'], queryFn: () => get<Notes>(`/children/${id}/model-notes`), enabled: wanted });
 
-    const fact = (h: HeadNotes) => {
-        const f = h.facts;
-        switch (h.head) {
-            case 'touch': return t('models.facts.touch', f);
-            case 'speech': return f.sounds.length ? t('models.facts.speech', { sounds: names(f.sounds.map((x: { sound: string }) => x.sound), x => x) }) : t('models.facts.speechNone', f);
-            case 'story': return f.missing.length ? t('models.facts.story', { parts: names(f.missing, partName) }) : t('models.facts.storyNone');
-            case 'movement': return t('models.facts.movement', f);
-            case 'attention': return t('models.facts.attention', f);
-            case 'looking': return t('models.facts.looking', f);
-            case 'dyslexia': return t(f.flagged ? 'models.facts.dyslexiaYes' : 'models.facts.dyslexiaNo');
-        }
+function useWords() {
+    const { t } = useTranslation();
+    return {
+        names: (list: string[], of: (name: string) => string) => list.map(of).join(t('models.and')) || t('models.lines.nothing'),
+        partName: (part: string) => t(`models.parts.${part as 'Char'}`)
     };
-    const line = ({ head, state, output: o }: Note) => {
+}
+/** One note in words */
+export function useNoteLine() {
+    const { t } = useTranslation();
+    const { names, partName } = useWords();
+    return ({ head, state, output: o }: Note) => {
         if (state === 'waiting') return t('models.waiting');
         if (state === 'no_answer') return t(`models.reasons.${o.reason as 'too_few'}`);
         switch (head) {
@@ -62,6 +51,32 @@ export function ModelsPage() {
             }
             case 'movement': return t('models.lines.movement', o);
             case 'speech': return t('models.lines.speech', { flagged: o.flagged.length, sounds: o.sounds, list: o.flagged.map((f: { word: string; sound: string }) => `${f.sound} (${f.word})`).join(t('models.and')) });
+        }
+    };
+}
+
+/** What the models noticed, for the child's professionals only. Words, never one combined number. */
+export function ModelsPage() {
+    const id = useParams().childId!;
+    const { t } = useTranslation();
+    const child = useChild(id);
+    const notes = useModelNotes(id);
+    const { names, partName } = useWords();
+    const line = useNoteLine();
+    if (!child.data || !notes.data) return <Waiting error={child.error ?? notes.error} retry={notes.refetch} />;
+    const { overall, heads } = notes.data;
+    const headName = (head: string) => t(`models.heads.${head as Head}`);
+
+    const fact = (h: HeadNotes) => {
+        const f = h.facts;
+        switch (h.head) {
+            case 'touch': return t('models.facts.touch', f);
+            case 'speech': return f.sounds.length ? t('models.facts.speech', { sounds: names(f.sounds.map((x: { sound: string }) => x.sound), x => x) }) : t('models.facts.speechNone', f);
+            case 'story': return f.missing.length ? t('models.facts.story', { parts: names(f.missing, partName) }) : t('models.facts.storyNone');
+            case 'movement': return t('models.facts.movement', f);
+            case 'attention': return t('models.facts.attention', f);
+            case 'looking': return t('models.facts.looking', f);
+            case 'dyslexia': return t(f.flagged ? 'models.facts.dyslexiaYes' : 'models.facts.dyslexiaNo');
         }
     };
     return (

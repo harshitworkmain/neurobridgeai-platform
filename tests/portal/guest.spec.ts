@@ -9,7 +9,7 @@ test('a guest looks around as a parent and as the therapist', async ({ page }) =
     await page.getByRole('button', { name: 'Look around' }).click();
     await expect(page.getByText('You are looking around as a made-up parent')).toBeVisible();
     await page.locator('main a[href^="/app/children/"]:not([href*="/visits"]):not([href$="/new"])').first().click();
-    await expect(page.getByText(/More answers raise a concern than last time: 3 now, 1 before/)).toBeVisible();
+    await expect(page.getByText(/More answers raise a concern than last time: 5 now, 2 before/)).toBeVisible();
     await expect(page.getByRole('heading', { name: 'The last 7 days' })).toBeVisible();
     await accessible(page);
     const child = page.url();

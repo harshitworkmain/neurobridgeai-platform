@@ -58,7 +58,7 @@ erDiagram
 
 | Table | Holds |
 |---|---|
-| `assessments` | The answers, and which version of the questions was used |
+| `assessments` | The answers, which version of the statements was used, and which camera rounds and recordings belong to the same check (`parts`, migration 0014) |
 | `assessment_results` | The advice from one version of the scorer. Never overwritten |
 | `result_reviews` | A professional's agree, disagree or cannot tell |
 
@@ -82,7 +82,7 @@ erDiagram
 | Table | Holds |
 |---|---|
 | `speech_histories` | Hearing test and the family's concerns |
-| `speech_targets` | Practice lists made by a therapist |
+| `speech_targets` | Practice lists made by a therapist, and one list of pictures for each language that a family may open itself for the screening check (`screening`) |
 | `speech_recordings` | Facts about each recording: item, length, helped or not, delete date. The sound is in private storage |
 | `speech_marks` | The therapist's mark: right, close, not yet, cannot tell |
 

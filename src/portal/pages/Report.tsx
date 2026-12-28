@@ -1,11 +1,14 @@
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router-dom';
-import { get, type CheckIn, type Instrument } from '../api.ts';
+import { get } from '../api.ts';
 import { healthRecord } from '../fhir.ts';
 import { stateAt, type Game, type GameEvent } from '../games/engine.ts';
 import { games, type GameKey } from '../games/index.ts';
 import { formatDate } from '../i18n.ts';
+import { questionsOf, useCheckIns, useInstruments } from '../Ideas.tsx';
+import { countConcerns } from '../screening.ts';
+import { listTitle } from './Speech.tsx';
 import { FileDown, Printer } from 'lucide-react';
 import { Button, Notice, Section, Title, Waiting } from '../ui.tsx';
 import { Advice, ChildTop, diagnosisName, useChild, useConsents } from './Child.tsx';
@@ -13,7 +16,7 @@ import { doneThisWeek, usePlan } from './Plan.tsx';
 import { useVisits } from './Visits.tsx';
 
 type Round = { id: string; gameKey: GameKey; gameVersion: number; mode: string; endReason: string; level: number; seed: number; startedAt: string };
-type Speech = { targets: { id: string; title: string; endedAt: string | null }[]; recordings: { id: string; targetId: string; item: string; createdAt: string; mark: { mark: string } | null }[] };
+type Speech = { targets: { id: string; title: string; screening: boolean; endedAt: string | null }[]; recordings: { id: string; targetId: string; item: string; createdAt: string; mark: { mark: string } | null }[] };
 
 /** The newest finished Measure round of each game, worked out again from its saved touches. Only rounds played with today's rules can be. */
 async function measured(childId: string) {
@@ -34,13 +37,13 @@ export function ReportPage() {
     const child = useChild(id);
     const plan = usePlan(id);
     const visits = useVisits(id);
-    const checkIns = useQuery({ queryKey: ['child', id, 'check-ins'], queryFn: () => get<CheckIn[]>(`/children/${id}/assessments`) });
+    const checkIns = useCheckIns(id);
     const speech = useQuery({ queryKey: ['child', id, 'speech'], queryFn: () => get<Speech>(`/children/${id}/speech`) });
     const rounds = useQuery({ queryKey: ['child', id, 'measured'], queryFn: () => measured(id) });
     const consents = useConsents(id);
-    const instrument = useQuery({ queryKey: ['demo-10'], queryFn: () => get<Instrument>('/instruments/demo-10') });
-    const all = [child, plan, visits, checkIns, speech, rounds, consents, instrument];
-    if (!consents.data || !instrument.data || !child.data || !plan.data || !visits.data || !checkIns.data || !speech.data || !rounds.data) {
+    const instruments = useInstruments();
+    const all = [child, plan, visits, checkIns, speech, rounds, consents, instruments];
+    if (!consents.data || !instruments.data || !child.data || !plan.data || !visits.data || !checkIns.data || !speech.data || !rounds.data) {
         return <Waiting error={all.find(q => q.error)?.error} retry={() => all.forEach(q => q.error && q.refetch())} />;
     }
     const c = child.data;
@@ -49,7 +52,7 @@ export function ReportPage() {
     const notes = visits.data.flatMap(v => v.notes.filter(n => n.forFamily).map(n => ({ ...n, visit: v.startsAt }))).slice(0, 10);
     function download() {
         const record = healthRecord({
-            child: c, results: checkIns.data!, questions: instrument.data!.questions, measured: rounds.data!, consents: consents.data!,
+            child: c, results: checkIns.data!, instruments: instruments.data!, measured: rounds.data!, consents: consents.data!,
             marks: speech.data!.recordings.flatMap(r => r.mark ? [{ ...r, mark: r.mark.mark }] : [])
         });
         const url = URL.createObjectURL(new Blob([JSON.stringify(record, null, 2)], { type: 'application/fhir+json' }));
@@ -67,7 +70,7 @@ export function ReportPage() {
             <Notice tone="warning">{t('report.limits')}</Notice>
             <Section title={t('child.diagnoses')}><p>{c.diagnoses.map(d => diagnosisName(t, d)).join(', ') || t('child.noDiagnoses')}</p></Section>
             <Section title={t('child.results')}>
-                {latest ? <><p>{formatDate(latest.createdAt)}</p><Advice level={latest.advice} />{latest.reviews[0] && <p><strong>{t(`results.verdicts.${latest.reviews[0].verdict}`)}</strong> ({[latest.reviews[0].by, formatDate(latest.reviews[0].at)].filter(Boolean).join(', ')})</p>}<p>{t('checkIn.notValidated')}</p></> : <p>{t('child.noResults')}</p>}
+                {latest ? <><p>{formatDate(latest.createdAt)}</p><Advice level={latest.advice} /><p>{t('results.count', { n: countConcerns(questionsOf(instruments.data, latest), latest.answers), total: questionsOf(instruments.data, latest).filter(q => latest.answers[q.id]).length })}</p>{latest.reviews[0] && <p><strong>{t(`results.verdicts.${latest.reviews[0].verdict}`)}</strong> ({[latest.reviews[0].by, formatDate(latest.reviews[0].at)].filter(Boolean).join(', ')})</p>}<p>{t('checkIn.notValidated')}</p></> : <p>{t('child.noResults')}</p>}
             </Section>
             <Section title={t('plan.title')}>
                 {goals.length === 0 && <p>{t('plan.noneYet')}</p>}
@@ -84,7 +87,7 @@ export function ReportPage() {
                     <ul className="list-disc pl-5">
                         {lists.map(x => {
                             const marks = speech.data.recordings.filter(r => r.targetId === x.id && r.mark && r.mark.mark !== 'unclear').slice(0, 10);
-                            return <li key={x.id}><strong>{x.title}</strong>: {marks.length ? t('speech.progress', { right: marks.filter(r => r.mark!.mark === 'right').length, total: marks.length }) : t('speech.noMarks')}</li>;
+                            return <li key={x.id}><strong>{listTitle(t, x)}</strong>: {marks.length ? t('speech.progress', { right: marks.filter(r => r.mark!.mark === 'right').length, total: marks.length }) : t('speech.noMarks')}</li>;
                         })}
                     </ul>
                 </Section>

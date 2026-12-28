@@ -1,12 +1,15 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { Check, Lightbulb, Plus } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { get, post, type CheckIn, type Instrument } from './api.ts';
+import { get, post, type CheckIn } from './api.ts';
 import { orderIdeas, type Area, type Ordered } from './ideas.ts';
 import type { Activity, Goal } from './pages/Plan.tsx';
+import type { Instrument, Question } from './screening.ts';
 import { Button, Chip, Notice, Problem, Section, useProblem } from './ui.tsx';
 
-export const useInstrument = () => useQuery({ queryKey: ['demo-10'], queryFn: () => get<Instrument>('/instruments/demo-10') });
+/** Every set of questions a result may belong to */
+export const useInstruments = () => useQuery({ queryKey: ['instruments'], queryFn: async () => (await get<{ sets: Record<string, Instrument> }>('/instruments')).sets, staleTime: Infinity });
+export const questionsOf = (sets: Record<string, Instrument>, c: Pick<CheckIn, 'instrument'>): Question[] => sets[c.instrument]?.questions ?? [];
 export const useCheckIns = (id: string) => useQuery({ queryKey: ['child', id, 'check-ins'], queryFn: () => get<CheckIn[]>(`/children/${id}/assessments`) });
 
 /** Ideas to try at home. One press puts an idea into the plan, under a goal of its own. */
@@ -14,7 +17,7 @@ export function Ideas({ childId, mine, goals, activities, onChange }: { childId:
     const { t } = useTranslation();
     const problem = useProblem();
     const checkIns = useCheckIns(childId);
-    const instrument = useInstrument();
+    const instruments = useInstruments();
     const add = useMutation({
         mutationFn: async ({ area, title }: { area: Area; title: string }) => {
             const name = t('ideas.goal', { area: t(`ideas.areas.${area}.name`) });
@@ -23,9 +26,9 @@ export function Ideas({ childId, mine, goals, activities, onChange }: { childId:
         },
         onSettled: onChange // also after a failure, because the goal may be there already
     });
-    if (!checkIns.data || !instrument.data) return null;
+    if (!checkIns.data || !instruments.data) return null;
     const newest = checkIns.data.find(c => c.advice !== 'incomplete');
-    const ordered = orderIdeas(instrument.data.questions, newest?.answers ?? null);
+    const ordered = orderIdeas(newest ? questionsOf(instruments.data, newest) : [], newest?.answers ?? null);
     const card = ({ area, raised, show }: Ordered) => (
         <div key={area} className="space-y-3">
             <h3 className="flex flex-wrap items-center gap-2 text-xl font-bold">{t(`ideas.areas.${area}.name`)}{raised && <Chip tone="sun">{t('ideas.raised')}</Chip>}</h3>

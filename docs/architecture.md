@@ -34,7 +34,7 @@ The browser never talks to the database. It signs in with Supabase, then sends t
 
 ## One app
 
-There is one website, one server and one API: `/api/v2`, 68 routes, [openapi.json](openapi.json). The website's only page file is `index.html`. The app lives under `/app`, and every other address opens its first page. Until 28 December 2026 an older demo stood beside it at `/`. What it had and the app lacked was moved into the app, and the demo was removed.
+There is one website, one server and one API: `/api/v2`, 69 routes, [openapi.json](openapi.json). The website's only page file is `index.html`. The app lives under `/app`, and every other address opens its first page. Until 28 December 2026 an older demo stood beside it at `/`. What it had and the app lacked was moved into the app, and the demo was removed.
 
 **Looking around without an account** (`server/guest.ts`, `/api/guest`): a visitor gets a made-up family and a made-up therapist, with a random key for each. The same routes and row rules answer, but on a separate database in the server's memory. It never touches the real database, files or sign-in service. After 4 hours the keys stop working, and within 8 hours that database is thrown away. Each internet address gets 20 starts an hour and each guest 20 MB. Video calls are refused, because the relay costs money. `GUESTS=off` switches it off.
 
@@ -51,7 +51,7 @@ server/models/              Reads the trained model files and writes model notes
 models/                     Where the trained files go. Not in the repository
 ml/speech_service/          Small Python service that scores speech recordings
 ml/own_data/                Training code for the models that learn from play here
-server/screening/           The ten practice questions and their scoring
+server/screening/           The statements of the screening check and the rules for the advice ([screening.md](screening.md))
 server/jobs.ts, email.ts, files.ts   Background work, email, private file storage
 server/guest.ts             Looking around without an account
 tests/unit, database, api   Tests without a browser

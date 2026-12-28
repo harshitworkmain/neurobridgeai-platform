@@ -12,7 +12,7 @@ cp .env.example .env
 To look around with made-up people nothing more is needed. For accounts, fill in `.env`: a Supabase project for sign-in (`SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`). For the data, choose one:
 
 - **On your computer:** set `LOCAL_DATABASE=.local-db`. Nothing reaches the internet database.
-- **Supabase:** set `DATABASE_URL` and `SUPABASE_SECRET_KEY`, then run `npm run db:migrate`. Run it again after every update: the server expects the newest migration, today 0013.
+- **Supabase:** set `DATABASE_URL` and `SUPABASE_SECRET_KEY`, then run `npm run db:migrate`. Run it again after every update: the server expects the newest migration, today 0014.
 
 Start the server and the website in two terminals:
 

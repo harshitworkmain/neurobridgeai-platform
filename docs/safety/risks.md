@@ -8,7 +8,7 @@ How bad: 1 annoying, 2 delays care, 3 harms a child or family. How likely, after
 
 | What can go wrong | Bad | What is built against it | Likely now | Still to do |
 |---|---|---|---|---|
-| A parent takes "No concerns" as an all-clear, and care comes late | 3 | Unanswered questions never reassure. Every result says it is not a diagnosis and to see a doctor when worried | medium | Replace the practice questions with a tested tool (needs a licence). Test the wording with parents |
+| A parent takes "No concerns" as an all-clear, and care comes late | 3 | Unanswered statements never reassure, and any sign of lost skills says to see a clinician. Every result says it is not a diagnosis and to see a doctor when worried | medium | Have a clinician review the statements and limits, or use a tested tool (needs a licence). Test the wording with parents |
 | "Please see a clinician" frightens a family for nothing | 2 | Calm wording, the answers behind the result are shown, a professional can sign off or disagree | medium | Real limits from a study |
 | A game's number is read as a test result | 3 | A note beside every number. No scores, no comparison with other children | medium | Repeat-test study (`npm run research:repeat`) |
 | A hearing loss is treated as a speech delay | 3 | The speech page asks for a hearing test first | low | Review by a speech therapist |

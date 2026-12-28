@@ -14,7 +14,8 @@ import * as s from './database/schema.ts';
 import { asCaller, type Caller, type Database } from './database/session.ts';
 import { memoryFiles } from './files.ts';
 import { scoreSoon, type Scorer } from './models/score.ts';
-import { runFullAnalysis } from './screening/questionnaire.js';
+import { score, SCORER, SCORER_VERSION } from './screening/rules.ts';
+import { statements } from './screening/statements.ts';
 
 type Locale = 'en' | 'hi';
 type World = { db: Database; api: Router; opened: number; guests: number; close: () => Promise<void> };
@@ -63,15 +64,17 @@ export async function makeFamily(db: Database, locale: Locale) {
     await db.insert(s.careLinks).values({ childId, clinicId: clinic.id, accountId: therapist, grantedBy: parent });
     await db.insert(s.childPacks).values(['autism', 'speech'].map(packKey => ({ childId, packKey, addedBy: parent }))).onConflictDoNothing();
 
-    // Two sets of answers: one concern, signed off, and later three
-    for (const [ago, concerns] of [[40, ['q9']], [5, ['q2', 'q4', 'q10']]] as [number, string[]][]) {
-        const answers = Object.fromEntries(Array.from({ length: 10 }, (_, i) => `q${i + 1}`).map(q => [q, concerns.includes(q) ? 'no' : 'yes']));
-        const analysis = runFullAnalysis({ attention_series: [], session_duration: 0, questionnaire_responses: answers } as never) as any;
+    // Two sets of answers: two slight concerns, signed off, and later several about talking and sharing
+    const set = statements['screen-4'];
+    const said: [number, Record<string, 'full' | 'slight'>][] = [[40, { speech2: 'slight', social2: 'slight' }], [5, { speech1: 'full', speech2: 'full', speech3: 'slight', social2: 'slight', social4: 'slight' }]];
+    for (const [ago, concerns] of said) {
+        const answers = Object.fromEntries(set.questions.map(q => {
+            const other = q.concernIf === 'agree' ? 'disagree' : 'agree', side = concerns[q.id] ? q.concernIf as typeof other : other;
+            return [q.id, concerns[q.id] === 'slight' ? `slightly_${side}` as const : side];
+        }));
         const id = randomUUID(), createdAt = daysAgo(ago);
-        await db.insert(s.assessments).values({ id, childId, packKey: 'autism', instrument: 'demo-10', instrumentVersion: '2', answers, appVersion: 'guest', recordedBy: parent, createdAt });
-        const [result] = await db.insert(s.assessmentResults).values({
-            assessmentId: id, childId, scorer: 'questionnaire-rules', scorerVersion: analysis.analysis_version, advice: analysis.triage.level, concernShare: analysis.overall_score, detail: analysis, createdAt
-        }).returning();
+        await db.insert(s.assessments).values({ id, childId, packKey: 'autism', instrument: set.key, instrumentVersion: set.version, answers, parts: { rounds: [], recordings: [] }, appVersion: 'guest', recordedBy: parent, createdAt });
+        const [result] = await db.insert(s.assessmentResults).values({ assessmentId: id, childId, scorer: SCORER, scorerVersion: SCORER_VERSION, ...score(set, answers), createdAt }).returning();
         if (ago > 30) await db.insert(s.resultReviews).values({ childId, resultId: result.id, verdict: 'agree', note: w.review, reviewedBy: therapist, createdAt: daysAgo(ago - 1) });
     }
 

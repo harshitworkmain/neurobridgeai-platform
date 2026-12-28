@@ -55,7 +55,7 @@ export const en = {
     },
     child: {
         nextStep: 'Next step', needsConsent: 'Decide what Neurobridge may store about {{name}}.', toConsent: 'Review permissions',
-        needsCheckIn: 'Answer 10 short questions about {{name}}.', toCheckIn: 'Start the questions', allDone: 'You answered the questions this month. Nothing else to do right now.', again: 'Answer again',
+        needsCheckIn: 'Do the screening check for {{name}}. The questions take about 5 minutes.', toCheckIn: 'Start the check', allDone: 'You did the check this month. Nothing else to do right now.', again: 'Do it again',
         waitingConsent: 'The family has not given permission to store answers.',
         results: 'Past answers', noResults: 'No answers yet.', about: 'About', languages: 'Home languages', guardians: 'Family', areas: 'Areas followed', addArea: 'Follow {{area}}',
         noAreas: 'None chosen yet.', diagnoses: 'Diagnoses', noDiagnoses: 'None recorded. Only a professional can add one.',
@@ -76,19 +76,33 @@ export const en = {
         urgentText: 'Several answers describe things worth checking. Show them to a doctor or a developmental specialist soon. This is not a diagnosis.',
         monitorText: 'At least one answer describes something worth asking about at your next visit. This is not a diagnosis.',
         routineText: 'These answers did not raise a concern today. If something worries you, talk to a doctor anyway.',
-        incompleteText: 'Some questions were not answered, so there is no result.'
+        incompleteText: 'Some statements were not answered, so there is no result.'
     },
     checkIn: {
-        title: 'Questions about {{name}}', notValidated: 'These are practice questions, not a tested screening tool. Do not use them for a medical decision.',
-        progress: 'Question {{n}} of {{total}}', yes: 'Yes', no: 'No', skip: 'Skip', finish: 'See the result', reviewTitle: 'Check your answers', skipped: 'Skipped', change: 'Change',
-        begin: 'Begin', carryOn: 'Carry on', startOver: 'Start over', saving: 'Saving…', step: 'step {{n}} of {{total}}', reviewText: 'Change anything that is not right. Nothing is sent until you press the button.',
-        about1: '10 yes or no questions, about 3 minutes', about2: 'You can skip any question', about3: 'You can change every answer before you finish', kept: 'Your answers are kept on this device until you finish.', emergency: 'In an emergency, call 112.',
+        title: 'Screening check for {{name}}', notValidated: 'Nobody has tested this check yet. It cannot show or rule out any condition. Do not use it for a medical decision.',
+        progress: 'Statement {{n}} of {{total}}', skip: 'Skip', finish: 'See the result', reviewTitle: 'Check your answers', skipped: 'Skipped', change: 'Change',
+        answers: { agree: 'Agree', slightly_agree: 'Slightly agree', neutral: 'Neutral', slightly_disagree: 'Slightly disagree', disagree: 'Disagree', yes: 'Yes', no: 'No' },
+        begin: 'Begin', carryOn: 'Carry on', startOver: 'Start over', saving: 'Saving…', step: 'step {{n}} of {{total}}', reviewText: 'Change anything that is not right. Nothing is sent until you ask for the result.',
+        about1: '{{n}} short statements, about 5 minutes', about2: 'You can skip any question', about3: 'You can change every answer before you finish', kept: 'Your answers are kept on this device until you finish.', emergency: 'In an emergency, call 112.',
         nextTitle: 'What you can do now', nextSteps: ['Write down two or three moments that made you wonder, with the day.', 'Take the summary page to your child’s doctor.', 'If your child loses words or skills they had, see a doctor soon.'],
-        areas: {
-            social_attention: ['Noticing people', 'social attention'], joint_attention: ['Sharing interest in things', 'joint attention'], imaginative_play: ['Pretend play', 'imaginative play'],
-            social_imitation: ['Copying others', 'social imitation'], social_engagement: ['Being with others', 'social engagement'], communication: ['Making themselves understood', 'communication']
-        },
         done: 'Your answers are saved', toChild: 'Back to {{name}}'
+    },
+    screening: {
+        intro: 'Three parts, in any order. The advice comes from your answers alone. The camera and the recordings are extra material for your child’s professional.',
+        parts: { questions: 'Your answers', camera: 'Games with the camera', speech: 'Say the pictures' }, states: { new: 'Not started', begun: 'Begun', done: 'Done' },
+        areas: { social: 'Being with others', speech: 'Talking and understanding', attention: 'Attention and self-control', learning: 'Thinking and learning', movement: 'Moving', lost: 'Lost skills' },
+        concerns: { much: 'Stands out', some: 'Some concern', none: 'No concern raised', open: 'Not answered' },
+        scale: 'How much do you agree?', age: 'This check is for children from 2 to 12 years. If something worries you, do not wait: talk to your child’s doctor now.',
+        cameraText: 'Your child copies a few big moves, about 2 minutes. On a computer there is also a short game that follows the eyes. The app saves points and numbers, never a picture.',
+        moves: 'Copy the moves', stars: 'Catch the stars', eyesComputer: 'The game that follows the eyes needs a computer and your yes to the newest camera text.',
+        speechText: 'Your child names 8 pictures aloud, about 2 minutes. The professionals you chose can listen to the recordings.', speechStart: 'Start the recordings', speechAgain: 'Record again', saidCount: '{{n}} of {{total}} pictures recorded',
+        language: 'Which language will your child use?', needsConsent: 'You have not said yes to this yet.', waitingConsent: 'The family has not said yes to this yet.',
+        finishText: 'You can leave out a part and still see the result.', finishFirst: 'Answer at least one statement to see a result.', toParts: 'Keep these answers', back: 'Back to the screening check',
+        kept: 'The camera games and recordings are saved beside your answers. They did not change this advice.',
+        cameraTitle: 'Can the camera see your child?', cameraHow: 'Step back until the head, arms and hips are in the picture. Turn on a light. One child only.', seen: 'Good, your child is in the picture.', notSeen: 'We cannot see the body yet.', withoutCamera: 'Go on without the camera',
+        list: 'Screening pictures', ask: 'What is this?', word: 'For the grown-up: do not say the word first. It is',
+        others: 'Camera and speech', othersText: 'These parts do not change the advice.', noOthers: 'These parts were left out.', said: 'Said aloud: {{list}}',
+        models: 'What the models noticed', modelsText: 'Only professionals see this. These are hints to check by watching and listening yourself, never findings.', noModels: 'No notes from these parts yet. New notes can take a few minutes.'
     },
     sharing: {
         title: 'Permissions and sharing', permissions: 'Permissions', allowed: 'You said yes on {{date}}', refused: 'You said no on {{date}}', undecided: 'Not decided yet', read: 'Read the details',
@@ -204,13 +218,16 @@ export const en = {
         endGoal: 'End this goal:', ends: { reached: 'Reached', changed: 'Changed', stopped: 'Stopped' }, past: 'Past goals'
     },
     ideas: {
-        title: 'Ideas for home', byAnswers: 'Areas where the newest answers raised a concern come first.', noConcern: 'The newest answers did not raise a concern, so these are in no special order.', noAnswers: 'Answer the 10 questions to put these ideas in a useful order.',
+        title: 'Ideas for home', byAnswers: 'Areas where the newest answers raised a concern come first.', noConcern: 'The newest answers did not raise a concern, so these are in no special order.', noAnswers: 'Do the screening check to put these ideas in a useful order.',
         limits: 'These are general play ideas, not a treatment plan, and no clinician has checked the list. For a child in therapy, the therapist should choose.', raised: 'From the answers', add: 'Add to the plan', there: 'In the plan', more: 'More ideas', minutes: 'About {{n}} minutes', goal: 'Ideas for home: {{area}}',
         areas: {
             together: { name: 'Being together', list: [['Play face to face', 'Sit at your child’s eye level. Copy what they do and show it on your face.', '5'], ['The name game', 'Call your child’s name with a happy voice. Celebrate every look and every answer.', '3'], ['My turn, your turn', 'Roll a ball or stack blocks, one after the other.', '5']] },
             sharing: { name: 'Sharing interest', list: [['Point and wait', 'Point to something interesting. Wait until your child looks, then talk about it.', '5'], ['Pictures in a book', 'Point to one picture at a time. Give your child time to look and to point too.', '5'], ['Look where I look', 'Turn your head slowly towards a toy. Be glad together when your child follows.', '3']] },
             telling: { name: 'Making wishes known', list: [['Which one?', 'Hold up two things. Wait for a look, a hand, a sound or a word, then give the one your child chose.', '5'], ['Show how to ask', 'Point, reach or wave yourself, and say the word with it.', '3'], ['Copy the sounds', 'Repeat the sounds your child makes, then change them a little.', '5']] },
             pretend: { name: 'Pretend play', list: [['Feed the doll', 'Feed a doll, or let a car drive and hum. Then hand the toy over.', '5'], ['Side by side', 'Play next to your child with the same kind of toy, without telling them what to do.', '5'], ['One step more', 'Add one small step to what your child already plays.', '5']] },
+            focus: { name: 'Attention and waiting', list: [['One small job', 'Give one short task with a clear end, such as three blocks in the box. Praise at once.', '5'], ['Stop and go', 'Dance or walk together. Freeze when the music stops.', '5'], ['Wait for it', 'Count to three before rolling the ball. Make the wait a little longer each time.', '3']] },
+            learning: { name: 'Thinking and learning', list: [['What comes next?', 'Read a book your child knows. Stop before the best part and let them finish it.', '10'], ['Sounds alike', 'Say rhymes while cooking or walking, and look for words that sound alike.', '5'], ['Count what is there', 'Count steps, spoons or fruit together, and name their colours.', '5']] },
+            moving: { name: 'Moving and hands', list: [['Big ball', 'Roll, then throw a large soft ball from close by. Step back as it gets easier.', '5'], ['Path at home', 'Make a path of cushions to step over, crawl under and jump off.', '10'], ['Busy hands', 'Knead dough, thread large beads or tear paper together.', '10']] },
             everyday: { name: 'Every day', list: [['Follow your child', 'Once a day, let your child choose the play. Join in and say what you see.', '15']] }
         }
     },
@@ -259,7 +276,7 @@ export const en = {
         title: 'Answers from {{date}}', open: 'See the answers behind this', reviews: 'What a professional says', none: 'No professional has looked at this yet.', verdict: 'Do you agree with this advice?',
         verdicts: { agree: 'A professional agrees with this advice', disagree: 'A professional does not agree with this advice', cannot_tell: 'A professional cannot tell from these answers' },
         choices: { agree: 'Yes', disagree: 'No', cannot_tell: 'I cannot tell from these answers' }, note: 'Why (optional)', noteHint: 'The family can read this.', sign: 'Sign off', why: 'How this advice came about', count: '{{n}} of {{total}} answers raise a concern.', more: 'More answers raise a concern than last time: {{now}} now, {{before}} before. Talk to a doctor, above all if your child lost words or skills.',
-        rule: 'One gives “Talk to a clinician”. Three or more give “Please see a clinician”. These limits have not been tested.', concern: 'Concern', versions: 'Answered by {{by}}. Questions: {{questions}}. Rules: {{rules}}.'
+        rule: 'A full answer on the side that raises a concern counts 2, a slight one counts 1. An area with 5 or more, 10 or more in all, or any sign of lost skills gives “Please see a clinician”. Anything less gives “Talk to a clinician”. These limits have not been tested.', ruleEarlier: 'These are the ten earlier questions. One gives “Talk to a clinician”. Three or more give “Please see a clinician”. These limits have not been tested.', concern: 'Concern', versions: 'Answered by {{by}}. Questions: {{questions}}. Rules: {{rules}}.'
     },
     identity: {
         title: 'Check a parent’s ID', checked: 'ID checked at {{clinic}}', who: 'Who is it?', document: 'Document you looked at', save: 'I have checked it',

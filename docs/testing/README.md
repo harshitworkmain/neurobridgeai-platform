@@ -7,6 +7,8 @@ Every feature of Neurobridge was fed with tables of cases, and what came out was
 Contents: [Result](#result) · [The data](#the-data) · [The 52 children](#the-52-children) · [Each condition](#each-condition) · [Each feature](#each-feature) · [Each kind of person](#each-kind-of-person) · [Each model](#each-model) · [Bugs found and fixed](#bugs-found-and-fixed) · [Not tested](#not-tested) · [Run it again](#run-it-again)
 
 > This report is about the run of 27 December 2026. On 28 December the older demo was removed and its missing parts moved into the app. The shorter run after that, without public rows, real voices and the demo, gave 1,840 of 1,840, with 197 server tests and 66 browser tests passed. The files in `results/` are from 27 December.
+>
+> Later that day the [screening check](../screening.md) took the place of the ten questions, and the tables in `tests/scenarios/data` now fit it. That run gave 1,850 of 1,850, with 200 server tests and 72 browser tests passed. The rules were checked again: every way to answer or skip one area, in all three sets, and 90,000 made-up sets of answers across all areas. The browser tests go through all three parts with a made-up body, made-up eyes and the browser's test microphone. **No real child, camera or voice has gone through the check.**
 
 ## Result
 
@@ -26,7 +28,7 @@ The first full run was not clean: 2,107 of 2,152 scenario checks. Some of the mi
 | Table | Rows | Kind |
 |---|---|---|
 | [children.csv](../../tests/scenarios/data/children.csv): age, condition, screen, answers, how the child plays, a told story | 52 | Made up |
-| [access.csv](../../tests/scenarios/data/access.csv): nine kinds of person on every route about a child | 396 | Made up |
+| [access.csv](../../tests/scenarios/data/access.csv): nine kinds of person on every route about a child | 414 | Made up |
 | [visits.csv](../../tests/scenarios/data/visits.csv): good, impossible and clashing visits | 20 | Made up |
 | [practice.csv](../../tests/scenarios/data/practice.csv): home practice on ordinary and odd days | 11 | Made up |
 | [odd-rounds.csv](../../tests/scenarios/data/odd-rounds.csv): the worst rounds we could think of, for each model | 26 | Made up, worst case |

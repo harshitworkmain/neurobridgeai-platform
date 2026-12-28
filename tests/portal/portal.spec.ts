@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '../support/quiet.ts';
-import { accessible, addChild, codeOf, newPerson, secondStep, signIn } from './helpers.ts';
+import { accessible, addChild, codeOf, newPerson, secondStep, seeResult, signIn } from './helpers.ts';
 
 const shot = (page: Page, name: string) => page.screenshot({ path: test.info().outputPath(`${name}.png`), fullPage: true, animations: 'disabled' });
 
@@ -41,18 +41,18 @@ test('a family adds a child, answers, shares with a clinician and stops sharing'
     await shot(parent, 'sharing');
 
     await parent.getByRole('link', { name: 'Back to Test Child' }).click();
-    await parent.getByRole('link', { name: 'Start the questions' }).click();
+    await parent.getByRole('link', { name: 'Start the check' }).click();
     await accessible(parent);
     await expect(parent.getByRole('link', { name: 'Call 112' })).toBeVisible();
     await shot(parent, 'before');
     await parent.getByRole('button', { name: 'Begin' }).click();
     await accessible(parent);
     await shot(parent, 'question');
-    for (let n = 1; n <= 10; n++) {
-        await expect(parent.getByText(`Question ${n} of 10`)).toBeVisible();
-        await parent.getByRole('button', { name: 'No', exact: true }).click();
+    for (let n = 1; n <= 25; n++) {
+        await expect(parent.getByText(`Statement ${n} of 25`)).toBeVisible();
+        await parent.getByRole('button', { name: 'Disagree', exact: true }).click();
     }
-    await parent.getByRole('button', { name: 'See the result' }).click();
+    await seeResult(parent);
     await expect(parent.getByText('Please see a clinician')).toBeVisible();
     await accessible(parent);
 
@@ -105,14 +105,14 @@ test('a skipped question gives no reassurance', async ({ browser }) => {
     await page.getByRole('button', { name: 'Yes, I agree: Store' }).click();
     await page.getByRole('link', { name: `Back to ${LONG}` }).click();
     await accessible(page);
-    await page.getByRole('link', { name: 'Start the questions' }).click();
+    await page.getByRole('link', { name: 'Start the check' }).click();
     await accessible(page);
     await page.getByRole('button', { name: 'Begin' }).click();
-    for (let n = 1; n <= 10; n++) {
-        await expect(page.getByText(`Question ${n} of 10`)).toBeVisible();
-        await page.getByRole('button', { name: n === 4 ? 'Skip' : 'Yes', exact: true }).click();
+    for (let n = 1; n <= 25; n++) {
+        await expect(page.getByText(`Statement ${n} of 25`)).toBeVisible();
+        await page.getByRole('button', { name: n === 4 ? 'Skip' : 'Neutral', exact: true }).click();
     }
-    await page.getByRole('button', { name: 'See the result' }).click();
+    await seeResult(page);
     await expect(page.getByText('Not enough answers')).toBeVisible();
 });
 
@@ -161,29 +161,29 @@ test('unfinished answers survive a refresh, are stored scrambled, and can be cha
     await expect(page.getByRole('link', { name: 'Open speech therapy' })).toBeVisible();
     await page.mouse.move(0, 0);
     await shot(page, 'overview');
-    await page.getByRole('link', { name: 'Start the questions' }).click();
+    await page.getByRole('link', { name: 'Start the check' }).click();
     await page.getByRole('button', { name: 'Begin' }).click();
     for (let n = 1; n <= 3; n++) {
-        await expect(page.getByText(`Question ${n} of 10`)).toBeVisible();
-        await page.getByRole('button', { name: 'Yes', exact: true }).click();
+        await expect(page.getByText(`Statement ${n} of 25`)).toBeVisible();
+        await page.getByRole('button', { name: 'Neutral', exact: true }).click();
     }
     const kept = () => page.evaluate(() => Object.entries(sessionStorage).filter(([k]) => k.startsWith('neurobridge-draft')).map(([, v]) => v));
     await expect.poll(async () => (await kept()).length).toBeGreaterThan(0);
-    for (const value of await kept()) expect(value).not.toMatch(/answers|yes|Refresh/);
+    for (const value of await kept()) expect(value).not.toMatch(/answers|neutral|Refresh/);
     await page.waitForTimeout(300);
     await page.reload();
-    await expect(page.getByText('Question 4 of 10')).toBeVisible();
-    for (let n = 4; n <= 10; n++) {
-        await expect(page.getByText(`Question ${n} of 10`)).toBeVisible();
-        await page.getByRole('button', { name: 'Yes', exact: true }).click();
+    await expect(page.getByText('Statement 4 of 25')).toBeVisible();
+    for (let n = 4; n <= 25; n++) {
+        await expect(page.getByText(`Statement ${n} of 25`)).toBeVisible();
+        await page.getByRole('button', { name: 'Neutral', exact: true }).click();
     }
     await expect(page.getByRole('heading', { name: 'Check your answers' })).toBeVisible();
     await accessible(page);
     await shot(page, 'review');
     await page.getByRole('button', { name: /^Change: / }).first().click();
-    await page.getByRole('button', { name: 'No', exact: true }).click();
-    await expect(page.getByRole('listitem').first()).toContainText('No');
-    await page.getByRole('button', { name: 'See the result' }).click();
+    await page.getByRole('button', { name: 'Slightly disagree', exact: true }).click();
+    await expect(page.getByRole('listitem').first()).toContainText('Slightly disagree');
+    await seeResult(page);
     await expect(page.getByRole('heading', { name: 'Your answers are saved' })).toBeVisible();
     await shot(page, 'result');
     expect((await kept()).length).toBeLessThanOrEqual(0);

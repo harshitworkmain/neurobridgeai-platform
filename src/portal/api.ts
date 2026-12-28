@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { API_BASE } from '../config/api.js';
 import { guest, setGuest, type Guest } from './guest.ts';
+import type { Answers, Domain } from './screening.ts';
 
 const { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } = import.meta.env;
 export const isConfigured = Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY);
@@ -65,9 +66,11 @@ export type CareLink = { id: string; accountId: string; name: string; clinicName
 export type Practitioner = { accountId: string; name: string; clinicId: string; clinicName: string; role: Role; registrationNumber: string | null };
 export type CheckIn = {
     id: string; resultId: string; createdAt: string; advice: 'urgent' | 'monitor' | 'routine' | 'incomplete';
-    instrument: string; instrumentVersion: string; scorer: string; scorerVersion: string; answers: Record<string, 'yes' | 'no' | undefined>; answeredBy: string | null;
+    instrument: string; instrumentVersion: string; scorer: string; scorerVersion: string; answers: Answers; answeredBy: string | null;
+    /** Both null for the ten earlier questions */
+    areas: Partial<Record<Domain, { points: number; most: number; answered: number; asked: number; concern: 'much' | 'some' | 'none' }>> | null;
+    parts: { rounds: string[]; recordings: string[] } | null;
     reviews: { id: number; verdict: 'agree' | 'disagree' | 'cannot_tell'; note: string; at: string; by: string | null }[];
 };
-export type Instrument = { questions: { id: string; domain: string; concernIf: 'yes' | 'no'; text: { en: string; hi: string } }[] };
 export type LogEntry = { at: string; action: string; entity: string; by: string | null };
 export type StaffMember = { accountId: string; name: string; role: Role };

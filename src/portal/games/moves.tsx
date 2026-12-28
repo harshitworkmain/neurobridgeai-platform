@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { BodyCamera } from '../bodyCamera.ts';
 import { openTracker, type Tracker } from '../pose.ts';
 import type { Game, ViewProps } from './engine.ts';
 import { CLIP, movesLogic, poseData, RESULTS, SHOW, WAIT, type Move, type State } from './moves.logic.ts';
@@ -48,14 +49,23 @@ function Body({ points, label, move }: { points: P[]; label: string; move?: stri
 function MovesView({ state: s, now, act, replay }: ViewProps<State>) {
     const { t } = useTranslation();
     const video = useRef<HTMLVideoElement>(null);
-    const [stream, setStream] = useState<MediaStream | null>(null);
-    const [tracker, setTracker] = useState<Tracker | null>(null);
+    /** Already open and checked, in the screening */
+    const given = useContext(BodyCamera);
+    const [stream, setStream] = useState<MediaStream | null>(given?.stream ?? null);
+    const [tracker, setTracker] = useState<Tracker | null>(() => given?.tracker ?? null);
     const [problem, setProblem] = useState<'camera' | 'tracker' | null>(null);
     const gone = useRef(false);
     useEffect(() => { if (video.current) video.current.srcObject = stream; }, [stream]);
     // The camera must go off with the page, also when the answer to the permission question comes late
     useEffect(() => { gone.current = false; return () => { gone.current = true; }; }, []);
-    useEffect(() => () => stream?.getTracks().forEach(track => track.stop()), [stream]);
+    useEffect(() => () => { if (stream !== given?.stream) stream?.getTracks().forEach(track => track.stop()); }, [stream, given]);
+    // A moment later, because the round starts its clock only after this view is drawn
+    useEffect(() => {
+        if (!given || replay) return;
+        const timer = setTimeout(() => act('camera', {}), 0);
+        return () => clearTimeout(timer);
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- once in a round
+    }, []);
     const copying = s.shown !== null && now <= s.shown + CLIP;
     // Ten times a second while the child copies the move
     useEffect(() => {

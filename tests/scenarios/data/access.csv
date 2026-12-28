@@ -197,210 +197,219 @@ A195,made-up,clinic admin,post,/children/:childId/speech/targets,not found
 A196,made-up,moderator,post,/children/:childId/speech/targets,not found
 A197,made-up,signed in without an account,post,/children/:childId/speech/targets,not found
 A198,made-up,nobody signed in,post,/children/:childId/speech/targets,sign in first
-A199,made-up,guardian,post,/children/:childId/speech/recordings,allowed
-A200,made-up,linked professional,post,/children/:childId/speech/recordings,allowed
-A201,made-up,another family,post,/children/:childId/speech/recordings,not found
-A202,made-up,professional who is not linked,post,/children/:childId/speech/recordings,not found
-A203,made-up,linked professional without the second step,post,/children/:childId/speech/recordings,not found
-A204,made-up,clinic admin,post,/children/:childId/speech/recordings,not found
-A205,made-up,moderator,post,/children/:childId/speech/recordings,not found
-A206,made-up,signed in without an account,post,/children/:childId/speech/recordings,not found
-A207,made-up,nobody signed in,post,/children/:childId/speech/recordings,sign in first
-A208,made-up,guardian,get,/children/:childId/speech/recordings/:recording,allowed
-A209,made-up,linked professional,get,/children/:childId/speech/recordings/:recording,allowed
-A210,made-up,another family,get,/children/:childId/speech/recordings/:recording,not found
-A211,made-up,professional who is not linked,get,/children/:childId/speech/recordings/:recording,not found
-A212,made-up,linked professional without the second step,get,/children/:childId/speech/recordings/:recording,not found
-A213,made-up,clinic admin,get,/children/:childId/speech/recordings/:recording,not found
-A214,made-up,moderator,get,/children/:childId/speech/recordings/:recording,not found
-A215,made-up,signed in without an account,get,/children/:childId/speech/recordings/:recording,not found
-A216,made-up,nobody signed in,get,/children/:childId/speech/recordings/:recording,sign in first
-A217,made-up,guardian,post,/children/:childId/speech/recordings/:recording/marks,refused
-A218,made-up,linked professional,post,/children/:childId/speech/recordings/:recording/marks,allowed
-A219,made-up,another family,post,/children/:childId/speech/recordings/:recording/marks,not found
-A220,made-up,professional who is not linked,post,/children/:childId/speech/recordings/:recording/marks,not found
-A221,made-up,linked professional without the second step,post,/children/:childId/speech/recordings/:recording/marks,not found
-A222,made-up,clinic admin,post,/children/:childId/speech/recordings/:recording/marks,not found
-A223,made-up,moderator,post,/children/:childId/speech/recordings/:recording/marks,not found
-A224,made-up,signed in without an account,post,/children/:childId/speech/recordings/:recording/marks,not found
-A225,made-up,nobody signed in,post,/children/:childId/speech/recordings/:recording/marks,sign in first
-A226,made-up,guardian,delete,/children/:childId/speech/recordings/:recording,allowed
-A227,made-up,linked professional,delete,/children/:childId/speech/recordings/:recording,refused
-A228,made-up,another family,delete,/children/:childId/speech/recordings/:recording,not found
-A229,made-up,professional who is not linked,delete,/children/:childId/speech/recordings/:recording,not found
-A230,made-up,linked professional without the second step,delete,/children/:childId/speech/recordings/:recording,not found
-A231,made-up,clinic admin,delete,/children/:childId/speech/recordings/:recording,not found
-A232,made-up,moderator,delete,/children/:childId/speech/recordings/:recording,not found
-A233,made-up,signed in without an account,delete,/children/:childId/speech/recordings/:recording,not found
-A234,made-up,nobody signed in,delete,/children/:childId/speech/recordings/:recording,sign in first
-A235,made-up,guardian,delete,/children/:childId/speech/targets/:target,refused
-A236,made-up,linked professional,delete,/children/:childId/speech/targets/:target,allowed
-A237,made-up,another family,delete,/children/:childId/speech/targets/:target,not found
-A238,made-up,professional who is not linked,delete,/children/:childId/speech/targets/:target,not found
-A239,made-up,linked professional without the second step,delete,/children/:childId/speech/targets/:target,not found
-A240,made-up,clinic admin,delete,/children/:childId/speech/targets/:target,not found
-A241,made-up,moderator,delete,/children/:childId/speech/targets/:target,not found
-A242,made-up,signed in without an account,delete,/children/:childId/speech/targets/:target,not found
-A243,made-up,nobody signed in,delete,/children/:childId/speech/targets/:target,sign in first
-A244,made-up,guardian,get,/children/:childId/stories,allowed
-A245,made-up,linked professional,get,/children/:childId/stories,allowed
-A246,made-up,another family,get,/children/:childId/stories,not found
-A247,made-up,professional who is not linked,get,/children/:childId/stories,not found
-A248,made-up,linked professional without the second step,get,/children/:childId/stories,not found
-A249,made-up,clinic admin,get,/children/:childId/stories,not found
-A250,made-up,moderator,get,/children/:childId/stories,not found
-A251,made-up,signed in without an account,get,/children/:childId/stories,not found
-A252,made-up,nobody signed in,get,/children/:childId/stories,sign in first
-A253,made-up,guardian,post,/children/:childId/stories,allowed
-A254,made-up,linked professional,post,/children/:childId/stories,allowed
-A255,made-up,another family,post,/children/:childId/stories,not found
-A256,made-up,professional who is not linked,post,/children/:childId/stories,not found
-A257,made-up,linked professional without the second step,post,/children/:childId/stories,not found
-A258,made-up,clinic admin,post,/children/:childId/stories,not found
-A259,made-up,moderator,post,/children/:childId/stories,not found
-A260,made-up,signed in without an account,post,/children/:childId/stories,not found
-A261,made-up,nobody signed in,post,/children/:childId/stories,sign in first
-A262,made-up,guardian,get,/children/:childId/model-notes,refused
-A263,made-up,linked professional,get,/children/:childId/model-notes,allowed
-A264,made-up,another family,get,/children/:childId/model-notes,not found
-A265,made-up,professional who is not linked,get,/children/:childId/model-notes,not found
-A266,made-up,linked professional without the second step,get,/children/:childId/model-notes,not found
-A267,made-up,clinic admin,get,/children/:childId/model-notes,not found
-A268,made-up,moderator,get,/children/:childId/model-notes,not found
-A269,made-up,signed in without an account,get,/children/:childId/model-notes,not found
-A270,made-up,nobody signed in,get,/children/:childId/model-notes,sign in first
-A271,made-up,guardian,get,/children/:childId/plan,allowed
-A272,made-up,linked professional,get,/children/:childId/plan,allowed
-A273,made-up,another family,get,/children/:childId/plan,not found
-A274,made-up,professional who is not linked,get,/children/:childId/plan,not found
-A275,made-up,linked professional without the second step,get,/children/:childId/plan,not found
-A276,made-up,clinic admin,get,/children/:childId/plan,not found
-A277,made-up,moderator,get,/children/:childId/plan,not found
-A278,made-up,signed in without an account,get,/children/:childId/plan,not found
-A279,made-up,nobody signed in,get,/children/:childId/plan,sign in first
-A280,made-up,guardian,get,/children/:childId/week,allowed
-A281,made-up,linked professional,get,/children/:childId/week,allowed
-A282,made-up,another family,get,/children/:childId/week,not found
-A283,made-up,professional who is not linked,get,/children/:childId/week,not found
-A284,made-up,linked professional without the second step,get,/children/:childId/week,not found
-A285,made-up,clinic admin,get,/children/:childId/week,not found
-A286,made-up,moderator,get,/children/:childId/week,not found
-A287,made-up,signed in without an account,get,/children/:childId/week,not found
-A288,made-up,nobody signed in,get,/children/:childId/week,sign in first
-A289,made-up,guardian,post,/children/:childId/goals,allowed
-A290,made-up,linked professional,post,/children/:childId/goals,allowed
-A291,made-up,another family,post,/children/:childId/goals,not found
-A292,made-up,professional who is not linked,post,/children/:childId/goals,not found
-A293,made-up,linked professional without the second step,post,/children/:childId/goals,not found
-A294,made-up,clinic admin,post,/children/:childId/goals,not found
-A295,made-up,moderator,post,/children/:childId/goals,not found
-A296,made-up,signed in without an account,post,/children/:childId/goals,not found
-A297,made-up,nobody signed in,post,/children/:childId/goals,sign in first
-A298,made-up,guardian,post,/children/:childId/activities,refused
-A299,made-up,linked professional,post,/children/:childId/activities,allowed
-A300,made-up,another family,post,/children/:childId/activities,not found
-A301,made-up,professional who is not linked,post,/children/:childId/activities,not found
-A302,made-up,linked professional without the second step,post,/children/:childId/activities,not found
-A303,made-up,clinic admin,post,/children/:childId/activities,not found
-A304,made-up,moderator,post,/children/:childId/activities,not found
-A305,made-up,signed in without an account,post,/children/:childId/activities,not found
-A306,made-up,nobody signed in,post,/children/:childId/activities,sign in first
-A307,made-up,guardian,post,/children/:childId/activity-logs,allowed
-A308,made-up,linked professional,post,/children/:childId/activity-logs,allowed
-A309,made-up,another family,post,/children/:childId/activity-logs,not found
-A310,made-up,professional who is not linked,post,/children/:childId/activity-logs,not found
-A311,made-up,linked professional without the second step,post,/children/:childId/activity-logs,not found
-A312,made-up,clinic admin,post,/children/:childId/activity-logs,not found
-A313,made-up,moderator,post,/children/:childId/activity-logs,not found
-A314,made-up,signed in without an account,post,/children/:childId/activity-logs,not found
-A315,made-up,nobody signed in,post,/children/:childId/activity-logs,sign in first
-A316,made-up,guardian,delete,/children/:childId/activities/:activity,refused
-A317,made-up,linked professional,delete,/children/:childId/activities/:activity,allowed
-A318,made-up,another family,delete,/children/:childId/activities/:activity,not found
-A319,made-up,professional who is not linked,delete,/children/:childId/activities/:activity,not found
-A320,made-up,linked professional without the second step,delete,/children/:childId/activities/:activity,not found
-A321,made-up,clinic admin,delete,/children/:childId/activities/:activity,not found
-A322,made-up,moderator,delete,/children/:childId/activities/:activity,not found
-A323,made-up,signed in without an account,delete,/children/:childId/activities/:activity,not found
-A324,made-up,nobody signed in,delete,/children/:childId/activities/:activity,sign in first
-A325,made-up,guardian,post,/children/:childId/goals/:goal/end,refused
-A326,made-up,linked professional,post,/children/:childId/goals/:goal/end,allowed
-A327,made-up,another family,post,/children/:childId/goals/:goal/end,not found
-A328,made-up,professional who is not linked,post,/children/:childId/goals/:goal/end,not found
-A329,made-up,linked professional without the second step,post,/children/:childId/goals/:goal/end,not found
-A330,made-up,clinic admin,post,/children/:childId/goals/:goal/end,not found
-A331,made-up,moderator,post,/children/:childId/goals/:goal/end,not found
-A332,made-up,signed in without an account,post,/children/:childId/goals/:goal/end,not found
-A333,made-up,nobody signed in,post,/children/:childId/goals/:goal/end,sign in first
-A334,made-up,guardian,get,/children/:childId/appointments,allowed
-A335,made-up,linked professional,get,/children/:childId/appointments,allowed
-A336,made-up,another family,get,/children/:childId/appointments,not found
-A337,made-up,professional who is not linked,get,/children/:childId/appointments,not found
-A338,made-up,linked professional without the second step,get,/children/:childId/appointments,not found
-A339,made-up,clinic admin,get,/children/:childId/appointments,not found
-A340,made-up,moderator,get,/children/:childId/appointments,not found
-A341,made-up,signed in without an account,get,/children/:childId/appointments,not found
-A342,made-up,nobody signed in,get,/children/:childId/appointments,sign in first
-A343,made-up,guardian,post,/children/:childId/appointments,allowed
-A344,made-up,linked professional,post,/children/:childId/appointments,allowed
-A345,made-up,another family,post,/children/:childId/appointments,not found
-A346,made-up,professional who is not linked,post,/children/:childId/appointments,not found
-A347,made-up,linked professional without the second step,post,/children/:childId/appointments,not found
-A348,made-up,clinic admin,post,/children/:childId/appointments,not found
-A349,made-up,moderator,post,/children/:childId/appointments,not found
-A350,made-up,signed in without an account,post,/children/:childId/appointments,not found
-A351,made-up,nobody signed in,post,/children/:childId/appointments,sign in first
-A352,made-up,guardian,post,/children/:childId/appointments/:visit/call,allowed
-A353,made-up,linked professional,post,/children/:childId/appointments/:visit/call,allowed
-A354,made-up,another family,post,/children/:childId/appointments/:visit/call,not found
-A355,made-up,professional who is not linked,post,/children/:childId/appointments/:visit/call,not found
-A356,made-up,linked professional without the second step,post,/children/:childId/appointments/:visit/call,not found
-A357,made-up,clinic admin,post,/children/:childId/appointments/:visit/call,not found
-A358,made-up,moderator,post,/children/:childId/appointments/:visit/call,not found
-A359,made-up,signed in without an account,post,/children/:childId/appointments/:visit/call,not found
-A360,made-up,nobody signed in,post,/children/:childId/appointments/:visit/call,sign in first
-A361,made-up,guardian,post,/children/:childId/appointments/:visit/notes,refused
-A362,made-up,linked professional,post,/children/:childId/appointments/:visit/notes,allowed
-A363,made-up,another family,post,/children/:childId/appointments/:visit/notes,not found
-A364,made-up,professional who is not linked,post,/children/:childId/appointments/:visit/notes,not found
-A365,made-up,linked professional without the second step,post,/children/:childId/appointments/:visit/notes,not found
-A366,made-up,clinic admin,post,/children/:childId/appointments/:visit/notes,not found
-A367,made-up,moderator,post,/children/:childId/appointments/:visit/notes,not found
-A368,made-up,signed in without an account,post,/children/:childId/appointments/:visit/notes,not found
-A369,made-up,nobody signed in,post,/children/:childId/appointments/:visit/notes,sign in first
-A370,made-up,guardian,delete,/children/:childId/appointments/:visit,allowed
-A371,made-up,linked professional,delete,/children/:childId/appointments/:visit,allowed
-A372,made-up,another family,delete,/children/:childId/appointments/:visit,not found
-A373,made-up,professional who is not linked,delete,/children/:childId/appointments/:visit,not found
-A374,made-up,linked professional without the second step,delete,/children/:childId/appointments/:visit,not found
-A375,made-up,clinic admin,delete,/children/:childId/appointments/:visit,not found
-A376,made-up,moderator,delete,/children/:childId/appointments/:visit,not found
-A377,made-up,signed in without an account,delete,/children/:childId/appointments/:visit,not found
-A378,made-up,nobody signed in,delete,/children/:childId/appointments/:visit,sign in first
-A379,made-up,guardian,post,/children/:childId/deletion,allowed
-A380,made-up,linked professional,post,/children/:childId/deletion,refused
-A381,made-up,another family,post,/children/:childId/deletion,not found
-A382,made-up,professional who is not linked,post,/children/:childId/deletion,not found
-A383,made-up,linked professional without the second step,post,/children/:childId/deletion,not found
-A384,made-up,clinic admin,post,/children/:childId/deletion,not found
-A385,made-up,moderator,post,/children/:childId/deletion,not found
-A386,made-up,signed in without an account,post,/children/:childId/deletion,not found
-A387,made-up,nobody signed in,post,/children/:childId/deletion,sign in first
-A388,made-up,guardian,delete,/children/:childId/deletion,allowed
-A389,made-up,linked professional,delete,/children/:childId/deletion,refused
-A390,made-up,another family,delete,/children/:childId/deletion,not found
-A391,made-up,professional who is not linked,delete,/children/:childId/deletion,not found
-A392,made-up,linked professional without the second step,delete,/children/:childId/deletion,not found
-A393,made-up,clinic admin,delete,/children/:childId/deletion,not found
-A394,made-up,moderator,delete,/children/:childId/deletion,not found
-A395,made-up,signed in without an account,delete,/children/:childId/deletion,not found
-A396,made-up,nobody signed in,delete,/children/:childId/deletion,sign in first
-A397,made-up,guardian,delete,/children/:childId/care-links/:link,allowed
-A398,made-up,linked professional,delete,/children/:childId/care-links/:link,allowed
-A399,made-up,another family,delete,/children/:childId/care-links/:link,not found
-A400,made-up,professional who is not linked,delete,/children/:childId/care-links/:link,not found
-A401,made-up,linked professional without the second step,delete,/children/:childId/care-links/:link,not found
-A402,made-up,clinic admin,delete,/children/:childId/care-links/:link,not found
-A403,made-up,moderator,delete,/children/:childId/care-links/:link,not found
-A404,made-up,signed in without an account,delete,/children/:childId/care-links/:link,not found
-A405,made-up,nobody signed in,delete,/children/:childId/care-links/:link,sign in first
+A199,made-up,guardian,post,/children/:childId/speech/screening,allowed
+A200,made-up,linked professional,post,/children/:childId/speech/screening,allowed
+A201,made-up,another family,post,/children/:childId/speech/screening,not found
+A202,made-up,professional who is not linked,post,/children/:childId/speech/screening,not found
+A203,made-up,linked professional without the second step,post,/children/:childId/speech/screening,not found
+A204,made-up,clinic admin,post,/children/:childId/speech/screening,not found
+A205,made-up,moderator,post,/children/:childId/speech/screening,not found
+A206,made-up,signed in without an account,post,/children/:childId/speech/screening,not found
+A207,made-up,nobody signed in,post,/children/:childId/speech/screening,sign in first
+A208,made-up,guardian,post,/children/:childId/speech/recordings,allowed
+A209,made-up,linked professional,post,/children/:childId/speech/recordings,allowed
+A210,made-up,another family,post,/children/:childId/speech/recordings,not found
+A211,made-up,professional who is not linked,post,/children/:childId/speech/recordings,not found
+A212,made-up,linked professional without the second step,post,/children/:childId/speech/recordings,not found
+A213,made-up,clinic admin,post,/children/:childId/speech/recordings,not found
+A214,made-up,moderator,post,/children/:childId/speech/recordings,not found
+A215,made-up,signed in without an account,post,/children/:childId/speech/recordings,not found
+A216,made-up,nobody signed in,post,/children/:childId/speech/recordings,sign in first
+A217,made-up,guardian,get,/children/:childId/speech/recordings/:recording,allowed
+A218,made-up,linked professional,get,/children/:childId/speech/recordings/:recording,allowed
+A219,made-up,another family,get,/children/:childId/speech/recordings/:recording,not found
+A220,made-up,professional who is not linked,get,/children/:childId/speech/recordings/:recording,not found
+A221,made-up,linked professional without the second step,get,/children/:childId/speech/recordings/:recording,not found
+A222,made-up,clinic admin,get,/children/:childId/speech/recordings/:recording,not found
+A223,made-up,moderator,get,/children/:childId/speech/recordings/:recording,not found
+A224,made-up,signed in without an account,get,/children/:childId/speech/recordings/:recording,not found
+A225,made-up,nobody signed in,get,/children/:childId/speech/recordings/:recording,sign in first
+A226,made-up,guardian,post,/children/:childId/speech/recordings/:recording/marks,refused
+A227,made-up,linked professional,post,/children/:childId/speech/recordings/:recording/marks,allowed
+A228,made-up,another family,post,/children/:childId/speech/recordings/:recording/marks,not found
+A229,made-up,professional who is not linked,post,/children/:childId/speech/recordings/:recording/marks,not found
+A230,made-up,linked professional without the second step,post,/children/:childId/speech/recordings/:recording/marks,not found
+A231,made-up,clinic admin,post,/children/:childId/speech/recordings/:recording/marks,not found
+A232,made-up,moderator,post,/children/:childId/speech/recordings/:recording/marks,not found
+A233,made-up,signed in without an account,post,/children/:childId/speech/recordings/:recording/marks,not found
+A234,made-up,nobody signed in,post,/children/:childId/speech/recordings/:recording/marks,sign in first
+A235,made-up,guardian,delete,/children/:childId/speech/recordings/:recording,allowed
+A236,made-up,linked professional,delete,/children/:childId/speech/recordings/:recording,refused
+A237,made-up,another family,delete,/children/:childId/speech/recordings/:recording,not found
+A238,made-up,professional who is not linked,delete,/children/:childId/speech/recordings/:recording,not found
+A239,made-up,linked professional without the second step,delete,/children/:childId/speech/recordings/:recording,not found
+A240,made-up,clinic admin,delete,/children/:childId/speech/recordings/:recording,not found
+A241,made-up,moderator,delete,/children/:childId/speech/recordings/:recording,not found
+A242,made-up,signed in without an account,delete,/children/:childId/speech/recordings/:recording,not found
+A243,made-up,nobody signed in,delete,/children/:childId/speech/recordings/:recording,sign in first
+A244,made-up,guardian,delete,/children/:childId/speech/targets/:target,refused
+A245,made-up,linked professional,delete,/children/:childId/speech/targets/:target,allowed
+A246,made-up,another family,delete,/children/:childId/speech/targets/:target,not found
+A247,made-up,professional who is not linked,delete,/children/:childId/speech/targets/:target,not found
+A248,made-up,linked professional without the second step,delete,/children/:childId/speech/targets/:target,not found
+A249,made-up,clinic admin,delete,/children/:childId/speech/targets/:target,not found
+A250,made-up,moderator,delete,/children/:childId/speech/targets/:target,not found
+A251,made-up,signed in without an account,delete,/children/:childId/speech/targets/:target,not found
+A252,made-up,nobody signed in,delete,/children/:childId/speech/targets/:target,sign in first
+A253,made-up,guardian,get,/children/:childId/stories,allowed
+A254,made-up,linked professional,get,/children/:childId/stories,allowed
+A255,made-up,another family,get,/children/:childId/stories,not found
+A256,made-up,professional who is not linked,get,/children/:childId/stories,not found
+A257,made-up,linked professional without the second step,get,/children/:childId/stories,not found
+A258,made-up,clinic admin,get,/children/:childId/stories,not found
+A259,made-up,moderator,get,/children/:childId/stories,not found
+A260,made-up,signed in without an account,get,/children/:childId/stories,not found
+A261,made-up,nobody signed in,get,/children/:childId/stories,sign in first
+A262,made-up,guardian,post,/children/:childId/stories,allowed
+A263,made-up,linked professional,post,/children/:childId/stories,allowed
+A264,made-up,another family,post,/children/:childId/stories,not found
+A265,made-up,professional who is not linked,post,/children/:childId/stories,not found
+A266,made-up,linked professional without the second step,post,/children/:childId/stories,not found
+A267,made-up,clinic admin,post,/children/:childId/stories,not found
+A268,made-up,moderator,post,/children/:childId/stories,not found
+A269,made-up,signed in without an account,post,/children/:childId/stories,not found
+A270,made-up,nobody signed in,post,/children/:childId/stories,sign in first
+A271,made-up,guardian,get,/children/:childId/model-notes,refused
+A272,made-up,linked professional,get,/children/:childId/model-notes,allowed
+A273,made-up,another family,get,/children/:childId/model-notes,not found
+A274,made-up,professional who is not linked,get,/children/:childId/model-notes,not found
+A275,made-up,linked professional without the second step,get,/children/:childId/model-notes,not found
+A276,made-up,clinic admin,get,/children/:childId/model-notes,not found
+A277,made-up,moderator,get,/children/:childId/model-notes,not found
+A278,made-up,signed in without an account,get,/children/:childId/model-notes,not found
+A279,made-up,nobody signed in,get,/children/:childId/model-notes,sign in first
+A280,made-up,guardian,get,/children/:childId/plan,allowed
+A281,made-up,linked professional,get,/children/:childId/plan,allowed
+A282,made-up,another family,get,/children/:childId/plan,not found
+A283,made-up,professional who is not linked,get,/children/:childId/plan,not found
+A284,made-up,linked professional without the second step,get,/children/:childId/plan,not found
+A285,made-up,clinic admin,get,/children/:childId/plan,not found
+A286,made-up,moderator,get,/children/:childId/plan,not found
+A287,made-up,signed in without an account,get,/children/:childId/plan,not found
+A288,made-up,nobody signed in,get,/children/:childId/plan,sign in first
+A289,made-up,guardian,get,/children/:childId/week,allowed
+A290,made-up,linked professional,get,/children/:childId/week,allowed
+A291,made-up,another family,get,/children/:childId/week,not found
+A292,made-up,professional who is not linked,get,/children/:childId/week,not found
+A293,made-up,linked professional without the second step,get,/children/:childId/week,not found
+A294,made-up,clinic admin,get,/children/:childId/week,not found
+A295,made-up,moderator,get,/children/:childId/week,not found
+A296,made-up,signed in without an account,get,/children/:childId/week,not found
+A297,made-up,nobody signed in,get,/children/:childId/week,sign in first
+A298,made-up,guardian,post,/children/:childId/goals,allowed
+A299,made-up,linked professional,post,/children/:childId/goals,allowed
+A300,made-up,another family,post,/children/:childId/goals,not found
+A301,made-up,professional who is not linked,post,/children/:childId/goals,not found
+A302,made-up,linked professional without the second step,post,/children/:childId/goals,not found
+A303,made-up,clinic admin,post,/children/:childId/goals,not found
+A304,made-up,moderator,post,/children/:childId/goals,not found
+A305,made-up,signed in without an account,post,/children/:childId/goals,not found
+A306,made-up,nobody signed in,post,/children/:childId/goals,sign in first
+A307,made-up,guardian,post,/children/:childId/activities,refused
+A308,made-up,linked professional,post,/children/:childId/activities,allowed
+A309,made-up,another family,post,/children/:childId/activities,not found
+A310,made-up,professional who is not linked,post,/children/:childId/activities,not found
+A311,made-up,linked professional without the second step,post,/children/:childId/activities,not found
+A312,made-up,clinic admin,post,/children/:childId/activities,not found
+A313,made-up,moderator,post,/children/:childId/activities,not found
+A314,made-up,signed in without an account,post,/children/:childId/activities,not found
+A315,made-up,nobody signed in,post,/children/:childId/activities,sign in first
+A316,made-up,guardian,post,/children/:childId/activity-logs,allowed
+A317,made-up,linked professional,post,/children/:childId/activity-logs,allowed
+A318,made-up,another family,post,/children/:childId/activity-logs,not found
+A319,made-up,professional who is not linked,post,/children/:childId/activity-logs,not found
+A320,made-up,linked professional without the second step,post,/children/:childId/activity-logs,not found
+A321,made-up,clinic admin,post,/children/:childId/activity-logs,not found
+A322,made-up,moderator,post,/children/:childId/activity-logs,not found
+A323,made-up,signed in without an account,post,/children/:childId/activity-logs,not found
+A324,made-up,nobody signed in,post,/children/:childId/activity-logs,sign in first
+A325,made-up,guardian,delete,/children/:childId/activities/:activity,refused
+A326,made-up,linked professional,delete,/children/:childId/activities/:activity,allowed
+A327,made-up,another family,delete,/children/:childId/activities/:activity,not found
+A328,made-up,professional who is not linked,delete,/children/:childId/activities/:activity,not found
+A329,made-up,linked professional without the second step,delete,/children/:childId/activities/:activity,not found
+A330,made-up,clinic admin,delete,/children/:childId/activities/:activity,not found
+A331,made-up,moderator,delete,/children/:childId/activities/:activity,not found
+A332,made-up,signed in without an account,delete,/children/:childId/activities/:activity,not found
+A333,made-up,nobody signed in,delete,/children/:childId/activities/:activity,sign in first
+A334,made-up,guardian,post,/children/:childId/goals/:goal/end,refused
+A335,made-up,linked professional,post,/children/:childId/goals/:goal/end,allowed
+A336,made-up,another family,post,/children/:childId/goals/:goal/end,not found
+A337,made-up,professional who is not linked,post,/children/:childId/goals/:goal/end,not found
+A338,made-up,linked professional without the second step,post,/children/:childId/goals/:goal/end,not found
+A339,made-up,clinic admin,post,/children/:childId/goals/:goal/end,not found
+A340,made-up,moderator,post,/children/:childId/goals/:goal/end,not found
+A341,made-up,signed in without an account,post,/children/:childId/goals/:goal/end,not found
+A342,made-up,nobody signed in,post,/children/:childId/goals/:goal/end,sign in first
+A343,made-up,guardian,get,/children/:childId/appointments,allowed
+A344,made-up,linked professional,get,/children/:childId/appointments,allowed
+A345,made-up,another family,get,/children/:childId/appointments,not found
+A346,made-up,professional who is not linked,get,/children/:childId/appointments,not found
+A347,made-up,linked professional without the second step,get,/children/:childId/appointments,not found
+A348,made-up,clinic admin,get,/children/:childId/appointments,not found
+A349,made-up,moderator,get,/children/:childId/appointments,not found
+A350,made-up,signed in without an account,get,/children/:childId/appointments,not found
+A351,made-up,nobody signed in,get,/children/:childId/appointments,sign in first
+A352,made-up,guardian,post,/children/:childId/appointments,allowed
+A353,made-up,linked professional,post,/children/:childId/appointments,allowed
+A354,made-up,another family,post,/children/:childId/appointments,not found
+A355,made-up,professional who is not linked,post,/children/:childId/appointments,not found
+A356,made-up,linked professional without the second step,post,/children/:childId/appointments,not found
+A357,made-up,clinic admin,post,/children/:childId/appointments,not found
+A358,made-up,moderator,post,/children/:childId/appointments,not found
+A359,made-up,signed in without an account,post,/children/:childId/appointments,not found
+A360,made-up,nobody signed in,post,/children/:childId/appointments,sign in first
+A361,made-up,guardian,post,/children/:childId/appointments/:visit/call,allowed
+A362,made-up,linked professional,post,/children/:childId/appointments/:visit/call,allowed
+A363,made-up,another family,post,/children/:childId/appointments/:visit/call,not found
+A364,made-up,professional who is not linked,post,/children/:childId/appointments/:visit/call,not found
+A365,made-up,linked professional without the second step,post,/children/:childId/appointments/:visit/call,not found
+A366,made-up,clinic admin,post,/children/:childId/appointments/:visit/call,not found
+A367,made-up,moderator,post,/children/:childId/appointments/:visit/call,not found
+A368,made-up,signed in without an account,post,/children/:childId/appointments/:visit/call,not found
+A369,made-up,nobody signed in,post,/children/:childId/appointments/:visit/call,sign in first
+A370,made-up,guardian,post,/children/:childId/appointments/:visit/notes,refused
+A371,made-up,linked professional,post,/children/:childId/appointments/:visit/notes,allowed
+A372,made-up,another family,post,/children/:childId/appointments/:visit/notes,not found
+A373,made-up,professional who is not linked,post,/children/:childId/appointments/:visit/notes,not found
+A374,made-up,linked professional without the second step,post,/children/:childId/appointments/:visit/notes,not found
+A375,made-up,clinic admin,post,/children/:childId/appointments/:visit/notes,not found
+A376,made-up,moderator,post,/children/:childId/appointments/:visit/notes,not found
+A377,made-up,signed in without an account,post,/children/:childId/appointments/:visit/notes,not found
+A378,made-up,nobody signed in,post,/children/:childId/appointments/:visit/notes,sign in first
+A379,made-up,guardian,delete,/children/:childId/appointments/:visit,allowed
+A380,made-up,linked professional,delete,/children/:childId/appointments/:visit,allowed
+A381,made-up,another family,delete,/children/:childId/appointments/:visit,not found
+A382,made-up,professional who is not linked,delete,/children/:childId/appointments/:visit,not found
+A383,made-up,linked professional without the second step,delete,/children/:childId/appointments/:visit,not found
+A384,made-up,clinic admin,delete,/children/:childId/appointments/:visit,not found
+A385,made-up,moderator,delete,/children/:childId/appointments/:visit,not found
+A386,made-up,signed in without an account,delete,/children/:childId/appointments/:visit,not found
+A387,made-up,nobody signed in,delete,/children/:childId/appointments/:visit,sign in first
+A388,made-up,guardian,post,/children/:childId/deletion,allowed
+A389,made-up,linked professional,post,/children/:childId/deletion,refused
+A390,made-up,another family,post,/children/:childId/deletion,not found
+A391,made-up,professional who is not linked,post,/children/:childId/deletion,not found
+A392,made-up,linked professional without the second step,post,/children/:childId/deletion,not found
+A393,made-up,clinic admin,post,/children/:childId/deletion,not found
+A394,made-up,moderator,post,/children/:childId/deletion,not found
+A395,made-up,signed in without an account,post,/children/:childId/deletion,not found
+A396,made-up,nobody signed in,post,/children/:childId/deletion,sign in first
+A397,made-up,guardian,delete,/children/:childId/deletion,allowed
+A398,made-up,linked professional,delete,/children/:childId/deletion,refused
+A399,made-up,another family,delete,/children/:childId/deletion,not found
+A400,made-up,professional who is not linked,delete,/children/:childId/deletion,not found
+A401,made-up,linked professional without the second step,delete,/children/:childId/deletion,not found
+A402,made-up,clinic admin,delete,/children/:childId/deletion,not found
+A403,made-up,moderator,delete,/children/:childId/deletion,not found
+A404,made-up,signed in without an account,delete,/children/:childId/deletion,not found
+A405,made-up,nobody signed in,delete,/children/:childId/deletion,sign in first
+A406,made-up,guardian,delete,/children/:childId/care-links/:link,allowed
+A407,made-up,linked professional,delete,/children/:childId/care-links/:link,allowed
+A408,made-up,another family,delete,/children/:childId/care-links/:link,not found
+A409,made-up,professional who is not linked,delete,/children/:childId/care-links/:link,not found
+A410,made-up,linked professional without the second step,delete,/children/:childId/care-links/:link,not found
+A411,made-up,clinic admin,delete,/children/:childId/care-links/:link,not found
+A412,made-up,moderator,delete,/children/:childId/care-links/:link,not found
+A413,made-up,signed in without an account,delete,/children/:childId/care-links/:link,not found
+A414,made-up,nobody signed in,delete,/children/:childId/care-links/:link,sign in first

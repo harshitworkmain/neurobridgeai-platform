@@ -993,7 +993,7 @@
         }
       }
     },
-    "/instruments/demo-10": {
+    "/instruments": {
       "get": {
         "tags": [
           "instruments"
@@ -1074,97 +1074,58 @@
                     "type": "string",
                     "const": "autism"
                   },
+                  "instrument": {
+                    "type": "string",
+                    "enum": [
+                      "screen-2",
+                      "screen-4",
+                      "screen-6"
+                    ]
+                  },
                   "answers": {
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": [
-                        "q1",
-                        "q2",
-                        "q3",
-                        "q4",
-                        "q5",
-                        "q6",
-                        "q7",
-                        "q8",
-                        "q9",
-                        "q10"
-                      ]
+                      "maxLength": 20
                     },
                     "additionalProperties": {
                       "type": "string",
                       "enum": [
-                        "yes",
-                        "no"
+                        "agree",
+                        "slightly_agree",
+                        "neutral",
+                        "slightly_disagree",
+                        "disagree"
                       ]
                     }
                   },
-                  "camera": {
-                    "anyOf": [
-                      {
-                        "type": "object",
-                        "properties": {
-                          "attention_series": {
-                            "maxItems": 20000,
-                            "type": "array",
-                            "items": {
-                              "type": "number",
-                              "minimum": 0,
-                              "maximum": 100
-                            }
-                          },
-                          "session_duration": {
-                            "type": "number",
-                            "minimum": 0,
-                            "maximum": 3600
-                          },
-                          "total_frames": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "maximum": 9007199254740991
-                          },
-                          "face_detected_frames": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "maximum": 9007199254740991
-                          },
-                          "multi_face_frames": {
-                            "type": "integer",
-                            "minimum": 0,
-                            "maximum": 9007199254740991
-                          },
-                          "face_presence": {
-                            "type": "number",
-                            "minimum": 0,
-                            "maximum": 1
-                          },
-                          "fixation_avg": {
-                            "anyOf": [
-                              {
-                                "type": "number",
-                                "minimum": 0
-                              },
-                              {
-                                "type": "null"
-                              }
-                            ]
-                          }
-                        },
-                        "required": [
-                          "attention_series",
-                          "session_duration",
-                          "total_frames",
-                          "face_detected_frames",
-                          "multi_face_frames",
-                          "face_presence",
-                          "fixation_avg"
-                        ],
-                        "additionalProperties": false
+                  "parts": {
+                    "type": "object",
+                    "properties": {
+                      "rounds": {
+                        "maxItems": 10,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        }
                       },
-                      {
-                        "type": "null"
+                      "recordings": {
+                        "maxItems": 40,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        }
                       }
-                    ]
+                    },
+                    "required": [
+                      "rounds",
+                      "recordings"
+                    ],
+                    "additionalProperties": false
                   },
                   "appVersion": {
                     "type": "string",
@@ -1174,8 +1135,9 @@
                 "required": [
                   "id",
                   "packKey",
+                  "instrument",
                   "answers",
-                  "camera",
+                  "parts",
                   "appVersion"
                 ],
                 "additionalProperties": false
@@ -1967,6 +1929,64 @@
                   "kind",
                   "language",
                   "items"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Done"
+          },
+          "400": {
+            "description": "A field is missing or wrong; `fields` names it"
+          },
+          "401": {
+            "description": "Not signed in"
+          },
+          "403": {
+            "description": "Not allowed"
+          },
+          "404": {
+            "description": "Not there, or not for this person: the answer is the same"
+          }
+        }
+      }
+    },
+    "/children/{childId}/speech/screening": {
+      "post": {
+        "tags": [
+          "speech"
+        ],
+        "parameters": [
+          {
+            "name": "childId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "language": {
+                    "type": "string",
+                    "enum": [
+                      "en",
+                      "hi"
+                    ]
+                  }
+                },
+                "required": [
+                  "language"
                 ],
                 "additionalProperties": false
               }

@@ -4,8 +4,10 @@
  */
 import { and, desc, eq, getTableColumns, inArray, isNotNull, isNull, ne, or, sql } from 'drizzle-orm';
 import { z } from 'zod';
-import { BEHAVIORAL_QUESTIONNAIRE, runFullAnalysis } from '../screening/questionnaire.js';
-import { demoQuestionsHindi } from '../screening/questionnaire.hi.ts';
+import { CAMERA_GAMES, SCALE, SETS, SPOKEN, type Spoken } from '../../src/portal/screening.ts';
+import { earlier } from '../screening/earlier.ts';
+import { score, SCORER, SCORER_VERSION } from '../screening/rules.ts';
+import { statements } from '../screening/statements.ts';
 import * as s from '../database/schema.ts';
 import { DAYS_BEFORE_DELETION } from '../database/cleanup.ts';
 import type { FileStore } from '../files.ts';
@@ -60,24 +62,17 @@ const name = z.string().trim().min(1).max(100);
 const purpose = z.enum(s.consentPurpose.enumValues);
 const code = z.string().trim().min(6).max(20);
 const rowsOf = <T>(result: unknown) => (result as { rows: T[] }).rows;
-const answer = z.enum(['yes', 'no']);
 const deleteOn = sql<string | null>`${s.children.deleteRequestedAt} + make_interval(days => ${DAYS_BEFORE_DELETION})`;
 
 const visitBody = z.strictObject({
     id: z.uuid(),
     packKey: z.literal('autism'),
-    answers: z.partialRecord(z.enum(['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10']), answer),
-    camera: z.strictObject({
-        attention_series: z.array(z.number().min(0).max(100)).max(20_000),
-        session_duration: z.number().min(0).max(3600),
-        total_frames: z.int().min(0),
-        face_detected_frames: z.int().min(0),
-        multi_face_frames: z.int().min(0),
-        face_presence: z.number().min(0).max(1),
-        fixation_avg: z.number().min(0).nullable()
-    }).nullable(),
+    instrument: z.enum(SETS),
+    answers: z.partialRecord(z.string().max(20), z.enum(SCALE)),
+    /** The rounds and recordings made for this screening, beside the answers */
+    parts: z.strictObject({ rounds: z.array(z.uuid()).max(10), recordings: z.array(z.uuid()).max(40) }),
     appVersion: z.string().max(40)
-});
+}).refine(b => Object.keys(b.answers).every(id => statements[b.instrument].questions.some(q => q.id === id)), { path: ['answers'], message: 'not a statement of this set' });
 
 const gameKey = z.enum(['memory', 'day', 'bubbles', 'stars', 'listen', 'story', 'look', 'copy', 'switch', 'rhyme', 'names', 'trace', 'garden', 'mirror', 'letters', 'moves']);
 const gameBody = z.strictObject({
@@ -281,14 +276,14 @@ export const routes: Route[] = [
         .where(and(eq(s.auditLog.childId, childId), or(ne(s.auditLog.action, 'read'), ne(s.auditLog.actorId, caller.accountId)))).orderBy(desc(s.auditLog.id)).limit(200)),
 
     // ---------- Assessments ----------
-    get('/instruments/demo-10', undefined, async () => ({
-        validated: false, questions: BEHAVIORAL_QUESTIONNAIRE.map(({ id, text, domain, risk_if }: Record<'id' | 'text' | 'domain' | 'risk_if', string>) => ({ id, domain, concernIf: risk_if, text: { en: text, hi: demoQuestionsHindi[id] } }))
-    })),
+    /** Every set of questions a saved result may belong to, by its key. None has been tested. */
+    get('/instruments', undefined, async () => ({ validated: false, sets: { ...statements, [earlier.key]: earlier } })),
     get('/children/:childId/assessments', 'assessments', async ({ tx, childId }) => {
         const results = await tx.select({
             id: s.assessments.id, resultId: s.assessmentResults.id, createdAt: s.assessments.createdAt, packKey: s.assessments.packKey,
-            instrument: s.assessments.instrument, instrumentVersion: s.assessments.instrumentVersion, answers: s.assessments.answers, answeredBy: s.accounts.displayName,
-            scorer: s.assessmentResults.scorer, scorerVersion: s.assessmentResults.scorerVersion, advice: s.assessmentResults.advice, concernShare: s.assessmentResults.concernShare
+            instrument: s.assessments.instrument, instrumentVersion: s.assessments.instrumentVersion, answers: s.assessments.answers, parts: s.assessments.parts, answeredBy: s.accounts.displayName,
+            scorer: s.assessmentResults.scorer, scorerVersion: s.assessmentResults.scorerVersion, advice: s.assessmentResults.advice, concernShare: s.assessmentResults.concernShare,
+            areas: sql<Record<string, { points: number; most: number; answered: number; asked: number; concern: 'much' | 'some' | 'none' }> | null>`${s.assessmentResults.detail} -> 'areas'`
         }).from(s.assessments).innerJoin(s.assessmentResults, eq(s.assessmentResults.assessmentId, s.assessments.id))
             .leftJoin(s.accounts, eq(s.accounts.id, s.assessments.recordedBy))
             .where(eq(s.assessments.childId, childId)).orderBy(desc(s.assessments.createdAt)).limit(200);
@@ -320,12 +315,18 @@ export const routes: Route[] = [
                 where m.mark <> 'unclear' group by t.id, t.title, m.created_at::date
         ) x order by at desc limit 300`)).map(r => ({ ...r, at: new Date(r.at) }))),
     send('post', '/children/:childId/assessments', visitBody, async ({ tx, caller, childId, body }) => {
-        const analysis = runFullAnalysis({
-            attention_series: [], session_duration: 0, ...body.camera, questionnaire_responses: body.answers
-        } as any) as any;
+        const set = statements[body.instrument];
+        // Only what this child really has. Recordings can be seen here only while the family agrees to them.
+        const { rounds, recordings } = body.parts;
+        const parts = {
+            rounds: rounds.length ? (await tx.select({ id: s.gameSessions.id }).from(s.gameSessions)
+                .where(and(inArray(s.gameSessions.id, rounds), eq(s.gameSessions.childId, childId), eq(s.gameSessions.mode, 'measure'), inArray(s.gameSessions.gameKey, [...CAMERA_GAMES])))).map(r => r.id) : [],
+            recordings: recordings.length ? (await tx.select({ id: s.speechRecordings.id }).from(s.speechRecordings).innerJoin(s.speechTargets, eq(s.speechTargets.id, s.speechRecordings.targetId))
+                .where(and(inArray(s.speechRecordings.id, recordings), eq(s.speechRecordings.childId, childId), eq(s.speechTargets.screening, true)))).map(r => r.id) : []
+        };
         const added = await tx.insert(s.assessments).values({
-            id: body.id, childId, packKey: body.packKey, instrument: 'demo-10', instrumentVersion: '2',
-            answers: body.answers, camera: body.camera, appVersion: body.appVersion, recordedBy: caller.accountId
+            id: body.id, childId, packKey: body.packKey, instrument: set.key, instrumentVersion: set.version,
+            answers: body.answers, parts, appVersion: body.appVersion, recordedBy: caller.accountId
         }).onConflictDoNothing().returning({ id: s.assessments.id });
 
         const same = and(eq(s.assessmentResults.assessmentId, body.id), eq(s.assessmentResults.childId, childId));
@@ -335,8 +336,7 @@ export const routes: Route[] = [
             return saved;
         }
         const [result] = await tx.insert(s.assessmentResults).values({
-            assessmentId: body.id, childId, scorer: 'questionnaire-rules', scorerVersion: analysis.analysis_version ?? '3.0',
-            advice: analysis.triage.level, concernShare: analysis.overall_score, detail: analysis
+            assessmentId: body.id, childId, scorer: SCORER, scorerVersion: SCORER_VERSION, ...score(set, body.answers)
         }).returning();
         return result;
     }),
@@ -397,6 +397,14 @@ export const routes: Route[] = [
     }), async ({ tx, caller, childId, body }) => {
         const [row] = await tx.insert(s.speechTargets).values({ childId, createdBy: caller.accountId, ...body }).returning({ id: s.speechTargets.id });
         return row;
+    }),
+    /** The pictures a child names in the screening. The family may open this one list itself, and there is one for each language. */
+    send('post', '/children/:childId/speech/screening', z.strictObject({ language: z.enum(Object.keys(SPOKEN) as [Spoken, ...Spoken[]]) }), async ({ tx, caller, childId, body }) => {
+        const l = s.speechTargets;
+        await tx.insert(l).values({ childId, createdBy: caller.accountId, title: 'Screening pictures', stage: 'assess', kind: 'word', screening: true, language: body.language, items: SPOKEN[body.language] }).onConflictDoNothing();
+        // The database's clock dates the recordings, so the app counts from this moment and not from its own
+        const [list] = await tx.select({ id: l.id, at: sql<string>`now()` }).from(l).where(and(eq(l.childId, childId), eq(l.screening, true), eq(l.language, body.language), isNull(l.endedAt)));
+        return { id: list.id, at: new Date(list.at) };
     }),
     {
         method: 'delete', path: '/children/:childId/speech/targets/:id', run: async ({ tx, childId, id }) => {
@@ -574,8 +582,11 @@ export const routes: Route[] = [
     get('/worklist', undefined, async ({ tx, caller }) => {
         const rows = rowsOf<{ childId: string; attention: 'urgent' | 'more' | null }>(await tx.execute(sql`
             with last as (
-                select r.child_id, r.id, r.advice, r.concern_share as share, lead(r.concern_share) over w as before, row_number() over w as n
-                from app.assessment_results r where r.advice <> 'incomplete' window w as (partition by r.child_id order by r.created_at desc)
+                select r.child_id, r.id, r.advice, r.concern_share as share, row_number() over w as n,
+                    -- Another set of questions gives other shares, so only the same set can be compared
+                    case when lead(a.instrument || a.instrument_version) over w = a.instrument || a.instrument_version then lead(r.concern_share) over w end as before
+                from app.assessment_results r join app.assessments a on a.id = r.assessment_id
+                where r.advice <> 'incomplete' window w as (partition by r.child_id order by r.created_at desc)
             )
             select c.id as "childId", i.name,
                 (select count(*)::int from app.speech_recordings r where r.child_id = c.id and r.deleted_at is null

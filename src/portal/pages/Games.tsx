@@ -2,9 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { AudioLines, BookOpen, Bot, Brain, CalendarClock, Circle, Eye, Flower2, Gauge, Hand, History, Images, Moon, PersonStanding, Pause, Pencil, Play, RefreshCw, Smile, Sparkles, SpellCheck, Star, Timer, type LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { useParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
 import { get, post } from '../api.ts';
 import { NineDots, useLooks, type Eyes } from '../Eyes.tsx';
+import { BodyCamera, type Body } from '../bodyCamera.ts';
+import { BodyCheck } from '../BodyCheck.tsx';
 import { canFollowEyes } from '../gaze.ts';
 import { GAZE_GAMES } from '../gaze.logic.ts';
 import { StoryBox } from '../StoryBox.tsx';
@@ -19,7 +21,7 @@ import { Back, Button, ButtonLink, CalmSwitch, Chip, Empty, Field, Notice, Secti
 import { ChildTop, useChild, useConsents } from './Child.tsx';
 
 type Choice = Omit<Chosen, 'ruleLevel' | 'levelByChance' | 'levelProbability'> & Pick<Round, 'ruleLevel' | 'levelByChance' | 'levelProbability' | 'levelModel'>;
-type SavedRound = Omit<Round, 'events' | 'device'> & { device: Omit<Round['device'], 'calm'> & { calm?: boolean }; gameKey: GameKey; createdAt: string };
+export type SavedRound = Omit<Round, 'events' | 'device'> & { device: Omit<Round['device'], 'calm'> & { calm?: boolean }; gameKey: GameKey; createdAt: string };
 type FullRound = SavedRound & { events: GameEvent[] };
 const useRounds = (childId: string) => useQuery({ queryKey: ['child', childId, 'games'], queryFn: () => get<SavedRound[]>(`/children/${childId}/games`) });
 /** Models that learned from play on this platform. A server without them answers with empty lists, and the hand-written rules decide. */
@@ -139,12 +141,15 @@ export function PlayPage() {
     const { t } = useTranslation();
     const me = useMe();
     const rounds = useRounds(childId);
+    /** Opened from the screening, which has its own way back and is not held up by the eight rounds a day */
+    const screening = useSearchParams()[0].get('from') === 'screening';
+    const back = screening ? { to: `/app/children/${childId}/questions`, label: t('screening.back') } : { to: `/app/children/${childId}/games`, label: t('games.toGames') };
     const [run, setRun] = useState<{ choice: Choice; n: number } | null>(null);
     const [preparing, setPreparing] = useState(false);
     const accountId = me.data!.account!.id;
     const cache = useQueryClient();
     /** A grown-up allowed more for today */
-    const [more, setMore] = useState(false);
+    const [more, setMore] = useState(screening);
     const [asking, setAsking] = useState(false);
     /** The break model thinks the next round would be given up */
     const [tired, setTired] = useState(false);
@@ -152,11 +157,16 @@ export function PlayPage() {
     const child = useChild(childId);
     const consents = useConsents(childId);
     /** Off until a grown-up asks for it, on a computer, after the family agreed to the camera */
-    const [follow, setFollow] = useState(false);
+    const [follow, setFollow] = useState(screening);
     const [dots, setDots] = useState(false);
+    const [checking, setChecking] = useState(false);
     const [eyes, setEyes] = useState<Eyes | null>(null);
     // The camera goes off with the page
     useEffect(() => () => eyes?.close(), [eyes]);
+    /** In the screening the grown-up sees first whether the camera finds the child */
+    const [body, setBody] = useState<Body | null>(null);
+    const [without, setWithout] = useState(false);
+    useEffect(() => () => body?.close(), [body]);
     const ageMonths = child.data ? monthsOld(child.data.birthMonth) : null;
     if (!game || (mode === 'play' ? game.measureOnly : mode !== 'measure' || game.unscored)) return <div className="p-6"><Waiting error={new Error('unknown game')} /></div>;
 
@@ -194,6 +204,7 @@ export function PlayPage() {
     async function start() {
         if (enough) return setRun(null);
         if (offered && follow && !eyes) return setDots(true);
+        if (screening && key === 'moves' && camera?.granted && !body && !without) return setChecking(true);
         return begin();
     }
     async function begin() {
@@ -212,9 +223,14 @@ export function PlayPage() {
         setRun({ choice: chosen, n: (run?.n ?? 0) + 1 });
     }
     if (dots) return <NineDots onReady={found => { setEyes(found); setDots(false); void begin(); }} onSkip={() => { setFollow(false); setDots(false); }} />;
+    if (checking) return <BodyCheck onReady={found => { setBody(found); setChecking(false); void begin(); }} onSkip={() => { setWithout(true); setChecking(false); void begin(); }} />;
     if (run) {
-        return <Running key={run.n} eyes={eyes} game={game} mode={mode} childId={childId} accountId={accountId} choice={run.choice}
-            onAgain={start} onSaved={() => cache.invalidateQueries({ queryKey: ['child', childId, 'games'] })} />;
+        return (
+            <BodyCamera value={body}>
+                <Running key={run.n} eyes={eyes} game={game} mode={mode} childId={childId} accountId={accountId} choice={run.choice} back={back}
+                    onAgain={start} onEnd={() => { setBody(null); setEyes(screening ? null : eyes); }} onSaved={() => cache.invalidateQueries({ queryKey: ['child', childId, 'games'] })} />
+            </BodyCamera>
+        );
     }
     const [Icon, tint] = covers[key];
     if (enough || tired) {
@@ -223,7 +239,7 @@ export function PlayPage() {
                 <span className="grow grid size-32 place-items-center rounded-full bg-sun-400"><Moon aria-hidden className="size-16" strokeWidth={1.5} /></span>
                 <Title>{t('games.breakTitle')}</Title>
                 <p className="max-w-md text-2xl leading-snug">{t(enough ? 'games.breakText' : 'games.restText')}</p>
-                <ButtonLink to={`/app/children/${childId}/games`}>{t('games.toGames')}</ButtonLink>
+                <ButtonLink to={back.to}>{back.label}</ButtonLink>
                 <Button look="quiet" onClick={() => setAsking(true)}>{t('games.more')}</Button>
                 {asking && <GrownUp title={t('games.more')} text={t('games.moreText')} yes={t('games.allow')} no={t('app.cancel')} onYes={() => { setAsking(false); setMore(true); setTired(false); }} onNo={() => setAsking(false)} />}
             </div>
@@ -242,14 +258,17 @@ export function PlayPage() {
                 </label>
             )}
             <Button className="min-h-20 min-w-56 rounded-3xl! text-3xl!" disabled={preparing} onClick={start}>{t('games.start')}</Button>
-            <ButtonLink look="secondary" to={`/app/children/${childId}/games`}>{t('games.toGames')}</ButtonLink>
+            <ButtonLink look="secondary" to={back.to}>{back.label}</ButtonLink>
         </div>
     );
 }
 
-type RunProps = { eyes: Eyes | null; game: Game<unknown>; mode: Mode; childId: string; accountId: string; choice: Choice; onAgain: () => void; onSaved: () => void };
+type RunProps = {
+    eyes: Eyes | null; game: Game<unknown>; mode: Mode; childId: string; accountId: string; choice: Choice; back: { to: string; label: string };
+    onAgain: () => void; /** The last touch is saved, so no camera is needed any more */ onEnd: () => void; onSaved: () => void;
+};
 
-function Running({ eyes, game, mode, childId, accountId, choice, onAgain, onSaved }: RunProps) {
+function Running({ eyes, game, mode, childId, accountId, choice, back, onAgain, onEnd, onSaved }: RunProps) {
     const { t, i18n } = useTranslation();
     const [round] = useState<Round>(() => ({
         id: crypto.randomUUID(), gameKey: game.key, gameVersion: game.version, mode, ...choice,
@@ -277,6 +296,7 @@ function Running({ eyes, game, mode, childId, accountId, choice, onAgain, onSave
         keep(accountId, childId, l.ended, false);
         setStopping(false);
         setEnded(reason);
+        onEnd();
     };
     const record = (time: number, type: string, data: GameEvent['data']) => {
         const l = live.current;
@@ -362,7 +382,7 @@ function Running({ eyes, game, mode, childId, accountId, choice, onAgain, onSave
                     <>
                         <p role="status">{t(sent === 'yes' ? 'games.saved' : 'games.waiting')}</p>
                         {mode === 'play' && <Button onClick={onAgain}>{t('games.again')}</Button>}
-                        <ButtonLink look="secondary" to={`/app/children/${childId}/games`}>{t('games.toGames')}</ButtonLink>
+                        <ButtonLink look={back.to.endsWith('questions') ? 'primary' : 'secondary'} to={back.to}>{back.label}</ButtonLink>
                     </>
                 )}
             </div>

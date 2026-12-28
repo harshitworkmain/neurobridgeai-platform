@@ -6,8 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { Link, NavLink, useParams } from 'react-router-dom';
 import { get, post, remove, type CheckIn, type Child, type Consent } from '../api.ts';
 import { formatDate } from '../i18n.ts';
-import { useCheckIns, useInstrument } from '../Ideas.tsx';
-import { countConcerns } from '../ideas.ts';
+import { questionsOf, useCheckIns, useInstruments } from '../Ideas.tsx';
+import { countConcerns } from '../screening.ts';
 import { WeekSummary } from '../Week.tsx';
 import { Avatar, Back, Button, ButtonLink, Chip, Empty, Field, Notice, Problem, Section, Select, Title, useProblem, Waiting } from '../ui.tsx';
 
@@ -114,7 +114,7 @@ export function ChildPage() {
     const child = useChild(id);
     const consents = useConsents(id);
     const checkIns = useCheckIns(id);
-    const instrument = useInstrument();
+    const instruments = useInstruments();
     const packs = useQuery({ queryKey: ['packs'], queryFn: () => get<{ key: string; status: string }[]>('/packs') });
     const refresh = () => cache.invalidateQueries({ queryKey: ['child', id] });
     const addPack = useMutation({ mutationFn: (packKey: string) => post(`/children/${id}/packs`, { packKey }), onSuccess: refresh });
@@ -142,11 +142,11 @@ export function ChildPage() {
     }
     const allowed = consents.data.find(c => c.purpose === 'care')?.granted ?? false;
     const recent = checkIns.data.some(c => c.advice !== 'incomplete' && new Date(c.createdAt).getTime() > monthAgo);
-    // Only complete sets of answers can be compared with one another
-    const concerns = (c: CheckIn) => instrument.data ? countConcerns(instrument.data.questions, c.answers) : null;
+    // Only sets of answers that gave a result, and to the same questions, can be compared with one another
+    const concerns = (c: CheckIn) => instruments.data ? countConcerns(questionsOf(instruments.data, c), c.answers) : null;
     const [newest, earlier] = checkIns.data.filter(c => c.advice !== 'incomplete');
-    const more = newest && earlier && newest === checkIns.data[0] && (concerns(newest) ?? 0) > (concerns(earlier) ?? 0);
-    const count = (c: CheckIn) => instrument.data && t('results.count', { n: concerns(c), total: instrument.data.questions.filter(q => c.answers[q.id]).length });
+    const more = newest && earlier && newest === checkIns.data[0] && newest.instrument === earlier.instrument && (concerns(newest) ?? 0) > (concerns(earlier) ?? 0);
+    const count = (c: CheckIn) => instruments.data && t('results.count', { n: concerns(c), total: questionsOf(instruments.data, c).filter(q => c.answers[q.id]).length });
     const languages = t('addChild.languageNames', { returnObjects: true }) as Record<string, string>;
     const [text, action] = !allowed ? (mine
         ? [t('child.needsConsent', { name }), <ButtonLink look="sun" to="sharing">{t('child.toConsent')}<ArrowRight aria-hidden className="size-5" /></ButtonLink>]

@@ -2,27 +2,33 @@ import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AudioLines, Check, Ear, ListMusic, Mic, Minus, Play, Plus, Square, Star, Volume2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link, useParams } from 'react-router-dom';
+import type { TFunction } from 'i18next';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { pictures } from '../games/pictures.ts';
 import { voiceFor } from '../games/speak.ts';
 import { get, post, remove } from '../api.ts';
 import { formatDate } from '../i18n.ts';
 import { check, type SoundProblem } from '../loudness.ts';
+import { NAMED } from '../screening.ts';
 import { Back, Button, ButtonLink, Chip, Empty, Field, Notice, Problem, Section, Select, Steps, TextArea, Title, useProblem, Waiting } from '../ui.tsx';
 import { ChildTop, useChild, useConsents } from './Child.tsx';
 
 const MARKS = ['right', 'close', 'not_yet', 'unclear'] as const;
 type Mark = typeof MARKS[number];
 type Kind = 'word' | 'sentence' | 'story';
-type Target = { id: string; title: string; stage: 'assess' | 'practise'; kind: Kind; language: string; items: string[]; endedAt: string | null };
+type Target = { id: string; title: string; stage: 'assess' | 'practise'; kind: Kind; language: string; items: string[]; endedAt: string | null; /** The pictures of the screening */ screening: boolean };
 type Recording = { id: string; targetId: string; item: string; durationMs: number; helped: boolean; createdAt: string; mark: { mark: Mark; note: string; at: string } | null;
     /** The speech model's hint. Null when it has not read the recording, and always null for the family. */
     listenFirst: { word: string; sound: string }[] | null;
 };
-type Speech = { history: { hearing: 'normal' | 'problem' | 'not_done' | 'unsure'; concerns: string; createdAt: string } | null; targets: Target[]; recordings: Recording[] };
+export type Speech = { history: { hearing: 'normal' | 'problem' | 'not_done' | 'unsure'; concerns: string; createdAt: string } | null; targets: Target[]; recordings: Recording[] };
 /** The longest one recording may be, in seconds */
 const LIMIT: Record<Kind, number> = { word: 8, sentence: 15, story: 90 };
 
-const useSpeech = (id: string) => useQuery({ queryKey: ['child', id, 'speech'], queryFn: () => get<Speech>(`/children/${id}/speech`) });
+/** The app itself names the list of the screening, so its name follows the reader's language. */
+export const listTitle = (t: TFunction<'texts'>, x: Pick<Target, 'title' | 'screening'>) => x.screening ? t('screening.list') : x.title;
+
+export const useSpeech = (id: string) => useQuery({ queryKey: ['child', id, 'speech'], queryFn: () => get<Speech>(`/children/${id}/speech`) });
 
 export function SpeechPage() {
     const id = useParams().childId!;
@@ -65,15 +71,15 @@ export function SpeechPage() {
                         const latest = done.slice(0, 10);
                         return (
                             <li key={target.id} className="space-y-3 rounded-2xl bg-slate-50 p-5">
-                                <h3 className="text-2xl font-bold">{target.title}</h3>
+                                <h3 className="text-2xl font-bold">{listTitle(t, target)}</h3>
                                 <p className="flex flex-wrap gap-2"><Chip tone="good">{t(`speech.stages.${target.stage}`)}</Chip><Chip>{t(`speech.kinds.${target.kind}`)}</Chip>{target.endedAt && <Chip>{t('speech.ended')}</Chip>}</p>
                                 {target.kind !== 'story' && <p lang={target.language} className="text-lg">{target.items.join(', ')}</p>}
                                 {latest.length > 0 && <Marks list={latest.map(r => r.mark!.mark)} />}
                                 <p>{latest.length ? t('speech.progress', { right: latest.filter(r => r.mark!.mark === 'right').length, total: latest.length }) : t('speech.noMarks')}</p>
                                 {!target.endedAt && (
                                     <div className="flex flex-wrap gap-2">
-                                        {mayRecord && <ButtonLink to={`practise/${target.id}`} aria-label={`${t('speech.start')}: ${target.title}`}>{t('speech.start')}</ButtonLink>}
-                                        {!mine && <Button look="secondary" disabled={end.isPending} aria-label={`${t('speech.end')}: ${target.title}`} onClick={() => end.mutate(target.id)}>{t('speech.end')}</Button>}
+                                        {mayRecord && <ButtonLink to={`practise/${target.id}`} aria-label={`${t('speech.start')}: ${listTitle(t, target)}`}>{t('speech.start')}</ButtonLink>}
+                                        {!mine && <Button look="secondary" disabled={end.isPending} aria-label={`${t('speech.end')}: ${listTitle(t, target)}`} onClick={() => end.mutate(target.id)}>{t('speech.end')}</Button>}
                                     </div>
                                 )}
                             </li>
@@ -197,9 +203,11 @@ export function PractisePage() {
     const { t } = useTranslation();
     const problem = useProblem();
     const cache = useQueryClient();
+    const [params] = useSearchParams();
+    const screening = params.get('from') === 'screening';
     const speech = useSpeech(childId);
     const target = speech.data?.targets.find(x => x.id === targetId && !x.endedAt);
-    const [at, setAt] = useState(0);
+    const [at, setAt] = useState(() => Math.max(0, Number(params.get('start')) || 0));
     const [taken, setTaken] = useState<Taken | null>(null);
     const [recording, setRecording] = useState(false);
     const [micProblem, setMicProblem] = useState('');
@@ -216,9 +224,12 @@ export function PractisePage() {
     useEffect(() => () => { clearTimeout(timer.current); recorder.current?.stream.getTracks().forEach(track => track.stop()); }, []);
 
     if (!speech.data) return <div className="p-6"><Waiting error={speech.error} retry={speech.refetch} /></div>;
-    const back = <Back to={`/app/children/${childId}/speech`}>{t('speech.back')}</Back>;
+    const back = screening ? <Back to={`/app/children/${childId}/questions`}>{t('screening.back')}</Back> : <Back to={`/app/children/${childId}/speech`}>{t('speech.back')}</Back>;
     if (!target) return <div className="space-y-4 p-6"><Problem>{t('error.missing')}</Problem>{back}</div>;
     const item = target.items[at];
+    // The child names a picture, so the word itself is only small, for the grown-up
+    const picture = target.screening && pictures.find(([name]) => name === NAMED[at]);
+    const [, Picture, colour] = picture || [];
 
     async function record() {
         setMicProblem('');
@@ -269,7 +280,13 @@ export function PractisePage() {
             <div className="self-start">{back}</div>
             <div className="w-full max-w-sm"><Steps at={at} total={target.items.length} /></div>
             <p className="text-slate-600">{t('speech.count', { n: at + 1, total: target.items.length })}</p>
-            <h1 lang={target.language} key={at} className="slide max-w-2xl text-5xl font-bold sm:text-7xl">{item}</h1>
+            {Picture ? (
+                <div key={at} className="slide space-y-3">
+                    <Picture aria-hidden className="mx-auto size-44" color={colour} strokeWidth={1.5} />
+                    <h1 className="text-2xl font-bold">{t('screening.ask')}</h1>
+                    <p className="text-slate-600">{t('screening.word')} <strong lang={target.language}>{item}</strong></p>
+                </div>
+            ) : <h1 lang={target.language} key={at} className="slide max-w-2xl text-5xl font-bold sm:text-7xl">{item}</h1>}
             {target.stage === 'practise' && target.kind !== 'story' && !recording && !taken && <Button look="secondary" onClick={model}><Volume2 aria-hidden />{t('speech.model')}</Button>}
             <Problem>{micProblem || (save.error && problem(save.error))}</Problem>
             {taken ? (

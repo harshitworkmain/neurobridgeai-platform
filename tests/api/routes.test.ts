@@ -18,6 +18,7 @@ import { memoryFiles } from '../../server/files.ts';
 import type { Database } from '../../server/database/session.ts';
 import { ADVISORY } from '../../server/models/accuracy.ts';
 import { scoreNew, scoreSoon, type Scorer } from '../../server/models/score.ts';
+import { said } from '../support/answers.ts';
 import { fixtures, LONG_STORY, shelfOf, yesNo } from '../support/models.ts';
 import { bubbleRound, lettersRound, movesRound, steadyStars, traceRound } from '../support/rounds.ts';
 
@@ -66,8 +67,7 @@ const ok = async (...args: Parameters<typeof call>) => {
     return res.data;
 };
 
-const answers = (concerns: number) => Object.fromEntries(Array.from({ length: 10 }, (_, i) => [`q${i + 1}`, i < concerns ? 'no' : 'yes']));
-const visit = (concerns = 10, extra = {}) => ({ id: randomUUID(), packKey: 'autism', answers: answers(concerns), camera: null, appVersion: 'test', ...extra });
+const visit = (concerns = 10, extra = {}) => ({ id: randomUUID(), packKey: 'autism', instrument: 'screen-4', answers: said(concerns), parts: { rounds: [], recordings: [] }, appVersion: 'test', ...extra });
 
 const round = (extra = {}) => ({
     id: randomUUID(), gameKey: 'memory', gameVersion: 1, mode: 'play', level: 1, levelReason: 'first', seed: 7, startedAt: new Date().toISOString(),
@@ -102,6 +102,7 @@ const bodies: Record<string, () => unknown> = {
     'post /children/:childId/consents': () => ({ purpose: 'research', documentId: docs.research, granted: true }),
     'post /children/:childId/care-links': () => ({ clinicId, accountId: people.unlinked.id }),
     'post /children/:childId/assessments': () => visit(),
+    'post /children/:childId/speech/screening': () => ({ language: 'en' }),
     'post /children/:childId/games': () => round(),
     'post /children/:childId/game-menus': () => menu(),
     'post /children/:childId/stories': () => story(),
@@ -248,15 +249,14 @@ test('staff who leave lose access to every child at the clinic', async () => {
     assert.equal((await call(people.unlinked, 'get', `/children/${child}`)).status, 404);
 });
 
-test('10 concerning answers always advise seeing a clinician, and nothing is scored without consent', async () => {
+test('many concerning answers always advise seeing a clinician, and nothing is scored without consent', async () => {
     const result = await ok(people.parentA, 'post', `/children/${childA}/assessments`, visit(10));
-    assert.equal(result.advice, 'urgent');
-    assert.equal(result.detail.triage.label, 'See a clinician');
+    assert.deepEqual([result.advice, result.detail.areas.social.concern, result.concernShare], ['urgent', 'much', 40]);
     assert.equal((await call(people.parentB, 'post', `/children/${childB}/assessments`, visit(10))).status, 403);
 });
 
-test('unanswered questions give no reassurance', async () => {
-    const result = await ok(people.parentA, 'post', `/children/${childA}/assessments`, visit(0, { answers: { q1: 'yes' } }));
+test('unanswered statements give no reassurance', async () => {
+    const result = await ok(people.parentA, 'post', `/children/${childA}/assessments`, visit(0, { answers: { social1: 'agree' } }));
     assert.equal(result.advice, 'incomplete');
     assert.equal(result.concernShare, null);
 });
@@ -264,16 +264,40 @@ test('unanswered questions give no reassurance', async () => {
 test('sending the same visit twice returns the first result', async () => {
     const v = visit(4);
     const first = await ok(people.parentA, 'post', `/children/${childA}/assessments`, v);
-    const again = await ok(people.parentA, 'post', `/children/${childA}/assessments`, { ...v, answers: answers(0) });
+    const again = await ok(people.parentA, 'post', `/children/${childA}/assessments`, { ...v, answers: said(0) });
     assert.deepEqual(again, first);
     assert.equal((await ok(people.parentA, 'get', `/children/${childA}/assessments`)).filter((a: { id: string }) => a.id === v.id).length, 1);
 });
 
-test('camera measurements need consent', async () => {
-    const camera = { attention_series: [90, 91], session_duration: 15, total_frames: 2, face_detected_frames: 2, multi_face_frames: 0, face_presence: 1, fixation_avg: null };
-    assert.equal((await call(people.parentA, 'post', `/children/${childA}/assessments`, visit(0, { camera }))).status, 403);
-    await ok(people.parentA, 'post', `/children/${childA}/consents`, { purpose: 'camera', documentId: docs.camera, granted: true });
-    assert.equal((await ok(people.parentA, 'post', `/children/${childA}/assessments`, visit(0, { camera }))).advice, 'routine');
+test('answers to statements of another set, and old yes or no answers, are refused', async () => {
+    for (const extra of [{ answers: { social9: 'agree' } }, { answers: { q1: 'no' } }, { answers: { social1: 'no' } }, { instrument: 'demo-10' }]) {
+        assert.equal((await call(people.parentA, 'post', `/children/${childA}/assessments`, visit(0, extra))).status, 400, JSON.stringify(extra));
+    }
+});
+
+test('a screening keeps the rounds and recordings that belong to it, and they never change the advice', async () => {
+    const { parentA, clinician } = people, child = await sharedChild(), other = await sharedChild(), at = `/children/${child}`;
+    // The family opens the list of pictures itself, once for each language, and only after it agreed to recordings
+    const open = (who = parentA, language = 'en') => call(who, 'post', `${at}/speech/screening`, { language });
+    assert.equal((await open()).status, 403);
+    await ok(parentA, 'post', `${at}/consents`, { purpose: 'voice', documentId: docs.voice, granted: true });
+    const { data: list } = await open(), again = (await open()).data, byClinician = (await open(clinician)).data;
+    assert.deepEqual([again.id, byClinician.id], [list.id, list.id]);
+    assert.notEqual((await open(parentA, 'hi')).data.id, list.id);
+    assert.equal((await open(parentA, 'fr')).status, 400);
+    assert.equal((await call(parentA, 'post', `${at}/speech/targets`, target())).status, 403);
+
+    const said1 = recording(list.id, { item: 'sun' }), moves = round({ gameKey: 'moves', mode: 'measure' }), played = round({ gameKey: 'moves' }), elsewhere = round({ gameKey: 'moves', mode: 'measure' });
+    await ok(parentA, 'post', `${at}/speech/recordings`, said1);
+    for (const r of [moves, played]) await ok(parentA, 'post', `${at}/games`, r);
+    await ok(parentA, 'post', `/children/${other}/games`, elsewhere);
+    const [saved] = (await ok(parentA, 'get', `${at}/speech`)).recordings;
+    assert.ok(Date.parse(saved.createdAt) >= Date.parse(list.at));
+    const parts = { rounds: [moves.id, played.id, elsewhere.id], recordings: [said1.id, randomUUID()] };
+    assert.equal((await ok(parentA, 'post', `${at}/assessments`, visit(0, { parts }))).advice, 'routine');
+    // A round of another child or in Play, and a recording that does not exist, are left out
+    for (const who of [parentA, clinician]) assert.deepEqual((await ok(who, 'get', `${at}/assessments`))[0].parts, { rounds: [moves.id], recordings: [said1.id] });
+    files.all.clear();
 });
 
 test('unknown fields and wrong values are refused with the field names', async () => {
@@ -867,7 +891,7 @@ test('a professional signs off a result, and the family sees it and the timeline
     await ok(clinician, 'post', `${at}/results/${resultId}/reviews`, { verdict: 'disagree', note: '' });
     const [saved] = await ok(parentA, 'get', `${at}/assessments`);
     assert.deepEqual(saved.reviews.map((r: any) => [r.verdict, r.by]), [['disagree', 'clinician'], ['cannot_tell', 'clinician']]);
-    assert.equal(saved.answers.q1, 'no');
+    assert.equal(saved.answers.social1, 'disagree');
     await ok(clinician, 'post', `${at}/diagnoses`, { codeSystem: 'icd-11', code: '6A02', label: 'Autism spectrum disorder', diagnosedOn: null });
     await ok(parentA, 'post', `${at}/games`, round({ mode: 'measure' }));
     const { id: goal } = await ok(clinician, 'post', `${at}/goals`, { title: 'Waves', detail: '' });
@@ -945,8 +969,8 @@ test('once a parent turns on the second step, a password alone opens nothing', a
     assert.equal((await ok(strong, 'get', `/children/${childA}`)).name, 'Child A');
 });
 
-test('every demo question has a Hindi draft', async () => {
-    const { questions } = await ok(people.parentB, 'get', '/instruments/demo-10');
-    assert.equal(questions.length, 10);
-    for (const q of questions) assert.ok(q.text.en && q.text.hi, q.id);
+test('every set of questions can be read, the earlier one too', async () => {
+    const { validated, sets } = await ok(people.parentB, 'get', '/instruments');
+    assert.equal(validated, false);
+    assert.deepEqual(Object.entries(sets).map(([key, x]: [string, any]) => [key, x.questions.length]), [['screen-2', 25], ['screen-4', 25], ['screen-6', 25], ['demo-10', 10]]);
 });

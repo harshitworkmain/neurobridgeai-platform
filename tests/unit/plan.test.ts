@@ -76,11 +76,14 @@ test('the sound check: clear speech passes, and quiet, broken and noisy ones do 
 
 test('the FHIR file: every reference leads somewhere, and an unreviewed result stays preliminary', () => {
     const id = () => randomUUID();
-    const result = { id: id(), resultId: id(), createdAt: '2026-01-02T03:04:05.000Z', advice: 'urgent' as const, instrument: 'demo-10', instrumentVersion: '2', scorer: 'rules', scorerVersion: '3.0', answers: { q1: 'no' as const }, answeredBy: 'P', reviews: [] };
+    const result = { id: id(), resultId: id(), createdAt: '2026-01-02T03:04:05.000Z', advice: 'urgent' as const, instrument: 'demo-10', instrumentVersion: '2', scorer: 'rules', scorerVersion: '3.0', answers: { q1: 'no' as const }, areas: null, parts: null, answeredBy: 'P', reviews: [] };
     const bundle = healthRecord({
         child: { id: id(), name: 'Test', birthMonth: '2022-05-01', mine: true, deleteOn: null, homeLanguages: ['hi'], packs: [], guardians: [], diagnoses: [{ id: id(), codeSystem: 'icd-11', code: '6A02', label: 'Autism', diagnosedOn: null }] },
-        results: [result, { ...result, id: id(), resultId: id(), reviews: [{ id: 1, verdict: 'agree', note: '', at: result.createdAt, by: 'Dr' }] }],
-        questions: [{ id: 'q1', domain: 'x', concernIf: 'no', text: { en: 'A?', hi: 'अ?' } }, { id: 'q2', domain: 'x', concernIf: 'no', text: { en: 'B?', hi: 'ब?' } }],
+        results: [result, { ...result, id: id(), resultId: id(), instrument: 'new', answers: { s1: 'slightly_agree' }, reviews: [{ id: 1, verdict: 'agree', note: '', at: result.createdAt, by: 'Dr' }] }],
+        instruments: {
+            'demo-10': { questions: ['q1', 'q2'].map(id => ({ id, domain: null, idea: null, concernIf: 'no', text: { en: 'A?', hi: 'अ?' } })) },
+            new: { questions: [{ id: 's1', domain: 'social', idea: null, concernIf: 'agree', text: { en: 'C.', hi: 'स' } }] }
+        },
         measured: [{ id: id(), key: 'memory', at: result.createdAt, numbers: [['pairs', 3], ['firstTapMs', null]] }], marks: [{ id: id(), item: 'cat', createdAt: result.createdAt, mark: 'not_yet' }],
         consents: [{ id: 2, purpose: 'care', granted: false, givenAt: result.createdAt, eyes: false }, { id: 1, purpose: 'care', granted: true, givenAt: result.createdAt, eyes: false }]
     });
@@ -92,5 +95,6 @@ test('the FHIR file: every reference leads somewhere, and an unreviewed result s
     assert.deepEqual(of('RiskAssessment').map(r => r.status), ['preliminary', 'final']);
     assert.deepEqual(of('Consent').map(r => [r.status, r.provision.type]), [['active', 'deny'], ['inactive', 'permit']]);
     assert.equal(of('QuestionnaireResponse')[0].item[1].answer, undefined);
+    assert.deepEqual(of('QuestionnaireResponse').map(r => r.item[0].answer), [[{ valueBoolean: false }], [{ valueString: 'slightly agree' }]]);
     assert.equal(of('Patient')[0].birthDate, '2022-05');
 });

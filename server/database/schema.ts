@@ -167,7 +167,10 @@ export const assessments = app.table('assessments', {
     instrument: text().notNull(),
     instrumentVersion: text().notNull(),
     answers: jsonb().notNull(),
+    /** Only in results from before December 2026 */
     camera: jsonb(),
+    /** Which game rounds and recordings belong to this screening: { rounds, recordings }, both lists of ids */
+    parts: jsonb(),
     appVersion: text().notNull(),
     recordedBy: uuid().notNull().references(() => accounts.id),
     createdAt: createdAt()
@@ -283,10 +286,12 @@ export const speechTargets = app.table('speech_targets', {
     kind: speechKind().notNull(),
     language: text().notNull(),
     items: text().array().notNull(),
+    /** The pictures of the screening, the one list a family may open itself */
+    screening: boolean().notNull().default(false),
     createdBy: uuid().notNull().references(() => accounts.id),
     createdAt: createdAt(),
     endedAt: at()
-}, t => [index().on(t.childId)]);
+}, t => [index().on(t.childId), uniqueIndex('one_screening_list').on(t.childId, t.language).where(sql`${t.screening} and ${t.endedAt} is null`)]);
 
 /** Only facts about the recording. The sound itself is in private file storage under the same id. */
 export const speechRecordings = app.table('speech_recordings', {

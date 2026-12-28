@@ -69,7 +69,7 @@ const people: [string, number, string, string, string, number, number, string, s
 const children = people.map(([name, years, condition, screen, story, concerns, unanswered, camera, helped, languages, diagnosis = ''], i) => {
     const look = { ...usual, ...LOOKS[condition] }, [width, height, touch] = SCREENS[screen];
     const [language, text] = STORIES[story], older = years >= 7 && years < 18;
-    // Counting rule: three concerns or more, see a clinician. One or two, talk to one. None and all answered, nothing. None and some open, no result.
+    // Every concern of these children is a full answer in the first area, so three (6 points) stand out: see a clinician. One or two, talk to one. None and all answered, nothing. None and some open, no result.
     const advice = concerns >= 3 ? 'urgent' : concerns ? 'monitor' : unanswered ? 'incomplete' : 'routine';
     const hand = !touch ? 'not_touch' : Math.min(width, height) < 600 ? 'phone' : 'tablet';
     return {
@@ -91,7 +91,7 @@ const children = people.map(([name, years, condition, screen, story, concerns, u
 const RIGHTS: [method: string, path: string, who: string][] = [
     ['get', '', 'GL'], ['patch', '', 'G'], ['post', '/guardians', 'G'], ['post', '/guardian-checks', 'L'], ['post', '/packs', 'GL'], ['post', '/diagnoses', 'L'], ['get', '/consents', 'GL'], ['post', '/consents', 'G'],
     ['get', '/care-links', 'GL'], ['post', '/care-links', 'G'], ['get', '/access-log', 'GL'], ['get', '/assessments', 'GL'], ['post', '/assessments', 'GL'], ['post', '/results/:result/reviews', 'L'], ['get', '/timeline', 'GL'],
-    ['get', '/games', 'GL'], ['get', '/games/:round', 'GL'], ['post', '/games', 'GL'], ['post', '/game-menus', 'GL'], ['get', '/speech', 'GL'], ['post', '/speech/history', 'GL'], ['post', '/speech/targets', 'L'],
+    ['get', '/games', 'GL'], ['get', '/games/:round', 'GL'], ['post', '/games', 'GL'], ['post', '/game-menus', 'GL'], ['get', '/speech', 'GL'], ['post', '/speech/history', 'GL'], ['post', '/speech/targets', 'L'], ['post', '/speech/screening', 'GL'],
     ['post', '/speech/recordings', 'GL'], ['get', '/speech/recordings/:recording', 'GL'], ['post', '/speech/recordings/:recording/marks', 'L'], ['delete', '/speech/recordings/:recording', 'G'], ['delete', '/speech/targets/:target', 'L'],
     ['get', '/stories', 'GL'], ['post', '/stories', 'GL'], ['get', '/model-notes', 'L'], ['get', '/plan', 'GL'], ['get', '/week', 'GL'], ['post', '/goals', 'GL'], ['post', '/activities', 'L'], ['post', '/activity-logs', 'GL'],
     ['delete', '/activities/:activity', 'L'], ['post', '/goals/:goal/end', 'L'], ['get', '/appointments', 'GL'], ['post', '/appointments', 'GL'], ['post', '/appointments/:visit/call', 'GL'], ['post', '/appointments/:visit/notes', 'L'],

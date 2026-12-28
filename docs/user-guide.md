@@ -25,25 +25,31 @@ Press **Look around** on the first page. You see the whole app with a made-up fa
 
 | Permission | Needed for |
 |---|---|
-| Store my child's details and answers | Questions, games, plan, visits, and letting a professional in |
-| Record my child's voice | Speech practice |
-| Measure with the camera | Move Along, and following where your child looks in three games on a computer |
+| Store my child's details and answers | Screening check, games, plan, visits, and letting a professional in |
+| Record my child's voice | Speech practice, and naming pictures in the screening check |
+| Measure with the camera | Move Along, also in the screening check, and following where your child looks in three games on a computer |
 | Use results for research | Only research. Saying no changes nothing else |
 
 ![The child's page](assets/child.png)
 
-### Answer the questions
+### Do the screening check
 
-Ten short yes or no questions, one at a time. You can skip, go back and change answers before sending. The result is advice:
+On the child's page choose **Start the check**. It is for children from 2 to 12 years and has three parts, in any order. You can leave out the camera and the recordings, stop at any time and carry on later.
+
+1. **Your answers.** 25 short statements that fit your child's age. Choose Agree, Slightly agree, Neutral, Slightly disagree or Disagree. You can skip, go back and change answers before you finish.
+2. **Games with the camera.** The app first checks that your child is in the picture. Then your child copies a few big moves. On a computer there is also a star game that follows the eyes. No picture is saved or sent.
+3. **Say the pictures.** Your child names 8 pictures in English or Hindi. Do not say the word first.
+
+The advice comes from your answers alone:
 
 | Result | When |
 |---|---|
-| Please see a clinician | Three or more answers raise a concern |
-| Talk to a clinician | One or two do |
-| No concerns in these answers | All ten were answered and none does |
+| Please see a clinician | One area stands out, there is a little in many areas, or your child has lost words or skills |
+| Talk to a clinician | Some answers raise a concern |
+| No concerns in these answers | Everything was answered and nothing raises a concern |
 | Not enough answers | Some were skipped and none of the others raises a concern |
 
-These are practice questions, not a tested screening tool. If something worries you, see a doctor whatever the result says.
+The camera rounds and recordings are for the professionals you chose. **Nobody has tested this check yet**, and it cannot show or rule out any condition. If something worries you, see a doctor whatever the result says. [How it was made](screening.md).
 
 ### Play the games
 

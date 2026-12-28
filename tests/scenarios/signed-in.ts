@@ -15,6 +15,7 @@ import { scoreNew } from '../../server/models/score.ts';
 import { researchFiles } from '../../server/research/export.ts';
 import { healthRecord } from '../../src/portal/fhir.ts';
 import { nextLevel, stateAt, type Game } from '../../src/portal/games/engine.ts';
+import { said as answered } from '../support/answers.ts';
 import { all as games } from '../support/games.ts';
 import { play, type Played, type Skill } from './player.ts';
 import { check, table, type Row } from './tables.ts';
@@ -26,11 +27,10 @@ export const day = (n: number) => new Date(Date.now() + n * DAY).toISOString().s
 let hour = 5000;
 const slot = () => inHours(hour++);
 const inHours = (n: number) => new Date(Date.now() + n * 3_600_000).toISOString();
-const yesNo = (concerns: number, open = 0) => Object.fromEntries(Array.from({ length: 10 - open }, (_, i) => [`q${i + 1}`, i < concerns ? 'no' : 'yes']));
 const SOUND = Buffer.alloc(200, 7).toString('base64');
 const rowsOf = async (w: World, query: ReturnType<typeof sql>) => (await w.db.execute(query) as unknown as { rows: any[] }).rows;
 
-export const visit = (answers: object) => ({ id: randomUUID(), packKey: 'autism', answers, camera: null, appVersion: 'scenario' });
+export const visit = (answers: object) => ({ id: randomUUID(), packKey: 'autism', instrument: 'screen-4', answers, parts: { rounds: [], recordings: [] }, appVersion: 'scenario' });
 export const round = (gameKey: string, level: number, seed: number, events: unknown[], extra: object = {}) => ({
     id: randomUUID(), gameKey, gameVersion: games[gameKey as keyof typeof games].version, mode: 'measure', level, levelReason: 'measure', seed, startedAt: new Date().toISOString(),
     endReason: 'finished', helped: false, device: { width: 820, height: 1100, pixelRatio: 2, touch: true, language: 'en', frameMs: 16.7 }, events, ...extra
@@ -58,7 +58,7 @@ async function oneChild(w: World, r: Row, index: number): Promise<{ childId: str
     c('the name comes back letter for letter', r.name, (await w.ok(parent, 'get', `/children/${childId}`)).name);
 
     // Without consent nothing can be written
-    c('answers are refused before the family agrees to care', 403, (await w.call(parent, 'post', `/children/${childId}/assessments`, visit(yesNo(0)))).status);
+    c('answers are refused before the family agrees to care', 403, (await w.call(parent, 'post', `/children/${childId}/assessments`, visit(answered(0)))).status);
     for (const purpose of ['care', 'voice', 'research']) await w.consent(parent, childId, purpose);
     if (r.camera !== 'no') await w.consent(parent, childId, 'camera');
     await w.share(parent, childId);
@@ -67,7 +67,7 @@ async function oneChild(w: World, r: Row, index: number): Promise<{ childId: str
         await w.ok(w.clinician, 'post', `/children/${childId}/diagnoses`, { codeSystem: 'icd-11', code, label, diagnosedOn: Number(r.years) > 1 ? day(-100) : null });
     }
 
-    const saved = await w.ok(parent, 'post', `/children/${childId}/assessments`, visit(yesNo(Number(r.concerns), Number(r.unanswered))));
+    const saved = await w.ok(parent, 'post', `/children/${childId}/assessments`, visit(answered(Number(r.concerns), Number(r.unanswered))));
     c('advice from the questionnaire', r.expect_advice, saved.advice);
 
     // Every game: one Measure round, then three Play rounds that follow the app's own rule for the next level
@@ -130,9 +130,9 @@ async function oneChild(w: World, r: Row, index: number): Promise<{ childId: str
     const coming = (await w.ok(parent, 'get', '/appointments')) as { id: string; childName: string }[];
     c('the visit is on the family\'s first page', r.name, coming.find(a => a.id === visitId)?.childName);
 
-    const [child, results, consents, { questions }, timeline] = await Promise.all([`/children/${childId}`, `/children/${childId}/assessments`, `/children/${childId}/consents`, '/instruments/demo-10', `/children/${childId}/timeline`].map(p => w.ok(parent, 'get', p)));
+    const [child, results, consents, { sets }, timeline] = await Promise.all([`/children/${childId}`, `/children/${childId}/assessments`, `/children/${childId}/consents`, '/instruments', `/children/${childId}/timeline`].map(p => w.ok(parent, 'get', p)));
     const measured = Object.values(games).map((g: Game<any>) => ({ id: randomUUID(), key: g.key, at: new Date().toISOString(), numbers: Object.entries(g.measures(stateAt(g, 1000 + index, g.measureLevel, rounds.get(g.key)!.events))) }));
-    const bundle = healthRecord({ child, results, questions, measured, marks: [], consents });
+    const bundle = healthRecord({ child, results, instruments: sets, measured, marks: [], consents });
     const known = new Set(bundle.entry!.map(e => e.fullUrl)), links = JSON.stringify(bundle).match(/"reference":"([^"]+)"/g) ?? [];
     c('the hospital file (FHIR) has no reference that leads nowhere', 0, links.filter(l => !known.has(l.slice(13, -1))).length);
     c('the hospital file holds the diagnoses on record', r.diagnosis ? 1 : 0, bundle.entry!.filter(e => e.resource!.resourceType === 'Condition').length);
@@ -195,7 +195,7 @@ export async function children(w: World, only = Infinity) {
 async function fullChild(w: World, parent: Person) {
     const child = await newChild(w, parent), c = `/children/${child}`;
     for (const purpose of ['care', 'voice', 'camera']) await w.consent(parent, child, purpose);
-    const link = (await w.share(parent, child)).id, result = (await w.ok(parent, 'post', `${c}/assessments`, visit(yesNo(1)))).id;
+    const link = (await w.share(parent, child)).id, result = (await w.ok(parent, 'post', `${c}/assessments`, visit(answered(1)))).id;
     const game = round('look', 1, 1, []); await w.ok(parent, 'post', `${c}/games`, game);
     const targetId = (await w.ok(w.clinician, 'post', `${c}/speech/targets`, target())).id, sound = recording(targetId); await w.ok(parent, 'post', `${c}/speech/recordings`, sound);
     const goal = (await w.ok(w.clinician, 'post', `${c}/goals`, { title: 'Goal', detail: '' })).id, activity = (await w.ok(w.clinician, 'post', `${c}/activities`, { goalId: goal, title: 'Activity', timesAWeek: 3 })).id;
@@ -208,7 +208,7 @@ async function fullChild(w: World, parent: Person) {
 const bodies = (w: World, ids: Record<string, string>, parent: Person): Record<string, unknown> => ({
     'patch ': { name: 'Renamed' }, 'post /guardians': { code: w.unlinked.code, relationship: 'aunt' }, 'post /guardian-checks': { guardianId: parent.id, document: 'passport' }, 'post /packs': { packKey: 'speech' },
     'post /diagnoses': { codeSystem: 't', code: '1', label: 'x', diagnosedOn: null }, 'post /consents': { purpose: 'research', documentId: w.newest('research'), granted: true }, 'post /care-links': { clinicId: w.clinicId, accountId: w.unlinked.id },
-    'post /assessments': visit(yesNo(0)), 'post /results/:result/reviews': { verdict: 'agree', note: '' }, 'post /games': round('look', 1, 1, []),
+    'post /speech/screening': { language: 'en' }, 'post /assessments': visit(answered(0)), 'post /results/:result/reviews': { verdict: 'agree', note: '' }, 'post /games': round('look', 1, 1, []),
     'post /game-menus': { id: randomUUID(), shown: ['look'], moved: [], calm: false, openedAt: new Date().toISOString(), chosen: null, chosenMode: null }, 'post /speech/history': { hearing: 'normal', concerns: '' }, 'post /speech/targets': target(),
     'post /speech/recordings': recording(ids[':target']), 'post /speech/recordings/:recording/marks': { mark: 'right', note: '' }, 'post /stories': { id: randomUUID(), sessionId: null, recordingId: null, language: 'en', body: 'A story' },
     'post /goals': { title: 'Goal', detail: '' }, 'post /activities': { goalId: ids[':goal'], title: 'Activity', timesAWeek: 1 }, 'post /activity-logs': { id: randomUUID(), activityId: ids[':activity'], doneOn: day(0), feeling: 'right', note: '' },
@@ -266,7 +266,7 @@ export async function access(w: World) {
     // Care ends: the therapist loses the record, and a family that takes back its consent can write nothing new
     const gone = await fullChild(w, parent), g = `/children/${gone[':childId']}`;
     await w.consent(parent, gone[':childId'], 'care', false);
-    for (const [what, who, path, body] of [['answers', parent, '/assessments', visit(yesNo(0))], ['a round', parent, '/games', round('look', 1, 1, [])], ['a visit', parent, '/appointments', { accountId: w.clinician.id, startsAt: slot(), minutes: 30, place: 'clinic' }], ['a goal', w.clinician, '/goals', { title: 'Goal', detail: '' }]] as const) {
+    for (const [what, who, path, body] of [['answers', parent, '/assessments', visit(answered(0))], ['a round', parent, '/games', round('look', 1, 1, [])], ['a visit', parent, '/appointments', { accountId: w.clinician.id, startsAt: slot(), minutes: 30, place: 'clinic' }], ['a goal', w.clinician, '/goals', { title: 'Goal', detail: '' }]] as const) {
         const { status } = await w.call(who, 'post', g + path, body);
         check('Access', `W-${what}`, `after the family takes back its consent to care: ${what}`, 'refused', status < 300 ? 'allowed' : 'refused', 'rule');
     }
