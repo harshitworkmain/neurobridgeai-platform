@@ -50,13 +50,13 @@ test('plan, home practice, a visit with notes, and a printed summary', async ({ 
 
     await parent.getByRole('link', { name: 'Back to Planner' }).click();
     await parent.getByRole('link', { name: 'See visits' }).click();
-    await parent.getByLabel('Day').fill(new Date(Date.now() + 5 * 86_400_000).toISOString().slice(0, 10));
+    await parent.getByLabel('Day', { exact: true }).fill(new Date(Date.now() + 5 * 86_400_000).toISOString().slice(0, 10));
     await parent.getByLabel('Time').fill('10:30');
     await parent.getByRole('button', { name: 'Save' }).click();
     // The time the family typed is the time it sees
     await expect(parent.getByRole('listitem').getByText('10:30 am')).toBeVisible();
     // The same time again is refused in plain words
-    await parent.getByLabel('Day').fill(new Date(Date.now() + 5 * 86_400_000).toISOString().slice(0, 10));
+    await parent.getByLabel('Day', { exact: true }).fill(new Date(Date.now() + 5 * 86_400_000).toISOString().slice(0, 10));
     await parent.getByLabel('Time').fill('10:45');
     await parent.getByRole('button', { name: 'Save' }).click();
     await expect(parent.getByText('already has a visit at that time')).toBeVisible();
@@ -114,7 +114,7 @@ test('a video visit: both sides see each other, and one can come back after a re
     await parent.getByRole('link', { name: 'Visits' }).click();
     // Ten minutes from now, in the time zone the pages use
     const [day, time] = new Date(Date.now() + 10 * 60_000).toLocaleString('sv-SE', { timeZone: 'Asia/Kolkata' }).split(' ');
-    await parent.getByLabel('Day').fill(day);
+    await parent.getByLabel('Day', { exact: true }).fill(day);
     await parent.getByLabel('Time').fill(time.slice(0, 5));
     await parent.getByLabel('Where').selectOption('Video call');
     await parent.getByRole('button', { name: 'Save' }).click();

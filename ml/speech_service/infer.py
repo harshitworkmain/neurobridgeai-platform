@@ -26,8 +26,9 @@ SYMBOLS = {  # the recogniser's symbols that count as each English sound
     'EY': 'eɪ e eː', 'F': 'f', 'G': 'ɡ', 'HH': 'h', 'IH': 'ɪ ᵻ ɪɹ i', 'IY': 'iː i', 'JH': 'dʒ', 'K': 'k', 'L': 'l əl ɫ', 'M': 'm', 'N': 'n', 'NG': 'ŋ', 'OW': 'oʊ əʊ o oː', 'OY': 'ɔɪ', 'P': 'p',
     'R': 'ɹ r ɚ ɑːɹ ɔːɹ ɛɹ ɪɹ ʊɹ', 'S': 's', 'SH': 'ʃ', 'T': 't ɾ ʔ', 'TH': 'θ', 'UH': 'ʊ ʊɹ', 'UW': 'uː u ʉ', 'V': 'v', 'W': 'w', 'Y': 'j', 'Z': 'z', 'ZH': 'ʒ'}
 SOUNDS = sorted(SYMBOLS)
-SETTINGS = json.load(open(HERE / 'gru.json'))
+SETTINGS = json.load(open(HERE / 'gru.json', encoding='utf8'))
 CUT, CUT_CHILD = SETTINGS['cut'], SETTINGS['cut_child']
+HALF = any(getattr(torch.cpu, name, lambda: False)() for name in ('_is_avx512_bf16_supported', '_is_amx_tile_supported'))
 
 
 class UnknownWord(ValueError):
@@ -84,7 +85,7 @@ class Scorer:
     def __init__(self, folder=HERE, recogniser=RECOGNISER):
         from huggingface_hub import hf_hub_download
         from transformers import Wav2Vec2ForCTC
-        vocab = json.load(open(hf_hub_download(recogniser, 'vocab.json')))
+        vocab = json.load(open(hf_hub_download(recogniser, 'vocab.json'), encoding='utf8'))
         self.ids, self.blank = {s: [vocab[v] for v in names.split() if v in vocab] for s, names in SYMBOLS.items()}, vocab['<pad>']
         self.recogniser = Wav2Vec2ForCTC.from_pretrained(recogniser).eval()
         weights = load_file(str(Path(folder) / 'gru.safetensors')); self.nets = []
@@ -108,7 +109,9 @@ class Scorer:
         if not sounds or any(s not in SOUNDS for s in sounds):
             raise ValueError(f'sounds must come from {SOUNDS}')
         x = torch.as_tensor(np.asarray(wav_16k_mono, dtype=np.float32)); z = (x - x.mean()) / (x.std() + 1e-7)
-        with torch.autocast('cpu', torch.bfloat16):  # as in training; without it the chances move in the third decimal
+        # Half precision as in training, but only where the processor can do it. Others imitate it, which took 20 times longer on a laptop.
+        # Without it the chances move in the third decimal.
+        with torch.autocast('cpu', torch.bfloat16, enabled=HALF):
             logits = self.recogniser(z[None]).logits[0]
         logp = torch.log_softmax(logits.float(), 1)
         if len(logp) < 2 * len(sounds):

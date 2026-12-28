@@ -12,7 +12,7 @@ from infer import CUT as scorer_cut, Scorer
 
 HERE = Path(__file__).resolve().parent
 scorer, worst = Scorer(), 0
-for case in json.load(open(HERE / 'expected.json')):
+for case in json.load(open(HERE / 'expected.json', encoding='utf8')):
     wav, rate = sf.read(HERE / 'test' / case['file'], dtype='float32'); assert rate == 16000
     got = scorer.score_sounds(wav, [(w['word'], [s['sound'] for s in w['sounds']]) for w in case['words']])
     a = np.array([s['chance_wrong'] for w in got for s in w['sounds']]); b = np.array([s['chance_wrong'] for w in case['words'] for s in w['sounds']])

@@ -8,12 +8,17 @@ The platform's server is Node and this model needs Python and a speech recognise
 
 ## Run it
 
+From the main folder of the project:
+
 ```
-pip install -r requirements.txt        # and install the program ffmpeg
-python server.py                       # http://127.0.0.1:8000
+python ml/speech_service/start.py      # http://127.0.0.1:8000
 ```
 
-Then, in the platform's `.env`: `SPEECH_MODEL_URL=http://127.0.0.1:8000`.
+The first time, this installs the packages, ffmpeg and the recogniser (about 1.5 GB to download) in a folder beside the project, `Neurobridge speech`. After that it starts without the internet. Stop it with Ctrl+C. To remove everything, delete that folder.
+
+To install the parts yourself instead: `pip install -r requirements.txt`, install ffmpeg, then `python server.py`.
+
+Then, in the platform's `.env`: `SPEECH_MODEL_URL=http://127.0.0.1:8000`, and start the platform's server again.
 
 On another machine, give both sides the same secret and listen on every address: `HOST=0.0.0.0 SPEECH_MODEL_KEY=... python server.py`, with `SPEECH_MODEL_KEY` set in the platform's `.env` too. The service refuses to listen on an open address without a key. Put HTTPS in front of it: recordings of children travel on this line.
 
@@ -23,7 +28,7 @@ On another machine, give both sides the same secret and listen on every address:
 
 - Python 3.10 or later, the packages in `requirements.txt`, and ffmpeg. No graphics card.
 - The public recogniser `facebook/wav2vec2-lv-60-espeak-cv-ft` from Hugging Face (about 1.2 GB, downloaded on first start; about 2.5 GB of memory).
-- About 2 seconds of computing for each second of sound, on one processor core. Recordings are scored one at a time, and only the first 30 seconds of each are listened to.
+- About 2 seconds of computing for each second of sound on one processor core of the cloud machine. On a laptop (Intel i5-1240P, Windows, 28 December 2026) a recording of 2 to 4 seconds took 1 to 3 seconds. Recordings are scored one at a time, and only the first 30 seconds of each are listened to.
 
 ## The door
 
@@ -43,6 +48,7 @@ The CMU dictionary, first pronunciation, stress marks removed, 39 sounds. A word
 
 ## Files
 
+- `start.py`: sets everything up the first time, then starts `server.py`.
 - `server.py`: the door. `test_server.py` tries it without the model: `python -m unittest test_server.py`.
 - `infer.py`: alignment, measures and the network. `gru.json`: scaling numbers, cut-offs, scores, padding rule.
 - `test_infer.py`, `expected.json`: three recordings of the locked test with the tournament's chances. The recordings themselves are in the project library (`ml-results/portable/speech-service/test/`); put them in `test/` here and `python test_infer.py` must end with "passed".
