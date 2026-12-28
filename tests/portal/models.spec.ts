@@ -76,10 +76,10 @@ test('a family plays the two new games and types a story, and only the child’s
     await parent.getByRole('link', { name: 'Measure: Letter Detective' }).click();
     // The camera can follow the eyes on a computer only, and only when a grown-up asks for it
     const onPhone = test.info().project.name === 'phone', followEyes = parent.getByRole('checkbox', { name: 'Follow where the child looks' });
-    await expect(parent.getByRole('button', { name: 'Start' })).toBeVisible();
+    await expect(parent.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
     if (onPhone) await expect(followEyes).toHaveCount(0);
     else { await expect(followEyes).not.toBeChecked(); await followEyes.check(); await accessible(parent); }
-    await parent.getByRole('button', { name: 'Start' }).click();
+    await parent.getByRole('button', { name: 'Start', exact: true }).click();
     if (!onPhone) {
         await expect(parent.locator('[data-dot="0"]')).toBeVisible();
         await accessible(parent);
@@ -108,7 +108,7 @@ test('a family plays the two new games and types a story, and only the child’s
 
     // Move Along: the camera follows the body while the child copies, and a grown-up says how it went
     await parent.getByRole('link', { name: 'Measure: Move Along' }).click();
-    await parent.getByRole('button', { name: 'Start' }).click();
+    await parent.getByRole('button', { name: 'Start', exact: true }).click();
     await parent.getByRole('button', { name: 'Turn the camera on' }).click();
     await expect(parent.getByText('The camera follows 13 points of the body.')).toBeVisible();
     await expect(parent.locator('video')).toBeVisible();
@@ -131,7 +131,7 @@ test('a family plays the two new games and types a story, and only the child’s
 
     // Story Time, and then what the child said, typed under the round
     await parent.getByRole('link', { name: 'Measure: Story Time' }).click();
-    await parent.getByRole('button', { name: 'Start' }).click();
+    await parent.getByRole('button', { name: 'Start', exact: true }).click();
     for (let i = 0; i < 4; i++) await parent.getByRole('button', { name: 'Next', exact: true }).click();
     await parent.getByRole('button', { name: 'Now you tell it' }).click();
     await parent.getByRole('group').getByRole('button').first().click();
@@ -225,7 +225,7 @@ test('once models have learned from play here, they propose the level and a brea
     const [, a, b] = /(\d+) \+ (\d+)/.exec(await page.getByText(/What is/).innerText())!;
     await page.getByRole('dialog').getByLabel(/What is/).fill(String(Number(a) + Number(b)));
     await page.getByRole('dialog').getByRole('button', { name: 'Allow' }).click();
-    await page.getByRole('button', { name: 'Start' }).click();
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
     await expect(page.getByRole('button', { name: 'Stop' })).toBeVisible();
     // The first round went perfectly, so the rule would have gone up a level. The model kept the level, and both are saved.
     await page.goto(page.url().replace(/\/games\/.*/, '/games'));

@@ -8,7 +8,7 @@ async function toGames(page: Page) {
     await page.getByRole('link', { name: 'Back to Player' }).click();
     await page.getByRole('link', { name: 'Choose a game' }).click();
 }
-const start = (page: Page) => page.getByRole('button', { name: 'Start' }).click();
+const start = (page: Page) => page.getByRole('button', { name: 'Start', exact: true }).click();
 async function finish(page: Page) {
     await expect(page.getByText('Did someone help the child?')).toBeVisible();
     await page.getByRole('button', { name: 'No', exact: true }).click();
@@ -380,7 +380,7 @@ test('after eight rounds in a day comes a break, and only a grown-up can allow m
     await expect(page.getByRole('dialog')).toBeVisible();
     await page.getByRole('dialog').getByRole('textbox').fill(String(a + b));
     await page.getByRole('button', { name: 'Allow' }).click();
-    await expect(page.getByRole('button', { name: 'Start' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
 });
 
 test('chance may pick a nearby level, the replay says so, and the games shown are saved with the choice', async ({ browser }) => {

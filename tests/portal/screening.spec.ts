@@ -68,16 +68,16 @@ test('a family does all three parts, and only the professional sees what the mod
     await part(parent, 'camera').getByRole('link', { name: 'Copy the moves' }).click();
     await parent.clock.install();
     await parent.evaluate(() => { (window as { away?: boolean }).away = true; });
-    await parent.getByRole('button', { name: 'Start' }).click();
+    await parent.getByRole('button', { name: 'Start', exact: true }).click();
     await expect(parent.getByText('We cannot see the body yet.')).toBeVisible();
     await parent.clock.runFor(2000);
-    await expect(parent.getByRole('button', { name: 'Start' })).toBeDisabled();
+    await expect(parent.getByRole('button', { name: 'Start', exact: true })).toBeDisabled();
     await parent.evaluate(() => { (window as { away?: boolean }).away = false; });
     await parent.clock.runFor(2000);
     await expect(parent.getByText('Good, your child is in the picture.')).toBeVisible();
     await accessible(parent);
     await shot(parent, 'camera-check');
-    await parent.getByRole('button', { name: 'Start' }).click();
+    await parent.getByRole('button', { name: 'Start', exact: true }).click();
     await expect(parent.getByText('The camera follows 13 points of the body.')).toBeVisible();
     const turns = Number(await parent.locator('[data-turns]').getAttribute('data-turns'));
     for (let turn = 0; turn < turns; turn++) {
@@ -97,7 +97,7 @@ test('a family does all three parts, and only the professional sees what the mod
         await expect(part(parent, 'camera')).toHaveAttribute('data-state', 'begun');
         await eyes.click();
         await expect(parent.getByRole('checkbox', { name: 'Follow where the child looks' })).toBeChecked();
-        await parent.getByRole('button', { name: 'Start' }).click();
+        await parent.getByRole('button', { name: 'Start', exact: true }).click();
         for (let n = 1; n <= 9; n++) {
             await expect(parent.locator(`[data-dot="${n - 1}"]`)).toBeVisible();
             await parent.clock.runFor(700);
