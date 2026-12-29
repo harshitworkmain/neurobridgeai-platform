@@ -1,3 +1,4 @@
+# Tests every push and pull request. After a push to main that passed, the server on AWS gets the new version: see deploy/aws/README.md
 name: Tests
 on:
   push:
@@ -21,3 +22,33 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:browser -- --trace off
+  deploy:
+    needs: test
+    # Off until the three repository variables exist. deploy/aws/connect-github.sh prints them.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.AWS_DEPLOY_ROLE != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    concurrency: deploy
+    permissions:
+      id-token: write # to prove to AWS that this is the main branch of this repository. No key is stored
+    steps:
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - name: Update the server
+        env:
+          INSTANCE: ${{ vars.AWS_INSTANCE }}
+        run: |
+          id=$(aws ssm send-command --document-name neurobridge-deploy --instance-ids "$INSTANCE" --parameters "commit=$GITHUB_SHA" --query Command.CommandId --output text) || {
+            echo "::error::AWS did not take the order. If the server is stopped, start it, wait two minutes and run this job again."
+            exit 1
+          }
+          status=Pending
+          while [[ $status =~ ^(Pending|InProgress|Delayed)$ ]]; do
+            sleep 10
+            status=$(aws ssm get-command-invocation --command-id "$id" --instance-id "$INSTANCE" --query Status --output text) || status=Pending
+          done
+          aws ssm get-command-invocation --command-id "$id" --instance-id "$INSTANCE" --query StandardOutputContent --output text
+          echo "$status"
+          [[ $status == Success ]]

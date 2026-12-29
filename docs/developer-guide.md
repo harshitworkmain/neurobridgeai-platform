@@ -25,7 +25,7 @@ The models are optional. Without their files the app works and the Model notes p
 
 - Copy the trained files into `models/` as [models/README.md](../models/README.md) says. They are not in the repository.
 - Run `npm run pose:files` once, so Move Along can follow the body and three other games can follow the eyes. It downloads Google's body and face models and copies our eye model into `public/`. Run it again after a new eye model.
-- For speech, run `python ml/speech_service/start.py` in a window of its own. The first time it installs what it needs in a folder beside the project, `Neurobridge speech`. Then set `SPEECH_MODEL_URL=http://127.0.0.1:8000` in `.env` and start the server again. [More about it](../ml/speech_service/README.md).
+- For speech, run `python ml/speech_service/start.py` in a window of its own. The first time it installs what it needs in `local-only/Neurobridge speech`, which git ignores. Then set `SPEECH_MODEL_URL=http://127.0.0.1:8000` in `.env` and start the server again. [More about it](../ml/speech_service/README.md).
 
 To try the models without an account, run `node tests/model-check/start.ts`. It gives them samples, then opens a page at <http://127.0.0.1:5190> for your own webcam, hands, words and voice. See [its page](../tests/model-check/README.md).
 
@@ -71,6 +71,10 @@ Follow [Changing a table](data-model.md#changing-a-table).
 ## Texts
 
 Every visible word lives in `en.ts` and `hi.ts`; the types make sure both have the same keys. Keep them short and calm, never promise a result, and never call a number a score. A change to a consent text is a **new version** in a migration, never an edit.
+
+## Hosting on AWS
+
+One small server with HTTPS, step by step: [deploy/aws](../deploy/aws/README.md). It also says how to let GitHub deploy after every push to `main` that passes the tests.
 
 ## Hosting on Render
 

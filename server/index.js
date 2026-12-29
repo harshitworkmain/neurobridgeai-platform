@@ -18,6 +18,8 @@ import { speechService } from './models/speech.ts';
 const app = express();
 const PORT = process.env.PORT || 3001;
 app.disable('x-powered-by');
+// Behind a web server on the same machine every visitor seems to come from this machine, and all would share one limit. This reads the real address.
+app.set('trust proxy', 'loopback');
 app.use(cors());
 
 // The trained models. A head whose file is missing stays off, and the app says so.

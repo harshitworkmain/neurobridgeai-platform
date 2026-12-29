@@ -22,6 +22,7 @@ One place where families in India, their therapists and their clinics can plan t
 | Questions, consent texts, stories, rhymes, Hindi | Drafts. No clinician, lawyer or language expert has reviewed them |
 | Machine learning | Four rounds of tournaments done, and a fifth that trained models again. Seven heads run in the app as hints for professionals: speech, movement and touch count for the summary, and story, attention, looking (camera eye tracking) and dyslexia are advice only. Not tested on children in therapy. Models that learn from the platform's own play are written, not trained |
 | Research paper | Two journal papers, one in the Springer format and one in the IEEE format, are at the final-draft stage. They are kept outside this repository and point to it for plans, code and results. The checks made for them are in [ml/paper-checks](ml/paper-checks/README.md) |
+| Hosting | Script and steps for one AWS server are written ([deploy/aws](../deploy/aws/README.md)). Not online yet |
 | Real users | None |
 | Clinic or hospital partner | None |
 
@@ -285,6 +286,7 @@ These numbers say the software does what it was built to do. They say nothing ab
 
 | Date | What changed |
 |---|---|
+| 29 December 2026 | Ready to be hosted on AWS: a setup script, the web server's settings, the steps, and a deploy from GitHub after the tests pass, which stays off until it is connected ([deploy/aws](../deploy/aws/README.md)). Tried from start to finish on an Ubuntu 24.04 machine with a stand-in for Supabase, not yet on AWS. One fault fixed: behind a web server all visitors shared one request limit, so only 20 people an hour could look around |
 | 29 December 2026 | The checks made for the two papers added with their plans, code and results ([paper-checks](ml/paper-checks/README.md)): the dyslexia games moved between computers and tablets, and the EEG models with labels swapped between children. With swapped labels and the same children in training and test, a random forest still reaches 98% macro accuracy, and 49% when the children are kept apart, where 50% is guessing. Nothing changed in the app |
 | 28 December 2026 | The browser tests failed on GitHub because "Start" also matched another button whose name contains that word. They now ask for the exact name. Only three test files changed, nothing in the app |
 | 28 December 2026 | Pranay went through the whole screening check with a real webcam. That shows the steps work with a real camera. It does not show how often the models are right |
