@@ -14,7 +14,7 @@ From the main folder of the project:
 python ml/speech_service/start.py      # http://127.0.0.1:8000
 ```
 
-The first time, this installs the packages, ffmpeg and the recogniser (about 1.5 GB to download) in a folder beside the project, `Neurobridge speech`. From the download it makes one file of 0.65 GB and then deletes the download. After that it starts in seconds and without the internet. Stop it with Ctrl+C. To remove everything, delete that folder.
+The first time, this installs the packages, ffmpeg and the recogniser (about 1.5 GB to download) in the folder `local-only/Neurobridge speech`, which git ignores. From the download it makes one file of 0.65 GB and then deletes the download. After that it starts in seconds and without the internet. Stop it with Ctrl+C. To remove everything, delete that folder.
 
 To install the parts yourself instead: `pip install -r requirements.txt`, install ffmpeg, then `python server.py`.
 
@@ -48,7 +48,7 @@ The speech model was trained and tested with 16-bit sums in the recogniser. A pr
 |---|---|---|
 | `SPEECH_SUMS` | `16` or `32` | `16` on a processor with 16-bit sums of its own, otherwise `32` |
 | `SPEECH_REST_AFTER` | Seconds without a recording before the recogniser's numbers are let go. `0`: never | `600` |
-| `SPEECH_RECOGNISER_FOLDER` | Where the recogniser's file is made and read | Beside `infer.py`. `start.py` puts it in `Neurobridge speech` |
+| `SPEECH_RECOGNISER_FOLDER` | Where the recogniser's file is made and read | Beside `infer.py`. `start.py` puts it in `local-only/Neurobridge speech` |
 
 ## The door
 

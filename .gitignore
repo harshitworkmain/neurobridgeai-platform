@@ -1,3 +1,6 @@
+# Backups, old copies and the speech service's programs: only on this machine, never in the repository
+/local-only/
+
 # Dependencies
 node_modules
 .pnp

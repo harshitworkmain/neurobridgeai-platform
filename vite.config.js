@@ -27,6 +27,9 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react(), signedInApp(loadEnv(mode, process.cwd(), envPrefix))],
     envPrefix,
+    // local-only holds old copies of the project, which are not part of the website
+    server: { watch: { ignored: ['**/local-only/**'] } },
+    optimizeDeps: { entries: ['index.html'] },
     // Small files stay files, because the rules above allow no fonts inside the stylesheet
     build: { assetsInlineLimit: 0 }
   }

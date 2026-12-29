@@ -3,8 +3,8 @@
     python ml/speech_service/start.py           set up if needed, then listen on 127.0.0.1:8000
     python ml/speech_service/start.py --setup   only set up
 
-The packages, ffmpeg and the recogniser (about 2 GB together) go in a folder of their own beside the project, "Neurobridge speech",
-so they never enter the repository. SPEECH_HOME chooses another folder. To undo everything, delete that folder."""
+The packages, ffmpeg and the recogniser (about 2 GB together) go in a folder of their own, "local-only/Neurobridge speech",
+which git ignores, so they never enter the repository. SPEECH_HOME chooses another folder. To undo everything, delete that folder."""
 import os
 import subprocess
 import sys
@@ -12,7 +12,7 @@ import venv
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-HOME = Path(os.environ.get('SPEECH_HOME') or HERE.parents[2] / 'Neurobridge speech')
+HOME = Path(os.environ.get('SPEECH_HOME') or HERE.parents[1] / 'local-only' / 'Neurobridge speech')
 BIN = HOME / 'python' / ('Scripts' if os.name == 'nt' else 'bin')
 PYTHON, FFMPEG = BIN / ('python.exe' if os.name == 'nt' else 'python'), BIN / ('ffmpeg.exe' if os.name == 'nt' else 'ffmpeg')
 DONE = HOME / 'installed.txt'
