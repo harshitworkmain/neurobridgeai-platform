@@ -9,7 +9,7 @@ set -euo pipefail
 LOG=$HOME/neurobridge-update.log
 
 # All in functions, because this file itself changes while it runs
-headings() { grep -aE '^(== |Stopped:|Ready:)' "$LOG" || true; }
+headings() { grep -aE '^(== |Stopped:|Ready:|The database was not changed)' "$LOG" || true; }
 set_up() { bash deploy/aws/setup.sh > "$LOG" 2>&1; }
 
 main() {

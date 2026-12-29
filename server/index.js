@@ -1,5 +1,6 @@
 /** Starts everything in one process: the signed-in API at /api/v2, and at /api/guest a way to look around without an account. */
 import './config.js'; // first, so .env is loaded before anything reads it
+import { writeFile } from 'node:fs/promises';
 import express from 'express';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
@@ -21,6 +22,14 @@ app.disable('x-powered-by');
 // Behind a web server on the same machine every visitor seems to come from this machine, and all would share one limit. This reads the real address.
 app.set('trust proxy', 'loopback');
 app.use(cors());
+// A server that sleeps when nobody uses it reads the time of the last answered request from this empty file (deploy/aws/sleep.sh)
+const { LAST_USE_FILE } = process.env;
+if (LAST_USE_FILE) app.use('/api', (req, res, next) => {
+    if (!req.originalUrl.startsWith('/api/v2/health')) res.on('finish', () => {
+        if (res.statusCode < 400) writeFile(LAST_USE_FILE, '').catch(err => console.error('Could not note the last use:', err.message));
+    });
+    next();
+});
 
 // The trained models. A head whose file is missing stays off, and the app says so.
 const scorer = { shelf: verified(readModels()), speech: speechService() };
